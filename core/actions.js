@@ -995,6 +995,7 @@
       calPrevMonth: window.calPrevMonth, calNextMonth: window.calNextMonth, calGoToday: window.calGoToday, selectAvatar,
       toggleNotifications: appAction('toggleNotifications'),
       switchCategory: appAction('switchCategory'),
+      selectCategory: appAction('selectCategory'),
       activateTab: appAction('activateTab'),
       tapDhikr: appAction('tapDhikr'),
       toggleDhikrHaptic: appAction('toggleDhikrHaptic'),

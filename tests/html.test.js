@@ -92,7 +92,7 @@ test('hadith/dhikr audio, offline fonts, and adhan modules wired cleanly', () =>
   assert.ok(html.includes('<script src="features/hadith-library.js?v=3" defer></script>'));
   assert.ok(html.includes('<script src="features/tafsir-library.js?v=3" defer></script>'));
   assert.ok(html.includes('styles/tokens.css?v=3'));
-  assert.ok(html.includes('styles/main.css?v=61'));
+  assert.ok(html.includes('styles/main.css?v=67'));
   assert.ok(html.includes('features/daily-content.js?v=4'));
   assert.ok(html.includes('features/notifications.js?v=3'));
   assert.ok(html.includes('assets/vendor/adhan.umd.min.js'));
@@ -716,14 +716,14 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(html.includes('id="bnavCenterFab"'), 'elevated center dock crescent button missing');
   assert.ok(html.includes('id="iqLeftRail"'), 'desktop left navigation rail missing');
   assert.ok(html.includes('features/masjid-checkins.js?v=3'), 'masjid-checkins script v=3 missing');
-  assert.ok(html.includes('features/iq-shell.js?v=9'), 'iq-shell script v=9 missing');
+  assert.ok(html.includes('features/iq-shell.js?v=10'), 'iq-shell script v=10 missing');
   assert.ok(html.includes('core/prayers.js?v=7'), 'core/prayers.js script v=7 missing');
   assert.ok(html.includes('core/render-prayers.js?v=10'), 'render-prayers.js script v=10 missing');
   assert.ok(html.includes('core/static.js?v=12'), 'core/static.js script v=12 missing');
-  assert.ok(html.includes('core/dynamic.js?v=21'), 'dynamic.js script v=21 missing');
-  assert.ok(html.includes('core/tabs.js?v=18'), 'core/tabs.js script v=18 missing');
+  assert.ok(html.includes('core/dynamic.js?v=24'), 'dynamic.js script v=24 missing');
+  assert.ok(html.includes('core/tabs.js?v=20'), 'core/tabs.js script v=20 missing');
   assert.ok(html.includes('features/daily-summary.js?v=4'), 'daily-summary script v=4 missing');
-  assert.ok(html.includes('core/actions.js?v=30'), 'core/actions.js script v=30 missing');
+  assert.ok(html.includes('core/actions.js?v=31'), 'core/actions.js script v=31 missing');
   assert.ok(renderPrayers.includes('computeNextPrayer'), 'render-prayers.js must expose computeNextPrayer');
   assert.ok(renderPrayers.includes('updatePrayerSettings'), 'render-prayers.js must expose updatePrayerSettings');
   assert.ok(renderPrayers.includes('togglePrayerPause'), 'render-prayers.js must expose togglePrayerPause');
@@ -732,7 +732,7 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(renderStatic.includes('iq-tasbeeh-orb'), 'static.js must render tactile Tasbeeh SVG orb');
   assert.ok(iqShell.includes('logQuranMinutes') && iqShell.includes('updateDailyChallengeGoals'), 'iq-shell.js must expose logQuranMinutes and updateDailyChallengeGoals');
   assert.ok(renderTabs.includes("menuBtn.style.display = 'inline-flex'"), 'top-left 3-dot menu button must stay visible on mobile views');
-  assert.ok(html.includes('<span class="iq-top-brand"><strong>IQ</strong></span>'), 'top-left brand must render uppercase IQ');
+  assert.ok(/<(?:span|button)\b[^>]*class="iq-top-brand"[^>]*><strong>IQ<\/strong><\/(?:span|button)>/.test(html), 'top-left brand must render uppercase IQ');
   const heroIdx = html.indexOf('class="hero-strip"');
   const sanctIdx = html.indexOf('class="iq-sanctuary-hero"');
   const prayerIdx = html.indexOf('id="prayerArea"');

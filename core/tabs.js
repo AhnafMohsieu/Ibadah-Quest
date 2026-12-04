@@ -100,7 +100,74 @@
           sphDesc.textContent = cfg.desc;
         }
       }
+      _renderSubtabsBar(catId, activeTab);
     } catch(e) {}
+  }
+  function _escHtml(v) {
+    if (typeof window !== 'undefined' && typeof window.escapeHTML === 'function') return window.escapeHTML(v);
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function _renderSubtabsBar(catId, activeTab) {
+    var bar = document.getElementById('iqSubtabsBar');
+    if (!bar) return;
+    if (catId === 'ibadah' && activeTab === 'today') {
+      bar.style.display = 'none';
+      bar.innerHTML = '';
+      return;
+    }
+    var groups = (typeof window !== 'undefined' && window.TAB_GROUPS && window.TAB_GROUPS[catId]) || [];
+    if (!groups.length) {
+      bar.style.display = 'none';
+      bar.innerHTML = '';
+      return;
+    }
+    var tFn = typeof window.t === 'function' ? window.t : function(s) { return s; };
+    var iconFn = typeof window.iqIcon === 'function' ? window.iqIcon : function() { return ''; };
+    var isGrouped = Array.isArray(groups[0].tabs);
+    var activeGroup = null;
+    if (isGrouped) {
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i].tabs.some(function(tb) { return tb.id === activeTab; })) {
+          activeGroup = groups[i];
+          break;
+        }
+      }
+      if (!activeGroup) activeGroup = groups[0];
+    }
+    var html = '';
+    if (isGrouped && groups.length > 1) {
+      html += '<div class="iq-subgroups-row" role="tablist" aria-label="' + _escHtml(tFn('Topic groups')) + '">';
+      for (var gi = 0; gi < groups.length; gi++) {
+        var grp = groups[gi];
+        var gActive = activeGroup && grp.id === activeGroup.id;
+        html += '<button type="button" class="iq-subgroup-chip' + (gActive ? ' active' : '') + '" role="tab" aria-selected="' + (gActive ? 'true' : 'false') + '" onclick="window.selectCategory && window.selectCategory(\'' + _escHtml(grp.id) + '\')">' +
+          '<span class="iq-subtab-ico" aria-hidden="true">' + iconFn(grp.icon || grp.id) + '</span>' +
+          '<span>' + _escHtml(tFn(grp.label)) + '</span>' +
+        '</button>';
+      }
+      html += '</div>';
+    }
+    var tabs = isGrouped ? (activeGroup ? activeGroup.tabs : []) : groups;
+    if (tabs.length) {
+      html += '<div class="iq-subtabs-row" role="tablist" aria-label="' + _escHtml(tFn('Subtabs')) + '">';
+      for (var ti = 0; ti < tabs.length; ti++) {
+        var tb = tabs[ti];
+        var tActive = tb.id === activeTab;
+        html += '<button type="button" class="iq-subtab-pill' + (tActive ? ' active' : '') + '" data-subtab="' + _escHtml(tb.id) + '" role="tab" aria-selected="' + (tActive ? 'true' : 'false') + '"' + (tActive ? ' aria-current="page"' : '') + ' onclick="App.activateTab(\'' + _escHtml(tb.id) + '\', this)">' +
+          '<span class="iq-subtab-ico" aria-hidden="true">' + iconFn(tb.icon || tb.id) + '</span>' +
+          '<span>' + _escHtml(tFn(tb.label)) + '</span>' +
+        '</button>';
+      }
+      html += '</div>';
+    }
+    bar.innerHTML = html;
+    bar.style.display = html ? 'flex' : 'none';
+    var actEl = bar.querySelector && bar.querySelector('.iq-subtab-pill.active');
+    if (actEl && typeof actEl.scrollIntoView === 'function') {
+      try { actEl.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); } catch (err) {}
+    }
   }
   window._updateSegmentHeader = _updateSegmentHeader;
 

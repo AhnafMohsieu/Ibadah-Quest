@@ -155,7 +155,7 @@ function renderAll() {
     for (const panel of DEFERRED_PANELS) dirtyPanels.add(panel);
     return renderDynamic();
   }
-  function renderToday() { const s=(fn,n)=>{try{fn();}catch(e){console.warn('Today render '+n+' failed:',e.message);}}; s(renderPrayers,'prayers'); s(renderVol,'vol'); s(renderDeeds,'deeds'); s(function(){ if (typeof window.renderIqFeed === 'function') window.renderIqFeed(); },'iqFeed'); }
+  function renderToday() { const s=(fn,n)=>{try{fn();}catch(e){console.warn('Today render '+n+' failed:',e.message);}}; s(renderPrayers,'prayers'); s(renderHomeQuests,'homeQuests'); s(renderVol,'vol'); s(renderDeeds,'deeds'); s(function(){ if (typeof window.renderIqFeed === 'function') window.renderIqFeed(); },'iqFeed'); }
 
   function renderLv() {
     const cres = document.getElementById('headerCrescent');
@@ -202,7 +202,56 @@ function renderAll() {
   }
 
   // ── Quests ──
+  function _questIcon(desc) {
+    let icon = iqIcon('target');
+    const t = String(desc || '').toLowerCase();
+    if (t.includes('pray') || t.includes('prayer')) icon = iqIcon('mosque');
+    if (t.includes('quran')) icon = iqIcon('book-open');
+    if (t.includes('charity')) icon = iqIcon('hand-heart');
+    if (t.includes('fast')) icon = iqIcon('moon');
+    if (t.includes('deed')) icon = iqIcon('star');
+    if (t.includes('streak') || t.includes('day')) icon = iqIcon('flame');
+    if (t.includes('dhikr') || t.includes('adhkar') || t.includes('istighfar')) icon = iqIcon('hand-heart');
+    if (t.includes('memorize')) icon = iqIcon('brain');
+    return icon;
+  }
+
+  function renderHomeQuests() {
+    const host = document.getElementById('homeQuestArea');
+    if (!host || typeof S === 'undefined' || !S) return;
+    const daily = Array.isArray(S.dq) ? S.dq : [];
+    if (!daily.length) {
+      host.innerHTML = '';
+      return;
+    }
+    const doneCount = daily.filter(q => q.done).length;
+    const pct = Math.round((doneCount / daily.length) * 100);
+    const rows = daily.map(q => {
+      const d = !!q.done;
+      const icon = _questIcon(q.d);
+      return `<button type="button" class="iq-hq-item${d ? ' done' : ''}" onclick="App.toggleQuest('${_escD(q.id)}','daily',${Number(q.xp) || 0})" aria-pressed="${d ? 'true' : 'false'}">
+        <span class="iq-hq-check" aria-hidden="true">${d ? iqIcon('check') : icon}</span>
+        <span class="iq-hq-label">${_escD(_tr(q.d, q.d))}</span>
+        <span class="iq-hq-xp iq-tabular">+${_fmtN(q.xp)} XP</span>
+      </button>`;
+    }).join('');
+    host.innerHTML = `
+      <div class="iq-home-quests-card">
+        <div class="iq-hq-head">
+          <div class="iq-hq-title-wrap">
+            <span class="iq-hq-ico" aria-hidden="true">${iqIcon('scroll')}</span>
+            <h3 class="iq-hq-title">${_escD(_tr('Daily Quests', 'Daily Quests'))}</h3>
+            <span class="iq-num-pill iq-tabular">${_fmtN(doneCount)} / ${_fmtN(daily.length)}</span>
+          </div>
+          <button type="button" class="iq-text-btn" onclick="App.activateTab('quests')">${_escD(_tr('All Quests', 'All Quests'))} &rsaquo;</button>
+        </div>
+        <div class="iq-hq-bar" aria-hidden="true"><div class="iq-hq-fill" style="width:${pct}%"></div></div>
+        <div class="iq-hq-list">${rows}</div>
+      </div>`;
+  }
+
   function renderQ() {
+    renderHomeQuests();
     const questArea = document.getElementById('questArea');
     const openStates = questArea ? Array.from(questArea.querySelectorAll('details.cat-details')).map(d => d.open) : [true, false, false, false, false];
     
@@ -588,15 +637,40 @@ function renderAll() {
     const streak = document.getElementById('tbStreak');
     const menuLbl = document.getElementById('iqMenuBtnLabel');
     if (menuLbl) menuLbl.textContent = _tr('All Sections', 'All Sections');
-    if (lv) lv.textContent = `${_tr('Lv', 'Lv')} ${_fmtN(S.lv)}`;
-    if (title) title.textContent = _tr(lvTitle(S.lv), lvTitle(S.lv));
+    const curLv = S.lv || 1;
+    const curXp = S.xp || 0;
+    const curFloor = typeof xpFor === 'function' ? xpFor(curLv) : 0;
+    const nextTarget = typeof xpFor === 'function' ? xpFor(curLv + 1) : 282;
+    const remXp = Math.max(0, nextTarget - curXp);
+    const span = Math.max(1, nextTarget - curFloor);
+    const pct = Math.min(100, Math.max(0, Math.round(((curXp - curFloor) / span) * 100)));
+    const curStreak = S.cs || 0;
+    if (lv) lv.textContent = `${_tr('Lv', 'Lv')} ${_fmtN(curLv)}`;
+    if (title) title.textContent = _tr(lvTitle(curLv), lvTitle(curLv));
     if (xp) {
       const zapImg = typeof iqIcon === 'function' ? iqIcon('zap') : '⚡';
-      xp.innerHTML = zapImg + '<bdi dir="ltr">' + _fmtN(S.xp || 0) + ' XP</bdi>';
+      const escFn = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')
+        ? window.escapeHTML
+        : function(v) { return String(v == null ? '' : v); };
+      const lvShort = _tr('Lv', 'Lv') + ' ' + _fmtN(curLv);
+      const nextShort = _fmtN(remXp) + ' ' + _tr('to', 'to') + ' ' + _tr('Lv', 'Lv') + ' ' + _fmtN(curLv + 1);
+      const xpSummary = `${_tr('Level', 'Level')} ${_fmtN(curLv)} · ${_fmtN(curXp)} XP · ${_fmtN(remXp)} XP ${_tr('needed for', 'needed for')} ${_tr('Level', 'Lv')} ${_fmtN(curLv + 1)}`;
+      xp.title = xpSummary;
+      xp.setAttribute('aria-label', xpSummary);
+      xp.innerHTML = zapImg +
+        '<span class="tb-xp-meta">' +
+          '<span class="tb-xp-main"><bdi dir="ltr">' + escFn(lvShort) + ' &middot; ' + _fmtN(curXp) + ' XP</bdi></span>' +
+          '<span class="tb-xp-next"><bdi dir="ltr">' + escFn(nextShort) + '</bdi></span>' +
+        '</span>' +
+        '<span class="tb-xp-bar" aria-hidden="true"><span class="tb-xp-fill" style="width:' + pct + '%"></span></span>';
     }
     if (streak) {
       const flameImg = typeof iqIcon === 'function' ? iqIcon('flame') : '🔥';
-      streak.innerHTML = flameImg + '<span>' + _fmtN(S.cs || 0) + '</span>';
+      if (streak.classList) streak.classList.toggle('is-zero', curStreak === 0);
+      const streakSummary = `${_tr('Consistency streak', 'Consistency streak')}: ${_fmtN(curStreak)} ${_tr('days', 'days')}`;
+      streak.title = streakSummary;
+      streak.setAttribute('aria-label', streakSummary);
+      streak.innerHTML = flameImg + '<span>' + _fmtN(curStreak) + 'd</span>';
     }
     if (typeof window.renderIqFeed === 'function') {
       try { window.renderIqFeed(); } catch (e) {}

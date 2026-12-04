@@ -711,9 +711,9 @@
         }
         var isActive = c.id === activeCat && !q;
         return '<button type="button" class="iq-drawer-cat' + (isActive ? ' active' : '') + '" data-cat="' + esc(c.id) + '" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '" onclick="window.selectDrawerCategory && window.selectDrawerCategory(\'' + esc(c.id) + '\')">' +
-          '<span class="iq-drawer-cat-ico">' + icon(c.icon) + '</span>' +
-          '<span>' + esc(tLabel(c.label)) + '</span>' +
-          '<span class="iq-drawer-cat-num">' + tabCount + '</span>' +
+          '<span class="iq-drawer-cat-ico" aria-hidden="true">' + icon(c.icon) + '</span>' +
+          '<span class="iq-drawer-cat-label">' + esc(tLabel(c.label)) + '</span>' +
+          '<span class="iq-drawer-cat-num iq-tabular">' + fmtNum(tabCount) + '</span>' +
         '</button>';
       }).join('');
     }
@@ -743,8 +743,8 @@
         }
       }
       tabsBox.innerHTML = matches.length
-        ? '<div class="iq-drawer-search-count">' + matches.length + ' match(es) for &ldquo;' + esc(qRaw.trim()) + '&rdquo;</div><div class="iq-drawer-grid">' + matches.join('') + '</div>'
-        : '<div class="iq-empty-card">No section matches &ldquo;' + esc(qRaw.trim()) + '&rdquo;. Try another keyword.</div>';
+        ? '<div class="iq-drawer-search-count" aria-live="polite">' + fmtNum(matches.length) + ' ' + esc(tLabel('match(es) for')) + ' &ldquo;' + esc(qRaw.trim()) + '&rdquo;</div><div class="iq-drawer-grid">' + matches.join('') + '</div>'
+        : '<div class="iq-empty-card" aria-live="polite">' + esc(tLabel('No section matches')) + ' &ldquo;' + esc(qRaw.trim()) + '&rdquo;. <button type="button" class="iq-drawer-reset-btn" onclick="window.filterDrawerTabs && window.filterDrawerTabs(\'\')">' + esc(tLabel('Clear filter')) + '</button></div>';
       return;
     }
 
