@@ -189,7 +189,7 @@
       }
       if (typeof window !== 'undefined' && window && typeof window.removeEventListener === 'function') window.removeEventListener('resize', onTourReflow);
       setBackgroundInert(false); // remove inert before restoring focus
-      if (returnFocus && returnFocus.focus) returnFocus.focus();
+      try { if (returnFocus && returnFocus.focus) returnFocus.focus(); } catch (_) {}
     }
     returnFocus = null;
   }
@@ -215,6 +215,12 @@
     if (!replay && typeof S !== 'undefined' && S && S.tour && S.tour.complete) return;
     if (typeof document === 'undefined') return;
     if (typeof S !== 'undefined' && S && !S.tour) S.tour = { complete: false };
+    if (typeof window !== 'undefined' && window) {
+      if (typeof window.closeActiveSheet === 'function') window.closeActiveSheet();
+      if (typeof window.closeIqDrawer === 'function') window.closeIqDrawer();
+      if (typeof window.switchCategory === 'function') window.switchCategory('ibadah');
+      else if (typeof window.activateTab === 'function') window.activateTab('today');
+    }
     active = true;
     index = 0;
     returnFocus = document.activeElement || null;

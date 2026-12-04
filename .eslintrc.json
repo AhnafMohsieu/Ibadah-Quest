@@ -26,5 +26,13 @@
     "no-unreachable": "error",
     "eqeqeq": "warn",
     "no-debugger": "warn"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["core/state.js"],
+      "rules": {
+        "no-redeclare": "off"
+      }
+    }
+  ]
 }

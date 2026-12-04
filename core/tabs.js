@@ -1,5 +1,4 @@
 (function() {
-  var t = function(k) { return (typeof window !== "undefined" && typeof window.t === "function") ? window.t(k) : k; };
   var _activeCategoryId = null;
 
   function _escAttr(s){ return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"'); }

@@ -852,7 +852,6 @@
     if (!el) return;
     var s = (typeof S !== 'undefined' && S) ? S : {};
     var summary = computeDailyChallenges(s);
-    var bonusClaimed = s.lbd === todayStr();
     var enabled = !!s.notificationsEnabled;
     el.innerHTML =
       '<div class="iq-notif-card">' +
