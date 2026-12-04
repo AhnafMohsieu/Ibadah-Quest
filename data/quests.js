@@ -85,7 +85,8 @@ const LQUESTS = [
   { id:'l11',d:'Achieve a 365-day streak',      c: s => s.bs>=365, xp:60000 },
   { id:'l12',d:'Read Quran 1,000 times',        c: s => (s.td.quran||0)>=1000, xp:45000 },
   { id:'l13',d:'Do 10,000 extra deeds',         c: s => Object.values(s.td).reduce((a,b)=>a+b,0)>=10000, xp:80000 },
-  { id:'l14',d:'Memorize the entire Quran',     c: s => (s.memorized||0)>=114, xp:100000 }
+  { id:'l14',d:'Memorize the entire Quran',     c: s => (s.memorized||0)>=114, xp:100000 },
+  { id:'l15',d:'Complete a full Quran Khatam (604 pages)', c: s => !!(s.khatamGoal && s.khatamGoal.pagesRead >= 604), xp:25000 }
 ];
 
 const SEASONAL_DQUESTS = [

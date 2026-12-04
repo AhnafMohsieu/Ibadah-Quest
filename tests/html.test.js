@@ -92,7 +92,7 @@ test('hadith/dhikr audio, offline fonts, and adhan modules wired cleanly', () =>
   assert.ok(html.includes('<script src="features/hadith-library.js?v=3" defer></script>'));
   assert.ok(html.includes('<script src="features/tafsir-library.js?v=3" defer></script>'));
   assert.ok(html.includes('styles/tokens.css?v=3'));
-  assert.ok(html.includes('styles/main.css?v=67'));
+  assert.ok(html.includes('styles/main.css?v=68'));
   assert.ok(html.includes('features/daily-content.js?v=4'));
   assert.ok(html.includes('features/notifications.js?v=3'));
   assert.ok(html.includes('assets/vendor/adhan.umd.min.js'));
@@ -716,14 +716,14 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(html.includes('id="bnavCenterFab"'), 'elevated center dock crescent button missing');
   assert.ok(html.includes('id="iqLeftRail"'), 'desktop left navigation rail missing');
   assert.ok(html.includes('features/masjid-checkins.js?v=3'), 'masjid-checkins script v=3 missing');
-  assert.ok(html.includes('features/iq-shell.js?v=10'), 'iq-shell script v=10 missing');
+  assert.ok(html.includes('features/iq-shell.js?v=11'), 'iq-shell script v=11 missing');
   assert.ok(html.includes('core/prayers.js?v=7'), 'core/prayers.js script v=7 missing');
-  assert.ok(html.includes('core/render-prayers.js?v=10'), 'render-prayers.js script v=10 missing');
-  assert.ok(html.includes('core/static.js?v=12'), 'core/static.js script v=12 missing');
-  assert.ok(html.includes('core/dynamic.js?v=24'), 'dynamic.js script v=24 missing');
+  assert.ok(html.includes('core/render-prayers.js?v=11'), 'render-prayers.js script v=11 missing');
+  assert.ok(html.includes('core/static.js?v=13'), 'core/static.js script v=13 missing');
+  assert.ok(html.includes('core/dynamic.js?v=26'), 'dynamic.js script v=26 missing');
   assert.ok(html.includes('core/tabs.js?v=20'), 'core/tabs.js script v=20 missing');
   assert.ok(html.includes('features/daily-summary.js?v=4'), 'daily-summary script v=4 missing');
-  assert.ok(html.includes('core/actions.js?v=31'), 'core/actions.js script v=31 missing');
+  assert.ok(html.includes('core/actions.js?v=32'), 'core/actions.js script v=32 missing');
   assert.ok(renderPrayers.includes('computeNextPrayer'), 'render-prayers.js must expose computeNextPrayer');
   assert.ok(renderPrayers.includes('updatePrayerSettings'), 'render-prayers.js must expose updatePrayerSettings');
   assert.ok(renderPrayers.includes('togglePrayerPause'), 'render-prayers.js must expose togglePrayerPause');

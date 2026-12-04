@@ -829,9 +829,16 @@
     if (S) {
       if (!S.khatamGoal) S.khatamGoal = { targetDays: 30, pagesRead: 0, startDate: today() };
       S.khatamGoal.pagesRead = Math.min(604, (S.khatamGoal.pagesRead || 0) + p);
+      var l = tlog();
+      if (l && l.d && !l.d.quran) {
+        l.d.quran = true;
+        S.td = S.td || {};
+        S.td.quran = (S.td.quran || 0) + 1;
+      }
       saveState();
     }
     if (typeof window.grantCappedDailyXp === 'function') window.grantCappedDailyXp(p * 3, 'quran_pages', 15);
+    if (typeof window.checkQ === 'function') window.checkQ();
     if (typeof window.renderQuran === 'function') window.renderQuran();
     toast(iqIcon('book-open'), '+' + p + ' Quran page(s) logged', false, 1800);
   }

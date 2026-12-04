@@ -395,3 +395,21 @@ test('toggleQuest refreshes the quests panel via original dirty-mark set', () =>
 
   assert.ok(marked.includes('quests'), 'quests panel must be marked dirty');
 });
+
+test('checkQ auto-pops toast and refreshes quests UI on completion', () => {
+  const { sandbox, S } = createSandbox();
+  const toasts = [];
+  let homeRefreshed = 0;
+  sandbox.window.toast = (ico, msg) => { toasts.push(msg); };
+  sandbox.window.renderHomeQuests = () => { homeRefreshed++; };
+  sandbox.LQUESTS.push({ id: 'l15', d: 'Complete a full Quran Khatam (604 pages)', c: s => !!(s.khatamGoal && s.khatamGoal.pagesRead >= 604), xp: 25000 });
+  S.khatamGoal = { targetDays: 30, pagesRead: 604 };
+  S.lq = [{ id: 'l15', d: 'Complete a full Quran Khatam (604 pages)', xp: 25000, done: false }];
+
+  sandbox.checkQ();
+
+  assert.strictEqual(S.lq[0].done, true);
+  assert.strictEqual(toasts.length, 1);
+  assert.ok(toasts[0].includes('Quest Completed'));
+  assert.strictEqual(homeRefreshed, 1);
+});

@@ -667,6 +667,7 @@
       tick(times);
       window.timerInt = setInterval(() => tick(times), 1000);
     });
+    if (typeof window.renderAllQadaConsistency === 'function') window.renderAllQadaConsistency();
   }
 
   // Voluntary & Deeds renderers preserved cleanly

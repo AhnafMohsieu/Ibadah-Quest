@@ -332,7 +332,7 @@
     const el = document.getElementById('fastingArea');
     if (el) el.innerHTML = h;
   }
-  function toggleFasting() { const dt=today(); S.fastingDays[dt]=!S.fastingDays[dt]; if(S.fastingDays[dt]) { S.td.fasting=(S.td.fasting||0)+1; applyXpDelta(50); window.playSound('pop'); if (typeof window.iqHaptic === 'function') window.iqHaptic(10); } else { S.td.fasting=Math.max(0,(S.td.fasting||0)-1); spendXp(50); } saveState(); renderFasting(); if (typeof window !== 'undefined' && window.renderLv) window.renderLv(); if (typeof window !== 'undefined' && window.renderTopBar) window.renderTopBar(); }
+  function toggleFasting() { const dt=today(); S.fastingDays[dt]=!S.fastingDays[dt]; if(S.fastingDays[dt]) { S.td.fasting=(S.td.fasting||0)+1; applyXpDelta(50); window.playSound('pop'); if (typeof window.iqHaptic === 'function') window.iqHaptic(10); } else { S.td.fasting=Math.max(0,(S.td.fasting||0)-1); spendXp(50); } saveState(); if (typeof window !== 'undefined' && typeof window.checkQ === 'function') window.checkQ(); renderFasting(); if (typeof window !== 'undefined' && window.renderLv) window.renderLv(); if (typeof window !== 'undefined' && window.renderTopBar) window.renderTopBar(); }
   function renderCharity() {
     const cm = S.charity; if (cm.monthStart !== ms()) { cm.monthStart=ms(); cm.given=0; }
     let h = '<div class="section-title">' + iqIcon('wallet') + ' ' + escapeHTML(_t('Charity Tracker')) + '</div>';
@@ -357,6 +357,7 @@
     if (!isNaN(g) && g > 0) S.charity.given = (S.charity.given || 0) + g;
     if (gEl) gEl.value = '';
     saveState();
+    if (typeof window !== 'undefined' && typeof window.checkQ === 'function') window.checkQ();
     renderCharity();
   }
   const HIFZ_INTERVALS = [1, 3, 7, 14, 30];
@@ -411,6 +412,7 @@
     inp.value = '';
     if (typeof window.grantCappedDailyXp === 'function') window.grantCappedDailyXp(3, 'memorization', 5);
     saveState();
+    if (typeof window !== 'undefined' && typeof window.checkQ === 'function') window.checkQ();
     renderMemorization();
     checkA();
   }

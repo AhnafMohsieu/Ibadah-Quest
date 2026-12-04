@@ -172,6 +172,7 @@
     applyXpDelta(5);
     playSound('pop');
     _flushSave();
+    if (typeof window !== 'undefined' && typeof window.checkQ === 'function') window.checkQ();
     if (typeof renderLv === 'function') renderLv();
     if (typeof renderTopBar === 'function') renderTopBar();
     if (typeof renderSituationalDhikr === 'function') renderSituationalDhikr();

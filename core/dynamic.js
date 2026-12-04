@@ -155,7 +155,7 @@ function renderAll() {
     for (const panel of DEFERRED_PANELS) dirtyPanels.add(panel);
     return renderDynamic();
   }
-  function renderToday() { const s=(fn,n)=>{try{fn();}catch(e){console.warn('Today render '+n+' failed:',e.message);}}; s(renderPrayers,'prayers'); s(renderHomeQuests,'homeQuests'); s(renderVol,'vol'); s(renderDeeds,'deeds'); s(function(){ if (typeof window.renderIqFeed === 'function') window.renderIqFeed(); },'iqFeed'); }
+  function renderToday() { const s=(fn,n)=>{try{fn();}catch(e){console.warn('Today render '+n+' failed:',e.message);}}; s(renderPrayers,'prayers'); s(renderHomeQuests,'homeQuests'); s(function(){ if (typeof window.renderHomeQadaPill === 'function') window.renderHomeQadaPill(); },'homeQada'); s(renderVol,'vol'); s(renderDeeds,'deeds'); s(function(){ if (typeof window.renderIqFeed === 'function') window.renderIqFeed(); },'iqFeed'); }
 
   function renderLv() {
     const cres = document.getElementById('headerCrescent');
@@ -421,6 +421,7 @@ function renderAll() {
     document.getElementById('calArea').innerHTML = cal;
     document.getElementById('statArea').innerHTML = '';
     if (typeof window.renderGarden === 'function') window.renderGarden();
+    if (typeof window.renderConsistencyCard === 'function') window.renderConsistencyCard('progressConsistencyArea');
   }
 
   // ── Profile ──
@@ -582,22 +583,28 @@ function renderAll() {
 
   // ── Stats ──
   function renderStats() {
-    // Render stat cards at top of Analytics
     const stats = [
-      { icon: iqIcon('mosque'), value: S.tp, label: 'Prayers' },
-      { icon: iqIcon('calendar'), value: S.pd, label: 'Perfect Days' },
-      { icon: iqIcon('flame'), value: S.bs, label: 'Best Streak' },
-      { icon: iqIcon('star'), value: S.lv, label: 'Level' },
-      { icon: iqIcon('clipboard'), value: S.tq || 0, label: 'Quests Done' },
-      { icon: iqIcon('medal'), value: Object.values(S.td).reduce((a, b) => a + b, 0), label: 'Extra Deeds' }
+      { icon: iqIcon('mosque'), value: _fmtN(S.tp || 0), label: _tr('Prayers', 'Prayers') },
+      { icon: iqIcon('calendar'), value: _fmtN(S.pd || 0), label: _tr('Perfect Days', 'Perfect Days') },
+      { icon: iqIcon('flame'), value: _fmtN(S.bs || 0), label: _tr('Best Streak', 'Best Streak') },
+      { icon: iqIcon('star'), value: _fmtN(S.lv || 1), label: _tr('Level', 'Level') },
+      { icon: iqIcon('clipboard'), value: _fmtN(S.tq || 0), label: _tr('Quests Done', 'Quests Done') },
+      { icon: iqIcon('medal'), value: _fmtN(Object.values(S.td || {}).reduce((a, b) => a + b, 0)), label: _tr('Extra Deeds', 'Extra Deeds') }
     ];
 
     const statsArea = document.getElementById('statsArea');
     if (!statsArea) return;
 
-    statsArea.innerHTML = `<div class="prog-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:20px;">
-      ${stats.map(s => `<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-num">${s.value}</div><div class="stat-label">${s.label}</div></div>`).join('')}
-    </div>`;
+    statsArea.innerHTML =
+      `<div class="prog-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px;">` +
+        stats.map(s => `<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-num iq-tabular">${s.value}</div><div class="stat-label">${_escD(s.label)}</div></div>`).join('') +
+      `</div>` +
+      `<div id="analyticsConsistencyArea" style="margin-bottom:16px;"></div>` +
+      `<div id="analyticsDashboardArea"></div>`;
+
+    if (typeof window.renderConsistencyCard === 'function') {
+      window.renderConsistencyCard('analyticsConsistencyArea');
+    }
 
     if (window.Dashboard && typeof Dashboard.renderInsights === 'function') {
       Dashboard.renderInsights();
@@ -606,7 +613,7 @@ function renderAll() {
         var trendHTML = '<div id="trendCharts" class="insights-charts"><div class="insight-chart-wrap"><canvas id="prayerTrendCanvas" style="width:100%;height:200px;"></canvas></div><div class="insight-chart-wrap"><canvas id="xpTrendCanvas" style="width:100%;height:200px;"></canvas></div></div>';
         trendEl.insertAdjacentHTML('beforeend', trendHTML);
         if (window.renderTrendCharts) window.renderTrendCharts();
-        
+
         var weeklyHTML = '<div id="weeklyCompare" class="insights-charts"></div>';
         trendEl.insertAdjacentHTML('beforeend', weeklyHTML);
         if (window.renderWeeklyCompare) window.renderWeeklyCompare();
@@ -621,10 +628,12 @@ function renderAll() {
           if (window.Dashboard && typeof Dashboard.renderInsights === 'function') {
             renderStats();
           } else {
-            statsArea.innerHTML += '<div style="text-align:center;padding:40px;color:var(--text2);">Analytics unavailable</div>';
+            var dashEl = document.getElementById('analyticsDashboardArea') || statsArea;
+            dashEl.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text2);">' + _escD(_tr('Analytics unavailable', 'Analytics unavailable')) + '</div>';
           }
         }).catch(function() {
-          statsArea.innerHTML += '<div style="text-align:center;padding:40px;color:var(--text2);">Failed to load analytics</div>';
+          var dashEl = document.getElementById('analyticsDashboardArea') || statsArea;
+          dashEl.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text2);">' + _escD(_tr('Failed to load analytics', 'Failed to load analytics')) + '</div>';
         });
       }
     }

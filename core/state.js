@@ -58,6 +58,7 @@ function resolveCurrentUser() {
       healthXpClaimed:{}, ownedTitles:[], activeTitle:null, ownedFrames:[], activeFrame:null,
       lastAllPrayersSurprise:null, dhikrSettings:{haptic:true},
       masjidCheckIns:[], dailyChallengeGoals:{dhikr:500,quranMinutes:20,prayers:5},
+      qadaBacklog:{ counts:{ fajr:0, dhuhr:0, asr:0, maghrib:0, isha:0, witr:0 }, includeWitr:false, dailyPace:5, totalLogged:0, todayLogged:{} },
       schemaVersion:STATE_SCHEMA_VERSION, bookmarks:[]
     };
   }
@@ -123,6 +124,19 @@ function resolveCurrentUser() {
           p.dailyChallengeGoals[gk] = d.dailyChallengeGoals[gk];
         }
       }
+    }
+    if (!p.qadaBacklog || typeof p.qadaBacklog !== 'object') {
+      p.qadaBacklog = JSON.parse(JSON.stringify(d.qadaBacklog));
+    } else {
+      var qb = p.qadaBacklog;
+      if (!qb.counts || typeof qb.counts !== 'object') qb.counts = {};
+      ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr'].forEach(function(pk) {
+        qb.counts[pk] = Math.max(0, Math.floor(Number(qb.counts[pk]) || 0));
+      });
+      qb.includeWitr = !!qb.includeWitr;
+      qb.dailyPace = Math.max(1, Math.min(30, Math.floor(Number(qb.dailyPace) || 5)));
+      qb.totalLogged = Math.max(0, Math.floor(Number(qb.totalLogged) || 0));
+      if (!qb.todayLogged || typeof qb.todayLogged !== 'object') qb.todayLogged = {};
     }
     if (typeof p.log !== 'object' || typeof p.td !== 'object') return migrateState(p, sourceVersion);
     for (var dk in p.log) {

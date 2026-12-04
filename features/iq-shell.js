@@ -110,9 +110,16 @@
     var dk = todayStr();
     if (!s.log || typeof s.log !== 'object') s.log = {};
     if (!s.log[dk] || typeof s.log[dk] !== 'object') s.log[dk] = { p: {}, v: {}, d: {}, q: 0 };
+    if (!s.log[dk].d || typeof s.log[dk].d !== 'object') s.log[dk].d = {};
+    if (!s.log[dk].d.quran) {
+      s.log[dk].d.quran = true;
+      s.td = s.td || {};
+      s.td.quran = (s.td.quran || 0) + 1;
+    }
     s.log[dk].q = (Number(s.log[dk].q) || 0) + m;
     if (typeof grantDailyXp === 'function') grantDailyXp(10, 'quran_read|' + dk);
     else if (typeof window !== 'undefined' && typeof window.grantDailyXp === 'function') window.grantDailyXp(10, 'quran_read|' + dk);
+    if (typeof window !== 'undefined' && typeof window.checkQ === 'function') window.checkQ();
     if (typeof saveState === 'function') saveState();
     else if (typeof window !== 'undefined' && typeof window.saveState === 'function') window.saveState();
     if (typeof window !== 'undefined' && typeof window.iqHaptic === 'function') window.iqHaptic(10);

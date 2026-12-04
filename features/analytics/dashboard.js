@@ -141,11 +141,11 @@
   }
 
   function renderInsights() {
-    const el = document.getElementById('statsArea');
+    const el = document.getElementById('analyticsDashboardArea') || document.getElementById('statsArea');
     if (!el) return;
 
     if (!S || !S.log || Object.keys(S.log).length === 0) {
-      el.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text2);">${_dt('Start tracking to see insights')}</div>`;
+      el.innerHTML = `<div class="iq-empty-card" style="text-align:center;padding:28px 16px;color:var(--text2);">${_dt('Start logging prayers or deeds to unlock detailed charts and trends.')}</div>`;
       return;
     }
 
