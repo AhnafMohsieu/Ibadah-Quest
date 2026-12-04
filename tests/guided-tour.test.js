@@ -89,3 +89,27 @@ test('startGuidedTour respects completion and replay', () => {
   done.window.startGuidedTour({ replay: true });
   assert.equal(done.window.isTourActive(), true);
 });
+
+test('completeOnboarding schedules the guided tour once', async () => {
+  let calls = 0;
+  const s = loadFile(path.join(ROOT, 'features', 'onboarding.js'), {
+    S: { onboarding: { complete: false, step: 4 }, tour: { complete: false } },
+    saveState: () => {},
+    toast: () => {},
+    setTimeout,
+    document: { getElementById: () => null },
+    window: { t: (k) => k, startGuidedTour: () => { calls++; } }
+  });
+  s.window.completeOnboarding();
+  assert.equal(s.S.onboarding.complete, true);
+  assert.equal(calls, 0);
+  await new Promise((resolve) => setTimeout(resolve, 450));
+  assert.equal(calls, 1);
+});
+
+test('replay resets tour step without clearing setup completion', () => {
+  const s = loadTour({ S: { onboarding: { complete: true, step: 4 }, tour: { complete: true } } });
+  s.window.startGuidedTour({ replay: true });
+  assert.equal(s.window.isTourActive(), true);
+  assert.equal(s.S.onboarding.complete, true);
+});
