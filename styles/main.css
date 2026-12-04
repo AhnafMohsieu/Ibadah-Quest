@@ -3009,6 +3009,53 @@ select.profile-input option { background: var(--card-bg); color: var(--text); }
 .onboarding-btn { background: var(--accent); color: var(--accent-contrast, var(--on-accent)); border: none; padding: 10px 20px; min-height: 44px; border-radius: var(--radius-sm); cursor: pointer; font-size: var(--fs-base); font-weight: 600; transition: opacity var(--transition), background-color var(--transition); }
 .onboarding-btn:hover { opacity: 0.85; }
 
+/* ══════════════════════════════════════════════════════════════
+   GUIDED TOUR — SPOTLIGHT OVERLAY
+   ══════════════════════════════════════════════════════════════ */
+#iqTourOverlay { position: fixed; inset: 0; z-index: 2100; display: none; align-items: center; justify-content: center; }
+.iq-tour-backdrop { position: absolute; inset: 0; background: transparent; }
+.iq-tour-backdrop.centered { background: var(--overlay); backdrop-filter: blur(3px); }
+.iq-tour-spotlight {
+  position: absolute;
+  box-shadow: 0 0 0 9999px rgba(3, 20, 16, 0.62), 0 0 0 3px rgba(243, 220, 159, 0.9);
+  pointer-events: none;
+  animation: iqTourPulse 1.8s ease-in-out infinite;
+}
+@keyframes iqTourPulse {
+  0%, 100% { box-shadow: 0 0 0 9999px rgba(3, 20, 16, 0.62), 0 0 0 3px rgba(243, 220, 159, 0.9); }
+  50% { box-shadow: 0 0 0 9999px rgba(3, 20, 16, 0.62), 0 0 0 6px rgba(243, 220, 159, 0.55); }
+}
+.iq-tour-card {
+  position: absolute;
+  z-index: 2;
+  width: min(340px, calc(100vw - 24px));
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  text-align: start;
+}
+.iq-tour-card.centered { position: relative; width: min(360px, calc(100vw - 24px)); }
+.iq-tour-card.sheet { inset-inline: 12px; bottom: 12px; top: auto !important; width: auto; }
+.iq-tour-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.iq-tour-step { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); }
+.iq-tour-close { min-width: 44px; min-height: 44px; border: none; background: transparent; color: var(--text2); font-size: 1.4rem; cursor: pointer; }
+.iq-tour-icon { font-size: 2rem; color: var(--accent); margin-bottom: 6px; }
+.iq-tour-card h2 { margin: 0 0 8px; font-family: var(--font-heading); font-size: 1.15rem; color: var(--text); }
+.iq-tour-card p { margin: 0 0 12px; font-size: 0.88rem; line-height: 1.55; color: var(--text2); }
+.iq-tour-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
+.iq-tour-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+.iq-tour-dot.active { background: var(--accent); }
+.iq-tour-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.iq-tour-btn { min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: transparent; color: var(--text2); font-family: var(--font); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.iq-tour-btn:hover { background: var(--accent-bg); color: var(--accent-dark); }
+.iq-tour-next { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast, var(--on-accent)); }
+.iq-tour-next:hover { background: var(--accent-hover, var(--accent-dark)); color: var(--accent-contrast, var(--on-accent)); }
+@media (prefers-reduced-motion: reduce) {
+  .iq-tour-spotlight { animation: none; }
+}
+
 /* ── Accessibility ── */
 .skip-link { position: absolute; top: -48px; left: 0; background: var(--accent-dark); color: var(--on-accent); padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; z-index: 200; text-decoration: none; font-weight: 600; }
 .skip-link:focus { top: 0; }

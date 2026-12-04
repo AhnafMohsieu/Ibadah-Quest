@@ -774,3 +774,10 @@ test('rail keeps a Sections label and all original destinations', () => {
     assert.ok(html.includes('data-cat="' + cat + '"'), 'rail destination missing: ' + cat);
   }
 });
+
+test('guided tour overlay styles define spotlight, card and reduced motion', () => {
+  for (const rule of ['#iqTourOverlay', '.iq-tour-spotlight', '.iq-tour-card.centered', '.iq-tour-card.sheet', 'prefers-reduced-motion']) {
+    assert.ok(css.includes(rule), 'missing tour style: ' + rule);
+  }
+  assert.ok(/#iqTourOverlay[^}]*z-index:\s*2100/.test(css), 'tour overlay must use z-index 2100');
+});
