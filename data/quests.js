@@ -55,7 +55,7 @@ const MQUESTS = [
   { id:'m2', d:'100 prayers this month',      c: s => cpr(s,ms(),me())>=100, xp:1000 },
   { id:'m3', d:'Fast 3 days this month',      c: s => Object.keys(s.fastingDays||{}).filter(dk=>dk>=ms()&&dk<=me()&&s.fastingDays[dk]).length>=3, xp:800 },
   { id:'m4', d:'Read Quran 15 times',         c: s => countDeedP(s,'quran',ms(),me())>=15, xp:1000 },
-  { id:'m5', d:'Give 5% monthly charity',     c: s => (s.charity.given >= (s.charity.monthly * 0.05)), xp:900 },
+  { id:'m5', d:'Give 5% monthly charity',     c: s => !!(s.charity && s.charity.given > 0 && s.charity.monthly > 0 && s.charity.given >= (s.charity.monthly * 0.05)), xp:900 },
   { id:'m6', d:'Pray Tahajjud 10 times',      c: s => cvl(s,'tahajjud',ms(),me())>=10, xp:1500 },
   { id:'m7', d:'Memorize 1 new surah/ayah',   c: s => (s.memorized||0)>=1, xp:1100 },
   { id:'m8', d:'Read all Friday Kahfs',       c: s => cvl(s,'kahf',ms(),me())>=4, xp:1200 }

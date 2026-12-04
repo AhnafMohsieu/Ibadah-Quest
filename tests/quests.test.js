@@ -413,3 +413,34 @@ test('checkQ auto-pops toast and refreshes quests UI on completion', () => {
   assert.ok(toasts[0].includes('Quest Completed'));
   assert.strictEqual(homeRefreshed, 1);
 });
+
+test('fresh first-time boot completes zero quests and keeps XP at zero', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const ctx = {
+    window: {},
+    localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+    Math, Date, JSON, Array, Object, String, Number, Boolean, RegExp, Set, Map,
+    today: () => '2026-12-05',
+    tlog: () => ({ p: {}, d: {}, v: {} }),
+    ws: () => '2026-11-30', we: () => '2026-12-06',
+    ms: () => '2026-12-01', me: () => '2026-12-31',
+    ys: () => '2026-01-01', ye: () => '2026-12-31',
+    cpd: () => 0, cpr: () => 0, cvl: () => 0, countDeedP: () => 0
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data', 'levels.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'core', 'state.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data', 'achievements.js'), 'utf8') + '; this.ACHS = ACHS;', ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data', 'quests.js'), 'utf8') + '; this.DQUESTS=DQUESTS; this.WQUESTS=WQUESTS; this.MQUESTS=MQUESTS; this.YQUESTS=YQUESTS; this.LQUESTS=LQUESTS;', ctx);
+
+  const fresh = ctx.freshState();
+  const l = { p: {}, d: {}, v: {} };
+  assert.strictEqual(fresh.xp, 0);
+  assert.strictEqual(fresh.lv, 1);
+  assert.strictEqual(ctx.ACHS.filter(a => a.c(fresh, l)).length, 0);
+  for (const list of [ctx.DQUESTS, ctx.WQUESTS, ctx.MQUESTS, ctx.YQUESTS, ctx.LQUESTS]) {
+    assert.strictEqual(list.filter(q => q.c(fresh, l)).length, 0);
+  }
+});
