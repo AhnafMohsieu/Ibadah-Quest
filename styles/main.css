@@ -7257,6 +7257,22 @@ html[data-theme="night"] .top-bar.iq-curved-header {
   .iq-rail-summary { display: flex; }
 }
 
+/* Guided tour rail entry + wayfinding rhythm */
+.iq-rail-nav .iq-rail-group-title { margin-bottom: 2px; }
+.iq-rail-sub-btn { min-height: 44px; }
+.iq-rail-browse-btn { min-height: 44px; }
+.iq-rail-footer { flex-direction: column; gap: 6px; }
+.iq-rail-browse-btn.iq-tour-replay {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text3, var(--text2));
+}
+.iq-rail-browse-btn.iq-tour-replay:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent-dark);
+}
+
 /* Sacred Minimalism Hairline Discipline */
 .content-card,
 .quest-row,
