@@ -116,6 +116,7 @@ self.__PRECACHE = [
   "features/widgets/streak-calendar.json",
   "features/zakat-calc.js",
   "features/onboarding.js",
+  "features/guided-tour.js",
   "features/masjid-checkins.js",
   "features/iq-shell.js",
   "features/native-bridge.js",

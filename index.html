@@ -163,6 +163,7 @@
         <span data-i18n-text="Daily Worship Sanctuary">Worship Sanctuary</span>
       </div>
     </div>
+    <div class="iq-rail-group-title" data-i18n-text="Sections">Sections</div>
     <div class="iq-rail-nav" role="tablist" aria-label="Sections">
       <button type="button" class="iq-rail-btn active" data-cat="ibadah" data-i18n="Home" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('ibadah', this)" role="tab" aria-selected="true" aria-current="page"><span class="iq-rail-icon"></span><span class="iq-rail-label">Home</span></button>
       <button type="button" class="iq-rail-btn" data-cat="worship" data-i18n="Worship" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('worship', this)" role="tab" aria-selected="false"><span class="iq-rail-icon"></span><span class="iq-rail-label">Worship</span></button>
@@ -179,6 +180,7 @@
     </div>
     <div class="iq-rail-footer">
       <button type="button" class="iq-rail-browse-btn" onclick="window.openIqDrawer && window.openIqDrawer()"><svg class="iq-bento-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i18n-text="All Sections">All Sections</span></button>
+      <button type="button" class="iq-rail-browse-btn iq-tour-replay" onclick="window.startGuidedTour && window.startGuidedTour({replay:true})" aria-label="Take the tour"><svg class="iq-bento-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.7.3-.9.8-.9 1.7"/><path d="M12 17h.01"/></svg><span data-i18n-text="Take the tour">Take the tour</span></button>
     </div>
     <div id="iqRailQuickSummary" class="iq-rail-summary"></div>
   </aside>
@@ -202,6 +204,7 @@
         <span class="tb-stat-sep" aria-hidden="true"></span>
         <span class="tb-stat" id="tbStreak" title="Consistency streak">0</span>
       </div>
+      <button type="button" class="iq-icon-btn iq-tour-help" id="iqTourHelpBtn" onclick="window.startGuidedTour && window.startGuidedTour({replay:true})" aria-label="Take the tour" title="Take the tour"><svg class="iq-bento-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.7.3-.9.8-.9 1.7"/><path d="M12 17h.01"/></svg></button>
       <button type="button" class="iq-icon-btn" id="iqNotifBtn" onclick="window.openNotifDrawer && window.openNotifDrawer()" aria-label="Open notifications"><img class="iq-icon iq-notif-icon" src="assets/icons/emoji_u1f514.png" alt="🔔" width="24" height="24" decoding="async"></button>
     </div>
   </header>
@@ -469,7 +472,9 @@
 <script src="features/zakat-calc.js?v=2" defer></script>
 
 <div id="onboardingOverlay" style="display:none"></div>
+<div id="iqTourOverlay" style="display:none"></div>
 <script src="features/onboarding.js?v=2" defer></script>
+<script src="features/guided-tour.js?v=1" defer></script>
 <script src="features/masjid-checkins.js?v=3" defer></script>
 <script src="features/iq-shell.js?v=9"></script>
 <script src="features/gallery.js?v=2" defer></script>

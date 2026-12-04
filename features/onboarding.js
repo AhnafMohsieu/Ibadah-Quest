@@ -180,6 +180,12 @@
       if (typeof saveState === 'function') saveState();
     }
     if (typeof toast === 'function') toast(iqIcon('sparkles'), _tr('Assalamu Alaikum! Welcome to Ibadah Quest.'), false, 2400);
+    // Teach navigation once, after the setup wizard closes and the shell settles.
+    if (typeof setTimeout === 'function') {
+      setTimeout(function () {
+        if (typeof window.startGuidedTour === 'function') window.startGuidedTour();
+      }, 400);
+    }
     if (typeof document !== 'undefined') {
       const ov = document.getElementById('onboardingOverlay');
       if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; }

@@ -759,3 +759,25 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(css.includes('.bnav-center-fab'), 'elevated center dock CSS missing');
   assert.ok(css.includes('.iq-sheet-overlay'), 'slide-over sheet overlay CSS missing');
 });
+
+test('guided tour overlay, script and replay entries exist', () => {
+  assert.ok(html.includes('id="iqTourOverlay"'), 'tour overlay element missing');
+  assert.ok(html.includes('src="features/guided-tour.js?v=1" defer'), 'tour script must be deferred');
+  assert.ok(html.includes('id="iqTourHelpBtn"'), 'header help button missing');
+  assert.ok(html.includes('class="iq-rail-browse-btn iq-tour-replay"'), 'rail replay button missing');
+  assert.ok((html.match(/id="iqTourOverlay"/g) || []).length === 1, 'duplicate tour overlay id');
+});
+
+test('rail keeps a Sections label and all original destinations', () => {
+  assert.ok(html.includes('data-i18n-text="Sections">Sections'), 'rail Sections label missing');
+  for (const cat of ['ibadah', 'worship', 'knowledge', 'profile_main']) {
+    assert.ok(html.includes('data-cat="' + cat + '"'), 'rail destination missing: ' + cat);
+  }
+});
+
+test('guided tour overlay styles define spotlight, card and reduced motion', () => {
+  for (const rule of ['#iqTourOverlay', '.iq-tour-spotlight', '.iq-tour-card.centered', '.iq-tour-card.sheet', 'prefers-reduced-motion']) {
+    assert.ok(css.includes(rule), 'missing tour style: ' + rule);
+  }
+  assert.ok(/#iqTourOverlay[^}]*z-index:\s*2100/.test(css), 'tour overlay must use z-index 2100');
+});

@@ -45,6 +45,7 @@ function resolveCurrentUser() {
       khatamGoal:{targetDays:30,pagesRead:0}, quranLastRead:null, hifzSrs:[],
       lastTab:'home', lastCat:null, lastSub:null, introSeen:false,
       onboarding:{complete:false,step:0},
+      tour:{complete:false},
       notificationsEnabled:false, notificationLog:{},
       notificationSettings:{quietStart:'22:30',quietEnd:'04:30',prayers:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true},offsets:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},dailyCap:6},
       prayerSettings:{lat:23.8103,lng:90.4125,label:'Dhaka',method:1,paused:false,asrSchool:'hanafi',highLat:'middle',fajrAngle:18,ishaAngle:18,offsets:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},mosqueTimes:{}},
@@ -269,6 +270,7 @@ function compactLogs() {
     saveState();
   }
   window.freshState = freshState;
+  window.normalizeState = normalizeState;
   window.loadState = loadState;
   window.loadStateAsync = loadStateAsync;
   window.saveState = saveState;
