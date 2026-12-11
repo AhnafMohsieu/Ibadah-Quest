@@ -652,12 +652,13 @@
         return;
       }
 
-      // Authenticated: pull & merge cloud state (or migrate existing local data)
+      // Authenticated: pull authoritative cloud state (or seed initial state)
       if (typeof window.S !== 'undefined' && window.S) {
-        const syncRes = await window.CloudSync.pullAndMerge(window.S);
+        const pullFn = window.CloudSync.pullState || window.CloudSync.pullAndMerge;
+        const syncRes = await pullFn(window.S);
         if (syncRes && syncRes.state) {
           window.S = syncRes.state;
-          if (typeof window.saveState === 'function') window.saveState();
+          if (!syncRes.remote && typeof window.saveState === 'function') window.saveState();
           if (typeof window.iqApplyTheme === 'function') window.iqApplyTheme();
           if (typeof window.iqSyncLangDir === 'function') window.iqSyncLangDir();
         }

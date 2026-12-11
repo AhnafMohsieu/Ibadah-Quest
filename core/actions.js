@@ -154,12 +154,14 @@
 
   function switchUser() { const inp=document.getElementById('usernameInput'); if(!inp?.value.trim()) return; saveState(); currentUser=inp.value.trim(); localStorage.setItem(USER_KEY,currentUser); S=window.loadState(); initApp(); }
   async function logout() {
-    saveState();
     try {
       sessionStorage.removeItem('iq_session_authenticated');
       sessionStorage.removeItem('iq_unlocked_' + currentUser);
     } catch(e) {}
     if (window.CloudSync && typeof window.CloudSync.signOut === 'function') {
+      if (typeof window.CloudSync.flushPending === 'function') {
+        try { await window.CloudSync.flushPending(); } catch (e) {}
+      }
       try { await window.CloudSync.signOut(); } catch (e) {}
       if (window.Auth && typeof window.Auth.show === 'function') {
         window.Auth.show('login');
@@ -167,6 +169,7 @@
       if (typeof window.renderProfile === 'function') window.renderProfile();
       return;
     }
+    saveState();
     if (window.Auth && typeof window.Auth.lockUser === 'function') {
       window.Auth.lockUser();
     } else if (window.Auth && typeof window.Auth.show === 'function') {
@@ -1064,8 +1067,8 @@
         if (!window.CloudSync) { toast(iqIcon('info'), 'Cloud sync unavailable', false, 2000); return; }
         const res = await window.CloudSync.pushState(S);
         if (typeof window.renderProfile === 'function') window.renderProfile();
-        if (res && res.ok) toast(iqIcon('check'), 'Synced to cloud', false, 2000);
-        else toast(iqIcon('info'), (res && res.offline) ? 'Offline — saved locally & queued' : ((res && res.error) || 'Sync failed'), false, 2600);
+        if (res && res.ok) toast(iqIcon('check'), 'Saved to cloud', false, 2000);
+        else toast(iqIcon('info'), (res && res.offline) ? 'Offline — internet connection required to save' : ((res && res.error) || 'Save failed'), false, 2600);
       },
       promptPwaInstall: async function() {
         if (window._iqDeferredInstallPrompt) {

@@ -99,31 +99,16 @@ test('CloudSync: pullAndMerge auto-migrates meaningful local data on first cloud
   assert.equal(getLastUpsert().state.xp, 150);
 });
 
-test('CloudSync: mergeStates unions daily logs and keeps highest XP/milestones', () => {
-  const { CloudSync } = createCloudEnv();
-  const local = {
-    xp: 200, tp: 5, bs: 2,
-    log: { '2026-12-10': { p: { fajr: true }, d: {}, v: {} } },
-    ua: { first_prayer: true },
-    _cloudUpdatedAt: '2026-12-11T10:00:00.000Z'
-  };
-  const remote = {
-    xp: 350, tp: 8, bs: 4,
-    log: {
-      '2026-12-10': { p: { dhuhr: true }, d: {}, v: {} },
-      '2026-12-11': { p: { asr: true }, d: {}, v: {} }
-    },
-    ua: { streak_3: true },
-    _cloudUpdatedAt: '2026-12-11T12:00:00.000Z'
-  };
-  const merged = CloudSync.mergeStates(local, remote, remote._cloudUpdatedAt);
-  assert.equal(merged.xp, 350);
-  assert.equal(merged.tp, 8);
-  assert.equal(merged.log['2026-12-10'].p.fajr, true);
-  assert.equal(merged.log['2026-12-10'].p.dhuhr, true);
-  assert.equal(merged.log['2026-12-11'].p.asr, true);
-  assert.equal(merged.ua.first_prayer, true);
-  assert.equal(merged.ua.streak_3, true);
+test('CloudSync: healthCheck verifies auth and database connectivity', async () => {
+  const { CloudSync } = createCloudEnv({
+    session: { user: { id: 'u-123', email: 'test@example.com' } }
+  });
+  await CloudSync.init();
+  const res = await CloudSync.healthCheck();
+  assert.equal(res.ok, true);
+  assert.equal(res.online, true);
+  assert.equal(res.authOk, true);
+  assert.equal(res.dbOk, true);
 });
 
 test('CloudSync: pullState treats remote Supabase state as authoritative when present', async () => {

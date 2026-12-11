@@ -168,67 +168,6 @@
     try { return JSON.parse(JSON.stringify(obj)); } catch (e) { return obj; }
   }
 
-  function mergeStates(local, remote, remoteUpdatedAt) {
-    if (!remote || typeof remote !== 'object') return local;
-    if (!local || typeof local !== 'object') return remote;
-
-    var localTs = Date.parse(local._cloudUpdatedAt || '') || 0;
-    var remoteTs = Date.parse(remoteUpdatedAt || remote._cloudUpdatedAt || '') || 0;
-    var localHasData = hasMeaningfulLocalData(local);
-    var remoteHasData = hasMeaningfulLocalData(remote);
-
-    var preferLocal = (localHasData && !remoteHasData) || (localTs > remoteTs && localHasData);
-    var base = _clone(preferLocal ? local : remote);
-    var other = preferLocal ? remote : local;
-
-    // Union daily logs so offline prayer/deed check-offs on either device are never lost
-    if (other.log && typeof other.log === 'object') {
-      if (!base.log || typeof base.log !== 'object') base.log = {};
-      Object.keys(other.log).forEach(function(dk) {
-        var oEntry = other.log[dk];
-        if (!oEntry || typeof oEntry !== 'object') return;
-        if (!base.log[dk] || typeof base.log[dk] !== 'object') {
-          base.log[dk] = _clone(oEntry);
-          return;
-        }
-        ['p', 'd', 'v'].forEach(function(sub) {
-          if (oEntry[sub] && typeof oEntry[sub] === 'object') {
-            if (!base.log[dk][sub]) base.log[dk][sub] = {};
-            Object.keys(oEntry[sub]).forEach(function(k) {
-              if (oEntry[sub][k] && !base.log[dk][sub][k]) base.log[dk][sub][k] = oEntry[sub][k];
-            });
-          }
-        });
-      });
-    }
-
-    // Preserve highest cumulative milestones/XP
-    ['xp', 'tp', 'bs', 'pd', 'pdArchived', 'memorized'].forEach(function(numKey) {
-      var bv = Number(base[numKey]) || 0;
-      var ov = Number(other[numKey]) || 0;
-      if (ov > bv) base[numKey] = ov;
-    });
-
-    if (typeof window !== 'undefined' && typeof window.lvFrom === 'function') {
-      base.lv = window.lvFrom(base.xp || 0);
-    }
-
-    // Union unlocked achievements and rewards
-    ['ua', 'ur'].forEach(function(mapKey) {
-      if (other[mapKey] && typeof other[mapKey] === 'object') {
-        if (!base[mapKey] || typeof base[mapKey] !== 'object') base[mapKey] = {};
-        Object.keys(other[mapKey]).forEach(function(k) {
-          if (other[mapKey][k] && !base[mapKey][k]) base[mapKey][k] = other[mapKey][k];
-        });
-      }
-    });
-
-    if (remoteUpdatedAt && (!base._cloudUpdatedAt || remoteTs > localTs)) {
-      base._cloudUpdatedAt = remoteUpdatedAt;
-    }
-    return base;
-  }
-
   async function signUp(email, password) {
     var client = _ensureClient();
     if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
@@ -460,6 +399,38 @@
     };
   }
 
+  async function healthCheck() {
+    var started = Date.now();
+    var client = _ensureClient();
+    if (!client) return { ok: false, online: _isOnline(), authOk: false, dbOk: false, latencyMs: 0, error: 'Supabase client not loaded' };
+    if (!_isOnline()) return { ok: false, online: false, authOk: false, dbOk: false, latencyMs: 0, error: 'Offline' };
+    var authOk = false;
+    var dbOk = false;
+    var err = null;
+    try {
+      var sessionRes = await client.auth.getSession();
+      authOk = !(sessionRes && sessionRes.error);
+      var user = getCachedUser();
+      if (user && user.id) {
+        var dbRes = await client.from(TABLE_NAME).select('user_id').eq('user_id', user.id).maybeSingle();
+        dbOk = !(dbRes && dbRes.error);
+        if (dbRes && dbRes.error) err = dbRes.error.message;
+      } else {
+        dbOk = authOk;
+      }
+    } catch (e) {
+      err = (e && e.message) || 'Health check failed';
+    }
+    return {
+      ok: authOk && dbOk,
+      online: _isOnline(),
+      authOk: authOk,
+      dbOk: dbOk,
+      latencyMs: Date.now() - started,
+      error: err
+    };
+  }
+
   window.CloudSync = {
     SUPABASE_URL: SUPABASE_URL,
     ONLINE_ONLY: ONLINE_ONLY,
@@ -473,7 +444,7 @@
     schedulePush: schedulePush,
     flushPending: flushPending,
     deleteCloudState: deleteCloudState,
-    mergeStates: mergeStates,
+    healthCheck: healthCheck,
     hasMeaningfulLocalData: hasMeaningfulLocalData,
     getCachedUser: getCachedUser,
     getStatus: getStatus
