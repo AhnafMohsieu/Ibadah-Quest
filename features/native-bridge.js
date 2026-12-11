@@ -192,6 +192,48 @@
     }
   }
 
+  var APP_BUILD = 56;
+  var VERSION_URL = 'https://ahnafmohsieu.github.io/Ibadah-Quest/version.json';
+  var DEFAULT_APK_URL = 'https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk';
+  var _updateChecked = false;
+
+  async function checkForAppUpdate(opts) {
+    var manual = !!(opts && opts.manual);
+    if (!manual && _updateChecked) return { checked: false, skipped: true };
+    _updateChecked = true;
+    if (typeof fetch !== 'function') return { ok: false };
+    try {
+      var res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res || !res.ok) return { ok: false };
+      var remote = await res.json();
+      var remoteBuild = Number(remote && remote.build) || 0;
+      if (remoteBuild > APP_BUILD) {
+        var ver = String((remote && remote.version) || '2.2.0');
+        var notes = String((remote && remote.notes) || 'A new version of Ibadah Quest is available.');
+        var url = String((remote && remote.apkUrl) || DEFAULT_APK_URL);
+        var msg = notes + '\n\nVersion ' + ver + ' (Build ' + remoteBuild + ') is ready to download.';
+        if (typeof window !== 'undefined' && typeof window.iqConfirmDialog === 'function') {
+          window.iqConfirmDialog('Update Available', msg, 'Download Update', function() {
+            try { window.open(url, '_system'); } catch (e) { window.location.href = url; }
+          });
+        } else if (typeof window !== 'undefined' && typeof window.iqAlertDialog === 'function') {
+          window.iqAlertDialog('Update Available (v' + ver + ')', msg + '\n\n' + url);
+        }
+        return { ok: true, updateAvailable: true, version: ver, build: remoteBuild, apkUrl: url };
+      }
+      if (manual && typeof window !== 'undefined' && typeof window.toast === 'function') {
+        var ico = typeof window.iqIcon === 'function' ? window.iqIcon('check') : '';
+        window.toast(ico || '✓', 'You are on the latest version (Build ' + APP_BUILD + ')', false, 2400);
+      }
+      return { ok: true, updateAvailable: false, build: APP_BUILD };
+    } catch (e) {
+      if (manual && typeof window !== 'undefined' && typeof window.toast === 'function') {
+        window.toast('ℹ️', 'Could not check for updates right now.', false, 2200);
+      }
+      return { ok: false };
+    }
+  }
+
   function initNativeChrome() {
     if (!isCapacitorNative()) return;
     if (!_nativeChromeInitialized) {
@@ -211,6 +253,10 @@
       var splash = _getPlugin('SplashScreen');
       if (splash && typeof splash.hide === 'function') {
         try { splash.hide().catch(function() {}); } catch (e) {}
+      }
+
+      if (typeof setTimeout === 'function') {
+        setTimeout(function() { checkForAppUpdate({ manual: false }); }, 2500);
       }
     }
 
@@ -232,8 +278,10 @@
   }
 
   window.NativeBridge = {
+    APP_BUILD: APP_BUILD,
     isCapacitorNative: isCapacitorNative,
     initNativeChrome: initNativeChrome,
+    checkForAppUpdate: checkForAppUpdate,
     haptic: haptic,
     requestNotificationPermissions: requestNotificationPermissions,
     scheduleNativeBatch: scheduleNativeBatch,

@@ -10,6 +10,7 @@ const FILES = [
   '404.html',
   'privacy.html',
   'manifest.json',
+  'version.json',
   'sw.js',
   'robots.txt',
   'sitemap.xml'

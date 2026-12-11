@@ -90,3 +90,25 @@ test('NativeBridge: haptic triggers native impact or notification', () => {
   assert.equal(calls.haptics[0].style, 'LIGHT');
   assert.equal(calls.haptics[1].type, 'SUCCESS');
 });
+
+test('NativeBridge: checkForAppUpdate prompts when remote build is newer', async () => {
+  let dialogArgs = null;
+  const ctx = {
+    console,
+    fetch: async () => ({
+      ok: true,
+      json: async () => ({ version: '2.3.0', build: 999, apkUrl: 'https://example.com/app.apk', notes: 'New features' })
+    }),
+    iqConfirmDialog: (title, msg, btn, onConfirm) => { dialogArgs = { title, msg, btn, onConfirm }; },
+    document: { addEventListener: () => {} },
+    window: {}
+  };
+  ctx.window = ctx;
+  const code = fs.readFileSync(path.join(__dirname, '..', 'features', 'native-bridge.js'), 'utf8');
+  vm.runInNewContext(code, ctx);
+  const res = await ctx.NativeBridge.checkForAppUpdate({ manual: true });
+  assert.equal(res.ok, true);
+  assert.equal(res.updateAvailable, true);
+  assert.equal(res.build, 999);
+  assert.equal(dialogArgs.title, 'Update Available');
+});

@@ -1,0 +1,6 @@
+{
+  "version": "2.2.0",
+  "build": 56,
+  "apkUrl": "https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk",
+  "notes": "Fixed Android status bar layout, hardware Back tab history, custom app icon, live Next-Prayer countdown, and floating +XP animations."
+}

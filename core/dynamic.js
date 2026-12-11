@@ -552,6 +552,8 @@ function renderAll() {
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.importData()">' + iqIcon('upload') + ' ' + esc(_tr('Restore JSON', 'Restore JSON')) + '</button>';
     if (!(typeof window !== 'undefined' && window.NativeBridge && typeof window.NativeBridge.isCapacitorNative === 'function' && window.NativeBridge.isCapacitorNative())) {
       h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.promptPwaInstall && App.promptPwaInstall()">' + iqIcon('download') + ' ' + esc(_tr('Get Mobile App', 'Get Mobile App')) + '</button>';
+    } else {
+      h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="window.NativeBridge.checkForAppUpdate && window.NativeBridge.checkForAppUpdate({manual:true})">' + iqIcon('refresh-cw') + ' ' + esc(_tr('Check for Updates', 'Check for Updates')) + '</button>';
     }
     h += '</div></div>';
 
