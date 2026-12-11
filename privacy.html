@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Privacy Policy — Ibadah Quest</title>
-  <meta name="description" content="Privacy Policy for Ibadah Quest. An offline-first, zero-telemetry Islamic worship tracker where all data stays on your device.">
+  <meta name="description" content="Privacy Policy for Ibadah Quest. An online, zero-telemetry Islamic worship tracker powered by private Row-Level-Secured Supabase storage.">
   <link rel="canonical" href="https://ahnafmohsieu.github.io/Ibadah-Quest/privacy.html">
   <link rel="icon" href="assets/icons/favicon.png" type="image/png">
   <style>
@@ -91,29 +91,29 @@
     <div class="meta">Last updated: December 11, 2026 · Effective immediately</div>
 
     <div class="highlight-card">
-      <strong>Core Principle:</strong> Ibadah Quest is built as an <strong>offline-first, zero-telemetry</strong> application. Your worship records are stored locally on your device for offline use and synced securely to your private Supabase account using Row-Level Security.
+      <strong>Core Principle:</strong> Ibadah Quest is built as an <strong>online, zero-telemetry</strong> application. Your worship records are stored securely in your private Supabase PostgreSQL account protected by Row-Level Security (RLS), with no ads and no analytics trackers.
     </div>
 
-    <h2>1. Data Storage & Ownership</h2>
-    <p>All data generated while using Ibadah Quest—including prayer completion logs, dhikr counts, Quran reading positions, personal goals, streaks, and achievements—is stored locally in your browser's <code>localStorage</code> and <code>IndexedDB</code>, and synced to your private Supabase PostgreSQL row when signed in.</p>
+    <h2>1. Data Storage &amp; Ownership</h2>
+    <p>All data generated while using Ibadah Quest—including prayer completion logs, dhikr counts, Quran reading positions, personal goals, streaks, and achievements—is saved to your private Supabase PostgreSQL row when signed in.</p>
     <ul>
-      <li>You have 100% ownership over your data and can export or delete it anytime.</li>
-      <li>Account authentication uses Email &amp; Password via Supabase Auth; your data is isolated by Row-Level Security (<code>auth.uid() = user_id</code>).</li>
+      <li>You have 100% ownership over your data and can export or permanently delete it anytime.</li>
+      <li>Account authentication uses Email &amp; Password via Supabase Auth; your data is isolated by Row-Level Security (<code>auth.uid() = user_id</code>) so only your authenticated session can read or modify your records.</li>
       <li>Optional 4-digit PIN lock is hashed locally using client-side SHA-256.</li>
     </ul>
 
-    <h2>2. Third-Party APIs & Network Requests</h2>
-    <p>Ibadah Quest works offline without internet. When online, network requests are strictly limited to:</p>
+    <h2>2. Third-Party APIs &amp; Network Requests</h2>
+    <p>Ibadah Quest requires an internet connection to sign in and save your progress. Network requests are strictly limited to:</p>
     <ul>
-      <li><strong>Cloud Sync &amp; Auth:</strong> Supabase (<code>qiglgufwxevdzoenbvqu.supabase.co</code>) for user authentication and encrypted-in-transit state backup.</li>
-      <li><strong>Optional Online Content:</strong> On-demand Hadith collections (<code>cdn.jsdelivr.net</code>), Tafsir (<code>api.quran.com</code>), Audio Quran recitations (<code>verses.quran.com</code>), and fallback prayer times (<code>api.aladhan.com</code>).</li>
+      <li><strong>Backend, Auth &amp; Database:</strong> Supabase (<code>qiglgufwxevdzoenbvqu.supabase.co</code>) for user authentication and encrypted-in-transit (HTTPS/TLS) cloud storage.</li>
+      <li><strong>Islamic Content &amp; Prayer Times:</strong> On-demand Hadith collections (<code>cdn.jsdelivr.net</code>), Tafsir (<code>api.quran.com</code>), Audio Quran recitations (<code>verses.quran.com</code>), and prayer time lookups (<code>api.aladhan.com</code>).</li>
     </ul>
 
-    <h2>3. Zero Telemetry & Tracking</h2>
-    <p>We do not use tracking cookies, analytics SDKs (such as Google Analytics), or behavioral tracking scripts. The Content Security Policy (CSP) actively prevents connections to analytics or tracking services.</p>
+    <h2>3. Zero Telemetry &amp; Tracking</h2>
+    <p>We do not sell user data or use tracking cookies, ad SDKs, or analytics SDKs (such as Google Analytics). The Content Security Policy (CSP) actively restricts network connections to the listed services only.</p>
 
-    <h2>4. Backup, Export & Data Deletion</h2>
-    <p>You can export your complete data as a JSON file at any time from the Profile tab. You also have full control to permanently erase all locally stored data using the "Reset All Data" option in the Profile settings.</p>
+    <h2>4. Backup, Export &amp; Account/Data Deletion</h2>
+    <p>You can export your complete data as a JSON or CSV file at any time from the Profile tab. You can also permanently delete both your cloud database record and device session data using the <strong>"Delete All Data"</strong> button in the Profile tab's Danger Zone.</p>
 
     <h2>5. Contact & Questions</h2>
     <p>If you have any questions or feedback regarding this Privacy Policy or the app, you can submit an issue on the project's public GitHub repository: <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/issues" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Ibadah Quest GitHub Issues</a>.</p>

@@ -1,7 +1,7 @@
 {
   "name": "Ibadah Quest",
   "short_name": "IbadahQuest",
-  "description": "Prayer \u00b7 Deeds \u00b7 Knowledge \u00b7 Growth \u2014 an offline-first habit tracker for daily worship.",
+  "description": "Prayer \u00b7 Deeds \u00b7 Knowledge \u00b7 Growth \u2014 an online habit tracker for daily worship.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

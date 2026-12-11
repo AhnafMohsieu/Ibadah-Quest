@@ -21,7 +21,10 @@ const EXCLUDED = new Set([
   '.github',
   '.playwright-mcp',
   '.worktrees',
-  'dist'
+  'dist',
+  'www',
+  'android',
+  'ios'
 ]);
 
 const failures = [];

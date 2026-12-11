@@ -1,7 +1,7 @@
 {
   "name": "ibadah-quest",
   "version": "2.2.0",
-  "description": "Offline-first Islamic worship tracker PWA & mobile app (Bangla, English, Arabic)",
+  "description": "Online Islamic worship tracker mobile app & PWA (Bangla, English, Arabic)",
   "private": true,
   "scripts": {
     "test": "node --test",
