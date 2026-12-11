@@ -42,11 +42,21 @@ jobs:
             echo "ANDROID_KEYSTORE_PATH=${{ runner.temp }}/release.keystore" >> "$GITHUB_ENV"
           fi
 
-      - name: Build Debug APK
+      - name: Build Android APK (Signed Release if keystore set, else Debug)
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ -n "$ANDROID_KEYSTORE_PATH" ]; then
+            ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk Ibadah-Quest-Android.apk
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk Ibadah-Quest-Android.apk
+          fi
 
       - name: Build Play Store Release App Bundle (.aab)
         working-directory: android
@@ -56,11 +66,11 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew bundleRelease
 
-      - name: Upload Android Debug APK
+      - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
           name: ibadah-quest-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/Ibadah-Quest-Android.apk
 
       - name: Upload Play Store AAB
         uses: actions/upload-artifact@v4
@@ -134,7 +144,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv release-assets/app-debug.apk release-assets/Ibadah-Quest-Android.apk
           mv release-assets/IbadahQuest-unsigned.ipa release-assets/Ibadah-Quest-iOS-unsigned.ipa
           if gh release view latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload latest \
