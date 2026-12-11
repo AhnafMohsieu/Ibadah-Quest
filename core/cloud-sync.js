@@ -71,7 +71,7 @@
         auth: {
           persistSession: true,
           autoRefreshToken: true,
-          detectSessionInUrl: false,
+          detectSessionInUrl: true,
           storageKey: 'iq_supabase_auth'
         }
       });
@@ -176,7 +176,11 @@
       return { ok: false, error: 'Enter a valid email and password (at least 6 characters).' };
     }
     try {
-      var res = await client.auth.signUp({ email: cleanEmail, password: String(password) });
+      var res = await client.auth.signUp({
+        email: cleanEmail,
+        password: String(password),
+        options: { emailRedirectTo: 'https://ahnafmohsieu.github.io/Ibadah-Quest/' }
+      });
       if (res.error) return { ok: false, error: res.error.message || 'Sign-up failed.' };
       var user = res.data && res.data.user;
       var session = res.data && res.data.session;
