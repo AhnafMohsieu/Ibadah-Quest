@@ -4,7 +4,7 @@
 
 > ← [All projects](https://ahnafmohsieu.github.io/Portfolio/hub/)
 
-**Prayer · Deeds · Knowledge · Growth** — an offline-first Islamic worship tracker PWA.
+**Prayer · Deeds · Knowledge · Growth** — an online Islamic worship tracker mobile app & PWA powered by Supabase.
 
 Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. Earn XP, level up, unlock achievements, and build lasting streaks on your spiritual journey.
 
@@ -30,8 +30,15 @@ Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. E
 - **Onboarding** — Guided first-run experience
 - **PWA + Widgets** — Installable app with Daily Progress, Dhikr Counter, and Streak Calendar widgets
 - **Accessibility** — Full keyboard navigation and screen reader support
-- **Offline-First** — Works without internet; all data stored in localStorage
+- **Cloud Sync & Auth** — Private Supabase Auth & PostgreSQL storage (`user_states` with Row-Level Security)
+- **Native Mobile & PWA** — Android `.apk` via Capacitor + installable iPhone/Web PWA
 - **Pull-to-Refresh** — Mobile-friendly gesture support
+
+## Download & Install (No App Store Needed)
+
+- **Android App (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk)
+- **iPhone / iPad:** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** → tap **Share** → **Add to Home Screen**
+- **Web App:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
 
 ## Tech Stack
 
@@ -40,7 +47,7 @@ Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. E
 | UI | Vanilla JavaScript + Noor & Rhythm Design Tokens (`styles/tokens.css`, `styles/main.css`) |
 | Prayer Math | Offline `adhan@4.4.6` (MIT) + Qibla bearing |
 | Charts | Dependency-free Canvas 2D API |
-| Storage | IndexedDB + `localStorage` (schema-versioned v2 with auto-migration) |
+| Storage | Supabase Auth + PostgreSQL (`user_states` with RLS) + local cache |
 | PWA | Service Worker (`sw.js`, `MANIFEST_REV`) + Web App Manifest + Capacitor scaffold |
 | Fonts | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (SIL OFL v1.1) |
 | Languages | English (`en`), Bangla (`bn`), Arabic (`ar` + full RTL) |

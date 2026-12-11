@@ -550,7 +550,9 @@ function renderAll() {
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.exportData()">' + iqIcon('download') + ' ' + esc(_tr('Export JSON', 'Export JSON')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.exportCSVData && App.exportCSVData()">' + iqIcon('download') + ' ' + esc(_tr('Export CSV', 'Export CSV')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.importData()">' + iqIcon('upload') + ' ' + esc(_tr('Restore JSON', 'Restore JSON')) + '</button>';
-    h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.promptPwaInstall && App.promptPwaInstall()">' + iqIcon('download') + ' ' + esc(_tr('Install App', 'Install App')) + '</button>';
+    if (!(typeof window !== 'undefined' && window.NativeBridge && typeof window.NativeBridge.isCapacitorNative === 'function' && window.NativeBridge.isCapacitorNative())) {
+      h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.promptPwaInstall && App.promptPwaInstall()">' + iqIcon('download') + ' ' + esc(_tr('Get Mobile App', 'Get Mobile App')) + '</button>';
+    }
     h += '</div></div>';
 
     // 5. Account & Security

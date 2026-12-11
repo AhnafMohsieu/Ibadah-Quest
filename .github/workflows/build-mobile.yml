@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-android:
     name: Build Android APK & Play Store AAB
@@ -108,3 +111,42 @@ jobs:
         with:
           name: ibadah-quest-ios-unsigned-ipa
           path: ios/ipa/IbadahQuest-unsigned.ipa
+
+  publish-release:
+    name: Publish Public Mobile Release
+    needs: [build-android, build-ios]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ibadah-quest-android-apk
+          path: release-assets
+
+      - name: Download iOS Unsigned IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: ibadah-quest-ios-unsigned-ipa
+          path: release-assets
+
+      - name: Publish or update latest GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv release-assets/app-debug.apk release-assets/Ibadah-Quest-Android.apk
+          mv release-assets/IbadahQuest-unsigned.ipa release-assets/Ibadah-Quest-iOS-unsigned.ipa
+          if gh release view latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload latest \
+              release-assets/Ibadah-Quest-Android.apk \
+              release-assets/Ibadah-Quest-iOS-unsigned.ipa \
+              --clobber \
+              --repo "${{ github.repository }}"
+          else
+            gh release create latest \
+              release-assets/Ibadah-Quest-Android.apk \
+              release-assets/Ibadah-Quest-iOS-unsigned.ipa \
+              --title "Ibadah Quest Mobile Apps (Latest)" \
+              --notes "Direct mobile builds for Android (.apk) and iPhone (unsigned .ipa). For iPhone without sideloading, open https://ahnafmohsieu.github.io/Ibadah-Quest/ in Safari and tap Share -> Add to Home Screen." \
+              --repo "${{ github.repository }}"
+          fi

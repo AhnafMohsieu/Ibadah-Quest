@@ -1080,7 +1080,7 @@
             return;
           } catch (e) {}
         }
-        iqAlertDialog('Install Ibadah Quest on Mobile', 'On iPhone/iPad (Safari): tap the Share button, then "Add to Home Screen". On Android (Chrome): tap the browser menu (⋮) and select "Install app" or "Add to Home screen".');
+        iqAlertDialog('Get Ibadah Quest on Mobile', 'Android App (.apk): Download directly from https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk (or tap Chrome menu ⋮ -> Install app).\n\niPhone / iPad (Safari): Tap the Share button, then "Add to Home Screen".');
       }
     };
     window.iqSetTheme = iqSetTheme;
