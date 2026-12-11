@@ -8,9 +8,21 @@
     "check-syntax": "node scripts/check-syntax.js",
     "build:spa-check": "node scripts/check-syntax.js && node --test"
   },
-  "keywords": ["islamic", "pwa", "prayer-times", "quran", "dhikr", "offline-first", "capacitor"],
+  "keywords": [
+    "islamic",
+    "pwa",
+    "prayer-times",
+    "quran",
+    "dhikr",
+    "offline-first",
+    "capacitor"
+  ],
   "license": "SEE LICENSE",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "adhan": "^4.4.6"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
   }
 }

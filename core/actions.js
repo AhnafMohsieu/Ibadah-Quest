@@ -153,12 +153,20 @@
 
 
   function switchUser() { const inp=document.getElementById('usernameInput'); if(!inp?.value.trim()) return; saveState(); currentUser=inp.value.trim(); localStorage.setItem(USER_KEY,currentUser); S=window.loadState(); initApp(); }
-  function logout() {
+  async function logout() {
     saveState();
     try {
       sessionStorage.removeItem('iq_session_authenticated');
       sessionStorage.removeItem('iq_unlocked_' + currentUser);
     } catch(e) {}
+    if (window.CloudSync && typeof window.CloudSync.signOut === 'function') {
+      try { await window.CloudSync.signOut(); } catch (e) {}
+      if (window.Auth && typeof window.Auth.show === 'function') {
+        window.Auth.show('login');
+      }
+      if (typeof window.renderProfile === 'function') window.renderProfile();
+      return;
+    }
     if (window.Auth && typeof window.Auth.lockUser === 'function') {
       window.Auth.lockUser();
     } else if (window.Auth && typeof window.Auth.show === 'function') {
@@ -197,10 +205,16 @@
   }
   function deleteAllUserData() {
     iqConfirmDialog(
-      'Delete All On-Device Data?',
-      'Removes all Ibadah Quest profiles, localStorage keys, and IndexedDB storage on this device. This cannot be undone.',
+      'Delete All On-Device & Cloud Data?',
+      'Removes your synced cloud worship state and all Ibadah Quest data on this device. This cannot be undone.',
       'Delete Everything',
-      function() {
+      async function() {
+        if (window.CloudSync && typeof window.CloudSync.deleteCloudState === 'function') {
+          try { await window.CloudSync.deleteCloudState(); } catch (e) {}
+        }
+        if (window.CloudSync && typeof window.CloudSync.signOut === 'function') {
+          try { await window.CloudSync.signOut(); } catch (e) {}
+        }
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) {
           var k = localStorage.key(i);
@@ -215,7 +229,10 @@
         saveState();
         iqApplyTheme();
         renderAll();
-        toast(iqIcon('check'), 'All personal worship data cleared from device', false, 2600);
+        if (window.CloudSync && window.Auth && typeof window.Auth.show === 'function') {
+          window.Auth.show('login');
+        }
+        toast(iqIcon('check'), 'All personal worship data cleared', false, 2600);
       },
       true
     );
@@ -1042,6 +1059,25 @@
         if (window.Auth && typeof window.Auth.show === 'function') {
           window.Auth.show('profiles');
         }
+      },
+      syncNow: async function() {
+        if (!window.CloudSync) { toast(iqIcon('info'), 'Cloud sync unavailable', false, 2000); return; }
+        const res = await window.CloudSync.pushState(S);
+        if (typeof window.renderProfile === 'function') window.renderProfile();
+        if (res && res.ok) toast(iqIcon('check'), 'Synced to cloud', false, 2000);
+        else toast(iqIcon('info'), (res && res.offline) ? 'Offline — saved locally & queued' : ((res && res.error) || 'Sync failed'), false, 2600);
+      },
+      promptPwaInstall: async function() {
+        if (window._iqDeferredInstallPrompt) {
+          try {
+            window._iqDeferredInstallPrompt.prompt();
+            await window._iqDeferredInstallPrompt.userChoice;
+            window._iqDeferredInstallPrompt = null;
+            if (typeof window.renderProfile === 'function') window.renderProfile();
+            return;
+          } catch (e) {}
+        }
+        iqAlertDialog('Install Ibadah Quest on Mobile', 'On iPhone/iPad (Safari): tap the Share button, then "Add to Home Screen". On Android (Chrome): tap the browser menu (⋮) and select "Install app" or "Add to Home screen".');
       }
     };
     window.iqSetTheme = iqSetTheme;
@@ -1074,6 +1110,22 @@
       showRecoveryModal();
       return;
     }
+    if (window.CloudSync && typeof window.CloudSync.init === 'function') {
+      try {
+        const cloudInit = await window.CloudSync.init();
+        if (cloudInit && cloudInit.user && S) {
+          const pullFn = window.CloudSync.pullState || window.CloudSync.pullAndMerge;
+          const pullRes = await pullFn(S);
+          if (pullRes && pullRes.ok && pullRes.state) {
+            S = pullRes.state;
+            window.S = S;
+            if (!pullRes.remote) {
+              try { saveState(); } catch (e) {}
+            }
+          }
+        }
+      } catch (e) { console.warn('CloudSync boot init failed:', e); }
+    }
     finishInit();
   }
 
@@ -1090,6 +1142,10 @@
         overlay.style.display = 'none';
         overlay.style.transition = '';
         S.introSeen = true; saveState();
+        if (window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function') {
+          window.Auth.show('login');
+          return;
+        }
         if (typeof window.isOnboardingComplete === 'function' && !window.isOnboardingComplete()) {
           setTimeout(function() { if (typeof window.startOnboarding === 'function') window.startOnboarding(); }, 80);
         }
@@ -1113,6 +1169,18 @@
     } catch(e) {}
   }
   setupOfflineDetection();
+  try {
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window._iqDeferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window._iqDeferredInstallPrompt = e;
+        if (typeof window.renderProfile === 'function') {
+          try { window.renderProfile(); } catch (err) {}
+        }
+      });
+    }
+  } catch (e) {}
 
   if (window.storageReady) {
     Promise.resolve(window.storageReady).then(initAsync).catch(function(e) {

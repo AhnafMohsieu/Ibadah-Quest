@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.aladhan.com https://cdn.jsdelivr.net https://api.quran.com; media-src 'self' https://verses.quran.com; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://qiglgufwxevdzoenbvqu.supabase.co wss://qiglgufwxevdzoenbvqu.supabase.co https://api.aladhan.com https://cdn.jsdelivr.net https://api.quran.com; media-src 'self' https://verses.quran.com; worker-src 'self'">
   <title>Ibadah Quest — Offline Islamic Worship, Prayer &amp; Dhikr Tracker</title>
   <meta name="description" content="Ibadah Quest is an offline-first Islamic worship tracker PWA. Log your daily prayers, adhkar, Quran recitation, and spiritual habits with zero tracking and full privacy.">
   <meta name="keywords" content="Ibadah Quest, Islamic tracker, prayer times, namaz log, dhikr counter, Quran tracker, spiritual habits, Islamic PWA">
@@ -114,7 +114,7 @@
 
 <!-- Offline indicator -->
 <div id="offlineBanner" class="offline-banner" style="display:none;">
-  <img class="iq-icon" src="assets/icons/emoji_u1f310.png" alt="📡" width="18" height="18" decoding="async"> You're offline — some features may be limited.
+  <img class="iq-icon" src="assets/icons/emoji_u1f310.png" alt="📡" width="18" height="18" decoding="async"> You're offline — internet connection required to save changes.
 </div>
 
 <!-- Storage quota warning -->
@@ -403,6 +403,8 @@
 <script src="data/pools/expose.js?v=2"></script>
 
 <!-- State -->
+<script src="assets/vendor/supabase.umd.min.js"></script>
+<script src="core/cloud-sync.js?v=1"></script>
 <script src="core/storage.js?v=1"></script>
 <script src="core/content-cache.js?v=1"></script>
 <script src="core/audio.js?v=4"></script>

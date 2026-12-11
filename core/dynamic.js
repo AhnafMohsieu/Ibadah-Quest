@@ -440,12 +440,18 @@ function renderAll() {
 
     let h = '<div class="section-title">' + esc(_tr('Profile', 'Profile')) + '</div>';
 
+    const cloudStatus = (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.getStatus === 'function')
+      ? window.CloudSync.getStatus()
+      : null;
+    const cloudEmail = cloudStatus && cloudStatus.user && cloudStatus.user.email ? cloudStatus.user.email : null;
+    const displayIdentity = cloudEmail || (currentUser === 'default' ? _tr('Guest', 'Guest') : currentUser);
+
     h += `<div class="profile-identity">
       <div class="profile-avatar-wrap" role="button" tabindex="0" aria-label="${esc(_tr('Change avatar', 'Change avatar'))}" onclick="App.toggleAvatarPicker()">
         <span class="profile-avatar">${avatar || iqIcon('user')}</span>
       </div>
       <div class="profile-info">
-        <h2 class="profile-name">${esc(currentUser === 'default' ? _tr('Guest', 'Guest') : currentUser)}</h2>
+        <h2 class="profile-name">${esc(displayIdentity)}</h2>
         <div class="profile-level iq-tabular">${esc(_tr('Level', 'Level'))} ${_fmtN(S.lv)} &middot; ${esc(_tr(lvTitle(S.lv), lvTitle(S.lv)))}</div>
         ${joinDate ? `<div class="profile-join">${esc(_tr('Member since', 'Member since'))} ${esc(joinDate)}</div>` : ''}
       </div>
@@ -538,28 +544,41 @@ function renderAll() {
     })();
 
     h += '<div class="iq-privacy-card">';
-    h += `<div style="font-weight:700;color:var(--text);margin-bottom:4px;">${iqIcon('shield')} ${esc(_tr('Privacy Dashboard', 'Privacy Dashboard'))}</div>`;
-    h += `<p style="margin-bottom:10px;">${esc(_tr('Your worship logs, Rest Mode days (no reason recorded), journals, and streaks never leave this device. Zero analytics SDKs, zero ad trackers. Network requests occur only when you tap Online Hadith collections, streaming Audio, or Quran CDN updates.', 'Your worship logs, Rest Mode days (no reason recorded), journals, and streaks never leave this device. Zero analytics SDKs, zero ad trackers. Network requests occur only when you tap Online Hadith collections, streaming Audio, or Quran CDN updates.'))}</p>`;
+    h += `<div style="font-weight:700;color:var(--text);margin-bottom:4px;">${iqIcon('shield')} ${esc(_tr('Privacy & Cloud Sync', 'Privacy & Cloud Sync'))}</div>`;
+    h += `<p style="margin-bottom:10px;">${esc(_tr('Your worship logs, Rest Mode days (no reason recorded), journals, and streaks are stored securely in your private online Supabase account. Zero analytics SDKs, zero ad trackers.', 'Your worship logs, Rest Mode days (no reason recorded), journals, and streaks are stored securely in your private online Supabase account. Zero analytics SDKs, zero ad trackers.'))}</p>`;
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;">';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.exportData()">' + iqIcon('download') + ' ' + esc(_tr('Export JSON', 'Export JSON')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.exportCSVData && App.exportCSVData()">' + iqIcon('download') + ' ' + esc(_tr('Export CSV', 'Export CSV')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.importData()">' + iqIcon('upload') + ' ' + esc(_tr('Restore JSON', 'Restore JSON')) + '</button>';
+    h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.promptPwaInstall && App.promptPwaInstall()">' + iqIcon('download') + ' ' + esc(_tr('Install App', 'Install App')) + '</button>';
     h += '</div></div>';
 
     // 5. Account & Security
+    const syncLabel = !cloudStatus ? _tr('Online Required', 'Online Required')
+      : cloudStatus.syncState === 'synced' ? _tr('Online · Saved', 'Online · Saved')
+      : cloudStatus.syncState === 'syncing' ? _tr('Saving…', 'Saving…')
+      : cloudStatus.syncState === 'pending' ? _tr('Saving…', 'Saving…')
+      : cloudStatus.syncState === 'offline' ? _tr('Offline (Connection Required)', 'Offline (Connection Required)')
+      : _tr('Sign In Required', 'Sign In Required');
+    const syncBg = cloudStatus && cloudStatus.syncState === 'synced'
+      ? 'var(--green-bg);color:var(--green);font-weight:700;'
+      : 'var(--accent-bg);color:var(--accent-dark);font-weight:600;';
+
     h += '<div class="iq-setting-row">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;">';
-    h += `<span style="font-weight:700;color:var(--text);">${iqIcon('shield')} ${esc(_tr('Profile', 'Profile'))}: ${esc(currentUser === 'default' ? _tr('Guest', 'Guest') : currentUser)}</span>`;
-    h += '<span style="font-size:var(--fs-xs);padding:3px 10px;border-radius:12px;background:' + (isPinProtected ? 'var(--green-bg);color:var(--green);font-weight:700;' : 'var(--accent-bg);color:var(--accent-dark);font-weight:600;') + '">' + esc(_tr(isPinProtected ? 'PIN Protected' : 'Open Local Profile', isPinProtected ? 'PIN Protected' : 'Open Local Profile')) + '</span>';
+    h += `<span style="font-weight:700;color:var(--text);">${iqIcon('shield')} ${esc(_tr('Account', 'Account'))}: ${esc(displayIdentity)}</span>`;
+    h += '<span style="font-size:var(--fs-xs);padding:3px 10px;border-radius:12px;background:' + syncBg + '">' + esc(syncLabel) + '</span>';
     h += '</div>';
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;">';
-    h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openProfilePicker()">' + iqIcon('users') + ' ' + esc(_tr('Switch Profile', 'Switch Profile')) + '</button>';
+    if (cloudStatus) {
+      h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.syncNow && App.syncNow()">' + iqIcon('refresh-cw') + ' ' + esc(_tr('Sync Now', 'Sync Now')) + '</button>';
+    }
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openSecuritySettings()">' + iqIcon('shield') + ' ' + esc(_tr(isPinProtected ? 'Change PIN' : 'Set PIN', isPinProtected ? 'Change PIN' : 'Set PIN')) + '</button>';
     if (isPinProtected) {
       h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.lockApp()">' + iqIcon('lock') + ' ' + esc(_tr('Lock Now', 'Lock Now')) + '</button>';
     }
     h += '</div></div>';
-    h += '<button type="button" class="iq-btn-secondary" style="width:100%;margin-bottom:12px;color:var(--accent-dark);" onclick="App.logout()">' + iqIcon('log-out') + ' ' + esc(_tr('Switch / Lock Session', 'Switch / Lock Session')) + '</button>';
+    h += '<button type="button" class="iq-btn-secondary" style="width:100%;margin-bottom:12px;color:var(--accent-dark);" onclick="App.logout()">' + iqIcon('log-out') + ' ' + esc(_tr(cloudEmail ? 'Sign Out' : 'Sign In / Switch Account', cloudEmail ? 'Sign Out' : 'Sign In / Switch Account')) + '</button>';
     h += '</div>';
 
     // 6. Design Gallery, Attributions & Support

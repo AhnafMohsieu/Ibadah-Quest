@@ -2,6 +2,8 @@
 .worktrees
 .playwright-mcp/
 dist/
+node_modules/
+supabase/.temp/
 
 # Debug / test artifacts
 screenshots/

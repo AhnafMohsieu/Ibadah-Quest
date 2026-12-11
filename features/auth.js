@@ -289,12 +289,31 @@
     return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
   }
 
+  function _isIntroVisible() {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('iq_intro_seen') === '1') return false;
+      if (typeof S !== 'undefined' && S && S.introSeen) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  let _cloudAuthMode = 'signin';
+
   function renderLoginGatewayView(container, user, cred, lockoutSec) {
-    const userLabel = user === 'default' ? _at('Guest Profile') : user;
     const ico = (typeof window !== 'undefined' && typeof window.iqIcon === 'function') ? window.iqIcon : null;
     const userAvatar = (typeof S !== 'undefined' && S && S.avatar) ? S.avatar : (ico ? ico('moon') : '');
-    const userLv = (typeof S !== 'undefined' && S && S.lv) ? S.lv : 1;
-    const hasPin = cred && cred.hasPin;
+    const isSignup = _cloudAuthMode === 'signup';
+    const hasCloud = !!(typeof window !== 'undefined' && window.CloudSync);
+    const esc = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')
+      ? window.escapeHTML
+      : function(s) { return String(s == null ? '' : s); };
+
+    if (!hasCloud) {
+      // Fallback for isolated unit-test environments without CloudSync
+      const userLabel = user === 'default' ? _at('Guest Profile') : user;
+      container.innerHTML = `<div class="auth-card" role="dialog" aria-modal="true"><h2 id="authLoginTitle" class="auth-title">${_at('Welcome to Ibadah Quest')}</h2><div class="auth-badge">${esc(userLabel)}</div></div>`;
+      return;
+    }
 
     let h = `
       <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
@@ -303,76 +322,43 @@
           <div class="auth-icon-crescent" style="font-size:2.1rem;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-bg);border:2px solid var(--accent);color:var(--accent-dark);">
             ${userAvatar}
           </div>
-          <h2 id="authLoginTitle" class="auth-title">${_at(hasPin ? 'Sign In / Unlock' : 'Welcome to Ibadah Quest')}</h2>
-          <div class="auth-badge iq-tabular">${window.escapeHTML(userLabel)} &middot; ${_at('Level')} ${_an(userLv)} &middot; ${hasPin ? ((ico ? ico('lock') + ' ' : '') + _at('Protected')) : ((ico ? ico('user') + ' ' : '') + _at('Active'))}</div>
+          <h2 id="authLoginTitle" class="auth-title">${_at(isSignup ? 'Create Your Account' : 'Sign In to Ibadah Quest')}</h2>
+          <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
+            ${_at('Sync your prayers, dhikr, streaks, and Qada backlog securely across devices.')}
+          </p>
         </div>
 
-        ${hasPin ? `
-          <div id="authLockoutNotice" class="auth-lockout" style="${lockoutSec > 0 ? 'display:block;' : 'display:none;'}">
-            ${_at('Too many failed attempts. Locked for')} <span id="authCountdown" class="iq-tabular">${_an(lockoutSec)}</span>s
+        <div class="iq-seg-group" role="tablist" aria-label="Authentication mode" style="margin-bottom:14px;">
+          <button type="button" role="tab" aria-selected="${!isSignup}" class="iq-seg-btn${!isSignup ? ' active' : ''}" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Sign In')}</button>
+          <button type="button" role="tab" aria-selected="${isSignup}" class="iq-seg-btn${isSignup ? ' active' : ''}" onclick="window.Auth.setCloudAuthTab('signup')">${_at('Create Account')}</button>
+        </div>
+
+        <form onsubmit="event.preventDefault(); window.Auth.submitCloudAuth('${isSignup ? 'signup' : 'signin'}');" class="auth-security-form" style="text-align:start;">
+          <div class="auth-field" style="margin-bottom:10px;">
+            <label for="cloudAuthEmail" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Email')}</label>
+            <input type="email" id="cloudAuthEmail" class="auth-text-input" placeholder="you@example.com" autocomplete="email" required style="width:100%;" />
+          </div>
+          <div class="auth-field" style="margin-bottom:12px;">
+            <label for="cloudAuthPassword" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Password')}</label>
+            <input type="password" id="cloudAuthPassword" class="auth-text-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" required style="width:100%;" />
           </div>
 
-          <div class="auth-pin-wrap">
-            <div class="auth-pin-display">
-              <input type="password" id="authPinInput" class="auth-pin-input" maxlength="8" placeholder="••••" autocomplete="off" ${lockoutSec > 0 ? 'disabled' : ''} autofocus />
-              <button type="button" class="auth-eye-btn" id="authToggleEye" aria-label="Toggle PIN visibility" onclick="window.Auth.togglePinVisibility()">
-                ${_eyeSvg(false)}
-              </button>
-            </div>
-            <div id="authErrorMsg" class="auth-error-msg" style="display:none;"></div>
-          </div>
-
-          <div class="auth-keypad">
-            ${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" class="auth-key iq-tabular" onclick="window.Auth.keypadInput('${n}')">${_an(n)}</button>`).join('')}
-            <button type="button" class="auth-key auth-key-action" onclick="window.Auth.keypadClear()">C</button>
-            <button type="button" class="auth-key iq-tabular" onclick="window.Auth.keypadInput('0')">${_an(0)}</button>
-            <button type="button" class="auth-key auth-key-action" aria-label="Backspace" onclick="window.Auth.keypadBackspace()">&#9003;</button>
-          </div>
+          <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
+          <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
 
           <div class="auth-actions">
-            <button type="button" class="auth-btn auth-btn-primary" id="authUnlockBtn" onclick="window.Auth.submitUnlock('${window.escapeHTML(user)}')" ${lockoutSec > 0 ? 'disabled' : ''}>
-              ${_at('Unlock & Enter App')}
-            </button>
-            <button type="button" class="auth-btn auth-btn-secondary" onclick="window.Auth.show('profiles')">
-              ${_at('Switch Account')}
+            <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">
+              ${_at(isSignup ? 'Create Account & Start' : 'Sign In & Sync')}
             </button>
           </div>
-        ` : `
-          <p class="auth-sub" style="margin: 10px 0 16px; font-size: 0.95rem; line-height: 1.5; color: var(--text2);">
-            ${_at('Sign in to track prayers, cultivate prophetic virtues, and ascend your spiritual quest.')}
-          </p>
-
-          <div class="auth-actions">
-            <button type="button" class="auth-btn auth-btn-primary" onclick="window.Auth.enterApp('${window.escapeHTML(user)}')">
-              ${_at('Enter Ibadah Quest')} <span class="iq-mirror-icon">&rarr;</span>
-            </button>
-            <button type="button" class="auth-btn auth-btn-secondary" onclick="window.Auth.show('profiles')">
-              ${_at('Switch / Create Profile')}
-            </button>
-          </div>
-          <div style="margin-top: 12px; font-size: 0.84rem; text-align: center;">
-            <button type="button" class="iq-text-btn" onclick="window.Auth.show('security')">${ico ? ico('lock') + ' ' : ''}${_at('Set up PIN Security')}</button>
-          </div>
-        `}
+        </form>
       </div>
     `;
 
     container.innerHTML = h;
-
-    if (hasPin) {
-      const input = document.getElementById('authPinInput');
-      if (input) {
-        input.focus();
-        input.addEventListener('keydown', function(e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            window.Auth.submitUnlock(user);
-          }
-        });
-      }
-      if (lockoutSec > 0) {
-        startLockoutCountdown(user, lockoutSec);
-      }
+    const emailEl = document.getElementById('cloudAuthEmail');
+    if (emailEl && typeof emailEl.focus === 'function') {
+      setTimeout(function() { try { emailEl.focus(); } catch (e) {} }, 40);
     }
   }
 
@@ -617,12 +603,66 @@
     close: closeAuthOverlay,
 
     checkStartupAuth: function() {
+      if (_isIntroVisible()) return true;
+      if (typeof window !== 'undefined' && window.CloudSync && !window.CloudSync.getCachedUser()) {
+        showAuthOverlay('login');
+        return false;
+      }
       const activeUser = typeof currentUser !== 'undefined' ? currentUser : 'default';
       if (isLocked(activeUser)) {
         showAuthOverlay('unlock');
         return false;
       }
       return true;
+    },
+
+    setCloudAuthTab: function(mode) {
+      _cloudAuthMode = mode === 'signup' ? 'signup' : 'signin';
+      showAuthOverlay('login');
+    },
+
+    submitCloudAuth: async function(mode) {
+      if (typeof window === 'undefined' || !window.CloudSync) return;
+      const emailEl = document.getElementById('cloudAuthEmail');
+      const passEl = document.getElementById('cloudAuthPassword');
+      const errEl = document.getElementById('cloudAuthError');
+      const okEl = document.getElementById('cloudAuthSuccess');
+      const btnEl = document.getElementById('cloudAuthSubmitBtn');
+      if (!emailEl || !passEl) return;
+      const email = emailEl.value.trim();
+      const password = passEl.value;
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      if (okEl) { okEl.style.display = 'none'; okEl.textContent = ''; }
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at(mode === 'signup' ? 'Creating account…' : 'Signing in…'); }
+
+      const res = mode === 'signup'
+        ? await window.CloudSync.signUp(email, password)
+        : await window.CloudSync.signIn(email, password);
+
+      if (!res || !res.ok) {
+        if (errEl) { errEl.textContent = (res && res.error) || _at('Authentication failed.'); errEl.style.display = 'block'; }
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at(mode === 'signup' ? 'Create Account & Start' : 'Sign In & Sync'); }
+        return;
+      }
+
+      if (res.needsConfirmation) {
+        if (okEl) { okEl.textContent = res.message || _at('Account created! Please confirm your email, then sign in.'); okEl.style.display = 'block'; }
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at('Sign In & Sync'); }
+        _cloudAuthMode = 'signin';
+        return;
+      }
+
+      // Authenticated: pull & merge cloud state (or migrate existing local data)
+      if (typeof window.S !== 'undefined' && window.S) {
+        const syncRes = await window.CloudSync.pullAndMerge(window.S);
+        if (syncRes && syncRes.state) {
+          window.S = syncRes.state;
+          if (typeof window.saveState === 'function') window.saveState();
+          if (typeof window.iqApplyTheme === 'function') window.iqApplyTheme();
+          if (typeof window.iqSyncLangDir === 'function') window.iqSyncLangDir();
+        }
+      }
+      window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
     },
 
     enterApp: function(user) {

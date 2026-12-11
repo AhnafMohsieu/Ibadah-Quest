@@ -240,6 +240,11 @@ function saveState() {
       console.warn('localStorage save failed:', e);
     }
   }
+  try {
+    if (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.schedulePush === 'function') {
+      window.CloudSync.schedulePush(S);
+    }
+  } catch (e) {}
 }
 function today(d) { const d2 = d || new Date(); return d2.getFullYear() + '-' + (d2.getMonth()+1).toString().padStart(2,'0') + '-' + d2.getDate().toString().padStart(2,'0'); }
 function getTodayKey() { return today(); }
