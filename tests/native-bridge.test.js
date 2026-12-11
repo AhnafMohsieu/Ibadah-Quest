@@ -6,12 +6,22 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 function loadBridge(native = true) {
-  const calls = { statusBar: [], splash: 0, haptics: [], backListeners: [], tabs: [], minimized: 0, closedSheets: 0 };
+  const calls = { statusBar: [], splash: 0, haptics: [], backListeners: [], tabs: [], minimized: 0, closedSheets: 0, goBackCalls: 0, toasts: [] };
   const openIds = new Set();
   const ctx = {
     console,
     S: { lastTab: 'quran' },
     App: { activateTab: (t) => calls.tabs.push(t) },
+    goBackTab: () => {
+      calls.goBackCalls++;
+      if (ctx.S.lastTab !== 'today') {
+        calls.tabs.push('today');
+        ctx.S.lastTab = 'today';
+        return true;
+      }
+      return false;
+    },
+    toast: (_ico, msg) => calls.toasts.push(msg),
     closeActiveSheet: () => { calls.closedSheets++; openIds.clear(); },
     closeToastOverlay: () => {},
     Capacitor: native ? {
@@ -33,6 +43,7 @@ function loadBridge(native = true) {
       }
     } : null,
     document: {
+      addEventListener: () => {},
       getElementById: (id) => openIds.has(id)
         ? { classList: { contains: () => true }, getAttribute: () => 'false', style: { display: 'block' }, innerHTML: 'x' }
         : null
@@ -46,7 +57,7 @@ function loadBridge(native = true) {
 }
 
 test('NativeBridge: initNativeChrome styles StatusBar, hides SplashScreen, and wires Back button', () => {
-  const { NativeBridge, calls, openIds, ctx } = loadBridge(true);
+  const { NativeBridge, calls, openIds } = loadBridge(true);
   NativeBridge.initNativeChrome();
   assert.equal(calls.statusBar.length, 2);
   assert.equal(calls.statusBar[0].color, '#054944');
@@ -58,12 +69,16 @@ test('NativeBridge: initNativeChrome styles StatusBar, hides SplashScreen, and w
   calls.backListeners[0]();
   assert.equal(calls.closedSheets, 1);
 
-  // Next Back press returns from non-today tab to today
+  // Next Back press navigates to previous tab via goBackTab
   calls.backListeners[0]();
   assert.deepEqual(calls.tabs, ['today']);
 
-  // On today tab, Back minimizes app
-  ctx.S.lastTab = 'today';
+  // First Back on root Home shows double-back prompt instead of exiting
+  calls.backListeners[0]();
+  assert.equal(calls.minimized, 0);
+  assert.equal(calls.toasts.length, 1);
+
+  // Second Back within 2s minimizes app
   calls.backListeners[0]();
   assert.equal(calls.minimized, 1);
 });

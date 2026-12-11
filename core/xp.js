@@ -14,10 +14,26 @@
     }
   }
 
+  function showXpPop(delta) {
+    try {
+      if (!delta || delta <= 0 || isReducedMotion()) return;
+      if (typeof document === 'undefined' || !document.body || typeof document.createElement !== 'function') return;
+      var el = document.createElement('div');
+      el.className = 'iq-xp-pop iq-tabular';
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = '+' + delta + ' XP';
+      document.body.appendChild(el);
+      setTimeout(function() {
+        try { if (el && typeof el.remove === 'function') el.remove(); } catch (e) {}
+      }, 950);
+    } catch (e) {}
+  }
+
   function applyXpDelta(delta, opts) {
     var oldLv = S.lv;
     S.xp += delta;
     S.lv = lvFrom(S.xp);
+    if (delta > 0 && !(opts && opts.skipXpPop)) showXpPop(delta);
     if (!(opts && opts.skipLevelToast)) checkLevelUp(oldLv);
     return { oldLv: oldLv, newLv: S.lv, leveledUp: S.lv > oldLv };
   }

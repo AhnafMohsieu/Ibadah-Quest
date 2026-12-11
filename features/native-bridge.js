@@ -116,6 +116,8 @@
   }
 
   var _nativeChromeInitialized = false;
+  var _backListenerBound = false;
+  var _lastBackPressAt = 0;
 
   function _getPlugin(name) {
     try {
@@ -157,52 +159,76 @@
     return false;
   }
 
+  function _handleBackPress(appPlugin) {
+    if (_hasOpenOverlay()) {
+      if (typeof window.closeActiveSheet === 'function') {
+        try { window.closeActiveSheet(); } catch (e) {}
+      }
+      if (typeof window.closeToastOverlay === 'function') {
+        try { window.closeToastOverlay(); } catch (e) {}
+      }
+      return;
+    }
+    if (typeof window.goBackTab === 'function' && window.goBackTab()) {
+      return;
+    }
+    if (typeof window.S !== 'undefined' && window.S && window.S.lastTab && window.S.lastTab !== 'today' && window.App && typeof window.App.activateTab === 'function') {
+      window.App.activateTab('today');
+      return;
+    }
+    var now = Date.now();
+    if (now - _lastBackPressAt > 2000) {
+      _lastBackPressAt = now;
+      if (typeof window.toast === 'function') {
+        var ico = typeof window.iqIcon === 'function' ? window.iqIcon('info') : '';
+        window.toast(ico || 'ℹ️', 'Press back again to exit', false, 1800);
+      }
+      return;
+    }
+    if (appPlugin && typeof appPlugin.minimizeApp === 'function') {
+      appPlugin.minimizeApp().catch(function() {});
+    } else if (appPlugin && typeof appPlugin.exitApp === 'function') {
+      appPlugin.exitApp().catch(function() {});
+    }
+  }
+
   function initNativeChrome() {
-    if (_nativeChromeInitialized || !isCapacitorNative()) return;
-    _nativeChromeInitialized = true;
+    if (!isCapacitorNative()) return;
+    if (!_nativeChromeInitialized) {
+      _nativeChromeInitialized = true;
+      var statusBar = _getPlugin('StatusBar');
+      if (statusBar) {
+        try {
+          if (typeof statusBar.setBackgroundColor === 'function') {
+            statusBar.setBackgroundColor({ color: '#054944' }).catch(function() {});
+          }
+          if (typeof statusBar.setStyle === 'function') {
+            statusBar.setStyle({ style: 'DARK' }).catch(function() {});
+          }
+        } catch (e) {}
+      }
 
-    var statusBar = _getPlugin('StatusBar');
-    if (statusBar) {
-      try {
-        if (typeof statusBar.setBackgroundColor === 'function') {
-          statusBar.setBackgroundColor({ color: '#054944' }).catch(function() {});
-        }
-        if (typeof statusBar.setStyle === 'function') {
-          statusBar.setStyle({ style: 'DARK' }).catch(function() {});
-        }
-      } catch (e) {}
+      var splash = _getPlugin('SplashScreen');
+      if (splash && typeof splash.hide === 'function') {
+        try { splash.hide().catch(function() {}); } catch (e) {}
+      }
     }
 
-    var splash = _getPlugin('SplashScreen');
-    if (splash && typeof splash.hide === 'function') {
-      try { splash.hide().catch(function() {}); } catch (e) {}
+    if (!_backListenerBound) {
+      var appPlugin = _getPlugin('App');
+      if (appPlugin && typeof appPlugin.addListener === 'function') {
+        _backListenerBound = true;
+        try {
+          appPlugin.addListener('backButton', function() {
+            _handleBackPress(appPlugin);
+          });
+        } catch (e) {}
+      }
     }
+  }
 
-    var appPlugin = _getPlugin('App');
-    if (appPlugin && typeof appPlugin.addListener === 'function') {
-      try {
-        appPlugin.addListener('backButton', function() {
-          if (_hasOpenOverlay()) {
-            if (typeof window.closeActiveSheet === 'function') {
-              try { window.closeActiveSheet(); } catch (e) {}
-            }
-            if (typeof window.closeToastOverlay === 'function') {
-              try { window.closeToastOverlay(); } catch (e) {}
-            }
-            return;
-          }
-          if (typeof window.S !== 'undefined' && window.S && window.S.lastTab && window.S.lastTab !== 'today' && window.App && typeof window.App.activateTab === 'function') {
-            window.App.activateTab('today');
-            return;
-          }
-          if (typeof appPlugin.minimizeApp === 'function') {
-            appPlugin.minimizeApp().catch(function() {});
-          } else if (typeof appPlugin.exitApp === 'function') {
-            appPlugin.exitApp().catch(function() {});
-          }
-        });
-      } catch (e) {}
-    }
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('deviceready', initNativeChrome);
   }
 
   window.NativeBridge = {

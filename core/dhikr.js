@@ -47,7 +47,16 @@
     if (!S.dhikrCounters) S.dhikrCounters = {};
     const idx = S.dhikrCounters._active || 0;
     S.dhikrCounters[idx] = (S.dhikrCounters[idx] || 0) + 1;
-    if (S.dhikrSettings && S.dhikrSettings.haptic && typeof navigator !== 'undefined' && navigator.vibrate) { navigator.vibrate(10); }
+    if (typeof iqHaptic === 'function') { iqHaptic(10); }
+    else if (S.dhikrSettings && S.dhikrSettings.haptic && typeof navigator !== 'undefined' && navigator.vibrate) { navigator.vibrate(10); }
+    if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+      var tapBtn = document.querySelector('.dhikr-tap-btn, .dhikr-circle-btn');
+      if (tapBtn && tapBtn.classList) {
+        tapBtn.classList.remove('dhikr-tap-pulse');
+        void tapBtn.offsetWidth;
+        tapBtn.classList.add('dhikr-tap-pulse');
+      }
+    }
     const d = DHIKR_COUNTER_DATA[idx % DHIKR_COUNTER_DATA.length];
     const t = (typeof today === 'function') ? today() : '1970-01-01';
     const maxTapXp = (typeof MAX_DAILY_TAP_XP === 'number') ? MAX_DAILY_TAP_XP : 100;
@@ -66,7 +75,8 @@
     const completedCycle = S.dhikrCounters[idx] >= d.target;
     if (completedCycle) {
       if (typeof toast === 'function') toast(typeof iqIcon === 'function' ? iqIcon('sparkles') : '✨', 'SubhanAllah — Set complete!', false, 1800);
-      if (S.dhikrSettings && S.dhikrSettings.haptic && typeof navigator !== 'undefined' && navigator.vibrate) { navigator.vibrate([30, 40, 30]); }
+      if (typeof iqHaptic === 'function') { iqHaptic([30, 40, 30]); }
+      else if (S.dhikrSettings && S.dhikrSettings.haptic && typeof navigator !== 'undefined' && navigator.vibrate) { navigator.vibrate([30, 40, 30]); }
       gain += 20;
       if (S.dhikrTapXpDay.cycles < maxCycleBonuses) {
         cycleBonus = 20;

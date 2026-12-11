@@ -280,13 +280,13 @@
         ? '<span class="iq-hero-hijri iq-tabular">' + esc(worshipCues.hijriText) + '</span>'
         : '';
       var nextPrayerHtml = nextP
-        ? '<div class="iq-hero-next-bar iq-hero-sanctuary-prayer">' +
+        ? '<button type="button" class="iq-hero-next-bar iq-hero-sanctuary-prayer" onclick="App.activateTab(\'timer\')" style="width:100%;border:none;font-family:inherit;cursor:pointer;text-align:start;">' +
             '<span class="iq-hero-next-lbl">' +
               icon('clock') +
               '<span>' + esc(tLabel('Next Prayer:')) + ' <strong>' + esc(tLabel(nextP.name)) + '</strong> &middot; <bdi dir="ltr">' + esc(nextP.timeLabel) + '</bdi></span>' +
             '</span>' +
-            '<span class="iq-hero-next-eta iq-tabular">' + esc(nextP.shortRemaining) + '</span>' +
-          '</div>'
+            '<span id="iqHeroNextCountdown" class="iq-hero-next-eta iq-tabular" dir="ltr">' + esc(nextP.countdownText || nextP.shortRemaining) + '</span>' +
+          '</button>'
         : '<div class="iq-hero-next-bar iq-hero-sanctuary-prayer">' +
             '<span class="iq-hero-next-lbl">' + esc(tLabel('Overall')) + '</span>' +
             '<span class="iq-hero-next-eta iq-tabular">' + fmtNum(summary.overallPct) + '% ' + esc(tLabel('today')) + '</span>' +
@@ -305,8 +305,9 @@
       var focusLbl = tLabel("Today's Focus");
       var safeFocusLbl = String(focusLbl).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       var detailsLbl = tLabel('Details');
+      var allDoneCls = (summary && summary.prayersDone >= 5) ? ' iq-all-prayers-done' : '';
       heroEl.innerHTML =
-        '<div class="iq-hero-ch-card iq-hero-upgraded iq-sanctuary-card">' +
+        '<div class="iq-hero-ch-card iq-hero-upgraded iq-sanctuary-card' + allDoneCls + '">' +
           '<div class="iq-hero-ch-top">' +
             '<div>' +
               '<span class="iq-hero-ch-title">' + esc(tLabel(greet)) + ' &middot; ' + safeFocusLbl + '</span>' +
@@ -413,6 +414,18 @@
           '</div>';
         }).join('') +
         '</div>';
+    }
+    if (typeof window !== 'undefined' && !window._iqHeroCountdownTimer && typeof setInterval === 'function') {
+      window._iqHeroCountdownTimer = setInterval(function() {
+        try {
+          if (typeof document === 'undefined' || document.hidden) return;
+          if (document.body && document.body.getAttribute('data-active-tab') && document.body.getAttribute('data-active-tab') !== 'today') return;
+          var cdEl = document.getElementById('iqHeroNextCountdown');
+          if (!cdEl) return;
+          var np = _cachedNextPrayerSummary();
+          if (np && np.countdownText) cdEl.textContent = np.countdownText;
+        } catch (e) {}
+      }, 1000);
     }
   }
 
