@@ -382,7 +382,7 @@ body.loading { opacity: 0; }
 .cat-chip.active { color: var(--accent-dark); background: var(--accent-bg); border-color: var(--accent-border); }
 
 /* Mobile MPA nav overrides */
-@media (max-width: 599px) {
+@media (max-width: 600px) {
   .tier2-tabs, .tier2-tabs.cat-chips { gap: 6px; }
   .tier2-tabs .t2-btn, .tier2-tabs.cat-chips .cat-chip { padding: 8px 12px; }
   .tier2-tabs.cat-chips .cat-chip { border-radius: var(--radius-sm); }
@@ -2276,7 +2276,7 @@ select.profile-input option { background: var(--card-bg); color: var(--text); }
   padding: 14px;
 }
 .chart-half canvas { width: 100%; height: 220px; }
-@media (max-width: 599px) { .chart-row { grid-template-columns: 1fr; } .insights-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .chart-row { grid-template-columns: 1fr; } .insights-cards { grid-template-columns: repeat(2, 1fr); } }
 
 /* ── Spiritual Garden ── */
 .garden-card {
@@ -3225,7 +3225,7 @@ button,.t2-btn,.cat-chip{font-size:16px;}
 }
 
 /* ── Phone: wrap nav rows, zero horizontal scroll ── */
-@media (max-width: 599px) {
+@media (max-width: 600px) {
   .hero-strip{margin-bottom:8px;}
   .hero-strip .header{padding:8px 0 4px;}
   .header-crescent{margin-bottom:2px;}
