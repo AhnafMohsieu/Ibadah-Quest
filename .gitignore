@@ -2,6 +2,7 @@
 .worktrees
 .playwright-mcp/
 dist/
+www/
 node_modules/
 supabase/.temp/
 

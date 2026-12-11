@@ -6,7 +6,9 @@
   "scripts": {
     "test": "node --test",
     "check-syntax": "node scripts/check-syntax.js",
-    "build:spa-check": "node scripts/check-syntax.js && node --test"
+    "build:spa-check": "node scripts/check-syntax.js && node --test",
+    "prepare:native": "node scripts/prepare-native.js",
+    "cap:sync": "node scripts/prepare-native.js && npx cap sync"
   },
   "keywords": [
     "islamic",
@@ -19,6 +21,10 @@
   ],
   "license": "SEE LICENSE",
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
     "@supabase/supabase-js": "^2.120.0",
     "adhan": "^4.4.6"
   },
