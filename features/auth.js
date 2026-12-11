@@ -303,6 +303,8 @@
     const ico = (typeof window !== 'undefined' && typeof window.iqIcon === 'function') ? window.iqIcon : null;
     const userAvatar = (typeof S !== 'undefined' && S && S.avatar) ? S.avatar : (ico ? ico('moon') : '');
     const isSignup = _cloudAuthMode === 'signup';
+    const isForgot = _cloudAuthMode === 'forgot';
+    const isReset = _cloudAuthMode === 'reset';
     const hasCloud = !!(typeof window !== 'undefined' && window.CloudSync);
     const esc = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')
       ? window.escapeHTML
@@ -312,6 +314,65 @@
       // Fallback for isolated unit-test environments without CloudSync
       const userLabel = user === 'default' ? _at('Guest Profile') : user;
       container.innerHTML = `<div class="auth-card" role="dialog" aria-modal="true"><h2 id="authLoginTitle" class="auth-title">${_at('Welcome to Ibadah Quest')}</h2><div class="auth-badge">${esc(userLabel)}</div></div>`;
+      return;
+    }
+
+    if (isReset) {
+      container.innerHTML = `
+        <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
+          <div class="auth-header">
+            <div class="auth-bismillah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+            <div class="auth-icon-crescent" style="font-size:2.1rem;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-bg);border:2px solid var(--accent);color:var(--accent-dark);">
+              ${userAvatar}
+            </div>
+            <h2 id="authLoginTitle" class="auth-title">${_at('Set New Password')}</h2>
+            <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
+              ${_at('Enter a new password (at least 6 characters) for your account.')}
+            </p>
+          </div>
+          <form onsubmit="event.preventDefault(); window.Auth.submitNewPassword();" class="auth-security-form" style="text-align:start;">
+            <div class="auth-field" style="margin-bottom:12px;">
+              <label for="cloudNewPassword" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('New Password')}</label>
+              <input type="password" id="cloudNewPassword" class="auth-text-input" placeholder="${_at('At least 6 characters')}" autocomplete="new-password" minlength="6" required style="width:100%;" />
+            </div>
+            <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
+            <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
+            <div class="auth-actions">
+              <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">${_at('Update Password')}</button>
+            </div>
+          </form>
+        </div>
+      `;
+      return;
+    }
+
+    if (isForgot) {
+      container.innerHTML = `
+        <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
+          <div class="auth-header">
+            <div class="auth-bismillah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+            <div class="auth-icon-crescent" style="font-size:2.1rem;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-bg);border:2px solid var(--accent);color:var(--accent-dark);">
+              ${userAvatar}
+            </div>
+            <h2 id="authLoginTitle" class="auth-title">${_at('Reset Password')}</h2>
+            <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
+              ${_at('Enter your email and we will send a password reset link.')}
+            </p>
+          </div>
+          <form onsubmit="event.preventDefault(); window.Auth.submitPasswordReset();" class="auth-security-form" style="text-align:start;">
+            <div class="auth-field" style="margin-bottom:12px;">
+              <label for="cloudAuthEmail" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Email')}</label>
+              <input type="email" id="cloudAuthEmail" class="auth-text-input" placeholder="you@example.com" autocomplete="email" required style="width:100%;" />
+            </div>
+            <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
+            <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
+            <div class="auth-actions" style="display:flex;flex-direction:column;gap:8px;">
+              <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">${_at('Send Reset Link')}</button>
+              <button type="button" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Back to Sign In')}</button>
+            </div>
+          </form>
+        </div>
+      `;
       return;
     }
 
@@ -338,19 +399,24 @@
             <label for="cloudAuthEmail" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Email')}</label>
             <input type="email" id="cloudAuthEmail" class="auth-text-input" placeholder="you@example.com" autocomplete="email" required style="width:100%;" />
           </div>
-          <div class="auth-field" style="margin-bottom:12px;">
+          <div class="auth-field" style="margin-bottom:8px;">
             <label for="cloudAuthPassword" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Password')}</label>
             <input type="password" id="cloudAuthPassword" class="auth-text-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" required style="width:100%;" />
           </div>
+          ${!isSignup ? `<div style="text-align:end;margin-bottom:10px;"><button type="button" onclick="window.Auth.setCloudAuthTab('forgot')" style="background:none;border:none;color:var(--accent);font-size:0.8rem;font-weight:600;cursor:pointer;padding:4px 0;min-height:32px;">${_at('Forgot password?')}</button></div>` : ''}
 
           <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
           <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
 
-          <div class="auth-actions">
+          <div class="auth-actions" style="display:flex;flex-direction:column;gap:8px;">
             <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">
               ${_at(isSignup ? 'Create Account & Start' : 'Sign In & Sync')}
             </button>
+            <button type="button" id="cloudAuthGuestBtn" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.continueAsGuest()">
+              ${_at('Try as Guest')}
+            </button>
           </div>
+          <p style="margin:8px 0 0;font-size:0.75rem;text-align:center;color:var(--text2);">${_at('Guests can explore locally now and create an account anytime to save progress.')}</p>
         </form>
       </div>
     `;
@@ -605,6 +671,9 @@
     checkStartupAuth: function() {
       if (_isIntroVisible()) return true;
       if (typeof window !== 'undefined' && window.CloudSync && !window.CloudSync.getCachedUser()) {
+        if (typeof window.CloudSync.isGuestMode === 'function' && window.CloudSync.isGuestMode()) {
+          return true;
+        }
         showAuthOverlay('login');
         return false;
       }
@@ -617,8 +686,55 @@
     },
 
     setCloudAuthTab: function(mode) {
-      _cloudAuthMode = mode === 'signup' ? 'signup' : 'signin';
+      if (mode === 'signup' || mode === 'forgot' || mode === 'reset') _cloudAuthMode = mode;
+      else _cloudAuthMode = 'signin';
       showAuthOverlay('login');
+    },
+
+    continueAsGuest: function() {
+      if (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.enterGuestMode === 'function') {
+        window.CloudSync.enterGuestMode();
+      }
+      window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
+    },
+
+    submitPasswordReset: async function() {
+      if (typeof window === 'undefined' || !window.CloudSync || typeof window.CloudSync.resetPassword !== 'function') return;
+      const emailEl = document.getElementById('cloudAuthEmail');
+      const errEl = document.getElementById('cloudAuthError');
+      const okEl = document.getElementById('cloudAuthSuccess');
+      const btnEl = document.getElementById('cloudAuthSubmitBtn');
+      if (!emailEl) return;
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      if (okEl) { okEl.style.display = 'none'; okEl.textContent = ''; }
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at('Sending…'); }
+      const res = await window.CloudSync.resetPassword(emailEl.value.trim());
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at('Send Reset Link'); }
+      if (!res || !res.ok) {
+        if (errEl) { errEl.textContent = (res && res.error) || _at('Could not send reset email.'); errEl.style.display = 'block'; }
+        return;
+      }
+      if (okEl) { okEl.textContent = res.message || _at('Reset link sent! Check your email.'); okEl.style.display = 'block'; }
+    },
+
+    submitNewPassword: async function() {
+      if (typeof window === 'undefined' || !window.CloudSync || typeof window.CloudSync.updatePassword !== 'function') return;
+      const passEl = document.getElementById('cloudNewPassword');
+      const errEl = document.getElementById('cloudAuthError');
+      const okEl = document.getElementById('cloudAuthSuccess');
+      const btnEl = document.getElementById('cloudAuthSubmitBtn');
+      if (!passEl) return;
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      if (okEl) { okEl.style.display = 'none'; okEl.textContent = ''; }
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at('Updating…'); }
+      const res = await window.CloudSync.updatePassword(passEl.value);
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at('Update Password'); }
+      if (!res || !res.ok) {
+        if (errEl) { errEl.textContent = (res && res.error) || _at('Could not update password.'); errEl.style.display = 'block'; }
+        return;
+      }
+      _cloudAuthMode = 'signin';
+      window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
     },
 
     submitCloudAuth: async function(mode) {
@@ -877,5 +993,12 @@
       }
     }
   };
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('iq:password-recovery', function() {
+      _cloudAuthMode = 'reset';
+      showAuthOverlay('login');
+    });
+  }
 
 })();

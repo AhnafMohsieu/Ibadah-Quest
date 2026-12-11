@@ -1085,6 +1085,9 @@
     };
     window.iqSetTheme = iqSetTheme;
     window.closeToastOverlay = closeToastOverlay;
+    if (window.NativeBridge && typeof window.NativeBridge.initNativeChrome === 'function') {
+      try { window.NativeBridge.initNativeChrome(); } catch (e) {}
+    }
     console.log('Ibadah Quest initialized. window.App is set.');
   }
 
@@ -1145,7 +1148,7 @@
         overlay.style.display = 'none';
         overlay.style.transition = '';
         S.introSeen = true; saveState();
-        if (window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function') {
+        if (window.CloudSync && !window.CloudSync.getCachedUser() && !(window.CloudSync.isGuestMode && window.CloudSync.isGuestMode()) && window.Auth && typeof window.Auth.show === 'function') {
           window.Auth.show('login');
           return;
         }

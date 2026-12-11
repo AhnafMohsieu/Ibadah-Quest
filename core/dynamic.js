@@ -560,7 +560,9 @@ function renderAll() {
       : cloudStatus.syncState === 'synced' ? _tr('Online · Saved', 'Online · Saved')
       : cloudStatus.syncState === 'syncing' ? _tr('Saving…', 'Saving…')
       : cloudStatus.syncState === 'pending' ? _tr('Saving…', 'Saving…')
-      : cloudStatus.syncState === 'offline' ? _tr('Offline (Connection Required)', 'Offline (Connection Required)')
+      : cloudStatus.syncState === 'reconnecting' ? _tr('Reconnecting…', 'Reconnecting…')
+      : cloudStatus.syncState === 'guest' ? _tr('Guest Mode (Local Only)', 'Guest Mode (Local Only)')
+      : cloudStatus.syncState === 'offline' ? _tr('Offline (Auto-retry queued)', 'Offline (Auto-retry queued)')
       : _tr('Sign In Required', 'Sign In Required');
     const syncBg = cloudStatus && cloudStatus.syncState === 'synced'
       ? 'var(--green-bg);color:var(--green);font-weight:700;'
@@ -569,10 +571,16 @@ function renderAll() {
     h += '<div class="iq-setting-row">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;">';
     h += `<span style="font-weight:700;color:var(--text);">${iqIcon('shield')} ${esc(_tr('Account', 'Account'))}: ${esc(displayIdentity)}</span>`;
-    h += '<span style="font-size:var(--fs-xs);padding:3px 10px;border-radius:12px;background:' + syncBg + '">' + esc(syncLabel) + '</span>';
+    h += '<span id="profileCloudBadge" style="font-size:var(--fs-xs);padding:3px 10px;border-radius:12px;background:' + syncBg + '">' + esc(syncLabel) + '</span>';
     h += '</div>';
+    if (cloudStatus && cloudStatus.guest) {
+      h += '<div style="margin-bottom:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--accent-bg);font-size:0.82rem;color:var(--text);">';
+      h += '<div style="margin-bottom:8px;">' + esc(_tr('You are browsing as a Guest. Create a free account to back up your worship progress to the cloud.', 'You are browsing as a Guest. Create a free account to back up your worship progress to the cloud.')) + '</div>';
+      h += '<button type="button" class="iq-btn-primary" style="width:100%;border-radius:var(--radius-sm);" onclick="window.Auth && window.Auth.setCloudAuthTab && window.Auth.setCloudAuthTab(\'signup\')">' + esc(_tr('Create Account & Sync Guest Data', 'Create Account & Sync Guest Data')) + '</button>';
+      h += '</div>';
+    }
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;">';
-    if (cloudStatus) {
+    if (cloudStatus && !cloudStatus.guest) {
       h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.syncNow && App.syncNow()">' + iqIcon('refresh-cw') + ' ' + esc(_tr('Sync Now', 'Sync Now')) + '</button>';
     }
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openSecuritySettings()">' + iqIcon('shield') + ' ' + esc(_tr(isPinProtected ? 'Change PIN' : 'Set PIN', isPinProtected ? 'Change PIN' : 'Set PIN')) + '</button>';
@@ -1628,6 +1636,14 @@ function renderAll() {
   // -------------------------------------------------------
   // WINDOW EXPORTS
   // -------------------------------------------------------
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('iq:cloud-status', function() {
+      if (typeof S !== 'undefined' && S && S.lastTab === 'profile') {
+        try { renderProfile(); } catch (e) {}
+      }
+    });
+  }
 
   window.renderDynamic = renderDynamic;
   window.renderStatic = renderStatic;

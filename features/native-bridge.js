@@ -115,8 +115,100 @@
     }
   }
 
+  var _nativeChromeInitialized = false;
+
+  function _getPlugin(name) {
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) {
+        return window.Capacitor.Plugins[name];
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function haptic(pattern) {
+    var plugin = _getPlugin('Haptics');
+    if (plugin) {
+      try {
+        if (Array.isArray(pattern) && typeof plugin.notification === 'function') {
+          plugin.notification({ type: 'SUCCESS' }).catch(function() {});
+          return true;
+        }
+        if (typeof plugin.impact === 'function') {
+          plugin.impact({ style: 'LIGHT' }).catch(function() {});
+          return true;
+        }
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  function _hasOpenOverlay() {
+    if (typeof document === 'undefined') return false;
+    var ids = ['iqDrawer', 'iqNotifDrawer', 'iqChallengeSheet', 'iqMasjidSheet'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el && (el.classList.contains('open') || el.getAttribute('aria-hidden') === 'false')) return true;
+    }
+    var toastOv = document.getElementById('toastOverlay');
+    if (toastOv && toastOv.style.display && toastOv.style.display !== 'none') return true;
+    var muh = document.getElementById('muhasabahModal');
+    if (muh && muh.innerHTML && muh.innerHTML.trim()) return true;
+    return false;
+  }
+
+  function initNativeChrome() {
+    if (_nativeChromeInitialized || !isCapacitorNative()) return;
+    _nativeChromeInitialized = true;
+
+    var statusBar = _getPlugin('StatusBar');
+    if (statusBar) {
+      try {
+        if (typeof statusBar.setBackgroundColor === 'function') {
+          statusBar.setBackgroundColor({ color: '#054944' }).catch(function() {});
+        }
+        if (typeof statusBar.setStyle === 'function') {
+          statusBar.setStyle({ style: 'DARK' }).catch(function() {});
+        }
+      } catch (e) {}
+    }
+
+    var splash = _getPlugin('SplashScreen');
+    if (splash && typeof splash.hide === 'function') {
+      try { splash.hide().catch(function() {}); } catch (e) {}
+    }
+
+    var appPlugin = _getPlugin('App');
+    if (appPlugin && typeof appPlugin.addListener === 'function') {
+      try {
+        appPlugin.addListener('backButton', function() {
+          if (_hasOpenOverlay()) {
+            if (typeof window.closeActiveSheet === 'function') {
+              try { window.closeActiveSheet(); } catch (e) {}
+            }
+            if (typeof window.closeToastOverlay === 'function') {
+              try { window.closeToastOverlay(); } catch (e) {}
+            }
+            return;
+          }
+          if (typeof window.S !== 'undefined' && window.S && window.S.lastTab && window.S.lastTab !== 'today' && window.App && typeof window.App.activateTab === 'function') {
+            window.App.activateTab('today');
+            return;
+          }
+          if (typeof appPlugin.minimizeApp === 'function') {
+            appPlugin.minimizeApp().catch(function() {});
+          } else if (typeof appPlugin.exitApp === 'function') {
+            appPlugin.exitApp().catch(function() {});
+          }
+        });
+      } catch (e) {}
+    }
+  }
+
   window.NativeBridge = {
     isCapacitorNative: isCapacitorNative,
+    initNativeChrome: initNativeChrome,
+    haptic: haptic,
     requestNotificationPermissions: requestNotificationPermissions,
     scheduleNativeBatch: scheduleNativeBatch,
     sendTestNotification: sendTestNotification

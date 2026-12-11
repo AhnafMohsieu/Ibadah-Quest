@@ -147,6 +147,9 @@
   function iqHaptic(pattern) {
     try {
       if (typeof S === 'undefined' || !S || !S.dhikrSettings || !S.dhikrSettings.haptic) return;
+      if (typeof window !== 'undefined' && window.NativeBridge && typeof window.NativeBridge.haptic === 'function') {
+        if (window.NativeBridge.haptic(pattern)) return;
+      }
       if (typeof navigator === 'undefined' || !navigator.vibrate) return;
       navigator.vibrate(pattern == null ? 10 : pattern);
     } catch (e) {}

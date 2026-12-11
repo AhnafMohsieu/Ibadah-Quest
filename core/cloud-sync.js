@@ -6,17 +6,25 @@
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpZ2xndWZ3eGV2ZHpvZW5idnF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzYzNzcsImV4cCI6MjExMjU1MjM3N30.wvOWq7ImoXWgSysG1fFZFmPUFFV72236NJc_i1Of9UU';
   var TABLE_NAME = 'user_states';
   var CACHED_USER_KEY = 'iq_cloud_user';
+  var GUEST_MODE_KEY = 'iq_guest_mode';
   var LAST_SYNC_PREFIX = 'iq_cloud_last_sync_';
   var PUSH_DEBOUNCE_MS = 400;
+  var RETRY_BASE_MS = 5000;
+  var RETRY_MAX_MS = 30000;
   var ONLINE_ONLY = true;
 
   var _client = null;
   var _user = null;
   var _session = null;
-  var _syncState = 'signed_out'; // 'signed_out' | 'synced' | 'syncing' | 'pending' | 'offline' | 'error'
+  var _syncState = 'signed_out'; // 'signed_out' | 'guest' | 'synced' | 'syncing' | 'pending' | 'reconnecting' | 'offline' | 'error'
   var _lastError = null;
   var _pushTimer = null;
+  var _retryTimer = null;
+  var _retryDelayMs = RETRY_BASE_MS;
+  var _retryPending = false;
   var _pushInFlight = false;
+  var _normalizedEnabled = true;
+  var _revisionSupported = true;
   var _listenersBound = false;
 
   function _lsGet(k) {
@@ -79,21 +87,62 @@
     return _client;
   }
 
+  function isGuestMode() {
+    return _lsGet(GUEST_MODE_KEY) === '1' && !getCachedUser();
+  }
+  function enterGuestMode() {
+    _lsSet(GUEST_MODE_KEY, '1');
+    _syncState = 'guest';
+    _lastError = null;
+    _emitStatus();
+    return { ok: true, guest: true };
+  }
+  function clearGuestMode() {
+    _lsDel(GUEST_MODE_KEY);
+  }
+
+  function _clearRetryTimer() {
+    if (_retryTimer) {
+      clearTimeout(_retryTimer);
+      _retryTimer = null;
+    }
+  }
+
+  function _scheduleRetry() {
+    if (!_retryPending || !getCachedUser() || _retryTimer) return;
+    var delay = _retryDelayMs;
+    _retryDelayMs = Math.min(RETRY_MAX_MS, _retryDelayMs * 2);
+    _retryTimer = setTimeout(function() {
+      _retryTimer = null;
+      if (_isOnline() && typeof window !== 'undefined' && window.S && _retryPending) {
+        pushState(window.S);
+      } else if (_retryPending) {
+        _scheduleRetry();
+      }
+    }, delay);
+  }
+
   function _bindLifecycleListeners() {
     if (_listenersBound || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
     _listenersBound = true;
     window.addEventListener('online', function() {
+      _retryDelayMs = RETRY_BASE_MS;
       if (getCachedUser()) {
-        _syncState = 'synced';
-        _lastError = null;
-        _emitStatus();
+        if (_retryPending || _pushTimer) {
+          _syncState = 'reconnecting';
+          _emitStatus();
+          flushPending();
+        } else {
+          _syncState = 'synced';
+          _lastError = null;
+          _emitStatus();
+        }
       }
-      flushPending();
     });
     window.addEventListener('offline', function() {
       if (getCachedUser()) {
         _syncState = 'offline';
-        _lastError = 'Internet connection required to save changes.';
+        _lastError = 'Signal lost — changes will auto-save when back online.';
         _emitStatus();
       }
     });
@@ -112,18 +161,27 @@
     getCachedUser();
     if (!client) {
       if (_user) _syncState = _isOnline() ? 'pending' : 'offline';
+      else if (isGuestMode()) _syncState = 'guest';
       _emitStatus();
-      return { configured: false, user: _user };
+      return { configured: false, user: _user, guest: isGuestMode() };
     }
 
     try {
-      client.auth.onAuthStateChange(function(_event, session) {
+      client.auth.onAuthStateChange(function(event, session) {
         _session = session || null;
         _setCachedUser(session ? session.user : null);
+        if (_user) clearGuestMode();
+        if (event === 'PASSWORD_RECOVERY') {
+          try {
+            if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+              window.dispatchEvent(new CustomEvent('iq:password-recovery', { detail: { user: _user } }));
+            }
+          } catch (e) {}
+        }
         if (!_user) {
-          _syncState = 'signed_out';
+          _syncState = isGuestMode() ? 'guest' : 'signed_out';
         } else {
-          _syncState = _isOnline() ? 'synced' : 'offline';
+          _syncState = _isOnline() ? (_retryPending ? 'reconnecting' : 'synced') : 'offline';
         }
         _emitStatus();
       });
@@ -134,17 +192,18 @@
       _session = (res && res.data && res.data.session) || null;
       if (_session && _session.user) {
         _setCachedUser(_session.user);
+        clearGuestMode();
         _syncState = _isOnline() ? 'synced' : 'offline';
       } else {
         _setCachedUser(null);
-        _syncState = 'signed_out';
+        _syncState = isGuestMode() ? 'guest' : 'signed_out';
       }
     } catch (e) {
       _setCachedUser(null);
-      _syncState = _isOnline() ? 'signed_out' : 'offline';
+      _syncState = isGuestMode() ? 'guest' : (_isOnline() ? 'signed_out' : 'offline');
     }
     _emitStatus();
-    return { configured: true, user: _user, session: _session };
+    return { configured: true, user: _user, session: _session, guest: isGuestMode() };
   }
 
   function hasMeaningfulLocalData(state) {
@@ -187,6 +246,7 @@
       if (session && user) {
         _session = session;
         _setCachedUser(user);
+        clearGuestMode();
         _syncState = 'synced';
         _emitStatus();
         return { ok: true, user: user, session: session, needsConfirmation: false };
@@ -215,6 +275,7 @@
       if (res.error) return { ok: false, error: res.error.message || 'Sign-in failed.' };
       _session = res.data && res.data.session;
       _setCachedUser(res.data && res.data.user);
+      clearGuestMode();
       _syncState = 'synced';
       _emitStatus();
       return { ok: true, user: _user, session: _session };
@@ -223,14 +284,54 @@
     }
   }
 
+  async function resetPassword(email) {
+    var client = _ensureClient();
+    if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
+    var cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return { ok: false, error: 'Please enter your email address.' };
+    if (typeof client.auth.resetPasswordForEmail !== 'function') {
+      return { ok: false, error: 'Password reset is not supported by this client.' };
+    }
+    try {
+      var res = await client.auth.resetPasswordForEmail(cleanEmail, {
+        redirectTo: 'https://ahnafmohsieu.github.io/Ibadah-Quest/'
+      });
+      if (res && res.error) return { ok: false, error: res.error.message || 'Could not send reset email.' };
+      return { ok: true, message: 'Password reset link sent! Check your email inbox.' };
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || 'Network error during password reset.' };
+    }
+  }
+
+  async function updatePassword(newPassword) {
+    var client = _ensureClient();
+    if (!client) return { ok: false, error: 'Cloud client not loaded.' };
+    if (!newPassword || String(newPassword).length < 6) {
+      return { ok: false, error: 'Password must be at least 6 characters.' };
+    }
+    if (typeof client.auth.updateUser !== 'function') {
+      return { ok: false, error: 'Password update is not supported by this client.' };
+    }
+    try {
+      var res = await client.auth.updateUser({ password: String(newPassword) });
+      if (res && res.error) return { ok: false, error: res.error.message || 'Could not update password.' };
+      return { ok: true, message: 'Password updated successfully.' };
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || 'Network error while updating password.' };
+    }
+  }
+
   async function signOut() {
     if (_pushTimer) { clearTimeout(_pushTimer); _pushTimer = null; }
+    _clearRetryTimer();
+    _retryPending = false;
     var client = _ensureClient();
     if (client) {
       try { await client.auth.signOut(); } catch (e) {}
     }
     _session = null;
     _setCachedUser(null);
+    clearGuestMode();
     _syncState = 'signed_out';
     _lastError = null;
     _emitStatus();
@@ -296,16 +397,82 @@
     return pullState(localState);
   }
 
+  function _isMissingRelationError(err) {
+    if (!err) return false;
+    var msg = String(err.message || err.code || '');
+    return msg.indexOf('42P01') !== -1 || msg.indexOf('PGRST205') !== -1 || msg.indexOf('42703') !== -1 || msg.indexOf('does not exist') !== -1 || msg.indexOf('Could not find the') !== -1;
+  }
+
+  async function _syncNormalizedTables(client, user, state, nowIso) {
+    if (!_normalizedEnabled || !client || typeof client.from !== 'function' || !user || !user.id || !state) return;
+    try {
+      var pRes = await client.from('profiles').upsert({
+        user_id: user.id,
+        avatar: String(state.avatar || ''),
+        xp: Math.max(0, Number(state.xp) || 0),
+        level: Math.max(1, Number(state.lv) || 1),
+        current_streak: Math.max(0, Number(state.cs) || 0),
+        best_streak: Math.max(0, Number(state.bs) || 0),
+        perfect_days: Math.max(0, Number(state.pd) || 0),
+        total_prayers: Math.max(0, Number(state.tp) || 0),
+        theme: String(state.theme || 'light'),
+        updated_at: nowIso
+      }, { onConflict: 'user_id' });
+      if (pRes && pRes.error && _isMissingRelationError(pRes.error)) {
+        _normalizedEnabled = false;
+        return;
+      }
+
+      var tasks = [];
+      if (state.log && typeof state.log === 'object') {
+        var recentKeys = Object.keys(state.log).sort().slice(-7);
+        if (recentKeys.length) {
+          var logRows = recentKeys.map(function(dk) {
+            var e = state.log[dk] || {};
+            return {
+              user_id: user.id,
+              log_date: dk,
+              prayers: e.p || {},
+              deeds: e.d || {},
+              voluntary: e.v || {},
+              updated_at: nowIso
+            };
+          });
+          tasks.push(client.from('daily_logs').upsert(logRows, { onConflict: 'user_id,log_date' }));
+        }
+      }
+
+      if (Array.isArray(state.dhikrSessions) && state.dhikrSessions.length) {
+        var latestSessions = state.dhikrSessions.slice(-10).map(function(s, idx) {
+          return {
+            user_id: user.id,
+            id: String((s && s.id) || ((s && s.ts) ? ('ts_' + s.ts) : ('sess_' + idx))),
+            phrase: String((s && (s.phrase || s.name || s.id)) || ''),
+            count: Math.max(0, Number(s && s.count) || 0),
+            target: Math.max(1, Number(s && s.target) || 33),
+            completed_at: (s && s.ts) ? new Date(s.ts).toISOString() : nowIso
+          };
+        });
+        tasks.push(client.from('dhikr_sessions').upsert(latestSessions, { onConflict: 'user_id,id' }));
+      }
+      if (tasks.length) await Promise.all(tasks);
+    } catch (e) {
+      // Normalized mirror is best-effort and never blocks primary state save
+    }
+  }
+
   async function pushState(state) {
     var client = _ensureClient();
     var user = getCachedUser();
     if (!client || !user || !user.id || !state) return { ok: false };
 
     if (!_isOnline()) {
+      _retryPending = true;
       _syncState = 'offline';
-      _lastError = 'Internet connection required to save changes.';
+      _lastError = 'Signal lost — changes will auto-save when back online.';
       _emitStatus();
-      return { ok: false, offline: true, error: _lastError };
+      _scheduleRetry();
+      return { ok: false, offline: true, queued: true, error: _lastError };
     }
     if (_pushInFlight) return { ok: false, busy: true };
 
@@ -314,32 +481,51 @@
     _emitStatus();
     try {
       var nowIso = new Date().toISOString();
+      var nextRev = Math.max(1, (Number(state._cloudRevision) || 0) + 1);
       var payload = _clone(state);
       payload._cloudUpdatedAt = nowIso;
-      var res = await client.from(TABLE_NAME).upsert({
+      payload._cloudRevision = nextRev;
+      var upsertRow = {
         user_id: user.id,
         state: payload,
         schema_version: Number(payload.schemaVersion) || 2,
         updated_at: nowIso
-      }, { onConflict: 'user_id' });
+      };
+      if (_revisionSupported) upsertRow.revision = nextRev;
+
+      var res = await client.from(TABLE_NAME).upsert(upsertRow, { onConflict: 'user_id' });
+      if (res.error && _revisionSupported && _isMissingRelationError(res.error)) {
+        _revisionSupported = false;
+        delete upsertRow.revision;
+        res = await client.from(TABLE_NAME).upsert(upsertRow, { onConflict: 'user_id' });
+      }
 
       if (res.error) {
+        _retryPending = true;
         _lastError = res.error.message;
         _syncState = 'error';
         _emitStatus();
+        _scheduleRetry();
         return { ok: false, error: res.error.message };
       }
 
       state._cloudUpdatedAt = nowIso;
+      state._cloudRevision = nextRev;
+      _retryPending = false;
+      _retryDelayMs = RETRY_BASE_MS;
+      _clearRetryTimer();
       _lsSet(LAST_SYNC_PREFIX + user.id, nowIso);
       _syncState = 'synced';
       _lastError = null;
       _emitStatus();
-      return { ok: true, updatedAt: nowIso };
+      await _syncNormalizedTables(client, user, payload, nowIso);
+      return { ok: true, updatedAt: nowIso, revision: nextRev };
     } catch (e) {
+      _retryPending = true;
       _lastError = (e && e.message) || 'Save failed';
       _syncState = _isOnline() ? 'error' : 'offline';
       _emitStatus();
+      _scheduleRetry();
       return { ok: false, error: _lastError };
     } finally {
       _pushInFlight = false;
@@ -350,9 +536,11 @@
     var user = getCachedUser();
     if (!user || !user.id || !state) return;
     if (!_isOnline()) {
+      _retryPending = true;
       _syncState = 'offline';
-      _lastError = 'Internet connection required to save changes.';
+      _lastError = 'Signal lost — changes will auto-save when back online.';
       _emitStatus();
+      _scheduleRetry();
       return;
     }
     _syncState = 'pending';
@@ -367,9 +555,11 @@
   async function flushPending() {
     var user = getCachedUser();
     if (!user || !user.id) return { ok: false };
-    if (!_pushTimer) return { ok: true, skipped: true };
-    clearTimeout(_pushTimer);
-    _pushTimer = null;
+    if (!_pushTimer && !_retryPending) return { ok: true, skipped: true };
+    if (_pushTimer) {
+      clearTimeout(_pushTimer);
+      _pushTimer = null;
+    }
     if (typeof window !== 'undefined' && window.S) {
       return pushState(window.S);
     }
@@ -392,12 +582,15 @@
 
   function getStatus() {
     var user = getCachedUser();
+    var guest = isGuestMode();
     return {
       configured: !!_ensureClient(),
       online: _isOnline(),
       onlineOnly: ONLINE_ONLY,
+      guest: guest,
       user: user,
-      syncState: user ? _syncState : 'signed_out',
+      syncState: user ? _syncState : (guest ? 'guest' : 'signed_out'),
+      retryPending: _retryPending,
       lastSyncedAt: user ? _lsGet(LAST_SYNC_PREFIX + user.id) : null,
       lastError: _lastError
     };
@@ -441,6 +634,8 @@
     init: init,
     signUp: signUp,
     signIn: signIn,
+    resetPassword: resetPassword,
+    updatePassword: updatePassword,
     signOut: signOut,
     pullState: pullState,
     pullAndMerge: pullAndMerge,
@@ -449,6 +644,9 @@
     flushPending: flushPending,
     deleteCloudState: deleteCloudState,
     healthCheck: healthCheck,
+    isGuestMode: isGuestMode,
+    enterGuestMode: enterGuestMode,
+    clearGuestMode: clearGuestMode,
     hasMeaningfulLocalData: hasMeaningfulLocalData,
     getCachedUser: getCachedUser,
     getStatus: getStatus
