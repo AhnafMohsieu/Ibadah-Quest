@@ -6318,7 +6318,11 @@ body:not([data-active-tab="today"]) .hero-strip {
     overflow-y: auto;
   }
   .top-bar.iq-curved-header {
-    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 10px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    margin: 0 -16px 12px;
+    width: calc(100% + 32px);
+    box-sizing: border-box;
+    overflow: hidden;
     gap: 6px;
   }
   .iq-curved-header .tb-left,
