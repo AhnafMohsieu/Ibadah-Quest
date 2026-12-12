@@ -1042,6 +1042,8 @@
       openIqDrawer: appAction('openIqDrawer'),
       openNotifDrawer: appAction('openNotifDrawer'),
       closeActiveSheet: appAction('closeActiveSheet'),
+      openKnowledgeTopic: appAction('openKnowledgeTopic'),
+      closeKnowledgeTopic: appAction('closeKnowledgeTopic'),
       toggleAvatarPicker: function() {
         if (window.Auth && typeof window.Auth.show === 'function') {
           window.Auth.show('avatar');

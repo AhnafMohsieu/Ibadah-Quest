@@ -215,7 +215,7 @@
     if (panel) panel.classList.add('active');
     if (ownerCat === 'knowledge') {
       window._knowledgeCat = tabId;
-      if (rawTabId && rawTabId !== tabId) window._knowledgeTopic = rawTabId;
+      window._knowledgeTopic = (rawTabId && rawTabId !== tabId) ? rawTabId : null;
     }
     var _lazyRender = {
       today:'renderToday', quests:'renderQ', journeys:'renderJourneys',
