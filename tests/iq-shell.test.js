@@ -250,5 +250,5 @@ test('Phase B: concentric 3-ring SVG, time greeting, and 7-day consistency rhyth
 
   sb.window.renderIqFeed();
   assert.ok(els.iqHeroChallenge.innerHTML.includes('iq-focus-ring'), 'hero displays refined single focus ring');
-  assert.ok(els.iqHeroChallenge.innerHTML.includes('iq-rhythm-strip'), 'hero displays 7-day rhythm strip');
+  assert.ok(els.iqHeroChallenge.innerHTML.includes('iq-hero-ch-card'), 'hero renders Stitch sanctuary card');
 });

@@ -729,7 +729,7 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(renderPrayers.includes('togglePrayerPause'), 'render-prayers.js must expose togglePrayerPause');
   assert.ok(renderDynamic.includes('logQuranMinutes'), 'dynamic.js must offer Quran reading quick log');
   assert.ok(renderDynamic.includes('adjustQuranFont') && renderDynamic.includes('setQuranTint'), 'dynamic.js must offer Quran Sanctuary typography and tint controls');
-  assert.ok(renderStatic.includes('iq-tasbeeh-orb'), 'static.js must render tactile Tasbeeh SVG orb');
+  assert.ok(renderStatic.includes('iq-worship-hero') && renderStatic.includes('iq-know-hub'), 'static.js must render Stitch Worship hero and Knowledge Hub');
   assert.ok(iqShell.includes('logQuranMinutes') && iqShell.includes('updateDailyChallengeGoals'), 'iq-shell.js must expose logQuranMinutes and updateDailyChallengeGoals');
   assert.ok(renderTabs.includes("menuBtn.style.display = 'inline-flex'"), 'top-left 3-dot menu button must stay visible on mobile views');
   assert.ok(/<(?:span|button)\b[^>]*class="iq-top-brand"[^>]*><strong>IQ<\/strong><\/(?:span|button)>/.test(html), 'top-left brand must render uppercase IQ');

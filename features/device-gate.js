@@ -131,6 +131,16 @@
     } catch (e) {}
   }
 
+  function _dismissGateAuthOverlays() {
+    try {
+      if (window.Auth && typeof window.Auth.hide === 'function') window.Auth.hide();
+      var authOv = typeof document !== 'undefined' ? document.getElementById('authOverlay') : null;
+      if (authOv) authOv.style.display = 'none';
+      var introOv = typeof document !== 'undefined' ? document.getElementById('introOverlay') : null;
+      if (introOv) introOv.style.display = 'none';
+    } catch (e) {}
+  }
+
   async function unlockWithAdminSignIn(email, password) {
     var cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail || !password) {
@@ -165,6 +175,7 @@
       }
       _setLocked(false);
       _removeGate();
+      _dismissGateAuthOverlays();
       if (typeof window.CloudSync.pullState === 'function' && typeof window.S !== 'undefined') {
         try {
           var pullRes = await window.CloudSync.pullState(window.S);

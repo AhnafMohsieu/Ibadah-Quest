@@ -156,17 +156,172 @@
       </div>
     `;
   }
+  let activeMapTab = 'stations';
+
+  function _mapEsc(s) {
+    return (typeof escapeHTML === 'function') ? escapeHTML(String(s == null ? '' : s)) : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function renderMapHeroCard() {
+    const sObj = (typeof S === 'object' && S) ? S : {};
+    const curLv = Math.max(1, Number(sObj.lv) || 1);
+    const curXp = Math.max(0, Number(sObj.xp) || 0);
+    const curFloor = (typeof xpFor === 'function') ? xpFor(curLv) : 0;
+    const nextTarget = (typeof xpFor === 'function') ? xpFor(curLv + 1) : 100;
+    const span = Math.max(1, nextTarget - curFloor);
+    const pct = Math.min(100, Math.max(4, Math.round(((curXp - curFloor) / span) * 100)));
+    const rankName = (typeof lvTitle === 'function') ? lvTitle(curLv) : ('Level ' + curLv);
+    const nextRankName = (typeof lvTitle === 'function') ? lvTitle(curLv + 1) : ('Level ' + (curLv + 1));
+    const streak = Math.max(0, Number(sObj.cs) || 0);
+    const subText = streak > 0
+      ? `${_jn(streak)} ${_jt('day streak')} · ${_jt('Alhamdulillah — steady consistency')}`
+      : _jt('Alhamdulillah — steady consistency');
+
+    return `<article class="iq-map-hero-card">
+      <img class="iq-hero-banner" src="assets/stitch/hero-garden-map.jpg" alt="" decoding="async">
+      <div class="iq-map-hero-body">
+        <div class="iq-map-hero-top">
+          <div style="min-width:0;">
+            <div class="iq-map-hero-eyebrow iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} &middot; ${_mapEsc(_jt('Next:'))} ${_mapEsc(_jt(nextRankName))}</div>
+            <h1 class="iq-map-hero-title">${_mapEsc(_jt(rankName))}</h1>
+            <p class="iq-map-hero-sub">${_mapEsc(subText)}</p>
+          </div>
+          <span class="iq-map-xp-pill iq-tabular">${_jn(curXp)}/${_jn(nextTarget)}</span>
+        </div>
+        <div class="iq-map-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      </div>
+    </article>`;
+  }
+
+  function renderMapTabs() {
+    const tabs = [
+      { id: 'stations', label: _jt('Stations') },
+      { id: 'seasonal', label: _jt('Seasonal') },
+      { id: 'ranks', label: _jt('Rank Ladder') }
+    ];
+    return `<div role="tablist" aria-label="${_mapEsc(_jt('Journey views'))}" class="iq-map-tabs">
+      ${tabs.map(tb => {
+        const active = activeMapTab === tb.id;
+        return `<button type="button" role="tab" aria-selected="${active ? 'true' : 'false'}" class="iq-map-tab${active ? ' active' : ''}" onclick="window._switchMapTab('${tb.id}')">${_mapEsc(tb.label)}</button>`;
+      }).join('')}
+    </div>`;
+  }
+
+  function renderSeasonalPanel() {
+    const cues = (typeof window !== 'undefined' && typeof window.getWorshipDayCues === 'function')
+      ? window.getWorshipDayCues(new Date())
+      : null;
+    const hijriTxt = (cues && cues.hijriText) ? cues.hijriText : '';
+    const activeCueTitle = (cues && cues.fastCue)
+      ? cues.fastCue
+      : ((cues && cues.isFriday) ? _jt("Jumu'ah Mubarak") : _jt('Preparing the Heart for Ramadan'));
+    const activeCueSub = (cues && cues.fastCue)
+      ? _jt('Recommended voluntary fast day — extra spiritual barakah and XP.')
+      : _jt('Consistent daily prayers, dhikr, and Quran build lasting tranquility.');
+
+    return `<section class="iq-map-panel" role="tabpanel">
+      <div class="iq-map-panel-head">
+        <h2 class="iq-map-panel-title">${_mapEsc(_jt('Hijri Seasons'))}</h2>
+        ${hijriTxt ? `<span class="iq-map-panel-meta iq-tabular">${_mapEsc(hijriTxt)}</span>` : ''}
+      </div>
+      <div class="iq-map-station is-sky">
+        <span class="iq-map-station-ico">${iqIcon('moon')}</span>
+        <div class="iq-map-station-info">
+          <div class="iq-map-station-eyebrow">${_mapEsc(_jt('Active Season'))}${hijriTxt ? ' &middot; ' + _mapEsc(hijriTxt) : ''}</div>
+          <div class="iq-map-station-title">${_mapEsc(activeCueTitle)}</div>
+          <p class="iq-map-station-desc">${_mapEsc(activeCueSub)}</p>
+        </div>
+      </div>
+      <div class="iq-map-station" role="button" tabindex="0" onclick="App.activateTab('fasting')">
+        <span class="iq-map-station-ico">${iqIcon('sparkles')}</span>
+        <div class="iq-map-station-info">
+          <div class="iq-map-station-title">${_mapEsc(_jt('Ramadan & Sunnah Fasting'))}</div>
+          <p class="iq-map-station-desc">${_mapEsc(_jt('Mon & Thu, White Days, Taraweeh & Laylat al-Qadr tracking'))}</p>
+        </div>
+        <span class="iq-map-station-xp iq-tabular">${_mapEsc(_jt('Open'))}</span>
+      </div>
+      <div class="iq-map-station" role="button" tabindex="0" onclick="App.activateTab('jumuah')">
+        <span class="iq-map-station-ico">${iqIcon('mosque')}</span>
+        <div class="iq-map-station-info">
+          <div class="iq-map-station-title">${_mapEsc(_jt("Jumu'ah Checklist"))}</div>
+          <p class="iq-map-station-desc">${_mapEsc(_jt('Surah Al-Kahf, early arrival, ghusl, and Salawat reminders'))}</p>
+        </div>
+        <span class="iq-map-station-xp iq-tabular">${_mapEsc(_jt('Weekly'))}</span>
+      </div>
+    </section>`;
+  }
+
+  function renderRankLadderPanel() {
+    const sObj = (typeof S === 'object' && S) ? S : {};
+    const curLv = Math.max(1, Number(sObj.lv) || 1);
+    const lvList = (typeof LEVELS !== 'undefined' && Array.isArray(LEVELS) && LEVELS.length) ? LEVELS : [
+      { m: 1, t: 'New Seeker' }, { m: 5, t: 'Whispered Dua' }, { m: 10, t: 'Calm Spirit' },
+      { m: 15, t: 'Stillness in Prayer' }, { m: 20, t: 'Steady Pace' }, { m: 30, t: 'Grounded Habit' }
+    ];
+    let currentIdx = lvList.findIndex(item => curLv <= item.m);
+    if (currentIdx === -1) currentIdx = lvList.length - 1;
+    const minIdx = Math.max(0, currentIdx - 2);
+    const maxIdx = Math.min(lvList.length - 1, currentIdx + 5);
+    const visibleTiers = lvList.slice(minIdx, maxIdx + 1);
+
+    const rowsHtml = visibleTiers.map(tier => {
+      const idx = lvList.indexOf(tier);
+      const isCurrent = idx === currentIdx;
+      const isPassed = idx < currentIdx;
+      const prevM = idx > 0 ? (lvList[idx - 1].m + 1) : 1;
+      const rangeLbl = prevM === tier.m
+        ? `${_jt('Level')} ${_jn(tier.m)}`
+        : `${_jt('Levels')} ${_jn(prevM)} – ${_jn(tier.m)}`;
+      const cls = isCurrent ? ' is-gold' : (isPassed ? ' is-emerald' : '');
+      const badgeIcon = isCurrent ? iqIcon('star') : (isPassed ? iqIcon('check') : iqIcon('lock'));
+      const rightLabel = isCurrent
+        ? `${_jt('Lv')} ${_jn(curLv)}`
+        : (isPassed ? _jt('Passed') : `${_jn((typeof xpFor === 'function') ? xpFor(prevM) : prevM * 100)} ${_jt('XP')}`);
+      return `<div class="iq-map-station${cls}">
+        <span class="iq-map-station-ico">${badgeIcon}</span>
+        <div class="iq-map-station-info">
+          <div class="iq-map-station-eyebrow">${_mapEsc(rangeLbl)}${isCurrent ? ' (' + _mapEsc(_jt('Current')) + ')' : ''}</div>
+          <div class="iq-map-station-title">${_mapEsc(_jt(tier.t))}</div>
+        </div>
+        <span class="iq-map-station-xp iq-tabular">${_mapEsc(rightLabel)}</span>
+      </div>`;
+    }).join('');
+
+    return `<section class="iq-map-panel" role="tabpanel">
+      <div class="iq-map-panel-head">
+        <h2 class="iq-map-panel-title">${_mapEsc(_jt('Rank Progression'))}</h2>
+        <span class="iq-map-panel-meta iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} / ${_jn(100)}</span>
+      </div>
+      <div class="iq-map-stations-list">${rowsHtml}</div>
+    </section>`;
+  }
+
   function renderJourneys() {
     try {
       const el = document.getElementById('journeyArea');
       if (!el) return;
       const t = today();
       const defs = getAvailableJourneys();
-      el.innerHTML = renderJourneyDashboard() +
-        renderJourneyInsights() +
-        `<div class="section-title">${iqIcon('sprout')} ${_jt('Habit Journeys')}</div>` +
-        `<div class="journey-intro">${_jt('Choose a journey and go at your own pace. A missed day is not a reset — every day you return, your grid keeps growing.')}</div>` +
-        defs.map(j => journeyCard(j, t)).join('');
+      const analytics = getJourneyAnalytics();
+      let panelHtml = '';
+
+      if (activeMapTab === 'seasonal') {
+        panelHtml = renderSeasonalPanel();
+      } else if (activeMapTab === 'ranks') {
+        panelHtml = renderRankLadderPanel();
+      } else {
+        panelHtml =
+          `<div class="iq-map-panel-head">
+            <h2 class="iq-map-panel-title">${iqIcon('sprout')} ${_mapEsc(_jt('Spiritual Stations'))}</h2>
+            <span class="iq-map-panel-meta iq-tabular">${_jn(analytics.activeJourneys)}/${_jn(defs.length)} ${_mapEsc(_jt('Active'))}</span>
+          </div>` +
+          renderJourneyDashboard() +
+          renderJourneyInsights() +
+          `<div class="journey-intro">${_jt('Choose a journey and go at your own pace. A missed day is not a reset — every day you return, your grid keeps growing.')}</div>` +
+          defs.map(j => journeyCard(j, t)).join('');
+      }
+
+      el.innerHTML = renderMapHeroCard() + renderMapTabs() + panelHtml;
     } catch (e) { console.warn('Render Journeys failed:', e.message); }
   }
   function joinJourney(id) {
@@ -286,4 +441,8 @@
   window.autoTrackJourneyProgress = autoTrackJourneyProgress;
   window.getAvailableJourneys = getAvailableJourneys;
   window.checkTierUnlocking = checkTierUnlocking;
+  window._switchMapTab = function(tab) {
+    activeMapTab = (tab === 'seasonal' || tab === 'ranks') ? tab : 'stations';
+    renderJourneys();
+  };
 })();

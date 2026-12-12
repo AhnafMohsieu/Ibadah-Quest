@@ -147,7 +147,97 @@
   function renderSins() { if (typeof SINS_POOL !== 'undefined') poolRender('sinsArea', iqIcon('alert-triangle') + ' Major Sins to Avoid',SINS_POOL,'sinsIdx'); }
   function renderRepentance() { if (typeof REPENTANCE_POOL !== 'undefined') poolRender('repentanceArea', iqIcon('refresh-cw') + ' Repentance & Tawbah',REPENTANCE_POOL,'repentanceIdx'); }
   function renderSeerah() { if (typeof SEERAH_POOL !== 'undefined') poolRender('seerahArea', iqIcon('book-open') + ' Life of the Prophet ﷺ',SEERAH_POOL,'seerahIdx',true); }
-  function renderTafsir() { if (typeof TAFSIR_POOL !== 'undefined') poolRender('tafsirArea', iqIcon('book-open') + ' Quranic Tafsir',TAFSIR_POOL,'tafsirIdx'); var host = document.getElementById('tafsirArea'); if (!host) return; host.innerHTML += '<div id="tafsirBrowser"></div>'; if (typeof window.renderTafsirBrowser === 'function') window.renderTafsirBrowser(); }
+  function _renderKnowledgeHubHtml() {
+    const lastSNum = (typeof S === 'object' && S && S.quranLastRead && S.quranLastRead.surah) ? Number(S.quranLastRead.surah) : 18;
+    const surahs = (typeof QURAN_SURAHS !== 'undefined' && Array.isArray(QURAN_SURAHS)) ? QURAN_SURAHS : [];
+    const featured = surahs.find(x => x && x.n === lastSNum) || { n: 18, en: 'Al-Kahf', ar: 'الكهف' };
+    const namesTotal = (typeof NAMES !== 'undefined' && Array.isArray(NAMES) && NAMES.length) ? NAMES.length : 99;
+    const hadithTotal = (typeof HADITHS !== 'undefined' && Array.isArray(HADITHS) && HADITHS.length) ? HADITHS.length : 40;
+
+    return `
+      <section class="iq-know-hub" aria-label="${escapeHTML(_t('Knowledge Hub'))}">
+        <div class="iq-know-search-wrap">
+          <span class="iq-know-search-ico" aria-hidden="true">${iqIcon('search')}</span>
+          <input id="iqKnowSearchInput" type="search" class="iq-know-search-input" placeholder="${escapeHTML(_t('Search Tafsir, Hadith, Fiqh, Seerah...'))}" aria-label="${escapeHTML(_t('Search Islamic knowledge'))}" oninput="window._searchKnowledgeHub(this.value)">
+        </div>
+
+        <article class="iq-know-hero">
+          <img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">
+          <div class="iq-know-hero-body">
+            <div class="iq-know-hero-top">
+              <div style="min-width:0;">
+                <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Tafsir Ibn Kathir'))}</div>
+                <h2 class="iq-know-hero-title">${escapeHTML(_t('Surah'))} ${escapeHTML(featured.en)} &middot; ${escapeHTML(featured.ar || '')}</h2>
+              </div>
+              <span class="iq-know-xp-pill iq-tabular">+${_n(30)} XP</span>
+            </div>
+            <button type="button" class="iq-know-hero-btn" onclick="var b=document.getElementById('tafsirBrowser');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});">
+              ${iqIcon('book-open')}
+              <span>${escapeHTML(_t('Open Tafsir'))}</span>
+            </button>
+          </div>
+        </article>
+
+        <div class="iq-know-list" id="iqKnowList">
+          <button type="button" class="iq-know-item" data-know-cat="hadith" onclick="App.activateTab('hadith')">
+            <span class="iq-know-item-ico is-emerald">${iqIcon('bookmarks')}</span>
+            <span class="iq-know-item-info">
+              <span class="iq-know-item-title">${escapeHTML(_t('40 Hadith Nawawi'))}</span>
+              <span class="iq-know-item-sub iq-tabular">${_n(hadithTotal)} ${escapeHTML(_t('Hadith'))} &middot; ${escapeHTML(_t('Sincerity & Love'))}</span>
+            </span>
+            <span class="iq-worship-xp-pill iq-tabular">+${_n(25)} XP</span>
+          </button>
+
+          <button type="button" class="iq-know-item" data-know-cat="seerah" onclick="App.activateTab('seerah')">
+            <span class="iq-know-item-ico is-sky">${iqIcon('scroll')}</span>
+            <span class="iq-know-item-info">
+              <span class="iq-know-item-title">${escapeHTML(_t('Prophetic Seerah'))}</span>
+              <span class="iq-know-item-sub">${escapeHTML(_t('Life of the Prophet ﷺ'))}</span>
+            </span>
+            <span class="iq-worship-xp-pill iq-tabular">+${_n(40)} XP</span>
+          </button>
+
+          <button type="button" class="iq-know-item" data-know-cat="hadith" onclick="App.activateTab('allah_names')">
+            <span class="iq-know-item-ico is-gold">${iqIcon('sparkles')}</span>
+            <span class="iq-know-item-info">
+              <span class="iq-know-item-title">${escapeHTML(_t('99 Names of Allah'))}</span>
+              <span class="iq-know-item-sub iq-tabular">${_n(namesTotal)} ${escapeHTML(_t('Al-Asma-ul-Husna'))}</span>
+            </span>
+            <span class="iq-know-emerald-pill iq-tabular">${_n(namesTotal)}</span>
+          </button>
+
+          <button type="button" class="iq-know-item" data-know-cat="fiqh" onclick="App.activateTab('fiqh')">
+            <span class="iq-know-item-ico is-emerald">${iqIcon('scales')}</span>
+            <span class="iq-know-item-info">
+              <span class="iq-know-item-title">${escapeHTML(_t('Purification & Salah'))}</span>
+              <span class="iq-know-item-sub">${escapeHTML(_t('Wudu, Tayammum & prayer rules'))}</span>
+            </span>
+            <span class="iq-worship-xp-pill iq-tabular">+${_n(30)} XP</span>
+          </button>
+        </div>
+      </section>
+    `;
+  }
+  function _applyKnowledgeHubFilter() {
+    if (typeof document === 'undefined') return;
+    const inp = document.getElementById('iqKnowSearchInput');
+    const q = inp ? inp.value.trim().toLowerCase() : '';
+    document.querySelectorAll('#iqKnowList .iq-know-item').forEach(item => {
+      item.hidden = !(!q || item.textContent.toLowerCase().includes(q));
+    });
+  }
+  if (typeof window !== 'undefined') {
+    window._searchKnowledgeHub = function() {
+      _applyKnowledgeHubFilter();
+    };
+  }
+  function renderTafsir() {
+    if (typeof TAFSIR_POOL !== 'undefined') poolRender('tafsirArea', iqIcon('book-open') + ' Quranic Tafsir',TAFSIR_POOL,'tafsirIdx');
+    var host = document.getElementById('tafsirArea');
+    if (!host) return;
+    host.innerHTML = _renderKnowledgeHubHtml() + host.innerHTML + '<div id="tafsirBrowser"></div>';
+    if (typeof window.renderTafsirBrowser === 'function') window.renderTafsirBrowser();
+  }
   function renderManners() { if (typeof MANNERS_POOL !== 'undefined') poolRender('mannersArea', iqIcon('handshake') + ' Islamic Manners (Adab)',MANNERS_POOL,'mannersIdx'); }
   function renderAqeedah() { if (typeof AQEEDAH_POOL !== 'undefined') poolRender('aqeedahArea', iqIcon('mosque') + ' Islamic Aqeedah',AQEEDAH_POOL,'aqeedahIdx'); }
   function renderFamily() { if (typeof FAMILY_POOL !== 'undefined') poolRender('familyArea', iqIcon('users') + ' Family & Kinship',FAMILY_POOL,'familyIdx'); }
@@ -253,11 +343,6 @@
     `;
   }
 
-  function _dhikrOrbHtml(cnt, d, pct) {
-    const r = 58, c = 364.42, off = (c - (pct / 100) * c).toFixed(2);
-    return `<div class="iq-tasbeeh-wrap"><svg class="iq-tasbeeh-ring" viewBox="0 0 132 132" width="132" height="132" aria-hidden="true"><circle class="iq-tasbeeh-track" cx="66" cy="66" r="${r}"/><circle class="iq-tasbeeh-fill" cx="66" cy="66" r="${r}" style="stroke:${d.color};stroke-dasharray:${c};stroke-dashoffset:${off}"/></svg><button type="button" class="dhikr-tap-btn iq-tasbeeh-orb" onclick="this.classList.add('tap');setTimeout(()=>this.classList.remove('tap'),400);App.tapDhikr();" aria-label="Count dhikr +1"><span class="iq-orb-plus"><bdi dir="ltr">+${_n(1)}</bdi></span><span class="iq-orb-pct iq-tabular">${_n(pct)}%</span></button></div>`;
-  }
-
   function renderDhikrCounter() {
     const el = document.getElementById('dhikrCounterArea');
     if (!el) return;
@@ -266,29 +351,84 @@
     const current = S.dhikrCounters._active || 0;
     const pool = (typeof DHIKR_COUNTER_DATA !== 'undefined' && DHIKR_COUNTER_DATA) || (typeof window !== 'undefined' && window.DHIKR_COUNTER_DATA) || [];
     if (!pool.length) return;
-    const d = pool[current % pool.length];
+    const activeIdx = current % pool.length;
+    const d = pool[activeIdx];
     const cnt = S.dhikrCounters[current] || 0;
     const pct = Math.min(100, Math.round((cnt / d.target) * 100));
     const dk = typeof today === 'function' ? today() : '';
     const dailyTapXp = (S.dhikrTapXpDay && S.dhikrTapXpDay.date === dk) ? (S.dhikrTapXpDay.xp || 0) : 0;
     const dailyCap = (typeof window.MAX_DAILY_TAP_XP === 'number') ? window.MAX_DAILY_TAP_XP : 100;
     const nextArrow = '<svg class="iq-mirror-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
-    el.innerHTML = renderDhikrAnalytics() + `
-      <div class="dhikr-counter-card">
-        <div class="iq-tabular" style="font-size:0.78rem;color:var(--text2);margin-bottom:8px;">${fmt(current+1)} / ${fmt(pool.length)} &middot; ${escapeHTML(_t('Daily Tap XP'))}: ${fmt(dailyTapXp)} / ${fmt(dailyCap)}</div>
-        <div class="dhikr-counter-arabic" style="color:${d.color}">${d.arabic}</div>
-        <div style="font-style:italic;color:var(--text2);font-size:0.86rem;margin-bottom:4px;">${d.transliteration}</div>
-        <div style="font-size:0.84rem;color:var(--text2);margin-bottom:12px;">${d.english}</div>
-        <div class="dhikr-counter-num iq-tabular" style="color:${d.color}">${fmt(cnt)}</div>
-        <div class="dhikr-counter-target iq-tabular">${escapeHTML(_t('Target'))}: ${fmt(d.target)} ${cnt >= d.target ? iqIcon('check') : ''}</div>
-        ${_dhikrOrbHtml(cnt, d, pct)}
-        <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" class="iq-btn-secondary" onclick="App.resetDhikr()">${iqIcon('refresh-cw')} ${escapeHTML(_t('Reset'))}</button>
-          <button type="button" class="iq-btn-secondary" onclick="App.nextDhikr()">${escapeHTML(_t('Next'))} ${nextArrow}</button>
-          <button type="button" class="iq-btn-secondary" onclick="App.toggleDhikrHaptic()" aria-pressed="${!!(S.dhikrSettings && S.dhikrSettings.haptic)}">${iqIcon('zap')} ${escapeHTML(_t('Vibration'))} ${escapeHTML(_t(S.dhikrSettings && S.dhikrSettings.haptic ? 'On' : 'Off'))}</button>
+
+    const presetsHtml = pool.slice(0, 6).map((item, idx) => {
+      const label = item.transliteration || item.english || ('Dhikr ' + (idx + 1));
+      return `<button type="button" class="iq-worship-preset${idx === activeIdx ? ' is-active' : ''}" onclick="App.selectDhikr(${idx})" aria-pressed="${idx === activeIdx ? 'true' : 'false'}">${escapeHTML(label)}</button>`;
+    }).join('');
+
+    const mPool = (typeof MORNING_DHIKR !== 'undefined' && Array.isArray(MORNING_DHIKR)) ? MORNING_DHIKR : [];
+    const ePool = (typeof EVENING_DHIKR !== 'undefined' && Array.isArray(EVENING_DHIKR)) ? EVENING_DHIKR : [];
+    const mDoneMap = (S.morningDone && S.morningDone[dk]) || {};
+    const eDoneMap = (S.eveningDone && S.eveningDone[dk]) || {};
+    const mDone = mPool.filter((_, i) => !!mDoneMap[i]).length;
+    const eDone = ePool.filter((_, i) => !!eDoneMap[i]).length;
+
+    el.innerHTML = `
+      <article class="iq-worship-hero">
+        <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-body">
+          <div class="iq-worship-hero-top">
+            <div style="min-width:0;">
+              <h2 class="iq-worship-hero-title">${escapeHTML(d.transliteration || d.english)}</h2>
+              <div class="iq-worship-hero-sub">${escapeHTML(d.english)} &middot; ${escapeHTML(_t('Target'))} ${fmt(d.target)}</div>
+            </div>
+            <span class="iq-worship-cycle-pill iq-tabular">${fmt(cnt)} / ${fmt(d.target)} ${cnt >= d.target ? iqIcon('check') : ''}</span>
+          </div>
+          <div class="iq-worship-arabic" dir="rtl">${escapeHTML(d.arabic)}</div>
+          <div class="iq-worship-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
+          <div class="iq-worship-presets" role="group" aria-label="${escapeHTML(_t('Dhikr presets'))}">${presetsHtml}</div>
+          <div class="iq-worship-actions">
+            <button type="button" class="iq-worship-tap-btn" onclick="App.tapDhikr()">
+              ${iqIcon('beads')}
+              <span>${escapeHTML(_t('Tap Dhikr (+1)'))}</span>
+            </button>
+            <button type="button" class="iq-worship-sec-btn" onclick="App.resetDhikr()" title="${escapeHTML(_t('Reset'))}">
+              ${iqIcon('refresh-cw')}
+              <span>${escapeHTML(_t('Reset'))}</span>
+            </button>
+          </div>
+          <div class="iq-worship-meta-row">
+            <span class="iq-tabular">${fmt(activeIdx + 1)} / ${fmt(pool.length)} &middot; ${escapeHTML(_t('Daily Tap XP'))}: ${fmt(dailyTapXp)} / ${fmt(dailyCap)}</span>
+            <div class="iq-worship-mini-btns">
+              <button type="button" class="iq-worship-mini-btn" onclick="App.nextDhikr()">${escapeHTML(_t('Next'))} ${nextArrow}</button>
+              <button type="button" class="iq-worship-mini-btn" onclick="App.toggleDhikrHaptic()" aria-pressed="${!!(S.dhikrSettings && S.dhikrSettings.haptic)}">${iqIcon('zap')} ${escapeHTML(_t(S.dhikrSettings && S.dhikrSettings.haptic ? 'On' : 'Off'))}</button>
+            </div>
+          </div>
         </div>
-      </div>
-    `;
+      </article>
+
+      <section class="iq-worship-adhkar-quick" aria-label="${escapeHTML(_t('Daily Adhkar'))}">
+        <div class="iq-worship-section-head">
+          <h3 class="iq-worship-section-title">${escapeHTML(_t('Daily Adhkar'))}</h3>
+          <span class="iq-worship-section-meta">${escapeHTML(_t('Morning & Evening'))}</span>
+        </div>
+        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('morning')">
+          <span class="iq-worship-quick-ico is-emerald">${iqIcon('sunrise')}</span>
+          <span class="iq-worship-quick-info">
+            <span class="iq-worship-quick-title">${escapeHTML(_t('Morning Adhkar'))}</span>
+            <span class="iq-worship-quick-sub iq-tabular">${fmt(mDone)} ${escapeHTML(_t('of'))} ${fmt(mPool.length)} ${escapeHTML(_t('supplications'))}</span>
+          </span>
+          <span class="iq-worship-xp-pill iq-tabular">+${fmt(35)} XP</span>
+        </button>
+        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('evening')">
+          <span class="iq-worship-quick-ico is-sky">${iqIcon('moon')}</span>
+          <span class="iq-worship-quick-info">
+            <span class="iq-worship-quick-title">${escapeHTML(_t('Evening Adhkar'))}</span>
+            <span class="iq-worship-quick-sub iq-tabular">${fmt(eDone)} ${escapeHTML(_t('of'))} ${fmt(ePool.length)} ${escapeHTML(_t('supplications'))}</span>
+          </span>
+          <span class="iq-worship-xp-pill iq-tabular">+${fmt(35)} XP</span>
+        </button>
+      </section>
+    ` + renderDhikrAnalytics();
   }
 
   function renderInspirations() {

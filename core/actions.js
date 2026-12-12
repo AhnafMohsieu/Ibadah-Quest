@@ -1028,6 +1028,7 @@
       toggleDhikrHaptic: appAction('toggleDhikrHaptic'),
       resetDhikr: appAction('resetDhikr'),
       nextDhikr: appAction('nextDhikr'),
+      selectDhikr: appAction('selectDhikr'),
       openSituational: appAction('openSituational'),
       situationalBack: appAction('situationalBack'),
       tapSituationalDhikr: appAction('tapSituationalDhikr'),

@@ -4,6 +4,62 @@
  */
 
 @font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka-latin-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka-latin-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/source-code-pro-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/source-code-pro-latin-600.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Amiri Quran';
   font-style: normal;
   font-weight: 400;
@@ -68,7 +124,9 @@
 
 :root {
   color-scheme: light;
-  --iq-font-ui: 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --iq-font-display: 'Fredoka', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --iq-font-ui: 'Source Sans 3', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --iq-font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
   --iq-font-bn: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
   --iq-font-ar: 'Noto Sans Arabic', system-ui, sans-serif;
   --iq-font-quran: 'Amiri Quran', 'Noto Naskh Arabic', serif;
@@ -309,4 +367,27 @@ html[data-theme="night"][data-season-accent="true"] {
 [dir="rtl"] .iq-ch-sub,
 [dir="rtl"] .iq-ch-title {
   text-align: start;
+}
+
+/* ── Sunlit Courtyard Design System (Stitch) ── */
+:root {
+  --sc-primary: #005F34;
+  --sc-primary-container: #147A46;
+  --sc-primary-lip: #00391C;
+  --sc-emerald-tint: #D7F9E0;
+  --sc-emerald-ink: #004B25;
+  --sc-secondary: #006399;
+  --sc-sky-tint: #E7F2FF;
+  --sc-sky-ink: #004B74;
+  --sc-lantern-gold: #FFC800;
+  --sc-lantern-gold-tint: #FFF4CC;
+  --sc-lantern-gold-ink: #5C3D00;
+  --sc-gold-lip: #CC9600;
+  --sc-surface: #F6FBF3;
+  --sc-surface-low: #F0F5ED;
+  --sc-surface-container: #EBEFE8;
+  --sc-surface-lowest: #FFFFFF;
+  --sc-outline-variant: #BECABE;
+  --sc-on-surface: #181D18;
+  --sc-on-surface-variant: #3F4940;
 }

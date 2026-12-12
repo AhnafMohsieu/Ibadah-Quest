@@ -229,10 +229,14 @@ function renderAll() {
     const rows = daily.map(q => {
       const d = !!q.done;
       const icon = _questIcon(q.d);
+      const qPct = d ? 100 : 10;
       return `<button type="button" class="iq-hq-item${d ? ' done' : ''}" onclick="App.toggleQuest('${_escD(q.id)}','daily',${Number(q.xp) || 0})" aria-pressed="${d ? 'true' : 'false'}">
-        <span class="iq-hq-check" aria-hidden="true">${d ? iqIcon('check') : icon}</span>
-        <span class="iq-hq-label">${_escD(_tr(q.d, q.d))}</span>
-        <span class="iq-hq-xp iq-tabular">+${_fmtN(q.xp)} XP</span>
+        <div class="iq-hq-item-top">
+          <span class="iq-hq-check" aria-hidden="true">${d ? iqIcon('check') : icon}</span>
+          <span class="iq-hq-label">${_escD(_tr(q.d, q.d))}</span>
+          <span class="iq-hq-xp iq-tabular">+${_fmtN(q.xp)} XP</span>
+        </div>
+        <div class="iq-hq-item-bar" aria-hidden="true"><span class="iq-hq-item-fill" style="width:${qPct}%"></span></div>
       </button>`;
     }).join('');
     host.innerHTML = `
@@ -308,8 +312,49 @@ function renderAll() {
   const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
   const hasArt = typeof window.renderAchievementBadge === 'function';
   const hasIcon = typeof window.renderAchievementIcon === 'function';
+  const curLv = S.lv || 1;
+  const curStreak = S.cs || 0;
+  const graceOn = !!S.graceMode;
 
-  let h = '<div class="ach-header">';
+  let h = `<div class="iq-badges-stitch-head">
+    <div style="min-width:0;">
+      <h1 class="iq-today-title">${_escD(_tr('Progress & Badges', 'Progress & Badges'))}</h1>
+      <p class="iq-today-meta iq-tabular">${iqIcon('trophy')} <span>${_escD(_tr('Level', 'Level'))} ${_fmtN(curLv)} &middot; ${_fmtN(cnt)} ${_escD(_tr('of', 'of'))} ${_fmtN(total)} ${_escD(_tr('medals', 'medals'))}</span></p>
+    </div>
+    <button type="button" class="iq-badges-map-btn" onclick="App.activateTab('journeys')">${iqIcon('map')} <span>${_escD(_tr('Quest Map', 'Quest Map'))}</span></button>
+  </div>`;
+
+  const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const checkSvg = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const rhythmCells = [];
+  for (let offset = 6; offset >= 0; offset--) {
+    const dObj = new Date();
+    dObj.setDate(dObj.getDate() - offset);
+    const dk = (typeof today === 'function') ? today(dObj) : dObj.toISOString().slice(0, 10);
+    const dLog = (S.log && S.log[dk]) || null;
+    const pCount = dLog && dLog.p ? Object.values(dLog.p).filter(Boolean).length : 0;
+    const complete = pCount >= 5;
+    const partial = pCount > 0 && pCount < 5;
+    const isTodayCell = offset === 0;
+    const cls = 'iq-rhythm-day' + (complete ? ' complete' : (partial ? ' partial' : '')) + (isTodayCell ? ' today' : '');
+    const marker = complete ? checkSvg : (partial ? `<span class="iq-rhythm-count iq-tabular">${_fmtN(pCount)}</span>` : '');
+    rhythmCells.push(`<div class="${cls}" title="${_escD(dk)}: ${pCount}/5"><span class="iq-rhythm-dot" aria-hidden="true">${marker}</span><span class="iq-rhythm-lbl">${dayLetters[dObj.getDay()]}</span></div>`);
+  }
+
+  h += `<section class="iq-badges-streak-card" aria-label="${_escD(_tr('Weekly Streak', 'Weekly Streak'))}">
+    <div class="iq-badges-streak-top">
+      <span class="iq-badges-streak-title iq-tabular">${_fmtN(curStreak)}-${_escD(_tr('Day Streak', 'Day Streak'))}</span>
+      <button type="button" class="iq-grace-pill${graceOn ? ' is-active' : ''}" onclick="window.toggleGraceMode && window.toggleGraceMode()" aria-pressed="${graceOn ? 'true' : 'false'}" title="${_escD(_tr('Grace Mode: keeps your streak safe on exempt days', 'Grace Mode: keeps your streak safe on exempt days'))}">
+        ${iqIcon('shield')}
+        <span>${_escD(_tr('Grace Mode', 'Grace Mode'))}</span>
+      </button>
+    </div>
+    <div class="iq-rhythm-strip">${rhythmCells.join('')}</div>
+  </section>`;
+
+  h += '<div class="ach-header">';
+  h += '<img class="iq-hero-banner" src="assets/stitch/hero-badges-treasury.jpg" alt="" decoding="async">';
+  h += '<div class="ach-header-body">';
   h += `<div class="section-title">${hasIcon ? window.renderAchievementIcon('achievements') : iqIcon('trophy')} ${_escD(_tr('Trophy Cabinet', 'Trophy Cabinet'))}</div>`;
   h += `<div class="ach-progress"><span class="ach-progress-bar" style="width:${pct}%"></span></div>`;
   h += `<div class="ach-progress-text iq-tabular">${_fmtN(cnt)} / ${_fmtN(total)} ${_escD(_tr('Unlocked', 'Unlocked'))} (${_fmtN(pct)}%)</div>`;
@@ -322,6 +367,7 @@ function renderAll() {
   filters.forEach(fl => {
     h += `<button type="button" class="ach-filter-btn${_achFilter === fl.key ? ' active' : ''}" onclick="window.setAchFilter('${fl.key}')">${_escD(fl.label)}</button>`;
   });
+  h += '</div>';
   h += '</div>';
   h += '</div>';
 
@@ -732,14 +778,13 @@ function renderAll() {
       const escFn = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')
         ? window.escapeHTML
         : function(v) { return String(v == null ? '' : v); };
-      const lvShort = _tr('Lv', 'Lv') + ' ' + _fmtN(curLv);
       const nextShort = _fmtN(remXp) + ' ' + _tr('to', 'to') + ' ' + _tr('Lv', 'Lv') + ' ' + _fmtN(curLv + 1);
       const xpSummary = `${_tr('Level', 'Level')} ${_fmtN(curLv)} · ${_fmtN(curXp)} XP · ${_fmtN(remXp)} XP ${_tr('needed for', 'needed for')} ${_tr('Level', 'Lv')} ${_fmtN(curLv + 1)}`;
       xp.title = xpSummary;
       xp.setAttribute('aria-label', xpSummary);
       xp.innerHTML = zapImg +
         '<span class="tb-xp-meta">' +
-          '<span class="tb-xp-main"><bdi dir="ltr">' + escFn(lvShort) + ' &middot; ' + _fmtN(curXp) + ' XP</bdi></span>' +
+          '<span class="tb-xp-main"><bdi dir="ltr">' + _fmtN(curXp) + ' XP</bdi></span>' +
           '<span class="tb-xp-next"><bdi dir="ltr">' + escFn(nextShort) + '</bdi></span>' +
         '</span>' +
         '<span class="tb-xp-bar" aria-hidden="true"><span class="tb-xp-fill" style="width:' + pct + '%"></span></span>';
@@ -1260,21 +1305,82 @@ function renderAll() {
       return;
     }
 
-    const lastReadObj = (typeof S === 'object' && S && S.quranLastRead && S.quranLastRead.surah) ? S.quranLastRead : null;
-    const resumeSurahNum = (lastReadObj && lastReadObj.surah) || prefs.lastSurah;
+    const sObj = (typeof S === 'object' && S) ? S : {};
+    const lastReadObj = (sObj.quranLastRead && sObj.quranLastRead.surah) ? sObj.quranLastRead : null;
+    const resumeSurahNum = (lastReadObj && lastReadObj.surah) || prefs.lastSurah || 18;
     const savedBookmarks = _getBookmarkAyahs();
+    const quranGoal = Math.max(5, Number(sObj.dailyChallengeGoals && sObj.dailyChallengeGoals.quranMinutes) || 20);
+    const dkToday = (typeof today === 'function') ? today() : new Date().toISOString().slice(0, 10);
+    const todayLog = (sObj.log && sObj.log[dkToday]) || {};
+    const quranToday = Math.max(0, Number(todayLog.q) || 0);
+    const minsLeft = Math.max(0, quranGoal - quranToday);
+    const curStreak = Math.max(0, Number(sObj.cs) || 0);
 
-    let html = '<div class="quran-header iq-mushaf-plaque"><h2>' + iqIcon('book-open') + ' ' + window.escapeHTML(_tr('The Noble Quran', 'The Noble Quran')) + '</h2><div class="quran-sub">' + _fmtN(114) + ' ' + window.escapeHTML(_tr('Surahs', 'Surahs')) + ' &middot; ' + window.escapeHTML(_tr('Tap a surah to enter reading sanctuary', 'Tap a surah to enter reading sanctuary')) + '</div></div>';
-    if (resumeSurahNum) {
-      const lastS = QURAN_SURAHS.find(x => x.n === resumeSurahNum);
-      if (lastS) {
-        const ayahPart = (lastReadObj && lastReadObj.ayah) ? (' · ' + window.escapeHTML(_tr('Ayah', 'Ayah')) + ' ' + _fmtN(lastReadObj.ayah)) : '';
-        html += `<div class="iq-quran-continue-card" role="button" tabindex="0" onclick="App.openQuranSurah(${lastS.n})">
-          <div><div class="iq-qc-eyebrow">${window.escapeHTML(_tr('Continue Reading', 'Continue Reading'))}</div><div class="iq-qc-title"><span class="iq-tabular">${_fmtN(lastS.n)}</span>. ${lastS.en} &middot; <span class="iq-qc-ar">${lastS.ar}</span></div><div class="iq-qc-meta iq-tabular">${_fmtN(lastS.ay)} ${window.escapeHTML(_tr('verses', 'verses'))}${ayahPart} &middot; ${window.escapeHTML(_tr(lastS.type, lastS.type))}</div></div>
-          <span class="iq-pill-btn">${window.escapeHTML(_tr('Resume', 'Resume'))} <span class="iq-mirror-icon">&rsaquo;</span></span>
-        </div>`;
-      }
+    let html = '<div class="iq-quran-stitch-head iq-mushaf-plaque">' +
+      '<h1 class="iq-today-title">' + window.escapeHTML(_tr('Quran & Streaks', 'Quran & Streaks')) + '</h1>' +
+      '<p class="iq-today-meta iq-tabular">' + _fmtN(curStreak) + '-' + window.escapeHTML(_tr('day reading streak', 'day reading streak')) + ' &middot; ' + _fmtN(quranGoal) + ' ' + window.escapeHTML(_tr('min goal', 'min goal')) + '</p>' +
+    '</div>';
+
+    const lastS = QURAN_SURAHS.find(x => x.n === resumeSurahNum);
+    if (lastS) {
+      const curAy = Math.max(1, Number(lastReadObj && lastReadObj.ayah) || 1);
+      const totAy = Math.max(1, Number(lastS.ay) || 1);
+      const qPct = Math.min(100, Math.max(8, Math.round((curAy / totAy) * 100)));
+      const ayahBadge = window.escapeHTML(_tr('Ayah', 'Ayah')) + ' ' + _fmtN(curAy) + '/' + _fmtN(lastS.ay);
+      const footText = minsLeft > 0
+        ? (_fmtN(minsLeft) + ' ' + window.escapeHTML(_tr('min left for +40 XP', 'min left for +40 XP')))
+        : window.escapeHTML(_tr('Daily Quran goal complete!', 'Daily Quran goal complete!'));
+      html += `<article class="iq-quran-continue-card" role="button" tabindex="0" onclick="App.openQuranSurah(${lastS.n})">
+        <img class="iq-hero-banner" src="assets/stitch/hero-quran-arch.jpg" alt="" decoding="async">
+        <div class="iq-qc-body">
+          <div class="iq-qc-top">
+            <div style="min-width:0;">
+              <div class="iq-qc-eyebrow">${window.escapeHTML(_tr('In Progress', 'In Progress'))}</div>
+              <div class="iq-qc-title">${window.escapeHTML(lastS.en)} <span class="iq-qc-ar">&middot; ${lastS.ar}</span></div>
+            </div>
+            <span class="iq-qc-ayah-pill iq-tabular">${ayahBadge}</span>
+          </div>
+          <div class="iq-qc-progress" aria-hidden="true"><span style="width:${qPct}%"></span></div>
+          <div class="iq-qc-footer">
+            <span class="iq-qc-meta iq-tabular">${footText}</span>
+            <span class="iq-qc-resume-btn">${iqIcon('book-open')} <span>${window.escapeHTML(_tr('Resume', 'Resume'))}</span></span>
+          </div>
+        </div>
+      </article>`;
     }
+
+    const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    let weekDoneCount = 0;
+    const weekCells = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const dObj = new Date();
+      dObj.setDate(dObj.getDate() - offset);
+      const dk = (typeof today === 'function') ? today(dObj) : dObj.toISOString().slice(0, 10);
+      const dLog = (sObj.log && sObj.log[dk]) || null;
+      const pCount = dLog && dLog.p ? Object.values(dLog.p).filter(Boolean).length : 0;
+      const qRead = dLog ? ((Number(dLog.q) || 0) > 0 || !!(dLog.d && dLog.d.quran)) : false;
+      const doneDay = qRead || pCount > 0;
+      if (doneDay) weekDoneCount++;
+      const isTodayCell = offset === 0;
+      const lbl = dayLetters[dObj.getDay()];
+      let tokenHtml = '';
+      if (doneDay) {
+        tokenHtml = `<span class="iq-qw-token is-flame">${iqIcon('flame')}</span>`;
+      } else if (isTodayCell) {
+        tokenHtml = `<span class="iq-qw-token is-today iq-tabular">${_fmtN(Math.max(1, curStreak))}</span>`;
+      } else {
+        tokenHtml = `<span class="iq-qw-token is-empty">${iqIcon('clock')}</span>`;
+      }
+      weekCells.push(`<div class="iq-qw-day">${tokenHtml}<span class="iq-qw-lbl${isTodayCell ? ' is-today' : ''}">${lbl}</span></div>`);
+    }
+    html += `<section class="iq-quran-week-card" aria-label="${window.escapeHTML(_tr('This Week', 'This Week'))}">
+      <div class="iq-qw-head">
+        <h2 class="iq-qw-title">${window.escapeHTML(_tr('This Week', 'This Week'))}</h2>
+        <span class="iq-qw-pill iq-tabular">${_fmtN(weekDoneCount)}/${_fmtN(7)} ${window.escapeHTML(_tr('Days', 'Days'))}</span>
+      </div>
+      <div class="iq-qw-grid">${weekCells.join('')}</div>
+    </section>`;
+
     html += _renderKhatamCard();
     html += _renderQuranSanctuaryBar(prefs);
     html += '<div class="tab-bar-quran" style="display:flex;justify-content:center;gap:6px;margin:0 auto 10px;flex-wrap:wrap;">';
@@ -1691,6 +1797,17 @@ function renderAll() {
 
   window.renderDynamic = renderDynamic;
   window.renderStatic = renderStatic;
+  window.toggleGraceMode = function() {
+    if (typeof S !== 'object' || !S) return;
+    S.graceMode = !S.graceMode;
+    if (typeof saveState === 'function') saveState();
+    if (typeof toast === 'function') {
+      toast(iqIcon('shield'), S.graceMode
+        ? _tr('Grace Mode enabled: keeps your streak safe on exempt days', 'Grace Mode enabled: keeps your streak safe on exempt days')
+        : _tr('Grace Mode paused', 'Grace Mode paused'));
+    }
+    renderAch();
+  };
   window.renderAll = renderAll;
   window.renderDeferred = renderDeferred;
   window.markDirty = markDirty;

@@ -139,6 +139,15 @@
   }
 
   function nextDhikr() { if (!S.dhikrCounters) S.dhikrCounters={}; S.dhikrCounters._active=((S.dhikrCounters._active||0)+1)%DHIKR_COUNTER_DATA.length; _flushSave(); renderDhikrCounter(); }
+  function selectDhikr(idx) {
+    if (!DHIKR_COUNTER_DATA || !DHIKR_COUNTER_DATA.length) return;
+    const n = Number(idx);
+    if (!Number.isFinite(n) || n < 0) return;
+    if (!S.dhikrCounters) S.dhikrCounters = {};
+    S.dhikrCounters._active = Math.floor(n) % DHIKR_COUNTER_DATA.length;
+    _flushSave();
+    renderDhikrCounter();
+  }
   function toggleDhikrHaptic() {
     if (!S.dhikrSettings || typeof S.dhikrSettings !== 'object') S.dhikrSettings = {};
     S.dhikrSettings.haptic = !S.dhikrSettings.haptic;
@@ -206,6 +215,7 @@
   window.checkDhikrBadges = checkDhikrBadges;
   window.resetDhikr = resetDhikr;
   window.nextDhikr = nextDhikr;
+  window.selectDhikr = selectDhikr;
   window.toggleDhikrHaptic = toggleDhikrHaptic;
   window.addCustomDhikr = addCustomDhikr;
   window.removeCustomDhikr = removeCustomDhikr;

@@ -256,7 +256,6 @@
     var summary = computeDailyChallenges();
     var nextP = _cachedNextPrayerSummary();
     var greet = getTimeGreeting();
-    var rhythm = computeWeeklyRhythm();
     var sObj = (typeof S !== 'undefined' && S) ? S : {};
     var worshipCues = (typeof window !== 'undefined' && typeof window.getWorshipDayCues === 'function')
       ? window.getWorshipDayCues(new Date())
@@ -291,41 +290,96 @@
             '<span class="iq-hero-next-lbl">' + esc(tLabel('Overall')) + '</span>' +
             '<span class="iq-hero-next-eta iq-tabular">' + fmtNum(summary.overallPct) + '% ' + esc(tLabel('today')) + '</span>' +
           '</div>';
-      var checkSvg = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-      var rhythmHtml = '<div class="iq-rhythm-strip" aria-label="7-day prayer consistency">' +
-        rhythm.map(function(day) {
-          var cls = 'iq-rhythm-day' + (day.complete ? ' complete' : (day.partial ? ' partial' : '')) + (day.isToday ? ' today' : '');
-          var marker = day.complete ? checkSvg : (day.partial ? '<span class="iq-rhythm-count iq-tabular">' + fmtNum(day.count) + '</span>' : '');
-          return '<div class="' + cls + '" title="' + esc(day.dk) + ': ' + day.count + '/5 prayers" aria-label="' + esc(day.dk) + ': ' + day.count + ' of 5 prayers">' +
-            '<span class="iq-rhythm-dot" aria-hidden="true">' + marker + '</span>' +
-            '<span class="iq-rhythm-lbl">' + esc(day.label) + '</span>' +
-          '</div>';
-        }).join('') +
-      '</div>';
       var focusLbl = tLabel("Today's Focus");
       var safeFocusLbl = String(focusLbl).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       var detailsLbl = tLabel('Details');
       var allDoneCls = (summary && summary.prayersDone >= 5) ? ' iq-all-prayers-done' : '';
-      heroEl.innerHTML =
-        '<div class="iq-hero-ch-card iq-hero-upgraded iq-sanctuary-card' + allDoneCls + '">' +
-          '<div class="iq-hero-ch-top">' +
-            '<div>' +
-              '<span class="iq-hero-ch-title">' + esc(tLabel(greet)) + ' &middot; ' + safeFocusLbl + '</span>' +
-              (hijriChipHtml || cueBadgeHtml ? '<div class="iq-hero-cues-row">' + hijriChipHtml + cueBadgeHtml + '</div>' : '') +
-            '</div>' +
-            '<button type="button" class="iq-hero-ch-link" onclick="window.openChallengeDetail(\'dhikr\')"><span>' + esc(detailsLbl) + '</span><svg class="iq-mirror-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>' +
+      var dkToday = todayStr();
+      var todayPrayersMap = (sObj.log && sObj.log[dkToday] && sObj.log[dkToday].p) || {};
+      var prayerList = (typeof PRAYERS !== 'undefined' && Array.isArray(PRAYERS) && PRAYERS.length) ? PRAYERS : [];
+      var targetPrayer = null;
+      if (nextP && nextP.name) {
+        var nextId = String(nextP.name).toLowerCase();
+        if (nextId === 'jummah') nextId = 'dhuhr';
+        if (!todayPrayersMap[nextId]) {
+          targetPrayer = prayerList.find(function(pr) { return pr && pr.id === nextId; }) || { id: nextId, name: nextP.name, xp: 40 };
+        }
+      }
+      if (!targetPrayer && prayerList.length) {
+        targetPrayer = prayerList.find(function(pr) { return pr && !todayPrayersMap[pr.id]; }) || null;
+      }
+      var actionRowHtml = '';
+      if (targetPrayer && targetPrayer.id) {
+        var tpName = tLabel(targetPrayer.name || targetPrayer.id);
+        var tpXp = Number(targetPrayer.xp) || 40;
+        if (sObj.ab && sObj.ab.exp >= dkToday) tpXp *= 2;
+        actionRowHtml =
+          '<div class="iq-hero-action-row">' +
+            '<button type="button" class="iq-hero-gold-btn" onclick="event.stopPropagation();App.toggleP(\'' + esc(targetPrayer.id) + '\')">' +
+              icon('check') +
+              '<span>' + esc(tLabel('Log')) + ' ' + esc(tpName) + ' (+' + fmtNum(tpXp) + ' ' + esc(tLabel('XP')) + ')</span>' +
+            '</button>' +
+            '<button type="button" class="iq-hero-qada-btn" onclick="event.stopPropagation();App.togglePrayerQada(\'' + esc(targetPrayer.id) + '\')">' +
+              esc(tLabel('Qada')) +
+            '</button>' +
+          '</div>';
+      } else if (summary && summary.prayersDone >= 5) {
+        actionRowHtml =
+          '<div class="iq-hero-action-row">' +
+            '<button type="button" class="iq-hero-gold-btn" onclick="event.stopPropagation();window.openChallengeDetail(\'dhikr\')">' +
+              icon('check') +
+              '<span>' + esc(tLabel('All 5 Prayers Complete')) + '</span>' +
+            '</button>' +
+          '</div>';
+      }
+      var qiblaStr = '';
+      if (typeof window !== 'undefined' && typeof window.computeQiblaBearing === 'function' && typeof window.getPrayerSettings === 'function') {
+        try {
+          var qSt = window.getPrayerSettings();
+          if (qSt && isFinite(Number(qSt.lat)) && isFinite(Number(qSt.lng))) {
+            qiblaStr = tLabel('Qibla') + ' ' + fmtNum(Math.round(window.computeQiblaBearing(Number(qSt.lat), Number(qSt.lng)))) + '°';
+          }
+        } catch (_e) {}
+      }
+      var hijriTxt = (worshipCues && worshipCues.hijriText) ? worshipCues.hijriText : '';
+      var stitchMetaParts = [];
+      if (hijriTxt) stitchMetaParts.push(esc(hijriTxt));
+      if (qiblaStr) stitchMetaParts.push(esc(qiblaStr));
+      var stitchMetaHtml = stitchMetaParts.length
+        ? '<p class="iq-today-meta iq-tabular">' + icon('compass') + '<span>' + stitchMetaParts.join(' &middot; ') + '</span></p>'
+        : '';
+      var stitchHeadHtml =
+        '<div class="iq-today-stitch-head">' +
+          '<div class="iq-today-stitch-titles">' +
+            '<h1 class="iq-today-title">' + esc(tLabel("Today's Quests")) + '</h1>' +
+            stitchMetaHtml +
           '</div>' +
-          nextPrayerHtml +
-          '<div class="iq-hero-focus-body" role="button" tabindex="0" onclick="window.openChallengeDetail(\'dhikr\')" aria-label="' + esc(focusLbl) + ' ' + esc(detailsLbl) + '">' +
-            '<div class="iq-hero-ring-grid">' +
-              renderFocusRingSvg(summary, 86) +
-              '<div class="iq-hero-pillars">' +
-                '<div class="iq-pillar-row"><span class="iq-pillar-dot prayers"></span><span class="iq-pillar-lbl">' + esc(tLabel('Prayers')) + '</span><strong class="iq-tabular">' + fmtNum(summary.prayersDone) + '/' + fmtNum(summary.prayersTotal) + '</strong></div>' +
-                '<div class="iq-pillar-row"><span class="iq-pillar-dot dhikr"></span><span class="iq-pillar-lbl">' + esc(tLabel('Dhikr')) + '</span><strong class="iq-tabular">' + fmtNum(summary.dhikrToday) + '/' + fmtNum(summary.dhikrGoal) + '</strong></div>' +
-                '<div class="iq-pillar-row"><span class="iq-pillar-dot quran"></span><span class="iq-pillar-lbl">' + esc(tLabel('Quran')) + '</span><strong class="iq-tabular">' + fmtNum(summary.quranToday) + '/' + fmtNum(summary.quranGoal) + 'm</strong></div>' +
+          '<span class="iq-today-prayer-pill iq-tabular">' + fmtNum(summary.prayersDone) + '/' + fmtNum(summary.prayersTotal) + ' ' + esc(tLabel('Prayers')) + '</span>' +
+        '</div>';
+      heroEl.innerHTML =
+        stitchHeadHtml +
+        '<div class="iq-hero-ch-card iq-hero-upgraded iq-sanctuary-card' + allDoneCls + '">' +
+          '<img class="iq-hero-banner" src="assets/stitch/hero-courtyard.jpg" alt="" decoding="async">' +
+          '<div class="iq-hero-inner">' +
+            '<div class="iq-hero-ch-top">' +
+              '<div>' +
+                '<span class="iq-hero-ch-title">' + esc(tLabel(greet)) + ' &middot; ' + safeFocusLbl + '</span>' +
+                (cueBadgeHtml ? '<div class="iq-hero-cues-row">' + cueBadgeHtml + '</div>' : '') +
               '</div>' +
+              '<button type="button" class="iq-hero-ch-link" onclick="window.openChallengeDetail(\'dhikr\')"><span>' + esc(detailsLbl) + '</span><svg class="iq-mirror-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>' +
             '</div>' +
-            rhythmHtml +
+            nextPrayerHtml +
+            '<div class="iq-hero-focus-body" role="button" tabindex="0" onclick="window.openChallengeDetail(\'dhikr\')" aria-label="' + esc(focusLbl) + ' ' + esc(detailsLbl) + '">' +
+              '<div class="iq-hero-ring-grid">' +
+                renderFocusRingSvg(summary, 86) +
+                '<div class="iq-hero-pillars">' +
+                  '<div class="iq-pillar-row"><span class="iq-pillar-dot prayers"></span><span class="iq-pillar-lbl">' + esc(tLabel('Prayers')) + '</span><strong class="iq-tabular">' + fmtNum(summary.prayersDone) + '/' + fmtNum(summary.prayersTotal) + '</strong></div>' +
+                  '<div class="iq-pillar-row"><span class="iq-pillar-dot dhikr"></span><span class="iq-pillar-lbl">' + esc(tLabel('Dhikr')) + '</span><strong class="iq-tabular">' + fmtNum(summary.dhikrToday) + '/' + fmtNum(summary.dhikrGoal) + '</strong></div>' +
+                  '<div class="iq-pillar-row"><span class="iq-pillar-dot quran"></span><span class="iq-pillar-lbl">' + esc(tLabel('Quran')) + '</span><strong class="iq-tabular">' + fmtNum(summary.quranToday) + '/' + fmtNum(summary.quranGoal) + 'm</strong></div>' +
+                '</div>' +
+              '</div>' +
+              actionRowHtml +
+            '</div>' +
           '</div>' +
         '</div>';
     }
