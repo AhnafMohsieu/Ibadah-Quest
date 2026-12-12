@@ -1,5 +1,4 @@
 (function() {
-  var _activeCategoryId = null;
   var _navHistory = [];
   var _currentNav = { cat: 'ibadah', tab: 'today' };
   var _isNavigatingBack = false;
@@ -20,7 +19,7 @@
   }
 
   function _findTabBtn(catId, tabId) {
-    var group = window.TAB_GROUPS[catId] || [];
+    var group = (window.TAB_GROUPS && window.TAB_GROUPS[catId]) || [];
     var isCategorized = group.length > 0 && Array.isArray(group[0].tabs);
     if (isCategorized) {
       for (var i = 0; i < group.length; i++) {
@@ -52,127 +51,6 @@
     el.textContent = (h && h.trim()) ? (g + ' · ' + h) : g;
   }
   window.renderDateLine = renderDateLine;
-    function _updateSegmentHeader(catId, subGroupLabel, tabId) {
-    try {
-      document.body.setAttribute('data-active-segment', catId);
-      var activeTab = tabId || (window.S && window.S.lastSub) || 'today';
-      document.body.setAttribute('data-active-tab', activeTab);
-      var sph = document.getElementById('segmentPageHeader');
-      var sphIcon = document.getElementById('sphIcon');
-      var sphTitle = document.getElementById('sphTitle');
-      var sphDesc = document.getElementById('sphDesc');
-      var backBtn = document.getElementById('iqHeaderBackBtn');
-      var menuBtn = document.getElementById('iqMenuBtn');
-      if (backBtn && menuBtn) {
-        var isHome = (catId === 'ibadah' && activeTab === 'today');
-        backBtn.style.display = isHome ? 'none' : 'inline-flex';
-        menuBtn.style.display = 'inline-flex';
-      }
-      if (sph && sphIcon && sphTitle && sphDesc) {
-        if (catId === 'ibadah' && activeTab === 'today') {
-          sph.style.display = 'none';
-        } else {
-          sph.style.display = 'flex';
-          var tFn = typeof window.t === 'function' ? window.t : function(s){ return s; };
-          var subLabelTx = subGroupLabel ? tFn(subGroupLabel) : '';
-          var headerMap = {
-            ibadah: {
-              icon: window.iqIcon('home') || '🏠',
-              title: subLabelTx ? (tFn('Daily') + ' › ' + subLabelTx) : tFn('Today & Worship'),
-              desc: tFn('Daily prayers, Qibla direction, quests, and guided journeys')
-            },
-            worship: {
-              icon: window.iqIcon('beads') || '📿',
-              title: subLabelTx ? (tFn('Worship') + ' › ' + subLabelTx) : tFn('Worship & Habits'),
-              desc: tFn("Qur'an, Adhkar, Sunnah devotions, Giving & Zakat, Health & Gratitude")
-            },
-            knowledge: {
-              icon: window.iqIcon('book-open') || '📖',
-              title: subLabelTx ? (tFn('Knowledge') + ' › ' + subLabelTx) : tFn('Islamic Knowledge'),
-              desc: tFn("Tafsir, Hadith, Fiqh, Heart & Character, Seerah, and Sacred Names")
-            },
-            profile_main: {
-              icon: window.iqIcon('user') || '👤',
-              title: tFn('Account & Progress'),
-              desc: tFn('Spiritual garden, streaks, trophies & personal progress')
-            }
-          };
-          var cfg = headerMap[catId] || headerMap.ibadah;
-          sphIcon.innerHTML = cfg.icon;
-          sphTitle.textContent = cfg.title;
-          sphDesc.textContent = cfg.desc;
-        }
-      }
-      _renderSubtabsBar(catId, activeTab);
-    } catch(e) {}
-  }
-  function _escHtml(v) {
-    if (typeof window !== 'undefined' && typeof window.escapeHTML === 'function') return window.escapeHTML(v);
-    return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch) {
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
-    });
-  }
-  function _renderSubtabsBar(catId, activeTab) {
-    var bar = document.getElementById('iqSubtabsBar');
-    if (!bar) return;
-    if (catId === 'ibadah' && activeTab === 'today') {
-      bar.style.display = 'none';
-      bar.innerHTML = '';
-      return;
-    }
-    var groups = (typeof window !== 'undefined' && window.TAB_GROUPS && window.TAB_GROUPS[catId]) || [];
-    if (!groups.length) {
-      bar.style.display = 'none';
-      bar.innerHTML = '';
-      return;
-    }
-    var tFn = typeof window.t === 'function' ? window.t : function(s) { return s; };
-    var iconFn = typeof window.iqIcon === 'function' ? window.iqIcon : function() { return ''; };
-    var isGrouped = Array.isArray(groups[0].tabs);
-    var activeGroup = null;
-    if (isGrouped) {
-      for (var i = 0; i < groups.length; i++) {
-        if (groups[i].tabs.some(function(tb) { return tb.id === activeTab; })) {
-          activeGroup = groups[i];
-          break;
-        }
-      }
-      if (!activeGroup) activeGroup = groups[0];
-    }
-    var html = '';
-    if (isGrouped && groups.length > 1) {
-      html += '<div class="iq-subgroups-row" role="tablist" aria-label="' + _escHtml(tFn('Topic groups')) + '">';
-      for (var gi = 0; gi < groups.length; gi++) {
-        var grp = groups[gi];
-        var gActive = activeGroup && grp.id === activeGroup.id;
-        html += '<button type="button" class="iq-subgroup-chip' + (gActive ? ' active' : '') + '" role="tab" aria-selected="' + (gActive ? 'true' : 'false') + '" onclick="window.selectCategory && window.selectCategory(\'' + _escHtml(grp.id) + '\')">' +
-          '<span class="iq-subtab-ico" aria-hidden="true">' + iconFn(grp.icon || grp.id) + '</span>' +
-          '<span>' + _escHtml(tFn(grp.label)) + '</span>' +
-        '</button>';
-      }
-      html += '</div>';
-    }
-    var tabs = isGrouped ? (activeGroup ? activeGroup.tabs : []) : groups;
-    if (tabs.length) {
-      html += '<div class="iq-subtabs-row" role="tablist" aria-label="' + _escHtml(tFn('Subtabs')) + '">';
-      for (var ti = 0; ti < tabs.length; ti++) {
-        var tb = tabs[ti];
-        var tActive = tb.id === activeTab;
-        html += '<button type="button" class="iq-subtab-pill' + (tActive ? ' active' : '') + '" data-subtab="' + _escHtml(tb.id) + '" role="tab" aria-selected="' + (tActive ? 'true' : 'false') + '"' + (tActive ? ' aria-current="page"' : '') + ' onclick="App.activateTab(\'' + _escHtml(tb.id) + '\', this)">' +
-          '<span class="iq-subtab-ico" aria-hidden="true">' + iconFn(tb.icon || tb.id) + '</span>' +
-          '<span>' + _escHtml(tFn(tb.label)) + '</span>' +
-        '</button>';
-      }
-      html += '</div>';
-    }
-    bar.innerHTML = html;
-    bar.style.display = html ? 'flex' : 'none';
-    var actEl = bar.querySelector && bar.querySelector('.iq-subtab-pill.active');
-    if (actEl && typeof actEl.scrollIntoView === 'function') {
-      try { actEl.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); } catch (err) {}
-    }
-  }
-  window._updateSegmentHeader = _updateSegmentHeader;
 
   function _firstTabForCategory(catId) {
     var group = (typeof window !== 'undefined' && window.TAB_GROUPS && window.TAB_GROUPS[catId]) || [];
@@ -186,8 +64,47 @@
     rewards: 'profile_main', growth: 'profile_main'
   };
   var LEGACY_TAB_REMAP = {
-    finance: 'charity', zakatcalc: 'charity', gratitude: 'healthlog',
-    rewards: 'profile', growth: 'progress'
+    timer: 'today',
+    quests: 'journeys',
+    profile: 'overview',
+    progress: 'overview',
+    goals: 'overview',
+    rewards: 'trophies',
+    finance: 'charity',
+    zakatcalc: 'charity',
+    gratitude: 'today',
+    healthlog: 'today',
+    hadith: 'heart',
+    allah_names: 'heart',
+    sunnahs: 'heart',
+    virtues: 'heart',
+    'vices-return': 'heart',
+    'character-path': 'heart',
+    'family-life': 'heart',
+    community: 'heart',
+    service: 'heart',
+    wellness: 'heart',
+    'worship-rulings': 'fiqh',
+    'wealth-oaths': 'fiqh',
+    aqeedah: 'fiqh',
+    stories: 'seerah',
+    akhirah: 'seerah',
+    jannah: 'seerah',
+    jahannam: 'seerah',
+    grave: 'seerah',
+    signs: 'seerah',
+    prophets: 'seerah',
+    sahaba: 'seerah',
+    women: 'seerah',
+    scholars_names: 'seerah'
+  };
+
+  var SECTION_TO_CAT = {
+    home: 'ibadah',
+    quests: 'quests',
+    worship: 'worship',
+    knowledge: 'knowledge',
+    profile: 'profile_main'
   };
 
   function _syncNavButtons(catId, clickedBtn, selector) {
@@ -208,39 +125,9 @@
     document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
     _syncNavButtons(catId, btn, '.bnav-btn, .iq-rail-btn');
     if (window.S) { window.S.lastCat = catId; window.saveState(); }
-    var group = window.TAB_GROUPS[catId] || [];
-    var hasMultipleGroups = group.length > 1 && Array.isArray(group[0].tabs);
-    _activeCategoryId = (hasMultipleGroups || (group.length === 1 && Array.isArray(group[0].tabs))) ? group[0].id : null;
     var firstTab = _firstTabForCategory(catId);
     activateTab(firstTab);
-    if (typeof window.syncIqDrawer === 'function') window.syncIqDrawer();
     var sc = document.querySelector('.app'); if (sc) sc.scrollTop = 0;
-  }
-
-  function selectCategory(catId) {
-    _activeCategoryId = catId;
-    var currentCat = (window.S && window.S.lastCat) || 'ibadah';
-    var currentGroup = window.TAB_GROUPS[currentCat] || [];
-    var cat = currentGroup.find(function(c) { return c.id === catId; });
-    if (cat && Array.isArray(cat.tabs) && cat.tabs.length > 0) {
-      activateTab(cat.tabs[0].id);
-      _updateSegmentHeader(currentCat, cat.label, cat.tabs[0].id);
-    } else {
-      _updateSegmentHeader(currentCat, cat ? cat.label : null);
-    }
-    if (typeof window.syncIqDrawer === 'function') window.syncIqDrawer();
-    var sc = document.querySelector('.app'); if (sc) sc.scrollTop = 0;
-  }
-
-  function drillDown(tabId, btn) {
-    activateTab(tabId, btn);
-  }
-
-  function drillUp() {
-    var currentCat = (window.S && window.S.lastCat) || 'ibadah';
-    if (typeof window.openIqDrawer === 'function') {
-      window.openIqDrawer(currentCat);
-    }
   }
 
   function getSectionPanels(sectionName) {
@@ -250,19 +137,31 @@
 
   function findCategoryForTab(tabId) {
     if (tabId === 'gallery') return 'profile_main';
-    if (typeof window === 'undefined' || !window.TAB_GROUPS) return null;
-    var cats = Object.keys(window.TAB_GROUPS);
-    for (var i = 0; i < cats.length; i++) {
-      var cat = cats[i];
-      var groups = window.TAB_GROUPS[cat];
-      if (!Array.isArray(groups)) continue;
-      for (var j = 0; j < groups.length; j++) {
-        var item = groups[j];
-        if (item.id === tabId) return cat;
-        if (Array.isArray(item.tabs)) {
-          for (var k = 0; k < item.tabs.length; k++) {
-            if (item.tabs[k].id === tabId) return cat;
+    if (typeof window !== 'undefined' && window.TAB_GROUPS) {
+      var cats = Object.keys(window.TAB_GROUPS);
+      for (var i = 0; i < cats.length; i++) {
+        var cat = cats[i];
+        var groups = window.TAB_GROUPS[cat];
+        if (!Array.isArray(groups)) continue;
+        for (var j = 0; j < groups.length; j++) {
+          var item = groups[j];
+          if (item.id === tabId) return cat;
+          if (Array.isArray(item.tabs)) {
+            for (var k = 0; k < item.tabs.length; k++) {
+              if (item.tabs[k].id === tabId) return cat;
+            }
           }
+        }
+      }
+    }
+    if (typeof window !== 'undefined' && window.PANEL_SECTIONS) {
+      var secKeys = Object.keys(window.PANEL_SECTIONS);
+      var targetPanel = 'panel-' + tabId;
+      for (var si = 0; si < secKeys.length; si++) {
+        var secKey = secKeys[si];
+        var list = window.PANEL_SECTIONS[secKey];
+        if (Array.isArray(list) && list.indexOf(targetPanel) !== -1) {
+          return SECTION_TO_CAT[secKey] || secKey;
         }
       }
     }
@@ -270,9 +169,12 @@
   }
 
   function activateTab(tabId, btn) {
+    var rawTabId = tabId;
     tabId = LEGACY_TAB_REMAP[tabId] || tabId;
-    if (tabId && typeof document !== 'undefined' && !document.getElementById('panel-' + tabId) && tabId !== 'today') {
-      tabId = findCategoryForTab(tabId) ? tabId : 'today';
+    var ownerCat = findCategoryForTab(tabId);
+    if (!ownerCat && tabId && typeof document !== 'undefined' && !document.getElementById('panel-' + tabId) && tabId !== 'today') {
+      tabId = 'today';
+      ownerCat = 'ibadah';
     }
     document.querySelectorAll('.iq-drawer-tab, .iq-rail-sub-btn').forEach(function(b) {
       var match = b.getAttribute('data-tab') === tabId;
@@ -286,12 +188,14 @@
       btn.setAttribute('aria-selected', 'true');
     }
     if (window.S) { window.S.lastSub = tabId; window.S.lastTab = tabId; window.saveState(); }
-    document.body.setAttribute('data-active-tab', tabId);
-    var currentCat = (window.S && window.S.lastCat) || 'ibadah';
-    var ownerCat = findCategoryForTab(tabId);
-    if (ownerCat && ownerCat !== currentCat) {
-      currentCat = ownerCat;
-      if (window.S) { window.S.lastCat = currentCat; window.saveState(); }
+    var currentCat = ownerCat || (window.S && window.S.lastCat) || 'ibadah';
+    if (ownerCat && window.S && window.S.lastCat !== ownerCat) {
+      window.S.lastCat = ownerCat;
+      window.saveState();
+    }
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.setAttribute('data-active-segment', currentCat);
+      document.body.setAttribute('data-active-tab', tabId);
     }
     if (!_isNavigatingBack && _currentNav.tab && (_currentNav.tab !== tabId || _currentNav.cat !== currentCat)) {
       _navHistory.push({ cat: _currentNav.cat, tab: _currentNav.tab });
@@ -299,26 +203,21 @@
     }
     _currentNav = { cat: currentCat, tab: tabId };
     _syncNavButtons(currentCat);
-    var catGroups = window.TAB_GROUPS[currentCat] || [];
-    var activeGrp = null;
-    if (Array.isArray(catGroups)) {
-      for (var gi = 0; gi < catGroups.length; gi++) {
-        if (catGroups[gi].tabs && catGroups[gi].tabs.some(function(tb) { return tb.id === tabId; })) {
-          activeGrp = catGroups[gi];
-          break;
-        }
-      }
-    }
-    _updateSegmentHeader(currentCat, activeGrp ? activeGrp.label : null, tabId);
-    if (typeof window.syncIqDrawer === 'function') window.syncIqDrawer();
     if (!window._hashNavigating) {
       if (currentCat) _pushTabState(currentCat, tabId);
     }
     document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
-    var panel = document.getElementById('panel-' + tabId);
+    var panel = (ownerCat === 'knowledge')
+      ? (document.getElementById('panel-knowledge') || document.getElementById('panel-' + tabId))
+      : document.getElementById('panel-' + tabId);
     if (panel) panel.classList.add('active');
+    if (ownerCat === 'knowledge') {
+      window._knowledgeCat = tabId;
+      if (rawTabId && rawTabId !== tabId) window._knowledgeTopic = rawTabId;
+    }
     var _lazyRender = {
       today:'renderToday', quests:'renderQ', journeys:'renderJourneys',
+      overview:'renderOverview',
       profile:'renderProfile', trophies:'renderAch', progress:'renderProg', gallery:'renderComponentGallery',
       duas:'renderDuas', quran:'renderQuran', hadith:'renderHadith', sunnahs:'renderSunnahs', dhikr:'renderDhikr',
       stories:'renderStories', allah_names:'renderNames', scholars_names:'renderScholars',
@@ -333,11 +232,13 @@
       'worship-rulings':'renderWorshiprulings', 'wealth-oaths':'renderWealthoaths', 'family-life':'renderFamilylife',
       service:'renderService', community:'renderCommunity', wellness:'renderWellness'
     };
-    if (tabId !== 'timer' && typeof window.stopPrayerTimer === 'function') {
+    if (rawTabId !== 'timer' && typeof window.stopPrayerTimer === 'function') {
       window.stopPrayerTimer();
     }
     function _runTabRenderers() {
-      if (_lazyRender[tabId] && window[_lazyRender[tabId]]) {
+      if (ownerCat === 'knowledge' && typeof window.renderKnowledgeLibrary === 'function') {
+        try { window.renderKnowledgeLibrary(tabId, rawTabId); } catch(e) { console.warn('Knowledge render ' + tabId + ' failed:', e.message); }
+      } else if (_lazyRender[tabId] && window[_lazyRender[tabId]]) {
         try { window[_lazyRender[tabId]](); } catch(e) { console.warn('Lazy render ' + tabId + ' failed:', e.message); }
       }
       if (tabId === 'charity') {
@@ -353,17 +254,26 @@
       }
     }
     _runTabRenderers();
+    if (rawTabId === 'timer' && typeof window.openPrayerQiblaSheet === 'function') {
+      try { window.openPrayerQiblaSheet(); } catch(e) { console.warn('openPrayerQiblaSheet failed:', e.message); }
+    }
     if (typeof window.ensurePoolsForTab === 'function') {
-      window.ensurePoolsForTab(tabId).then(function(loaded) {
+      window.ensurePoolsForTab(rawTabId || tabId).then(function(loaded) {
         if (loaded) {
           if (typeof window.registerNewPoolRenderers === 'function') window.registerNewPoolRenderers();
           _runTabRenderers();
         }
       }).catch(function() {});
     }
-    if (tabId === 'hadith' && typeof HADITH_COLLECTIONS_DATA === 'undefined') {
+    if ((tabId === 'hadith' || rawTabId === 'hadith') && typeof HADITH_COLLECTIONS_DATA === 'undefined') {
       if (typeof window.ensureHadithLoaded === 'function') {
-        window.ensureHadithLoaded().then(function() { if (window.renderHadith) window.renderHadith(); }).catch(function() {});
+        window.ensureHadithLoaded().then(function() {
+          if (ownerCat === 'knowledge' && typeof window.renderKnowledgeLibrary === 'function') {
+            window.renderKnowledgeLibrary(tabId, rawTabId);
+          } else if (window.renderHadith) {
+            window.renderHadith();
+          }
+        }).catch(function() {});
       }
     }
   }
@@ -379,11 +289,12 @@
   function renderTab(name) {
     var panelMap = {
       home: 'panel-today',
-      quests: 'panel-quests',
+      quests: 'panel-journeys',
       stats: 'panel-stats',
-      growth: 'panel-progress',
-      progress: 'panel-progress',
-      profile: 'panel-profile'
+      overview: 'panel-overview',
+      growth: 'panel-overview',
+      progress: 'panel-overview',
+      profile: 'panel-overview'
     };
     document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
     var panelId = panelMap[name] || 'panel-today';
@@ -403,8 +314,9 @@
     } else if (name === 'growth' || name === 'progress') {
       if (window.renderProg) window.renderProg();
       if (window.renderGarden) window.renderGarden();
-    } else if (name === 'profile') {
-      if (window.renderProfile) window.renderProfile();
+    } else if (name === 'profile' || name === 'overview') {
+      if (window.renderOverview) window.renderOverview();
+      else if (window.renderProfile) window.renderProfile();
     }
     if (window.updateTopBar) window.updateTopBar();
   }
@@ -493,14 +405,13 @@
   window._pushTabState = _pushTabState;
   window._findTabBtn = _findTabBtn;
   window.switchCategory = switchCategory;
-  window.selectCategory = selectCategory;
   window.getSectionPanels = getSectionPanels;
+  window.findCategoryForTab = findCategoryForTab;
   window.activateTab = activateTab;
   window.goBackTab = goBackTab;
-  window.drillDown = drillDown;
-  window.drillUp = drillUp;
   window.switchTab = switchTab;
   window.renderTab = renderTab;
+  window.updateTopBar = updateTopBar;
   window.initBnavKeyboardNav = initBnavKeyboardNav;
   window.populateTier1Icons = populateTier1Icons;
 
