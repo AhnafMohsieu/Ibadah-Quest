@@ -354,8 +354,8 @@
       <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
         <div class="auth-header">
           <div class="auth-bismillah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-          <div class="auth-icon-crescent" style="font-size:2.1rem;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-bg);border:2px solid var(--accent);color:var(--accent-dark);">
-            ${userAvatar}
+          <div class="auth-icon-crescent" style="margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--sc-outline-variant, #BECABE);">
+            <img src="assets/icons/app-icon-192.png" alt="Ibadah Quest" width="64" height="64" style="display:block;width:100%;height:100%;object-fit:cover;" />
           </div>
           <h2 id="authLoginTitle" class="auth-title">${_at(isSignup ? 'Create Your Account' : 'Sign In to Ibadah Quest')}</h2>
           <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
