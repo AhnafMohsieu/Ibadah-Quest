@@ -268,7 +268,8 @@ html[data-theme="dark"] {
 }
 
 /* OLED Night Theme — Low-Glare Obsidian for Fajr & Tahajjud */
-html[data-theme="night"] {
+html[data-theme="night"],
+html[data-theme="oled"] {
   color-scheme: dark;
   --bg: #030605;
   --surface-page: #030605;
@@ -369,7 +370,7 @@ html[data-theme="night"][data-season-accent="true"] {
   text-align: start;
 }
 
-/* ── Sunlit Courtyard Design System (Stitch) ── */
+/* ── Sunlit Courtyard Design System (WCAG 2.2 AA across Light, Dark, OLED) ── */
 :root {
   --sc-primary: #005F34;
   --sc-primary-container: #147A46;
@@ -380,14 +381,65 @@ html[data-theme="night"][data-season-accent="true"] {
   --sc-sky-tint: #E7F2FF;
   --sc-sky-ink: #004B74;
   --sc-lantern-gold: #FFC800;
+  --sc-on-gold: #4A3000;
   --sc-lantern-gold-tint: #FFF4CC;
   --sc-lantern-gold-ink: #5C3D00;
   --sc-gold-lip: #CC9600;
   --sc-surface: #F6FBF3;
   --sc-surface-low: #F0F5ED;
   --sc-surface-container: #EBEFE8;
+  --sc-surface-container-high: #DCE2DA;
   --sc-surface-lowest: #FFFFFF;
   --sc-outline-variant: #BECABE;
   --sc-on-surface: #181D18;
   --sc-on-surface-variant: #3F4940;
+}
+
+html[data-theme="dark"] {
+  --sc-primary: #127442;
+  --sc-primary-container: #1B8F54;
+  --sc-primary-lip: #0A4728;
+  --sc-emerald-tint: #102D20;
+  --sc-emerald-ink: #7EE8AC;
+  --sc-secondary: #1B7CB5;
+  --sc-sky-tint: #102636;
+  --sc-sky-ink: #8CD0FF;
+  --sc-lantern-gold: #FFC800;
+  --sc-on-gold: #4A3000;
+  --sc-lantern-gold-tint: #2B230B;
+  --sc-lantern-gold-ink: #FFE07D;
+  --sc-gold-lip: #CC9600;
+  --sc-surface: #0E1715;
+  --sc-surface-low: #13201D;
+  --sc-surface-container: #192925;
+  --sc-surface-container-high: #223530;
+  --sc-surface-lowest: #162421;
+  --sc-outline-variant: #2F4842;
+  --sc-on-surface: #EAF3EF;
+  --sc-on-surface-variant: #B2CCC4;
+}
+
+html[data-theme="night"],
+html[data-theme="oled"] {
+  --sc-primary: #127442;
+  --sc-primary-container: #1B8F54;
+  --sc-primary-lip: #083B20;
+  --sc-emerald-tint: #0C261C;
+  --sc-emerald-ink: #7EE8AC;
+  --sc-secondary: #1B7CB5;
+  --sc-sky-tint: #0B1E2B;
+  --sc-sky-ink: #8CD0FF;
+  --sc-lantern-gold: #FFC800;
+  --sc-on-gold: #4A3000;
+  --sc-lantern-gold-tint: #221B07;
+  --sc-lantern-gold-ink: #FFE07D;
+  --sc-gold-lip: #CC9600;
+  --sc-surface: #030605;
+  --sc-surface-low: #08100D;
+  --sc-surface-container: #0D1714;
+  --sc-surface-container-high: #152420;
+  --sc-surface-lowest: #0B1311;
+  --sc-outline-variant: #243832;
+  --sc-on-surface: #DCE8E3;
+  --sc-on-surface-variant: #A8C2BA;
 }

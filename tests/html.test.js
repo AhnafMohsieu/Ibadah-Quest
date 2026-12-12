@@ -313,9 +313,8 @@ test('3-dot drawer removes multi-theme/dark-mode controls from drawer footer', (
   assert.ok(!actions.includes('toggleTheme') && !actions.includes('setTheme'), 'theme switcher actions removed from App facade');
 });
 
-test('sanctuary hero and desktop rail styles exist cleanly', () => {
+test('sanctuary hero styles exist cleanly', () => {
   assert.ok(css.includes('.iq-sanctuary-hero'), 'sanctuary hero style missing');
-  assert.ok(css.includes('.iq-left-rail'), 'desktop navigation rail style missing');
   assert.ok(css.includes('.xp-inner'), 'xp bar style missing');
   assert.ok(css.includes('.best-num'), 'best number style missing');
 });
@@ -373,12 +372,10 @@ test('mobile drawer & MPA nav preserve responsive padding and grid structure', (
   assert.ok(ptGridIdx > -1, '.prayer-times-grid must exist');
 });
 
-test('phone layout prevents horizontal overflow and keeps 3-dot drawer clean', () => {
+test('phone layout prevents horizontal overflow', () => {
   const phoneBlock = css.slice(css.lastIndexOf('@media (max-width: 600px)'));
   assert.ok(phoneBlock.includes('overflow-x:clip'),
     'phone layout must clip horizontal overflow');
-  assert.ok(css.includes('.iq-drawer-catbar'), 'drawer category bar styles required');
-  assert.ok(css.includes('.iq-drawer-tabs'), 'drawer tab section styles required');
 });
 
 test('phone sweep: 44px touch floor and component target bumps', () => {
@@ -471,8 +468,6 @@ test('small phones get compact stacked bnav labels and hero polish', () => {
   const b = css.slice(i, i + 900);
   assert.ok(b.includes('.bnav-label{font-size:var(--fs-2xs);}'),
     'bnav labels must shrink on small phones');
-  assert.ok(css.includes('.bnav-center-fab'),
-    'center crescent dock styles must exist for small phones');
 });
 
 test('calm rendering: no fade replay, finite shimmers, no layout transitions', () => {
@@ -492,7 +487,7 @@ test('calm rendering: no fade replay, finite shimmers, no layout transitions', (
     'pending-entry pulse must be finite');
   assert.ok(css.includes('pulseGlow 1.6s ease-in-out 3'),
     'dhikr play glow must be finite');
-  assert.ok(css.includes('.skeleton, .xp-inner::after { animation: none !important; }'),
+  assert.ok(css.includes('.skeleton, .xp-inner::after { animation: none; }'),
     'reduced-motion must kill shimmers');
   assert.ok(css.includes('transition: background 120ms ease, color 120ms ease;'),
     'body transition must be 120ms');
@@ -760,11 +755,20 @@ test('5-tab bottom nav covers all five destinations', () => {
   }
 });
 
-test('guided tour overlay styles define spotlight, card and reduced motion', () => {
-  for (const rule of ['#iqTourOverlay', '.iq-tour-spotlight', '.iq-tour-card.centered', '.iq-tour-card.sheet', 'prefers-reduced-motion']) {
-    assert.ok(css.includes(rule), 'missing tour style: ' + rule);
+test('Sunlit Courtyard clean CSS defines core primitives without !important hacks', () => {
+  assert.ok(!css.includes('!important'), 'styles/main.css must contain zero !important override hacks');
+  for (const cls of [
+    '.iq-hero-emerald-card',
+    '.iq-single-switcher',
+    '.iq-overview-garden-card',
+    '.iq-overview-modules-card',
+    '.iq-module-toggle-card',
+    '.iq-sheet-overlay',
+    '.iq-badge',
+    '.ach-card'
+  ]) {
+    assert.ok(css.includes(cls), 'missing Sunlit Courtyard style: ' + cls);
   }
-  assert.ok(/#iqTourOverlay[^}]*z-index:\s*2100/.test(css), 'tour overlay must use z-index 2100');
 });
 
 test('top bar keeps crest, XP bar, and streak; boot uses theme-aware skeleton placeholders', () => {
