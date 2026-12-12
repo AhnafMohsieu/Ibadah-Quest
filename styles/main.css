@@ -8832,127 +8832,6 @@ nav.bnav {
   }
 }
 
-html.iq-device-locked .iq-app-shell,
-html.iq-device-locked nav.bnav,
-html.iq-device-locked #authOverlay,
-html.iq-device-locked #introOverlay,
-html.iq-device-locked .fab-container,
-html.iq-device-locked .iq-drawer,
-html.iq-device-locked .iq-sheet {
-  display: none !important;
-}
-
-.iq-device-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: var(--bg, #f7f4ed);
-  color: var(--text, #1b221e);
-}
-
-.iq-device-gate-card {
-  width: 100%;
-  max-width: 390px;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border, #e2ddd2);
-  border-radius: 20px;
-  padding: 28px 22px;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-.iq-device-gate-badge {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 14px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.75rem;
-  background: var(--accent-bg, rgba(16, 122, 85, 0.1));
-}
-
-.iq-device-gate-title {
-  margin: 0 0 8px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text, #1b221e);
-}
-
-.iq-device-gate-desc {
-  margin: 0 0 20px;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text2, #58635d);
-}
-
-.iq-device-gate-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0 14px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text3, #7a857f);
-}
-
-.iq-device-gate-divider::before,
-.iq-device-gate-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border, #e2ddd2);
-}
-
-.iq-device-gate-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.iq-device-gate-input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid var(--border, #d8d2c5);
-  background: var(--bg, #f9f7f2);
-  color: var(--text, #1b221e);
-  font-size: 0.92rem;
-}
-
-.iq-device-gate-err {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: rgba(190, 42, 42, 0.1);
-  color: #b42318;
-  font-size: 0.82rem;
-  text-align: left;
-}
-
-.iq-device-gate-btn {
-  padding: 12px 16px;
-  border: none;
-  border-radius: 10px;
-  background: var(--accent, #0f766e);
-  color: #ffffff;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.iq-device-gate-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
 /* ══════════════════════════════════════════════════════════════
    SUNLIT COURTYARD THEME LAYER (Stitch Design System)
    Soft Tactile Pebbles, Fredoka + Source Sans 3 + Source Code Pro,
@@ -9587,19 +9466,37 @@ body[data-active-tab="today"] .hero-strip {
   overflow: hidden !important;
   gap: 6px !important;
 }
+.top-bar.iq-curved-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 12px 16px !important;
+  background: var(--sc-surface, #F6FBF3) !important;
+  border-bottom: 2px solid var(--sc-surface-container, #EBEFE8) !important;
+}
 .top-bar.iq-curved-header .geometric-bg {
   display: none !important;
 }
 .iq-curved-header .tb-left {
   flex: 1 1 auto !important;
-  gap: 5px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
   min-width: 0 !important;
 }
 .iq-curved-header .tb-right {
   flex: 0 0 auto !important;
-  gap: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
   min-width: 0 !important;
 }
+.iq-curved-header #iqMenuBtn,
+.iq-curved-header #iqHeaderBackBtn,
+.iq-curved-header #tbSyncBadge,
+.iq-curved-header #iqTourHelpBtn,
+.iq-curved-header #iqNotifBtn,
 .iq-curved-header .iq-menu-btn-label,
 .iq-curved-header .iq-top-brand-name,
 .iq-curved-header .tb-divider,
@@ -9612,51 +9509,39 @@ body[data-active-tab="today"] .hero-strip {
 .iq-curved-header .tb-user-meta {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 4px !important;
+  gap: 5px !important;
   min-width: 0 !important;
   min-height: 28px !important;
-  padding: 2px 4px !important;
+  padding: 0 !important;
+  margin: 0 !important;
   background: transparent !important;
   border: none !important;
+  box-shadow: none !important;
   color: var(--sc-on-surface, #181D18) !important;
   font-family: var(--iq-font-display, 'Fredoka', sans-serif) !important;
-  font-size: 0.84rem !important;
-  font-weight: 600 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
-.iq-curved-header .tb-level {
-  display: inline !important;
-  color: var(--sc-on-surface, #181D18) !important;
-  padding: 2px 7px !important;
-  font-size: 0.74rem !important;
-}
+.iq-curved-header .tb-level,
 .iq-curved-header .tb-sep,
 .iq-curved-header .tb-title {
-  display: none !important;
-}
-@media (min-width: 420px) {
-  .iq-curved-header .tb-sep,
-  .iq-curved-header .tb-title {
-    display: inline !important;
-    color: var(--sc-on-surface, #181D18) !important;
-    font-size: 0.76rem !important;
-  }
-}
-.iq-curved-header .iq-icon-btn {
-  width: 30px !important;
-  height: 30px !important;
+  display: inline !important;
+  background: transparent !important;
+  border: none !important;
   padding: 0 !important;
-  flex-shrink: 0 !important;
-  border-radius: 9999px !important;
-  background: var(--sc-surface-lowest, #FFFFFF) !important;
+  margin: 0 !important;
   color: var(--sc-on-surface, #181D18) !important;
-  border: 1.5px solid var(--sc-outline-variant, #BECABE) !important;
+  font-family: var(--iq-font-display, 'Fredoka', sans-serif) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
 }
-.iq-curved-header .iq-icon-btn .iq-icon {
-  width: 16px !important;
-  height: 16px !important;
+.iq-curved-header .tb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .iq-curved-header .iq-top-brand {
   width: 32px !important;
@@ -9664,26 +9549,30 @@ body[data-active-tab="today"] .hero-strip {
   min-height: 32px !important;
   padding: 0 !important;
   justify-content: center !important;
-  border-radius: 10px !important;
-  background: var(--sc-primary, #005F34) !important;
-  color: #FFFFFF !important;
-  font-family: var(--iq-font-display, 'Fredoka', sans-serif) !important;
-  font-size: 0.88rem !important;
-  line-height: 1 !important;
+  border-radius: 9px !important;
+  border: 2px solid var(--sc-outline-variant, #BECABE) !important;
+  background: url('../assets/stitch/emblem-lantern.jpg') center / cover no-repeat !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
   flex-shrink: 0 !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
 }
 .iq-curved-header .iq-top-brand strong {
-  color: #FFFFFF !important;
+  color: transparent !important;
+  font-size: 0 !important;
 }
 .iq-curved-header .tb-stats-cluster {
   display: inline-flex !important;
+  flex-direction: row-reverse !important;
   align-items: center !important;
   flex: 0 0 auto !important;
   width: auto !important;
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
-  gap: 4px !important;
+  gap: 6px !important;
   box-shadow: none !important;
 }
 .iq-curved-header .tb-stat-sep {
@@ -9692,9 +9581,11 @@ body[data-active-tab="today"] .hero-strip {
 .iq-curved-header .tb-stat {
   flex: 0 0 auto !important;
   min-height: 28px !important;
-  padding: 2px 7px !important;
-  font-size: 0.7rem !important;
-  gap: 3px !important;
+  padding: 4px 10px !important;
+  font-family: var(--iq-font-mono, monospace) !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  gap: 4px !important;
   white-space: nowrap !important;
 }
 .iq-curved-header .tb-stat .iq-icon {
@@ -9831,7 +9722,6 @@ body[data-active-tab="today"] .hero-strip {
 
 .iq-btn-primary,
 .btn-primary,
-.iq-device-gate-btn,
 .auth-submit-btn {
   background: var(--sc-primary, #005F34) !important;
   color: #FFFFFF !important;
@@ -9844,7 +9734,6 @@ body[data-active-tab="today"] .hero-strip {
 
 .iq-btn-primary:active,
 .btn-primary:active,
-.iq-device-gate-btn:active,
 .auth-submit-btn:active {
   transform: translateY(2px);
   border-bottom-width: 2px !important;
