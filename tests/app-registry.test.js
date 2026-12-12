@@ -173,7 +173,7 @@ test('appAction warns loudly when target missing', () => {
 });
 
 test('escape logic defined only in core/static.js and core/helpers.js', () => {
-  const files = ['core/dynamic.js','core/render-prayers.js','features/health.js','features/personal-goals.js','features/search.js'];
+  const files = ['core/dynamic.js','core/render-prayers.js','features/search.js'];
   for (const f of files) {
     const src = require('fs').readFileSync(path.join(__dirname, '..', f), 'utf8');
     assert.ok(!src.includes('replace(/[&'), f + ' still hand-rolls escaping');

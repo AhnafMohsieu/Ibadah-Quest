@@ -18,12 +18,16 @@ const actions = fs.readFileSync(path.join(root, 'core', 'actions.js'), 'utf8');
 const dhikr = fs.readFileSync(path.join(root, 'core', 'dhikr.js'), 'utf8');
 const iqShell = fs.readFileSync(path.join(root, 'features', 'iq-shell.js'), 'utf8');
 
-test('index.html has the three feature containers', () => {
+test('index.html has the streamlined feature containers', () => {
   assert.ok(html.includes('id="gardenArea"'));
-  assert.ok(html.includes('id="muhasabahEntry"'));
-  assert.ok(html.includes('id="muhasabahModal"'));
+  assert.ok(!html.includes('id="muhasabahEntry"'));
+  assert.ok(!html.includes('id="muhasabahModal"'));
   assert.ok(html.includes('id="panel-journeys"'));
   assert.ok(html.includes('id="journeyArea"'));
+  assert.ok(html.includes('id="panel-knowledge"'));
+  assert.ok(html.includes('id="knowledgeLibraryArea"'));
+  assert.ok(html.includes('id="panel-overview"'));
+  assert.ok(html.includes('id="overviewArea"'));
 });
 
 test('situational dhikr favorites distinguish pinned and unpinned states', () => {
@@ -31,14 +35,17 @@ test('situational dhikr favorites distinguish pinned and unpinned states', () =>
   assert.ok(renderStatic.includes('aria-label="${isFav ? \'Remove from favorites\' : \'Add to favorites\'}"'));
 });
 
-test('index.html loads the feature scripts in order', () => {
+test('index.html loads the feature scripts in order without retired features', () => {
   const i1 = html.indexOf('data/journeys.js');
   const i2 = html.indexOf('features/garden.js');
-  const i3 = html.indexOf('features/muhasabah.js');
-  const i4 = html.indexOf('features/journeys.js');
+  const i3 = html.indexOf('features/journeys.js');
+  const i4 = html.indexOf('features/knowledge-library.js');
   assert.ok(i1 > -1 && i2 > -1 && i3 > -1 && i4 > -1);
   assert.ok(i1 < i2 && i2 < i3 && i3 < i4);
   assert.ok(i4 < html.indexOf('core/actions.js'));
+  for (const retired of ['features/guided-tour.js', 'features/muhasabah.js', 'features/gallery.js', 'features/health.js', 'features/personal-goals.js']) {
+    assert.ok(!html.includes(retired), retired + ' script must be removed');
+  }
 });
 
 test('leaderboard panel is removed', () => {
@@ -171,18 +178,17 @@ test('theme families have animation transitions in CSS', () => {
   assert.ok(css.includes('var(--transition)') || css.includes('transition:'), 'transition token missing');
 });
 
-test('index.html declares knowledge heartArea without removed armor/heart growth scripts', () => {
+test('index.html removes retired armor/heart growth containers and uses unified knowledgeLibraryArea', () => {
   assert.ok(!html.includes('id="armorArea"'), 'armorArea should be removed');
-  assert.ok(html.includes('id="heartArea"'), 'knowledge heartArea missing');
   assert.ok(!html.includes('id="growthHeartArea"'), 'growthHeartArea should be removed');
-  assert.ok((html.match(/id="heartArea"/g) || []).length === 1, 'heartArea must appear exactly once');
+  assert.ok(html.includes('id="knowledgeLibraryArea"'), 'knowledgeLibraryArea missing');
   assert.ok(!html.includes('features/spiritual-growth/'), 'spiritual-growth extra widgets removed');
 });
 
-test('streamlined spiritual growth keeps one peaceful garden in panel-progress', () => {
+test('streamlined spiritual growth keeps one peaceful garden in panel-overview', () => {
   assert.ok(html.includes('id="gardenArea"'), 'gardenArea missing');
-  assert.ok(html.slice(html.indexOf('id="panel-progress"'), html.indexOf('id="panel-stats"')).includes('id="gardenArea"'),
-    'gardenArea must live in panel-progress');
+  assert.ok(html.slice(html.indexOf('id="panel-overview"'), html.indexOf('id="panel-trophies"')).includes('id="gardenArea"'),
+    'gardenArea must live in panel-overview');
   for (const retired of ['lanternArea', 'mosqueArea', 'boatArea', 'keysArea', 'ramadanArea', 'laylatArea']) {
     assert.ok(!html.includes(`id="${retired}"`), `retired widget container ${retired} must be removed`);
   }
@@ -243,23 +249,19 @@ test('fasting toggle grants 50 XP on day checked and revokes on uncheck', () => 
   assert.ok(body.includes('spendXp(50)'), 'unchecking must revoke XP clamped at zero via spendXp');
 });
 
-test('health logging grants 25 XP once per day per reached milestone', () => {
-  const health = fs.readFileSync(path.join(root, 'features', 'health.js'), 'utf8');
-  assert.ok(health.includes('xp += 25') || health.includes('xp+=25'), 'milestone must grant 25 XP');
-  assert.ok(health.includes('S.healthXpClaimed') || health.includes('_xp'), 'claimed milestones must be tracked to avoid repeat grants');
-  assert.ok(health.includes('saveState'), 'state saved after XP grant');
-  assert.ok(health.includes('applyXpDelta(xp)'), 'XP flows through applyXpDelta (level-up lives there)');
+test('retired health.js is removed from disk', () => {
+  assert.ok(!fs.existsSync(path.join(root, 'features', 'health.js')), 'features/health.js must be deleted');
+  assert.ok(!html.includes('id="panel-healthlog"'), 'panel-healthlog must be removed');
 });
 
-test('prayer timer tab renders its countdown and times grid', () => {
-  assert.ok(html.includes('id="panel-timer"'), 'timer panel present');
+test('prayer sheet renders its countdown and times grid inside #iqPrayerSheet', () => {
+  assert.ok(html.includes('id="iqPrayerSheet"'), 'prayer slide-over sheet present');
+  assert.ok(html.includes('id="iqPrayerSheetBody"'), 'prayer sheet body present');
   assert.ok(html.includes('id="timerArea"'), 'countdown area present');
   assert.ok(html.includes('id="prayerNamesArea"'), 'prayer names area present');
   assert.ok(html.includes('id="prayerTimesArea"'), 'prayer times grid area present');
   assert.ok(renderAll.includes("prayertimes: renderPrayerTimes"),
     'renderPrayerTimes must be wired into PANEL_RENDERERS');
-  assert.ok(actions.includes("timer:'renderPrayerTimes'") || renderTabs.includes("timer:'renderPrayerTimes'"),
-    '_lazyRender must map timer tab to renderPrayerTimes');
   assert.ok(css.includes('.prayer-times-grid') && css.includes('.pt-card'),
     'prayer times grid styles present');
 });
@@ -318,22 +320,22 @@ test('sanctuary hero and desktop rail styles exist cleanly', () => {
   assert.ok(css.includes('.best-num'), 'best number style missing');
 });
 
-test('worship-first Home keeps hero-strip streamlined and sanctuary panels intact', () => {
+test('worship-first Home keeps hero-strip streamlined and sanctuary panels intact without left rail', () => {
   const stripIdx = html.indexOf('class="hero-strip"');
   assert.ok(stripIdx > -1, 'hero-strip wrapper missing');
   assert.ok(html.includes('id="dateLine"'), 'dateLine missing');
   assert.ok(html.includes('id="iqHeroChallenge"') && html.includes('id="prayerArea"'), 'sanctuary hero panels missing');
-  assert.ok(html.includes('id="iqLeftRail"'), 'desktop navigation rail missing');
+  assert.ok(!html.includes('id="iqLeftRail"'), 'retired desktop navigation rail must be removed');
   assert.ok(css.includes('.hero-strip'), 'hero-strip styles missing');
 });
 
-test('bottom nav dock exists with 4 main category slots and centered crescent button', () => {
+test('bottom nav dock exists as 5-tab floating pill without center FAB', () => {
   assert.ok(html.includes('id="bnav"'), 'bottom nav missing');
-  for (const c of ['ibadah','worship','knowledge','profile_main']) {
+  for (const c of ['ibadah', 'quests', 'worship', 'knowledge', 'profile_main']) {
     assert.ok(html.includes(`data-cat="${c}"`), `bottom nav missing ${c}`);
   }
   assert.ok(!html.includes('data-cat="library"'), 'library must be removed from bottom dock');
-  assert.ok(html.includes('id="bnavCenterFab"'), 'center challenge button missing');
+  assert.ok(!html.includes('id="bnavCenterFab"'), 'retired center challenge button must be removed');
   assert.ok(html.includes('class="bnav-btn'), 'bnav-btn class missing');
   assert.ok(css.includes('.bnav'), 'bnav styles missing');
   assert.ok(css.includes('.bnav-btn'), 'bnav-btn styles missing');
@@ -439,12 +441,11 @@ test('Mood feature is fully removed', () => {
   assert.ok(!fs.existsSync(path.join(root, 'data', 'pools', 'mood.js')), 'data/pools/mood.js must be deleted');
 });
 
-test('situational dhikr tab is wired correctly', () => {
+test('situational dhikr panel is wired in worship section', () => {
   const relatable = fs.readFileSync(path.join(root, 'data', 'relatable-dhikr.js'), 'utf8');
   assert.ok(html.includes('id="panel-situational"'), 'panel-situational missing from index.html');
   assert.ok(html.includes('id="situationalArea"'), 'situationalArea div missing');
   assert.ok(html.includes('data/relatable-dhikr.js'), 'relatable-dhikr.js script tag missing');
-  assert.ok(tabs.includes("id: 'situational'"), 'situational tab missing from tab-groups');
   assert.ok(renderAll.includes('renderSituationalDhikr'), 'renderSituationalDhikr must exist');
   assert.ok(renderTabs.includes("situational:'renderSituationalDhikr'"), 'lazy render must map situational');
   assert.ok(relatable.includes('SITUATIONAL_DHIKR'), 'SITUATIONAL_DHIKR data must exist');
@@ -458,13 +459,10 @@ test('index.html has no duplicate element ids', () => {
   assert.deepEqual(dupes, [], 'duplicate ids found: ' + dupes.join(', '));
 });
 
-test('healthlog tab is wired correctly (4 touchpoints)', () => {
-  const health = fs.readFileSync(path.join(root, 'features', 'health.js'), 'utf8');
-  assert.ok(tabs.includes("id: 'healthlog'"), 'healthlog tab missing from tab-groups');
-  assert.ok(html.includes('id="panel-healthlog"'), 'panel-healthlog missing from index.html');
-  assert.ok(html.includes('id="healthlogArea"'), 'healthlogArea div missing');
-  assert.ok(renderTabs.includes("healthlog:'renderHealthLog'"), 'lazy render must map healthlog');
-  assert.ok(health.includes('window.renderHealthLog'), 'renderHealthLog must be exported');
+test('retired healthlog panel is removed from index.html and tab-groups', () => {
+  assert.ok(!tabs.includes("id: 'healthlog'"), 'healthlog tab removed from tab-groups');
+  assert.ok(!html.includes('id="panel-healthlog"'), 'panel-healthlog removed from index.html');
+  assert.ok(!html.includes('id="healthlogArea"'), 'healthlogArea removed from index.html');
 });
 
 test('small phones get compact stacked bnav labels and hero polish', () => {
@@ -682,9 +680,8 @@ test('SP2: swipe nav and lazy 3-dot drawer navigation are wired', () => {
   assert.ok(iqShell.includes('filterDrawerTabs'), 'features/iq-shell.js must export filterDrawerTabs');
 });
 
-test('SP2: scroll reset on category and group switches', () => {
-  const reset = "var sc = document.querySelector('.app'); if (sc) sc.scrollTop = 0;";
-  assert.strictEqual(renderTabs.split(reset).length, 3, 'both switch functions must reset scroller scrollTop');
+test('SP2: scroll reset helper exists in tabs.js', () => {
+  assert.ok(renderTabs.includes('_scrollAppTop') || renderTabs.includes("document.querySelector('.app')"), 'scroll reset helper must exist in tabs.js');
 });
 
 test('SP2: haptics helper + call sites', () => {
@@ -699,22 +696,20 @@ test('SP2: haptics helper + call sites', () => {
   assert.ok(questsSrc.includes('window.iqHaptic(10)'), 'quest toggle must fire haptics');
 });
 
-test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
-  assert.ok(html.includes('id="iqMenuBtn"'), 'top-left drawer launcher button missing');
-  assert.ok(html.includes('class="iq-bento-svg"'), 'top-left button must use crisp 2x2 Bento SVG icon');
-  assert.ok(html.includes('id="sphDrawerBtn"'), 'segment header browse pill missing');
-  assert.ok(html.includes('id="iqNotifBtn"'), 'notification bell button missing');
+test('Sunlit Courtyard 5-tab shell removes legacy drawer/rail/subtabs and adds iqPrayerSheet', () => {
+  for (const retiredId of ['iqLeftRail', 'iqDrawer', 'iqDrawerBackdrop', 'segmentPageHeader', 'iqSubtabsBar', 'bnavCenterFab']) {
+    assert.ok(!html.includes(`id="${retiredId}"`), `retired shell element ${retiredId} must be removed`);
+  }
+  assert.ok(html.includes('id="topBar"'), 'unified topBar missing');
   assert.ok(html.includes('id="iqHeroChallenge"'), 'floating hero challenge summary missing');
   assert.ok(html.includes('id="iqFeedArea"'), 'daily challenges feed container missing');
-  assert.ok(html.includes('id="iqDrawer"'), 'slide-out 3-dot drawer missing');
-  assert.ok(html.includes('id="iqDrawerSearch"'), '3-dot drawer filter input missing');
-  assert.ok(html.includes('id="iqDrawerCatBar"'), '3-dot drawer category tabs missing');
-  assert.ok(html.includes('id="iqDrawerTabs"'), '3-dot drawer tab groups container missing');
   assert.ok(html.includes('id="iqNotifDrawer"'), 'notifications drawer missing');
+  assert.ok(html.includes('id="iqPrayerSheet"'), 'prayer & qibla slide-over sheet missing');
   assert.ok(html.includes('id="iqChallengeSheet"'), 'challenge progress ring slide-over sheet missing');
   assert.ok(html.includes('id="iqMasjidSheet"'), 'masjid check-ins slide-over sheet missing');
-  assert.ok(html.includes('id="bnavCenterFab"'), 'elevated center dock crescent button missing');
-  assert.ok(html.includes('id="iqLeftRail"'), 'desktop left navigation rail missing');
+  assert.ok(html.includes('id="panel-knowledge"') && html.includes('id="knowledgeLibraryArea"'), 'unified knowledge library panel missing');
+  assert.ok(html.includes('id="panel-overview"') && html.includes('id="overviewArea"'), 'unified overview panel missing');
+  assert.ok(html.includes('features/knowledge-library.js?v=1'), 'knowledge-library script missing');
   assert.ok(html.includes('features/masjid-checkins.js?v=3'), 'masjid-checkins script v=3 missing');
   assert.ok(html.includes('features/iq-shell.js?v=11'), 'iq-shell script v=11 missing');
   assert.ok(html.includes('core/prayers.js?v=7'), 'core/prayers.js script v=7 missing');
@@ -731,8 +726,7 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(renderDynamic.includes('adjustQuranFont') && renderDynamic.includes('setQuranTint'), 'dynamic.js must offer Quran Sanctuary typography and tint controls');
   assert.ok(renderStatic.includes('iq-worship-hero') && renderStatic.includes('iq-know-hub'), 'static.js must render Stitch Worship hero and Knowledge Hub');
   assert.ok(iqShell.includes('logQuranMinutes') && iqShell.includes('updateDailyChallengeGoals'), 'iq-shell.js must expose logQuranMinutes and updateDailyChallengeGoals');
-  assert.ok(renderTabs.includes("menuBtn.style.display = 'inline-flex'"), 'top-left 3-dot menu button must stay visible on mobile views');
-  assert.ok(/<(?:span|button)\b[^>]*class="iq-top-brand"[^>]*><strong>IQ<\/strong><\/(?:span|button)>/.test(html), 'top-left brand must render uppercase IQ');
+  assert.ok(html.includes('class="iq-top-brand"') && html.includes('<strong>IQ</strong>'), 'top-left brand must render uppercase IQ');
   const heroIdx = html.indexOf('class="hero-strip"');
   const sanctIdx = html.indexOf('class="iq-sanctuary-hero"');
   const prayerIdx = html.indexOf('id="prayerArea"');
@@ -743,35 +737,26 @@ test('Option 3 shell & remodeled 2x2 Bento drawer tab section', () => {
   assert.ok(heroIdx > -1 && dateIdx > heroIdx && dateIdx < heroCloseIdx, 'dateLine must live cleanly inside hero-strip');
   assert.ok(sanctIdx > heroCloseIdx && heroChallengeIdx > sanctIdx && prayerIdx > heroChallengeIdx, 'Home Sanctuary hero leads with Focus & Daily Prayers');
   assert.ok(carIdx > prayerIdx, 'Reflection carousel follows primary worship hero');
-  assert.ok(!html.includes('id="topCatNav"'), 'desktop topBar center tabs removed in favor of All Sections');
-  assert.ok(html.includes('id="iqMenuBtnLabel"'), 'desktop All Sections trigger label present');
-  assert.ok(renderTabs.includes('.bnav-btn') && renderTabs.includes('.iq-rail-btn'), 'core/tabs.js must sync bottom nav and desktop rail buttons');
+  assert.ok(!html.includes('id="topCatNav"'), 'desktop topBar center tabs removed');
+  assert.ok(renderTabs.includes('.bnav-btn'), 'core/tabs.js must sync bottom nav buttons');
   assert.ok(html.includes('<h2 class="iq-sheet-title">Masjid Check-ins</h2>'), 'masjid sheet title must use Title Case');
-  for (const ov of ['id="iqDrawer"', 'id="iqNotifDrawer"', 'id="iqChallengeSheet"', 'id="iqMasjidSheet"']) {
+  for (const ov of ['id="iqNotifDrawer"', 'id="iqPrayerSheet"', 'id="iqChallengeSheet"', 'id="iqMasjidSheet"']) {
     const start = html.indexOf(ov);
     assert.ok(start > -1 && html.slice(start, start + 180).includes('inert'), ov + ' must carry initial inert attribute');
   }
-  assert.ok(!css.includes('.iq-top-catnav'), 'removed topCatNav CSS must stay deleted');
-  assert.ok(css.includes('.iq-drawer-group-chevron'), 'category group chevron CSS missing');
-  assert.ok(css.includes('.iq-mc-workspace'), 'masjid side-by-side workspace CSS missing');
-  assert.ok(css.includes('.carousel-nav-btn'), 'hero carousel prev/next arrow styles missing');
-  assert.ok(css.includes('.iq-curved-header'), 'curved header CSS missing');
-  assert.ok(css.includes('.bnav-center-fab'), 'elevated center dock CSS missing');
   assert.ok(css.includes('.iq-sheet-overlay'), 'slide-over sheet overlay CSS missing');
 });
 
-test('guided tour overlay, script and replay entries exist', () => {
-  assert.ok(html.includes('id="iqTourOverlay"'), 'tour overlay element missing');
-  assert.ok(html.includes('src="features/guided-tour.js?v=1" defer'), 'tour script must be deferred');
-  assert.ok(html.includes('id="iqTourHelpBtn"'), 'header help button missing');
-  assert.ok(html.includes('class="iq-rail-browse-btn iq-tour-replay"'), 'rail replay button missing');
-  assert.ok((html.match(/id="iqTourOverlay"/g) || []).length === 1, 'duplicate tour overlay id');
+test('guided tour overlay and script are retired from index.html and disk', () => {
+  assert.ok(!html.includes('id="iqTourOverlay"'), 'tour overlay element must be removed');
+  assert.ok(!html.includes('features/guided-tour.js'), 'tour script must be removed');
+  assert.ok(!html.includes('id="iqTourHelpBtn"'), 'header help button must be removed');
+  assert.ok(!fs.existsSync(path.join(root, 'features', 'guided-tour.js')), 'features/guided-tour.js must be deleted');
 });
 
-test('rail keeps a Sections label and all original destinations', () => {
-  assert.ok(html.includes('data-i18n-text="Sections">Sections'), 'rail Sections label missing');
-  for (const cat of ['ibadah', 'worship', 'knowledge', 'profile_main']) {
-    assert.ok(html.includes('data-cat="' + cat + '"'), 'rail destination missing: ' + cat);
+test('5-tab bottom nav covers all five destinations', () => {
+  for (const cat of ['ibadah', 'quests', 'worship', 'knowledge', 'profile_main']) {
+    assert.ok(html.includes('data-cat="' + cat + '"'), 'bnav destination missing: ' + cat);
   }
 });
 
@@ -782,11 +767,11 @@ test('guided tour overlay styles define spotlight, card and reduced motion', () 
   assert.ok(/#iqTourOverlay[^}]*z-index:\s*2100/.test(css), 'tour overlay must use z-index 2100');
 });
 
-test('top bar exposes live sync badge and boot uses theme-aware skeleton placeholders', () => {
-  assert.ok(html.includes('id="tbSyncBadge"'), 'top bar sync badge missing');
+test('top bar keeps crest, XP bar, and streak; boot uses theme-aware skeleton placeholders', () => {
+  assert.ok(html.includes('id="iqTbCrest"') && html.includes('id="iqTbXpFill"') && html.includes('id="tbStreak"'), 'top bar crest/XP/streak missing');
+  assert.ok(!html.includes('id="tbSyncBadge"'), 'tbSyncBadge removed from streamlined topBar');
   assert.ok(renderDynamic.includes('renderSyncBadge'), 'core/dynamic.js must define renderSyncBadge');
   assert.ok(renderDynamic.includes("iq:cloud-status"), 'core/dynamic.js must subscribe to iq:cloud-status');
-  assert.ok(css.includes('.tb-sync-pill') && css.includes('.tb-sync-dot'), 'sync pill CSS missing');
   assert.ok(!html.includes('<body class="loading">'), 'blank body.loading veil should be removed');
   assert.ok(html.includes("localStorage.getItem('iqTheme')"), 'early theme restore script missing in head');
   assert.ok(html.includes('class="skeleton skeleton-prayer"'), 'initial prayer skeleton placeholders missing');

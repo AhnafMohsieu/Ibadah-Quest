@@ -143,9 +143,22 @@ test('search renderer escapes user-entered recent terms', () => {
 test('search: every index tab resolves to an existing panel', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'features', 'search.js'), 'utf8');
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const tabsJs = fs.readFileSync(path.join(__dirname, '..', 'core', 'tabs.js'), 'utf8');
+  const knowledgeTabs = new Set(['tafsir', 'fiqh', 'heart', 'seerah']);
+  const remap = {};
+  const remapBlock = tabsJs.match(/var LEGACY_TAB_REMAP = \{([\s\S]*?)\};/);
+  if (remapBlock) {
+    for (const m of remapBlock[1].matchAll(/(?:'([^']+)'|(\w+))\s*:\s*'([^']+)'/g)) {
+      remap[m[1] || m[2]] = m[3];
+    }
+  }
   const tabs = [...source.matchAll(/tab:\s*'([^']+)'/g)].map(m => m[1]);
   assert.ok(tabs.length > 0, 'search index must declare tabs');
-  const missing = [...new Set(tabs)].filter(t => !html.includes(`id="panel-${t}"`));
+  const missing = [...new Set(tabs)].filter(t => {
+    const mapped = remap[t] || t;
+    const panelId = knowledgeTabs.has(mapped) ? 'panel-knowledge' : `panel-${mapped}`;
+    return !html.includes(`id="${panelId}"`);
+  });
   assert.deepEqual(missing, [], 'search tabs without a panel (blank-screen on click): ' + missing.join(', '));
 });
 

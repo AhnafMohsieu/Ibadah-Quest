@@ -74,6 +74,8 @@
     zakatcalc: 'charity',
     gratitude: 'today',
     healthlog: 'today',
+    jumuah: 'heart',
+    wudu: 'heart',
     hadith: 'heart',
     allah_names: 'heart',
     sunnahs: 'heart',

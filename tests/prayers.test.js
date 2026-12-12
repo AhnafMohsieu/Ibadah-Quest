@@ -286,7 +286,7 @@ test('stopPrayerTimer clears and nulls the running countdown interval', () => {
 test('activateTab releases the prayer timer when leaving the Timer tab', () => {
   const tabsSource = fs.readFileSync(path.join(__dirname, '..', 'core', 'tabs.js'), 'utf8');
   assert.match(tabsSource, /stopPrayerTimer/);
-  assert.match(tabsSource, /tabId !== 'timer'/);
+  assert.match(tabsSource, /(?:rawTabId|tabId) !== 'timer'/);
 });
 
 test('computeNextPrayer identifies upcoming prayer and rolls over to Fajr next day after Isha', () => {
