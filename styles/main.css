@@ -9580,19 +9580,20 @@ body[data-active-tab="today"] .hero-strip {
 .iq-tb-xp-track-col {
   flex: 1 1 auto;
   min-width: 0;
+  height: 36px;
   margin-left: -6px;
+  padding: 2px 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
 }
 .iq-tb-xp-labels {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 6px;
   padding-left: 12px;
   padding-right: 4px;
-  margin-bottom: 2px;
 }
 .iq-curved-header .tb-stat-xp {
   background: transparent !important;
@@ -9605,7 +9606,7 @@ body[data-active-tab="today"] .hero-strip {
   font-family: var(--iq-font-mono, monospace) !important;
   font-size: 0.74rem !important;
   font-weight: 700 !important;
-  line-height: 1.15 !important;
+  line-height: 1 !important;
   white-space: nowrap !important;
 }
 .iq-curved-header .tb-stat-xp .iq-icon {
@@ -9613,7 +9614,7 @@ body[data-active-tab="today"] .hero-strip {
 }
 .iq-tb-xp-bar {
   width: 100%;
-  height: 16px;
+  height: 14px;
   border-radius: 0 9999px 9999px 0;
   background: var(--sc-surface-container-high, #DCE2DA);
   border: 2px solid var(--sc-outline-variant, #BECABE);
@@ -9629,12 +9630,12 @@ body[data-active-tab="today"] .hero-strip {
   transition: width 260ms ease-out;
 }
 .iq-curved-header .iq-top-brand {
-  width: 32px !important;
-  height: 32px !important;
-  min-height: 32px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
   padding: 0 !important;
   justify-content: center !important;
-  border-radius: 9px !important;
+  border-radius: 8px !important;
   border: 2px solid var(--sc-outline-variant, #BECABE) !important;
   background: url('../assets/stitch/emblem-lantern.jpg') center / cover no-repeat !important;
   color: transparent !important;
@@ -9663,13 +9664,19 @@ body[data-active-tab="today"] .hero-strip {
 .iq-curved-header .tb-stat-sep {
   display: none !important;
 }
-.iq-curved-header .tb-stat {
+.iq-curved-header .tb-stat-streak {
   flex: 0 0 auto !important;
-  min-height: 28px !important;
-  padding: 4px 10px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-width: 2px !important;
+  border-bottom-width: 4px !important;
   font-family: var(--iq-font-mono, monospace) !important;
   font-size: 0.76rem !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
   gap: 4px !important;
   white-space: nowrap !important;
 }
@@ -10559,6 +10566,148 @@ nav.bnav {
 }
 .iq-badges-streak-card .iq-rhythm-lbl {
   color: var(--sc-on-surface-variant, #3F4940);
+}
+
+/* Single-Row Topic Switcher + Morning Fortress + Fiqh Hero + Analytics KPIs (9:26 PM Stitch sync) */
+.iq-single-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--sc-surface-container, #EBEFE8);
+  border: 2px solid var(--sc-outline-variant, #BECABE);
+}
+.iq-single-switcher-tab {
+  border: none;
+  background: transparent;
+  color: var(--sc-on-surface-variant, #3F4940);
+  padding: 6px 8px;
+  border-radius: 9999px;
+  font-family: var(--iq-font-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.iq-single-switcher-tab.is-active {
+  background: var(--sc-primary, #005F34);
+  color: #FFFFFF;
+}
+.iq-hero-emerald-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: var(--sc-primary, #005F34);
+  color: #FFFFFF;
+  border: 2px solid var(--sc-primary-lip, #00391C);
+  border-bottom: 4px solid var(--sc-primary-lip, #00391C);
+}
+.iq-analytics-stitch-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.iq-analytics-avg-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--sc-emerald-tint, #D7F9E0);
+  color: var(--sc-emerald-ink, #004B25);
+  border: 1.5px solid var(--sc-primary, #005F34);
+  font-family: var(--iq-font-mono, monospace);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.iq-analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.iq-analytics-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 2px solid var(--sc-outline-variant, #BECABE);
+  border-bottom: 4px solid var(--sc-outline-variant, #BECABE);
+}
+.iq-analytics-kpi-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+.iq-analytics-kpi-val {
+  font-family: var(--iq-font-display, 'Fredoka', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--sc-on-surface, #181D18);
+}
+.iq-analytics-kpi-sub {
+  font-family: var(--iq-font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--sc-emerald-ink, #004B25);
+}
+.iq-analytics-kpi-sub.is-sky {
+  color: var(--sc-sky-ink, #004B74);
+}
+.iq-analytics-breakdown-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 2px solid var(--sc-outline-variant, #BECABE);
+  border-bottom: 4px solid var(--sc-outline-variant, #BECABE);
+}
+.iq-analytics-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.iq-analytics-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sc-on-surface, #181D18);
+}
+.iq-analytics-bar-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 9999px;
+  background: var(--sc-surface-container-high, #DCE2DA);
+  overflow: hidden;
+}
+.iq-analytics-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--sc-primary, #005F34);
+}
+.iq-analytics-bar-fill.is-sky {
+  background: var(--sc-secondary, #006399);
+}
+.iq-analytics-bar-fill.is-gold {
+  background: var(--sc-lantern-gold, #FFC800);
+}
+.iq-hq-xp {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 @media (max-width: 479px) {
   .iq-top-brand-name,

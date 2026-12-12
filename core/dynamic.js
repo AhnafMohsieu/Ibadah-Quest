@@ -665,7 +665,69 @@ function renderAll() {
     const statsArea = document.getElementById('statsArea');
     if (!statsArea) return;
 
+    const curLv = S.lv || 1;
+    const curXp = S.xp || 0;
+    const nextTarget = typeof xpFor === 'function' ? xpFor(curLv + 1) : 282;
+    const remXp = Math.max(0, nextTarget - curXp);
+    const goals = (S.dailyChallengeGoals && typeof S.dailyChallengeGoals === 'object') ? S.dailyChallengeGoals : { dhikr: 500, quranMinutes: 20 };
+    const qGoalWeek = (Number(goals.quranMinutes) || 20) * 7;
+    const dGoalWeek = (Number(goals.dhikr) || 500) * 7;
+    let prayersWeek = 0;
+    let quranWeek = 0;
+    let dhikrWeek = 0;
+    for (let offset = 6; offset >= 0; offset--) {
+      const dObj = new Date();
+      dObj.setDate(dObj.getDate() - offset);
+      const dk = (typeof today === 'function') ? today(dObj) : dObj.toISOString().slice(0, 10);
+      const dLog = (S.log && S.log[dk]) || null;
+      if (dLog && dLog.p) prayersWeek += Object.values(dLog.p).filter(Boolean).length;
+      if (dLog) quranWeek += Math.max(0, Number(dLog.q) || 0);
+      const dDhikr = (S.dhikrStats && S.dhikrStats.daily && S.dhikrStats.daily[dk]) || {};
+      dhikrWeek += Object.values(dDhikr).reduce((acc, n) => acc + (Number(n) || 0), 0);
+    }
+    const pPct = Math.min(100, Math.round((prayersWeek / 35) * 100));
+    const qPct = Math.min(100, Math.round((quranWeek / Math.max(1, qGoalWeek)) * 100));
+    const dPct = Math.min(100, Math.round((dhikrWeek / Math.max(1, dGoalWeek)) * 100));
+    const avgPct = Math.round((pPct + qPct + dPct) / 3);
+
     statsArea.innerHTML =
+      `<div class="iq-analytics-stitch-head">
+        <div style="min-width:0;">
+          <h1 class="iq-today-title">${_escD(_tr('Analytics', 'Analytics'))}</h1>
+          <p class="iq-today-meta">${_escD(_tr('30-day consistency & worship pace', '30-day consistency & worship pace'))}</p>
+        </div>
+        <span class="iq-analytics-avg-pill iq-tabular">${_fmtN(avgPct)}% ${_escD(_tr('Avg', 'Avg'))}</span>
+      </div>` +
+      `<div class="iq-analytics-kpi-grid">
+        <div class="iq-analytics-kpi-card">
+          <span class="iq-analytics-kpi-lbl">${_escD(_tr('Best Streak', 'Best Streak'))}</span>
+          <span class="iq-analytics-kpi-val iq-tabular">${_fmtN(S.bs || 0)} ${_escD(_tr('Days', 'Days'))}</span>
+          <span class="iq-analytics-kpi-sub iq-tabular">${_fmtN(S.cs || 0)}d ${_escD(_tr('current', 'current'))}</span>
+        </div>
+        <div class="iq-analytics-kpi-card">
+          <span class="iq-analytics-kpi-lbl">${_escD(_tr('Total Hasanat', 'Total Hasanat'))}</span>
+          <span class="iq-analytics-kpi-val iq-tabular">${_fmtN(curXp)} XP</span>
+          <span class="iq-analytics-kpi-sub is-sky iq-tabular">${_fmtN(remXp)} XP ${_escD(_tr('to', 'to'))} ${_escD(_tr('Lv', 'Lv'))} ${_fmtN(curLv + 1)}</span>
+        </div>
+      </div>` +
+      `<section class="iq-analytics-breakdown-card" aria-label="${_escD(_tr('Weekly Breakdown', 'Weekly Breakdown'))}">
+        <div class="iq-worship-section-head">
+          <h2 class="iq-worship-section-title">${_escD(_tr('Weekly Breakdown', 'Weekly Breakdown'))}</h2>
+          <span class="iq-worship-section-meta">${_escD(_tr('This Week', 'This Week'))}</span>
+        </div>
+        <div class="iq-analytics-bar-row">
+          <div class="iq-analytics-bar-top"><span>${_escD(_tr('5 Daily Prayers', '5 Daily Prayers'))}</span><span class="iq-tabular">${_fmtN(prayersWeek)} / ${_fmtN(35)} (${_fmtN(pPct)}%)</span></div>
+          <div class="iq-analytics-bar-track"><div class="iq-analytics-bar-fill" style="width:${pPct}%"></div></div>
+        </div>
+        <div class="iq-analytics-bar-row">
+          <div class="iq-analytics-bar-top"><span>${_escD(_tr('Quran Reading', 'Quran Reading'))}</span><span class="iq-tabular">${_fmtN(quranWeek)} / ${_fmtN(qGoalWeek)}m (${_fmtN(qPct)}%)</span></div>
+          <div class="iq-analytics-bar-track"><div class="iq-analytics-bar-fill is-sky" style="width:${qPct}%"></div></div>
+        </div>
+        <div class="iq-analytics-bar-row">
+          <div class="iq-analytics-bar-top"><span>${_escD(_tr('Dhikr & Adhkar', 'Dhikr & Adhkar'))}</span><span class="iq-tabular">${_fmtN(dhikrWeek)} / ${_fmtN(dGoalWeek)} (${_fmtN(dPct)}%)</span></div>
+          <div class="iq-analytics-bar-track"><div class="iq-analytics-bar-fill is-gold" style="width:${dPct}%"></div></div>
+        </div>
+      </section>` +
       `<div class="prog-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px;">` +
         stats.map(s => `<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-num iq-tabular">${s.value}</div><div class="stat-label">${_escD(s.label)}</div></div>`).join('') +
       `</div>` +
