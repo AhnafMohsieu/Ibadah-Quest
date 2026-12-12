@@ -22,6 +22,7 @@
     achievements: renderAch,
     progress: renderProg,
     profile: renderProfile,
+    overview: renderOverview,
     stats: renderStats,
     timer: renderTimer,
     prayertimes: renderPrayerTimes,
@@ -306,51 +307,70 @@ function renderAll() {
   }
   window.setAchFilter = setAchFilter;
 
+  function getBadgesSwitcherHtml(activeTab) {
+    const tabs = [
+      { id: 'overview', label: 'Overview' },
+      { id: 'trophies', label: 'Badges' },
+      { id: 'stats', label: 'Analytics' }
+    ];
+    return `<div class="iq-single-switcher" role="tablist" aria-label="${_escD(_tr('Badges and Progress', 'Badges and Progress'))}">` +
+      tabs.map(function(tb) {
+        const active = tb.id === activeTab;
+        return `<button type="button" role="tab" aria-selected="${active ? 'true' : 'false'}" class="iq-single-switcher-tab${active ? ' is-active' : ''}" data-action="switch-tab" data-tab="${tb.id}">${_escD(_tr(tb.label, tb.label))}</button>`;
+      }).join('') +
+    '</div>';
+  }
+
+  function renderBadgesHeaderAndStreakHtml() {
+    const cnt = Object.keys(S.ua || {}).length;
+    const total = ACHS.length;
+    const curLv = S.lv || 1;
+    const curStreak = S.cs || 0;
+    const graceOn = !!S.graceMode;
+    const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const checkSvg = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    const rhythmCells = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const dObj = new Date();
+      dObj.setDate(dObj.getDate() - offset);
+      const dk = (typeof today === 'function') ? today(dObj) : dObj.toISOString().slice(0, 10);
+      const dLog = (S.log && S.log[dk]) || null;
+      const pCount = dLog && dLog.p ? Object.values(dLog.p).filter(Boolean).length : 0;
+      const complete = pCount >= 5;
+      const partial = pCount > 0 && pCount < 5;
+      const isTodayCell = offset === 0;
+      const cls = 'iq-rhythm-day' + (complete ? ' complete' : (partial ? ' partial' : '')) + (isTodayCell ? ' today' : '');
+      const marker = complete ? checkSvg : (partial ? `<span class="iq-rhythm-count iq-tabular">${_fmtN(pCount)}</span>` : '');
+      rhythmCells.push(`<div class="${cls}" title="${_escD(dk)}: ${pCount}/5"><span class="iq-rhythm-dot" aria-hidden="true">${marker}</span><span class="iq-rhythm-lbl">${dayLetters[dObj.getDay()]}</span></div>`);
+    }
+
+    return `<div class="iq-badges-stitch-head">
+      <div style="min-width:0;">
+        <h1 class="iq-today-title">${_escD(_tr('Progress & Badges', 'Progress & Badges'))}</h1>
+        <p class="iq-today-meta iq-tabular">${iqIcon('trophy')} <span>${_escD(_tr('Level', 'Level'))} ${_fmtN(curLv)} &middot; ${_fmtN(cnt)} ${_escD(_tr('of', 'of'))} ${_fmtN(total)} ${_escD(_tr('medals', 'medals'))}</span></p>
+      </div>
+      <button type="button" class="iq-badges-map-btn" onclick="App.activateTab('journeys')">${iqIcon('map')} <span>${_escD(_tr('Quest Map', 'Quest Map'))}</span></button>
+    </div>
+    <section class="iq-badges-streak-card" aria-label="${_escD(_tr('Weekly Streak', 'Weekly Streak'))}">
+      <div class="iq-badges-streak-top">
+        <span class="iq-badges-streak-title iq-tabular">${_fmtN(curStreak)}-${_escD(_tr('Day Streak', 'Day Streak'))}</span>
+        <button type="button" class="iq-grace-pill${graceOn ? ' is-active' : ''}" onclick="window.toggleGraceMode && window.toggleGraceMode()" aria-pressed="${graceOn ? 'true' : 'false'}" title="${_escD(_tr('Grace Mode: keeps your streak safe on exempt days', 'Grace Mode: keeps your streak safe on exempt days'))}">
+          ${iqIcon('shield')}
+          <span>${_escD(_tr('Grace Mode', 'Grace Mode'))}</span>
+        </button>
+      </div>
+      <div class="iq-rhythm-strip">${rhythmCells.join('')}</div>
+    </section>`;
+  }
+
   function renderAch() {
   const cnt = Object.keys(S.ua).length;
   const total = ACHS.length;
   const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
   const hasArt = typeof window.renderAchievementBadge === 'function';
   const hasIcon = typeof window.renderAchievementIcon === 'function';
-  const curLv = S.lv || 1;
-  const curStreak = S.cs || 0;
-  const graceOn = !!S.graceMode;
 
-  let h = `<div class="iq-badges-stitch-head">
-    <div style="min-width:0;">
-      <h1 class="iq-today-title">${_escD(_tr('Progress & Badges', 'Progress & Badges'))}</h1>
-      <p class="iq-today-meta iq-tabular">${iqIcon('trophy')} <span>${_escD(_tr('Level', 'Level'))} ${_fmtN(curLv)} &middot; ${_fmtN(cnt)} ${_escD(_tr('of', 'of'))} ${_fmtN(total)} ${_escD(_tr('medals', 'medals'))}</span></p>
-    </div>
-    <button type="button" class="iq-badges-map-btn" onclick="App.activateTab('journeys')">${iqIcon('map')} <span>${_escD(_tr('Quest Map', 'Quest Map'))}</span></button>
-  </div>`;
-
-  const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-  const checkSvg = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-  const rhythmCells = [];
-  for (let offset = 6; offset >= 0; offset--) {
-    const dObj = new Date();
-    dObj.setDate(dObj.getDate() - offset);
-    const dk = (typeof today === 'function') ? today(dObj) : dObj.toISOString().slice(0, 10);
-    const dLog = (S.log && S.log[dk]) || null;
-    const pCount = dLog && dLog.p ? Object.values(dLog.p).filter(Boolean).length : 0;
-    const complete = pCount >= 5;
-    const partial = pCount > 0 && pCount < 5;
-    const isTodayCell = offset === 0;
-    const cls = 'iq-rhythm-day' + (complete ? ' complete' : (partial ? ' partial' : '')) + (isTodayCell ? ' today' : '');
-    const marker = complete ? checkSvg : (partial ? `<span class="iq-rhythm-count iq-tabular">${_fmtN(pCount)}</span>` : '');
-    rhythmCells.push(`<div class="${cls}" title="${_escD(dk)}: ${pCount}/5"><span class="iq-rhythm-dot" aria-hidden="true">${marker}</span><span class="iq-rhythm-lbl">${dayLetters[dObj.getDay()]}</span></div>`);
-  }
-
-  h += `<section class="iq-badges-streak-card" aria-label="${_escD(_tr('Weekly Streak', 'Weekly Streak'))}">
-    <div class="iq-badges-streak-top">
-      <span class="iq-badges-streak-title iq-tabular">${_fmtN(curStreak)}-${_escD(_tr('Day Streak', 'Day Streak'))}</span>
-      <button type="button" class="iq-grace-pill${graceOn ? ' is-active' : ''}" onclick="window.toggleGraceMode && window.toggleGraceMode()" aria-pressed="${graceOn ? 'true' : 'false'}" title="${_escD(_tr('Grace Mode: keeps your streak safe on exempt days', 'Grace Mode: keeps your streak safe on exempt days'))}">
-        ${iqIcon('shield')}
-        <span>${_escD(_tr('Grace Mode', 'Grace Mode'))}</span>
-      </button>
-    </div>
-    <div class="iq-rhythm-strip">${rhythmCells.join('')}</div>
-  </section>`;
+  let h = getBadgesSwitcherHtml('trophies');
 
   h += '<div class="ach-header">';
   h += '<img class="iq-hero-banner" src="assets/stitch/hero-badges-treasury.jpg" alt="" decoding="async">';
@@ -464,18 +484,71 @@ function renderAll() {
     cal += `<div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--accent);"></div>${_escD(_tr('Today', 'Today'))}</div>`;
     cal += '</div>';
 
-    document.getElementById('calArea').innerHTML = cal;
-    document.getElementById('statArea').innerHTML = '';
+    const calEl = document.getElementById('calArea');
+    if (calEl) calEl.innerHTML = cal;
+    const statEl = document.getElementById('statArea');
+    if (statEl) statEl.innerHTML = '';
     if (typeof window.renderGarden === 'function') window.renderGarden();
     if (typeof window.renderConsistencyCard === 'function') window.renderConsistencyCard('progressConsistencyArea');
   }
 
-  // ── Profile ──
-  function renderProfile() {
-    const achCnt = Object.keys(S.ua || {}).length;
-    const avatar = _escD(S.avatar || '');
-    const joinDate = S.joinDate ? new Date(S.joinDate).toLocaleDateString('en', { month: 'long', year: 'numeric' }) : null;
+  function renderGardenCalendarSummaryHtml() {
+    const streak = Math.max(S.cs || 0, S.bs || 0);
+    const g = (typeof window.gardenStage === 'function') ? window.gardenStage(S.xp || 0, streak) : null;
+    const now = new Date();
+    const vY = (window.calViewYear == null ? now.getFullYear() : window.calViewYear);
+    const vM = (window.calViewMonth == null ? now.getMonth() : window.calViewMonth);
+    const dim = new Date(vY, vM + 1, 0).getDate();
+    let perfectDays = 0;
+    for (let d = 1; d <= dim; d++) {
+      const dk = (typeof today === 'function') ? today(new Date(vY, vM, d)) : `${vY}-${String(vM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const log = S.log && S.log[dk];
+      const cnt = log && log.p ? Object.values(log.p).filter(Boolean).length : 0;
+      if (cnt >= 5) perfectDays++;
+    }
+    const stageLabel = g ? `${_escD(_tr(g.name, g.name))} · ${_escD(_tr('Stage', 'Stage'))} ${_fmtN(g.stage)}/${_fmtN(7)}` : `${_fmtN(S.xp || 0)} XP`;
+    return `<section class="iq-overview-garden-card" aria-label="${_escD(_tr('Spiritual Garden & Monthly Calendar', 'Spiritual Garden & Monthly Calendar'))}">
+      <div class="iq-worship-section-head">
+        <h2 class="iq-worship-section-title">${iqIcon('sprout')} ${_escD(_tr('Spiritual Garden & Monthly Calendar', 'Spiritual Garden & Monthly Calendar'))}</h2>
+        <span class="iq-know-emerald-pill iq-tabular">${_fmtN(perfectDays)}/${_fmtN(dim)} ${_escD(_tr('days', 'days'))}</span>
+      </div>
+      <div class="iq-overview-garden-meta iq-tabular">${stageLabel}</div>
+    </section>`;
+  }
+
+  function renderWorshipModulesHtml() {
+    const isModOn = (typeof window.isWorshipModuleEnabled === 'function')
+      ? window.isWorshipModuleEnabled
+      : function(k) { return !S.enabledModules || S.enabledModules[k] !== false; };
+    const modules = [
+      { key: 'fasting', icon: 'moon', title: 'Fasting', desc: 'Sunnah & Ramadan fasts' },
+      { key: 'charity', icon: 'hand-heart', title: 'Zakat & Sadaqah', desc: 'Sadaqah & Zakat tracker' },
+      { key: 'memorization', icon: 'book-open', title: 'Hifz & SRS', desc: 'Spaced repetition review' }
+    ];
+    return `<section class="iq-overview-modules-card" aria-label="${_escD(_tr('Customize Worship Modules', 'Customize Worship Modules'))}">
+      <div class="iq-worship-section-head">
+        <h2 class="iq-worship-section-title">${iqIcon('sliders')} ${_escD(_tr('Customize Worship Modules', 'Customize Worship Modules'))}</h2>
+      </div>
+      <div class="iq-overview-modules-grid">
+        ${modules.map(m => {
+          const enabled = !!isModOn(m.key);
+          return `<button type="button" class="iq-module-toggle-card${enabled ? ' is-active' : ''}" role="switch" aria-checked="${enabled ? 'true' : 'false'}" data-action="toggle-worship-module" data-module="${m.key}">
+            <span class="iq-module-toggle-ico">${iqIcon(m.icon)}</span>
+            <span class="iq-module-toggle-info">
+              <span class="iq-module-toggle-title">${_escD(_tr(m.title, m.title))}</span>
+              <span class="iq-module-toggle-sub">${_escD(_tr(m.desc, m.desc))}</span>
+            </span>
+            <span class="iq-module-toggle-pill">${_escD(_tr(enabled ? 'On' : 'Off', enabled ? 'On' : 'Off'))}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </section>`;
+  }
+
+  function renderSettingsHubHtml() {
     const esc = _escD;
+    const avatar = esc(S.avatar || '');
+    const joinDate = S.joinDate ? new Date(S.joinDate).toLocaleDateString('en', { month: 'long', year: 'numeric' }) : null;
     const curLang = (S && S.lang) || 'en';
     const curTheme = (S && S.theme) || 'light';
     const curNum = (S && S.numerals) || 'auto';
@@ -483,14 +556,17 @@ function renderAll() {
     const curScale = (S && typeof S.scriptScale === 'number') ? S.scriptScale : 1;
     const curHijriOff = (S && typeof S.hijriOffset === 'number') ? S.hijriOffset : 0;
     const notifPrefs = (S && S.notificationSettings) || { prayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, quietStart: '22:30', quietEnd: '04:30', quietEnabled: true };
-
-    let h = '<div class="section-title">' + esc(_tr('Profile', 'Profile')) + '</div>';
-
     const cloudStatus = (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.getStatus === 'function')
       ? window.CloudSync.getStatus()
       : null;
     const cloudEmail = cloudStatus && cloudStatus.user && cloudStatus.user.email ? cloudStatus.user.email : null;
     const displayIdentity = cloudEmail || (currentUser === 'default' ? _tr('Guest', 'Guest') : currentUser);
+    const prayerCfg = (typeof window.getPrayerSettings === 'function') ? window.getPrayerSettings() : null;
+    const prayerSummary = prayerCfg
+      ? `${prayerCfg.label || _tr('Default Location', 'Default Location')} · ${prayerCfg.asrSchool === 'hanafi' ? _tr('Hanafi', 'Hanafi') : _tr('Standard', 'Standard')}`
+      : _tr('Location, calculation method & Qibla', 'Location, calculation method & Qibla');
+
+    let h = `<div class="section-title">${iqIcon('settings')} ${esc(_tr('Settings & Account Hub', 'Settings & Account Hub'))}</div>`;
 
     h += `<div class="profile-identity">
       <div class="profile-avatar-wrap" role="button" tabindex="0" aria-label="${esc(_tr('Change avatar', 'Change avatar'))}" onclick="App.toggleAvatarPicker()">
@@ -508,12 +584,9 @@ function renderAll() {
     h += `<div class="stat-card"><div class="stat-num iq-tabular">${_fmtN(S.tp)}</div><div class="stat-label">${esc(_tr('Prayers', 'Prayers'))}</div></div>`;
     h += `<div class="stat-card"><div class="stat-num iq-tabular">${_fmtN(S.cs)}</div><div class="stat-label">${esc(_tr('Streak', 'Streak'))}</div></div>`;
     const achIconHtml = typeof window.renderAchievementIcon === 'function' ? window.renderAchievementIcon('achievements') : iqIcon('trophy');
-    h += `<div class="stat-card"><div class="stat-icon">${achIconHtml}</div><div class="stat-num iq-tabular">${_fmtN(achCnt)}</div><div class="stat-label">${esc(_tr('Achievements', 'Achievements'))}</div></div>`;
+    h += `<div class="stat-card"><div class="stat-icon">${achIconHtml}</div><div class="stat-num iq-tabular">${_fmtN(Object.keys(S.ua || {}).length)}</div><div class="stat-label">${esc(_tr('Achievements', 'Achievements'))}</div></div>`;
     h += '</div>';
 
-    h += `<div class="profile-section"><h3 class="showcase-heading">${achIconHtml} ${esc(_tr('Achievement Showcase', 'Achievement Showcase'))}</h3><div id="achievementShowcase"></div></div>`;
-
-    h += `<div class="section-title">${iqIcon('settings')} ${esc(_tr('Settings & Preferences', 'Settings & Preferences'))}</div>`;
     h += '<div class="profile-settings">';
 
     // 1. Language, Glossary & Numerals
@@ -565,7 +638,14 @@ function renderAll() {
     });
     h += '</div></div>';
 
-    // 3. Notifications & Quiet Hours
+    // 3. Prayer Calculation Settings
+    h += '<div class="iq-setting-row">';
+    h += `<div class="iq-setting-label"><span>${iqIcon('compass')} ${esc(_tr('Prayer Calculation Settings', 'Prayer Calculation Settings'))}</span></div>`;
+    h += `<div class="iq-setting-sub">${esc(prayerSummary)}</div>`;
+    h += `<button type="button" class="iq-btn-secondary" onclick="App.openPrayerQiblaSheet && App.openPrayerQiblaSheet()">${iqIcon('sliders')} ${esc(_tr('Configure Prayer & Qibla', 'Configure Prayer & Qibla'))}</button>`;
+    h += '</div>';
+
+    // 4. Notifications & Quiet Hours
     h += '<div class="iq-setting-row">';
     h += `<div class="iq-setting-label"><span>${iqIcon('bell')} ${esc(_tr('Prayer Reminders & Quiet Hours', 'Prayer Reminders & Quiet Hours'))}</span></div>`;
     h += `<div class="iq-setting-sub">${esc(_tr('Calm, opt-in browser & native local reminders. Respects Quiet Hours', 'Calm, opt-in browser & native local reminders. Respects Quiet Hours'))} (<bdi dir="ltr">${esc(notifPrefs.quietStart || '22:30')}–${esc(notifPrefs.quietEnd || '04:30')}</bdi>).</div>`;
@@ -574,23 +654,23 @@ function renderAll() {
     h += '<button type="button" class="iq-btn-secondary" onclick="App.testNotification && App.testNotification()">' + esc(_tr('Send Test Notification', 'Send Test Notification')) + '</button>';
     h += '</div>';
     h += '<div class="iq-seg-group" role="group" aria-label="Prayer notification toggles">';
-    ['fajr','dhuhr','asr','maghrib','isha'].forEach((pid) => {
+    ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach((pid) => {
       const enabled = !(notifPrefs.prayers && notifPrefs.prayers[pid] === false);
       const pName = pid.charAt(0).toUpperCase() + pid.slice(1);
       h += `<button type="button" class="iq-seg-btn${enabled ? ' active' : ''}" onclick="App.updateNotifSetting && App.updateNotifSetting('${pid}', ${!enabled})">${esc(_tr(pName, pName))} ${enabled ? '✓' : esc(_tr('Off', 'Off'))}</button>`;
     });
     h += '</div></div>';
 
-    // 4. Privacy & Local Data Control
+    // 5. Privacy & Backup Export/Import
     const isPinProtected = (function() {
       try {
         const c = JSON.parse(localStorage.getItem('iq_sec_' + currentUser) || '{}');
         return !!c.hasPin;
-      } catch(e) { return false; }
+      } catch (e) { return false; }
     })();
 
     h += '<div class="iq-privacy-card">';
-    h += `<div style="font-weight:700;color:var(--text);margin-bottom:4px;">${iqIcon('shield')} ${esc(_tr('Privacy & Cloud Sync', 'Privacy & Cloud Sync'))}</div>`;
+    h += `<div style="font-weight:700;color:var(--text);margin-bottom:4px;">${iqIcon('shield')} ${esc(_tr('Privacy & Backup', 'Privacy & Backup'))}</div>`;
     h += `<p style="margin-bottom:10px;">${esc(_tr('Your worship logs, Rest Mode days (no reason recorded), journals, and streaks are stored securely in your private online Supabase account. Zero analytics SDKs, zero ad trackers.', 'Your worship logs, Rest Mode days (no reason recorded), journals, and streaks are stored securely in your private online Supabase account. Zero analytics SDKs, zero ad trackers.'))}</p>`;
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;">';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.exportData()">' + iqIcon('download') + ' ' + esc(_tr('Export JSON', 'Export JSON')) + '</button>';
@@ -603,7 +683,7 @@ function renderAll() {
     }
     h += '</div></div>';
 
-    // 5. Account & Security
+    // 6. Account, Cloud Sync & App PIN Lock
     const syncLabel = !cloudStatus ? _tr('Online Required', 'Online Required')
       : cloudStatus.syncState === 'synced' ? _tr('Online · Saved', 'Online · Saved')
       : cloudStatus.syncState === 'syncing' ? _tr('Saving…', 'Saving…')
@@ -632,7 +712,7 @@ function renderAll() {
     h += '<button type="button" class="iq-btn-secondary" style="width:100%;margin-bottom:12px;color:var(--accent-dark);" onclick="App.logout()">' + iqIcon('log-out') + ' ' + esc(_tr(cloudEmail ? 'Sign Out' : 'Sign In / Switch Account', cloudEmail ? 'Sign Out' : 'Sign In / Switch Account')) + '</button>';
     h += '</div>';
 
-    // 6. Design Gallery, Attributions & Support
+    // 7. Design Gallery, Attributions & Support
     h += '<div class="iq-attribution-card">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;">';
     h += `<span style="font-weight:700;color:var(--text);">${iqIcon('info')} ${esc(_tr('Sources, Design System & Support', 'Sources, Design System & Support'))}</span>`;
@@ -648,7 +728,30 @@ function renderAll() {
 
     h += `<div class="danger-zone"><h3 style="color:var(--red)">${iqIcon('alert-triangle')} ${esc(_tr('Danger Zone', 'Danger Zone'))}</h3><p style="font-size:0.8rem;color:var(--text2);margin-bottom:10px;">${esc(_tr('Reset clears this profile; Delete All wipes every local key and offline database on this device.', 'Reset clears this profile; Delete All wipes every local key and offline database on this device.'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="danger-btn" style="flex:1 1 160px;" onclick="App.resetAll()">${iqIcon('trash')} ${esc(_tr('Reset Profile', 'Reset Profile'))}</button><button type="button" class="danger-btn" style="flex:1 1 160px;" onclick="App.deleteAllUserData && App.deleteAllUserData()">${iqIcon('trash')} ${esc(_tr('Delete All Data', 'Delete All Data'))}</button></div></div>`;
 
-    document.getElementById('profileArea').innerHTML = h;
+    return h;
+  }
+
+  function renderOverview() {
+    const el = document.getElementById('overviewArea');
+    if (el) {
+      el.innerHTML =
+        getBadgesSwitcherHtml('overview') +
+        renderBadgesHeaderAndStreakHtml() +
+        renderGardenCalendarSummaryHtml() +
+        renderWorshipModulesHtml() +
+        renderSettingsHubHtml();
+    }
+    if (typeof renderProg === 'function') renderProg();
+  }
+
+  // ── Profile (legacy alias / fallback) ──
+  function renderProfile() {
+    const profileEl = document.getElementById('profileArea');
+    if (!profileEl) {
+      renderOverview();
+      return;
+    }
+    profileEl.innerHTML = renderSettingsHubHtml();
   }
 
   // ── Stats ──
@@ -691,6 +794,7 @@ function renderAll() {
     const avgPct = Math.round((pPct + qPct + dPct) / 3);
 
     statsArea.innerHTML =
+      getBadgesSwitcherHtml('stats') +
       `<div class="iq-analytics-stitch-head">
         <div style="min-width:0;">
           <h1 class="iq-today-title">${_escD(_tr('Analytics', 'Analytics'))}</h1>
@@ -1876,7 +1980,10 @@ function renderAll() {
         : _tr('Grace Mode paused', 'Grace Mode paused'));
     }
     renderAch();
+    renderOverview();
   };
+  window.getBadgesSwitcherHtml = getBadgesSwitcherHtml;
+  window.renderOverview = renderOverview;
   window.renderAll = renderAll;
   window.renderDeferred = renderDeferred;
   window.markDirty = markDirty;
