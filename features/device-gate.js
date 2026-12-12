@@ -18,6 +18,17 @@
     }
   }
 
+  function isLocalPreview() {
+    try {
+      if (typeof window === 'undefined' || !window.location) return false;
+      var host = String(window.location.hostname || '').toLowerCase();
+      var proto = String(window.location.protocol || '').toLowerCase();
+      return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || proto === 'file:';
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isMobileDevice() {
     if (isNativeApp()) return true;
     try {
@@ -195,6 +206,11 @@
   }
 
   function checkAccess() {
+    if (isLocalPreview()) {
+      _setLocked(false);
+      _removeGate();
+      return { allowed: true, mode: 'local_preview' };
+    }
     if (isMobileDevice()) {
       _setLocked(false);
       _removeGate();
@@ -211,8 +227,8 @@
     return { allowed: false, mode: 'blocked_desktop' };
   }
 
-  // Apply lock class immediately before first paint if non-mobile and non-admin
-  if (!isMobileDevice() && !isAdminUser(_readCachedUser())) {
+  // Apply lock class immediately before first paint if non-mobile, non-local, and non-admin
+  if (!isLocalPreview() && !isMobileDevice() && !isAdminUser(_readCachedUser())) {
     _setLocked(true);
   }
 

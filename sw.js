@@ -4,8 +4,9 @@
   // Bump MANIFEST_REV whenever precache-manifest.js (or any precached URL) changes:
   // any byte change to this file forces browsers to install the new worker.
   // (Replaces the old CACHE_NAME v51/v52 bump discipline.)
-  const MANIFEST_REV = 60;
+  const MANIFEST_REV = 62;
   const CDN_CACHE = 'iq-cdn-v1';
+  const IS_LOCALHOST = !!(self.location && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname || ''));
   importScripts('./core/precache-manifest.js');
   self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE_NAME).then(async (c) => {
@@ -54,6 +55,18 @@
       await Promise.all(keys
         .filter((k) => isCoreCache(k) && k !== CACHE_NAME)
         .map((k) => caches.delete(k)));
+      try {
+        const curCache = await caches.open(CACHE_NAME);
+        const reqs = await curCache.keys();
+        await Promise.all(reqs.map((r) => {
+          try {
+            const u = new URL(r.url, self.location.href);
+            return u.search ? curCache.delete(r) : Promise.resolve(false);
+          } catch (e) {
+            return Promise.resolve(false);
+          }
+        }));
+      } catch (e) {}
       await self.clients.claim();
     })());
   });
@@ -107,8 +120,20 @@
         }
       }
 
-      // Static assets: CACHE FIRST (JS, CSS, images, data)
+      // Static assets: Network-first on localhost so local edits show immediately;
+      // Cache-first in production for instant offline-first loads.
       if (isJS || isCSS || isImage || isData) {
+        if (IS_LOCALHOST) {
+          try {
+            const fresh = await fetch(req, { cache: 'no-store' });
+            if (fresh && fresh.ok) cache.put(key, fresh.clone()).catch(() => {});
+            return fresh;
+          } catch (e) {
+            const cachedLocal = (await cache.match(key)) || (await cache.match(new URL(req.url, self.location.href).pathname));
+            if (cachedLocal) return cachedLocal;
+            return new Response('', { status: 503, statusText: 'Offline' });
+          }
+        }
         let cached = await cache.match(key);
         // Legacy `?v=` discipline vs unversioned precache manifest: the
         // manifest lists bare paths (e.g. styles/main.css) while the page

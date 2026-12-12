@@ -15,7 +15,7 @@ function makeClassList() {
   };
 }
 
-function loadGate({ userAgent, innerWidth, coarse, cachedUser, signInResult }) {
+function loadGate({ userAgent, innerWidth, coarse, cachedUser, signInResult, location }) {
   const docEl = { classList: makeClassList() };
   const elements = {};
   const body = {
@@ -25,6 +25,7 @@ function loadGate({ userAgent, innerWidth, coarse, cachedUser, signInResult }) {
   };
   const win = {
     innerWidth: innerWidth || 1440,
+    location: location || { hostname: 'example.github.io', protocol: 'https:' },
     matchMedia: () => ({ matches: !!coarse }),
     addEventListener: () => {},
     CloudSync: {
@@ -106,4 +107,17 @@ test('DeviceGate unlockWithAdminSignIn rejects non-admin email and unlocks for a
   const ok = await admin.sb.window.DeviceGate.unlockWithAdminSignIn('agyopencode@gmail.com', 'secret123');
   assert.strictEqual(ok.ok, true);
   assert.strictEqual(admin.docEl.classList.contains('iq-device-locked'), false);
+});
+
+test('DeviceGate allows local development preview on localhost', () => {
+  const { sb, docEl } = loadGate({
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+    innerWidth: 1440,
+    coarse: false,
+    location: { hostname: '127.0.0.1', protocol: 'http:' }
+  });
+  const res = sb.window.DeviceGate.checkAccess();
+  assert.strictEqual(res.allowed, true);
+  assert.strictEqual(res.mode, 'local_preview');
+  assert.strictEqual(docEl.classList.contains('iq-device-locked'), false);
 });
