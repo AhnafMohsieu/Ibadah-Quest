@@ -5,7 +5,6 @@
   // AUTH & SECURITY MODULE (features/auth.js)
   // ═══════════════════════════════════════════════════════
 
-  const PROFILES_KEY = 'iq_profiles';
   const SEC_PREFIX = 'iq_sec_';
   const SESSION_UNLOCKED_PREFIX = 'iq_unlocked_';
   const MAX_FAILED_ATTEMPTS = 5;
@@ -83,24 +82,6 @@
     return Math.random().toString(36).substring(2) + Date.now().toString(36);
   }
 
-  function getProfiles() {
-    try {
-      const stored = localStorage.getItem(PROFILES_KEY);
-      const list = stored ? JSON.parse(stored) : [];
-      if (!list.includes('default')) list.unshift('default');
-      return Array.from(new Set(list));
-    } catch(e) {
-      return ['default'];
-    }
-  }
-
-  function saveProfiles(list) {
-    try {
-      const unique = Array.from(new Set(list));
-      localStorage.setItem(PROFILES_KEY, JSON.stringify(unique));
-    } catch(e) {}
-  }
-
   function getCredentials(user) {
     try {
       const raw = localStorage.getItem(SEC_PREFIX + user);
@@ -112,11 +93,6 @@
   function saveCredentials(user, cred) {
     try {
       localStorage.setItem(SEC_PREFIX + user, JSON.stringify(cred));
-      const profiles = getProfiles();
-      if (!profiles.includes(user)) {
-        profiles.push(user);
-        saveProfiles(profiles);
-      }
     } catch(e) {}
   }
 
@@ -266,8 +242,6 @@
       renderLoginGatewayView(el, targetUser, cred, lockoutSec);
     } else if (mode === 'unlock') {
       renderUnlockView(el, targetUser, cred, lockoutSec);
-    } else if (mode === 'profiles') {
-      renderProfilesView(el);
     } else if (mode === 'security') {
       renderSecurityView(el, targetUser, cred);
     } else if (mode === 'avatar') {
@@ -312,7 +286,7 @@
 
     if (!hasCloud) {
       // Fallback for isolated unit-test environments without CloudSync
-      const userLabel = user === 'default' ? _at('Guest Profile') : user;
+      const userLabel = user === 'default' ? _at('Account') : user;
       container.innerHTML = `<div class="auth-card" role="dialog" aria-modal="true"><h2 id="authLoginTitle" class="auth-title">${_at('Welcome to Ibadah Quest')}</h2><div class="auth-badge">${esc(userLabel)}</div></div>`;
       return;
     }
@@ -412,11 +386,8 @@
             <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">
               ${_at(isSignup ? 'Create Account & Start' : 'Sign In & Sync')}
             </button>
-            <button type="button" id="cloudAuthGuestBtn" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.continueAsGuest()">
-              ${_at('Try as Guest')}
-            </button>
           </div>
-          <p style="margin:8px 0 0;font-size:0.75rem;text-align:center;color:var(--text2);">${_at('Guests can explore locally now and create an account anytime to save progress.')}</p>
+          <p style="margin:8px 0 0;font-size:0.75rem;text-align:center;color:var(--text2);">${_at('Sign in with your Supabase account to sync your progress online.')}</p>
         </form>
       </div>
     `;
@@ -429,7 +400,7 @@
   }
 
   function renderUnlockView(container, user, cred, lockoutSec) {
-    const userLabel = user === 'default' ? _at('Guest Profile') : user;
+    const userLabel = user === 'default' ? _at('Account') : user;
     const ico = (typeof window !== 'undefined' && typeof window.iqIcon === 'function') ? window.iqIcon : null;
     const userAvatar = (typeof S !== 'undefined' && S && S.avatar) ? S.avatar : (ico ? ico('moon') : '');
     const userLv = (typeof S !== 'undefined' && S && S.lv) ? S.lv : 1;
@@ -468,8 +439,8 @@
           <button type="button" class="auth-btn auth-btn-primary" id="authUnlockBtn" onclick="window.Auth.submitUnlock('${window.escapeHTML(user)}')" ${lockoutSec > 0 ? 'disabled' : ''}>
             ${_at('Unlock App')}
           </button>
-          <button type="button" class="auth-btn auth-btn-secondary" onclick="window.Auth.show('profiles')">
-            ${_at('Switch Profile')}
+          <button type="button" class="auth-btn auth-btn-secondary" onclick="window.App && window.App.logout ? window.App.logout() : window.Auth.show('login')">
+            ${_at('Sign Out')}
           </button>
         </div>
       </div>
@@ -514,56 +485,8 @@
     }, 1000);
   }
 
-  function renderProfilesView(container) {
-    const profiles = getProfiles();
-    const activeUser = typeof currentUser !== 'undefined' ? currentUser : 'default';
-    const ico = (typeof window !== 'undefined' && typeof window.iqIcon === 'function') ? window.iqIcon : null;
-
-    let h = `
-      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="profilesTitle">
-        <div class="auth-header">
-          <div class="auth-icon-crescent" style="font-size:2rem;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-dark);">${ico ? ico('moon') : '🌙'}</div>
-          <h2 id="profilesTitle" class="auth-title">${_at('Profiles & Accounts')}</h2>
-          <p class="auth-sub">${_at('Select your account or create a new profile')}</p>
-        </div>
-
-        <div class="auth-profile-list">
-          ${profiles.map(p => {
-            const isAct = p === activeUser;
-            const cred = getCredentials(p);
-            const label = p === 'default' ? _at('Guest') : p;
-            return `
-              <div class="auth-profile-item ${isAct ? 'active' : ''}" role="button" tabindex="0" onclick="window.Auth.selectProfile('${window.escapeHTML(p)}')">
-                <div class="auth-profile-avatar">${ico ? ico(p === 'default' ? 'user' : 'sparkles') : (p === 'default' ? '👤' : '✨')}</div>
-                <div class="auth-profile-details">
-                  <div class="auth-profile-name">${window.escapeHTML(label)} ${isAct ? `<span class="auth-cur-tag">(${_at('Current')})</span>` : ''}</div>
-                  <div class="auth-profile-status">${cred.hasPin ? ((ico ? ico('lock') + ' ' : '') + _at('PIN Protected')) : ((ico ? ico('key') + ' ' : '') + _at('Unlocked'))}</div>
-                </div>
-                <button type="button" class="auth-profile-go" style="min-width:44px;min-height:44px;" aria-label="Switch to ${window.escapeHTML(label)}"><span class="iq-mirror-icon">&rarr;</span></button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="auth-new-profile">
-          <label for="newProfileName" class="auth-label">${_at('Create New Profile')}</label>
-          <div class="auth-input-group">
-            <input type="text" id="newProfileName" class="auth-text-input" placeholder="${_at('Enter username...')}" maxlength="20" />
-            <button type="button" class="auth-btn auth-btn-primary" onclick="window.Auth.createNewProfile()">${_at('Create')}</button>
-          </div>
-        </div>
-
-        <div class="auth-actions" style="margin-top:16px;">
-          ${!isLocked(activeUser) ? `<button type="button" class="auth-btn auth-btn-secondary" onclick="window.Auth.close()">${_at('Back to App')}</button>` : ''}
-        </div>
-      </div>
-    `;
-
-    container.innerHTML = h;
-  }
-
   function renderSecurityView(container, user, cred) {
-    const userLabel = user === 'default' ? _at('Guest') : user;
+    const userLabel = user === 'default' ? _at('Account') : user;
     const ico = (typeof window !== 'undefined' && typeof window.iqIcon === 'function') ? window.iqIcon : null;
     let h = `
       <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="secTitle">
@@ -664,16 +587,12 @@
     setPin,
     removePin,
     lockUser,
-    getProfiles,
     show: showAuthOverlay,
     close: closeAuthOverlay,
 
     checkStartupAuth: function() {
       if (_isIntroVisible()) return true;
       if (typeof window !== 'undefined' && window.CloudSync && !window.CloudSync.getCachedUser()) {
-        if (typeof window.CloudSync.isGuestMode === 'function' && window.CloudSync.isGuestMode()) {
-          return true;
-        }
         showAuthOverlay('login');
         return false;
       }
@@ -689,13 +608,6 @@
       if (mode === 'signup' || mode === 'forgot' || mode === 'reset') _cloudAuthMode = mode;
       else _cloudAuthMode = 'signin';
       showAuthOverlay('login');
-    },
-
-    continueAsGuest: function() {
-      if (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.enterGuestMode === 'function') {
-        window.CloudSync.enterGuestMode();
-      }
-      window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
     },
 
     submitPasswordReset: async function() {
@@ -850,7 +762,7 @@
         closeAuthOverlay();
         if (typeof window.toast === 'function') {
           const ico = typeof window.iqIcon === 'function' ? window.iqIcon('key') : '';
-          window.toast(ico || '🔓', 'Welcome back, ' + (user === 'default' ? 'Guest' : user) + '!');
+          window.toast(ico || '🔓', 'Welcome back' + (user === 'default' ? '!' : ', ' + user + '!'));
         }
         if (typeof window.renderAll === 'function') window.renderAll();
       } else {
@@ -864,50 +776,6 @@
           }
         }
       }
-    },
-
-    selectProfile: function(user) {
-      if (typeof window.saveState === 'function') window.saveState();
-      if (typeof currentUser !== 'undefined') {
-        currentUser = user;
-        try { localStorage.setItem('iq9_active_user', user); } catch(e) {}
-        if (typeof window.loadState === 'function') {
-          window.S = window.loadState();
-        }
-        if (isLocked(user)) {
-          showAuthOverlay('unlock', { user });
-        } else {
-          closeAuthOverlay();
-          if (typeof window.initApp === 'function') window.initApp();
-          if (typeof window.toast === 'function') {
-            const ico = typeof window.iqIcon === 'function' ? window.iqIcon('user') : '';
-            window.toast(ico || '👤', 'Switched to ' + (user === 'default' ? 'Guest' : user));
-          }
-        }
-      }
-    },
-
-    createNewProfile: function() {
-      const inp = document.getElementById('newProfileName');
-      if (!inp) return;
-      const name = inp.value.trim().replace(/[^a-zA-Z0-9_\-\s]/g, '');
-      const warn = function(m) {
-        if (typeof window.iqAlertDialog === 'function') window.iqAlertDialog('Profile Name', m);
-        else if (typeof window.toast === 'function') window.toast('!', m, false, 2400);
-        else if (typeof alert === 'function') alert(m);
-      };
-      if (!name) {
-        warn('Please enter a valid profile name.');
-        return;
-      }
-      const profiles = getProfiles();
-      if (profiles.includes(name)) {
-        warn('Profile already exists.');
-        return;
-      }
-      profiles.push(name);
-      saveProfiles(profiles);
-      window.Auth.selectProfile(name);
     },
 
     submitSecurityForm: function(user) {

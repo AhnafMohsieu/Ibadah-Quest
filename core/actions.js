@@ -1058,11 +1058,6 @@
           window.Auth.show('security');
         }
       },
-      openProfilePicker: function() {
-        if (window.Auth && typeof window.Auth.show === 'function') {
-          window.Auth.show('profiles');
-        }
-      },
       syncNow: async function() {
         if (!window.CloudSync) { toast(iqIcon('info'), 'Cloud sync unavailable', false, 2000); return; }
         const res = await window.CloudSync.pushState(S);
@@ -1148,7 +1143,7 @@
         overlay.style.display = 'none';
         overlay.style.transition = '';
         S.introSeen = true; saveState();
-        if (window.CloudSync && !window.CloudSync.getCachedUser() && !(window.CloudSync.isGuestMode && window.CloudSync.isGuestMode()) && window.Auth && typeof window.Auth.show === 'function') {
+        if (window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function') {
           window.Auth.show('login');
           return;
         }

@@ -6,7 +6,6 @@
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpZ2xndWZ3eGV2ZHpvZW5idnF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzYzNzcsImV4cCI6MjExMjU1MjM3N30.wvOWq7ImoXWgSysG1fFZFmPUFFV72236NJc_i1Of9UU';
   var TABLE_NAME = 'user_states';
   var CACHED_USER_KEY = 'iq_cloud_user';
-  var GUEST_MODE_KEY = 'iq_guest_mode';
   var LAST_SYNC_PREFIX = 'iq_cloud_last_sync_';
   var PUSH_DEBOUNCE_MS = 400;
   var RETRY_BASE_MS = 5000;
@@ -16,7 +15,7 @@
   var _client = null;
   var _user = null;
   var _session = null;
-  var _syncState = 'signed_out'; // 'signed_out' | 'guest' | 'synced' | 'syncing' | 'pending' | 'reconnecting' | 'offline' | 'error'
+  var _syncState = 'signed_out'; // 'signed_out' | 'synced' | 'syncing' | 'pending' | 'reconnecting' | 'offline' | 'error'
   var _lastError = null;
   var _pushTimer = null;
   var _retryTimer = null;
@@ -87,20 +86,6 @@
     return _client;
   }
 
-  function isGuestMode() {
-    return _lsGet(GUEST_MODE_KEY) === '1' && !getCachedUser();
-  }
-  function enterGuestMode() {
-    _lsSet(GUEST_MODE_KEY, '1');
-    _syncState = 'guest';
-    _lastError = null;
-    _emitStatus();
-    return { ok: true, guest: true };
-  }
-  function clearGuestMode() {
-    _lsDel(GUEST_MODE_KEY);
-  }
-
   function _clearRetryTimer() {
     if (_retryTimer) {
       clearTimeout(_retryTimer);
@@ -161,16 +146,14 @@
     getCachedUser();
     if (!client) {
       if (_user) _syncState = _isOnline() ? 'pending' : 'offline';
-      else if (isGuestMode()) _syncState = 'guest';
       _emitStatus();
-      return { configured: false, user: _user, guest: isGuestMode() };
+      return { configured: false, user: _user };
     }
 
     try {
       client.auth.onAuthStateChange(function(event, session) {
         _session = session || null;
         _setCachedUser(session ? session.user : null);
-        if (_user) clearGuestMode();
         if (event === 'PASSWORD_RECOVERY') {
           try {
             if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
@@ -179,7 +162,7 @@
           } catch (e) {}
         }
         if (!_user) {
-          _syncState = isGuestMode() ? 'guest' : 'signed_out';
+          _syncState = 'signed_out';
         } else {
           _syncState = _isOnline() ? (_retryPending ? 'reconnecting' : 'synced') : 'offline';
         }
@@ -192,18 +175,17 @@
       _session = (res && res.data && res.data.session) || null;
       if (_session && _session.user) {
         _setCachedUser(_session.user);
-        clearGuestMode();
         _syncState = _isOnline() ? 'synced' : 'offline';
       } else {
         _setCachedUser(null);
-        _syncState = isGuestMode() ? 'guest' : 'signed_out';
+        _syncState = 'signed_out';
       }
     } catch (e) {
       _setCachedUser(null);
-      _syncState = isGuestMode() ? 'guest' : (_isOnline() ? 'signed_out' : 'offline');
+      _syncState = _isOnline() ? 'signed_out' : 'offline';
     }
     _emitStatus();
-    return { configured: true, user: _user, session: _session, guest: isGuestMode() };
+    return { configured: true, user: _user, session: _session };
   }
 
   function hasMeaningfulLocalData(state) {
@@ -246,7 +228,6 @@
       if (session && user) {
         _session = session;
         _setCachedUser(user);
-        clearGuestMode();
         _syncState = 'synced';
         _emitStatus();
         return { ok: true, user: user, session: session, needsConfirmation: false };
@@ -275,7 +256,6 @@
       if (res.error) return { ok: false, error: res.error.message || 'Sign-in failed.' };
       _session = res.data && res.data.session;
       _setCachedUser(res.data && res.data.user);
-      clearGuestMode();
       _syncState = 'synced';
       _emitStatus();
       return { ok: true, user: _user, session: _session };
@@ -331,7 +311,6 @@
     }
     _session = null;
     _setCachedUser(null);
-    clearGuestMode();
     _syncState = 'signed_out';
     _lastError = null;
     _emitStatus();
@@ -582,14 +561,12 @@
 
   function getStatus() {
     var user = getCachedUser();
-    var guest = isGuestMode();
     return {
       configured: !!_ensureClient(),
       online: _isOnline(),
       onlineOnly: ONLINE_ONLY,
-      guest: guest,
       user: user,
-      syncState: user ? _syncState : (guest ? 'guest' : 'signed_out'),
+      syncState: user ? _syncState : 'signed_out',
       retryPending: _retryPending,
       lastSyncedAt: user ? _lsGet(LAST_SYNC_PREFIX + user.id) : null,
       lastError: _lastError
@@ -644,9 +621,6 @@
     flushPending: flushPending,
     deleteCloudState: deleteCloudState,
     healthCheck: healthCheck,
-    isGuestMode: isGuestMode,
-    enterGuestMode: enterGuestMode,
-    clearGuestMode: clearGuestMode,
     hasMeaningfulLocalData: hasMeaningfulLocalData,
     getCachedUser: getCachedUser,
     getStatus: getStatus

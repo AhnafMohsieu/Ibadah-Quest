@@ -45,7 +45,7 @@ Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. E
 | Layer | Technology |
 |-------|-----------|
 | UI | Vanilla JavaScript + Noor & Rhythm Design Tokens (`styles/tokens.css`, `styles/main.css`) |
-| Prayer Math | Offline `adhan@4.4.6` (MIT) + Qibla bearing |
+| Prayer Math | `adhan@4.4.6` (MIT) + Qibla bearing |
 | Charts | Dependency-free Canvas 2D API |
 | Storage | Supabase Auth + PostgreSQL (`user_states` with RLS) + local cache |
 | PWA | Service Worker (`sw.js`, `MANIFEST_REV`) + Web App Manifest + Capacitor scaffold |
@@ -53,7 +53,7 @@ Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. E
 | Languages | English (`en`), Bangla (`bn`), Arabic (`ar` + full RTL) |
 | Testing | Node.js built-in test runner (`node --test`, 602 tests) |
 
-No framework dependencies required for runtime execution (`package.json` tracks offline `adhan` & test checks).
+No framework dependencies required for runtime execution (`package.json` tracks `adhan` & test checks).
 
 ## Getting Started
 

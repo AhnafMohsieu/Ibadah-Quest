@@ -166,15 +166,12 @@ test('CloudSync: pushState queues retry when offline without local dirty key', a
   assert.equal(CloudSync.getStatus().retryPending, true);
 });
 
-test('CloudSync: guest mode activates and clears upon sign-up', async () => {
+test('CloudSync: unauthenticated init reports signed_out with no guest mode', async () => {
   const { CloudSync } = createCloudEnv();
-  await CloudSync.init();
-  CloudSync.enterGuestMode();
-  assert.equal(CloudSync.isGuestMode(), true);
-  assert.equal(CloudSync.getStatus().syncState, 'guest');
-  const res = await CloudSync.signUp('guest-upgrade@example.com', 'secret123');
-  assert.equal(res.ok, true);
-  assert.equal(CloudSync.isGuestMode(), false);
+  const res = await CloudSync.init();
+  assert.equal(CloudSync.isGuestMode, undefined);
+  assert.equal(res.user, null);
+  assert.equal(CloudSync.getStatus().syncState, 'signed_out');
 });
 
 test('CloudSync: resetPassword and updatePassword call Supabase auth', async () => {
