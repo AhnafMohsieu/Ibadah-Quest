@@ -51,7 +51,7 @@ Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. E
 | PWA | Service Worker (`sw.js`, `MANIFEST_REV`) + Web App Manifest + Capacitor scaffold |
 | Fonts | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (SIL OFL v1.1) |
 | Languages | English (`en`), Bangla (`bn`), Arabic (`ar` + full RTL) |
-| Testing | Node.js built-in test runner (`node --test`, 602 tests) |
+| Testing | Node.js built-in test runner (`node --test`) |
 
 No framework dependencies required for runtime execution (`package.json` tracks `adhan` & test checks).
 
@@ -112,7 +112,7 @@ Ibadah Quest/
 ├── data/                   # Static data (prayers, achievements, panel sections)
 ├── styles/                 # CSS (main.css)
 ├── assets/icons/           # App icons (SVG)
-└── tests/                  # Unit, contract, prayer, RTL/numerals & ethics test suites (602 tests)
+└── tests/                  # Unit, contract, prayer, RTL/numerals & ethics test suites
 ```
 
 ## Architecture

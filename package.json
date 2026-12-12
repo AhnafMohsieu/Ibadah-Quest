@@ -6,7 +6,9 @@
   "scripts": {
     "test": "node --test",
     "check-syntax": "node scripts/check-syntax.js",
-    "build:spa-check": "node scripts/check-syntax.js && node --test",
+    "check-precache": "node scripts/check-precache.js",
+    "lint": "eslint --no-eslintrc -c .eslintrc.json \"**/*.js\" --ignore-pattern node_modules --ignore-pattern docs --ignore-pattern src --ignore-pattern tests --ignore-pattern assets/vendor --ignore-pattern www --ignore-pattern android --ignore-pattern ios --quiet",
+    "build:spa-check": "node scripts/check-syntax.js && node scripts/check-precache.js && node --test",
     "prepare:native": "node scripts/prepare-native.js",
     "cap:sync": "node scripts/prepare-native.js && npx cap sync"
   },
@@ -34,6 +36,7 @@
     "adhan": "^4.4.6"
   },
   "devDependencies": {
+    "eslint": "^8.57.1",
     "supabase": "^3.6.0"
   }
 }

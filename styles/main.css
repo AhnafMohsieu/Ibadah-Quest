@@ -111,7 +111,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background 120ms ease, color 120ms ease;
 }
-body.loading { opacity: 0; }
 
 /* ── App Shell ── */
 .app {
@@ -4950,6 +4949,62 @@ body:not([data-active-segment]) #section-ibadah {
   display: block;
 }
 
+/* Top-bar Cloud Sync Status Pill */
+.tb-sync-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), transform 100ms ease;
+}
+.tb-sync-pill::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.tb-sync-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+.tb-sync-pill:active { transform: scale(0.96); }
+.tb-sync-pill:focus-visible { outline: 2px solid #f3dc9f; outline-offset: 2px; }
+.tb-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.65);
+}
+.tb-sync-pill[data-sync="synced"] .tb-sync-dot { background: #4dd49d; }
+.tb-sync-pill[data-sync="syncing"] .tb-sync-dot,
+.tb-sync-pill[data-sync="pending"] .tb-sync-dot,
+.tb-sync-pill[data-sync="reconnecting"] .tb-sync-dot {
+  background: #f3dc9f;
+  animation: iqSyncPulse 1.1s ease-in-out infinite;
+}
+.tb-sync-pill[data-sync="offline"] .tb-sync-dot,
+.tb-sync-pill[data-sync="error"] .tb-sync-dot { background: #fca5a5; }
+@keyframes iqSyncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-sync-pill[data-sync="syncing"] .tb-sync-dot,
+  .tb-sync-pill[data-sync="pending"] .tb-sync-dot,
+  .tb-sync-pill[data-sync="reconnecting"] .tb-sync-dot { animation: none; }
+}
+
 .iq-icon-btn {
   width: 38px;
   height: 38px;
@@ -6365,6 +6420,21 @@ body:not([data-active-tab="today"]) .hero-strip {
   .iq-curved-header .tb-stat .iq-icon {
     width: 16px;
     height: 16px;
+  }
+  .iq-curved-header .tb-sync-pill {
+    min-height: 32px;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+  }
+}
+@media (max-width: 480px) {
+  .iq-curved-header .tb-sync-pill {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+  .iq-curved-header .tb-sync-label {
+    display: none;
   }
 }
 

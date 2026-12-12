@@ -663,6 +663,53 @@ function renderAll() {
     }
   }
 
+  function renderSyncBadge(statusOverride) {
+    const el = document.getElementById('tbSyncBadge');
+    if (!el) return;
+    const status = statusOverride || (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.getStatus === 'function' ? window.CloudSync.getStatus() : null);
+    const rawState = status && status.syncState ? status.syncState : 'signed_out';
+    let label = _tr('Sign in', 'Sign in');
+    let title = _tr('Sign in to sync your progress', 'Sign in to sync your progress');
+    if (rawState === 'synced') {
+      label = _tr('Saved', 'Saved');
+      title = _tr('Online · Saved to cloud', 'Online · Saved to cloud');
+    } else if (rawState === 'syncing' || rawState === 'pending') {
+      label = _tr('Saving…', 'Saving…');
+      title = _tr('Saving changes to cloud…', 'Saving changes to cloud…');
+    } else if (rawState === 'reconnecting') {
+      label = _tr('Syncing…', 'Syncing…');
+      title = _tr('Reconnecting to cloud…', 'Reconnecting to cloud…');
+    } else if (rawState === 'offline') {
+      label = _tr('Offline', 'Offline');
+      title = _tr('Connection lost — changes will sync automatically', 'Connection lost — changes will sync automatically');
+    } else if (rawState === 'error') {
+      label = _tr('Retry sync', 'Retry sync');
+      title = (status && status.lastError) ? status.lastError : _tr('Sync failed — tap to retry', 'Sync failed — tap to retry');
+    }
+    el.setAttribute('data-sync', rawState);
+    el.title = title;
+    el.setAttribute('aria-label', title);
+    const lblEl = el.querySelector ? el.querySelector('.tb-sync-label') : null;
+    if (lblEl) lblEl.textContent = label;
+  }
+
+  function handleSyncBadgeClick() {
+    const status = (typeof window !== 'undefined' && window.CloudSync && typeof window.CloudSync.getStatus === 'function')
+      ? window.CloudSync.getStatus()
+      : null;
+    if (!status || !status.user) {
+      if (typeof window !== 'undefined' && window.Auth && typeof window.Auth.show === 'function') {
+        window.Auth.show('login');
+      } else if (typeof window !== 'undefined' && window.App && typeof window.App.activateTab === 'function') {
+        window.App.activateTab('profile');
+      }
+      return;
+    }
+    if (typeof window !== 'undefined' && window.App && typeof window.App.syncNow === 'function') {
+      window.App.syncNow();
+    }
+  }
+
   function renderTopBar() {
     const lv = document.getElementById('tbLevel');
     const title = document.getElementById('tbTitle');
@@ -708,6 +755,7 @@ function renderAll() {
     if (typeof window.renderIqFeed === 'function') {
       try { window.renderIqFeed(); } catch (e) {}
     }
+    renderSyncBadge();
   }
 
   // -------------------------------------------------------
@@ -1633,9 +1681,10 @@ function renderAll() {
   // -------------------------------------------------------
 
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
-    window.addEventListener('iq:cloud-status', function() {
+    window.addEventListener('iq:cloud-status', function(e) {
+      try { renderSyncBadge(e && e.detail); } catch (err) {}
       if (typeof S !== 'undefined' && S && S.lastTab === 'profile') {
-        try { renderProfile(); } catch (e) {}
+        try { renderProfile(); } catch (err) {}
       }
     });
   }
@@ -1650,6 +1699,8 @@ function renderAll() {
   window.renderLv = renderLv;
   window.renderStr = renderStr;
   window.renderTopBar = renderTopBar;
+  window.renderSyncBadge = renderSyncBadge;
+  window.handleSyncBadgeClick = handleSyncBadgeClick;
   window.renderQ = renderQ;
   window.renderAch = renderAch;
   window.renderProg = renderProg;

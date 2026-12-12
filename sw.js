@@ -1,5 +1,5 @@
 (function() {
-  // Manifest-driven precache (precache-manifest.js is emitted by `vite build`).
+  // Manifest-driven precache (core/precache-manifest.js).
   const CACHE_NAME = 'iq-cache-manifest';
   // Bump MANIFEST_REV whenever precache-manifest.js (or any precached URL) changes:
   // any byte change to this file forces browsers to install the new worker.

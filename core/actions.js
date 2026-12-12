@@ -869,7 +869,7 @@
     openToastModal(
       '<div class="toast-box iq-modal-card" role="dialog" aria-modal="true" style="max-width:440px;width:92%;text-align:start;">' +
         '<h3 style="margin-bottom:6px;">' + esc(tFn('Report Content Error')) + '</h3>' +
-        '<p style="color:var(--text2);font-size:0.84rem;line-height:1.5;margin-bottom:10px;">' + esc(tFn('Help keep every Quran, Hadith, and Fiqh text accurate. Describe the reference and correction below (saved locally for offline review or exported in a bug report — never sent without your action).')) + '</p>' +
+        '<p style="color:var(--text2);font-size:0.84rem;line-height:1.5;margin-bottom:10px;">' + esc(tFn('Help keep every Quran, Hadith, and Fiqh text accurate. Describe the reference and correction below (saved locally for review or exported in a bug report — never sent without your action).')) + '</p>' +
         '<input type="text" id="iqErrRef" class="profile-input" placeholder="' + esc(tFn('Screen / Verse / Hadith reference')) + '" value="' + ref + '" style="margin-bottom:8px;">' +
         '<textarea id="iqErrDetail" class="profile-input" rows="3" placeholder="' + esc(tFn('What seems inaccurate or misprinted?')) + '" style="margin-bottom:12px;"></textarea>' +
         '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">' +
@@ -901,7 +901,7 @@
         '<h3 style="margin-bottom:8px;">' + esc(tFn("What's New in Ibadah Quest")) + '</h3>' +
         '<ul style="padding-inline-start:18px;font-size:0.86rem;line-height:1.65;color:var(--text2);margin-bottom:14px;">' +
           '<li><strong>Noor &amp; Rhythm UI:</strong> Light, Dark, and OLED Night themes + seasonal accent overlay + WCAG 2.2 AA contrast.</li>' +
-          '<li><strong>Offline Prayer &amp; Qibla Engine:</strong> Bundled astronomical calculations for global cities + Dhaka/IFB, Hanafi/Shafi Asr, High-Lat, ±1m offsets, and compass Qibla.</li>' +
+          '<li><strong>Prayer &amp; Qibla Engine:</strong> Instant astronomical calculations for global cities + Dhaka/IFB, Hanafi/Shafi Asr, High-Lat, ±1m offsets, and compass Qibla.</li>' +
           '<li><strong>Bangla, English &amp; Arabic:</strong> Full RTL support, bundled Bangla/Arabic fonts, digit style choice, and Bangla terminology toggle (Namaz/Salat).</li>' +
           '<li><strong>Quran &amp; Hifz Upgrade:</strong> Indo-Pak &amp; Uthmani scripts, complete Bangla Taisirul Quran + English Saheeh translations, Khatam planner, and Hifz Spaced Repetition.</li>' +
           '<li><strong>Ethical &amp; Forgiving Habits:</strong> Mid-day streak preservation, Grace cushion, zero-reason Rest Mode, and silence-first notifications with quiet hours.</li>' +

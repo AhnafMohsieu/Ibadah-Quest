@@ -781,3 +781,13 @@ test('guided tour overlay styles define spotlight, card and reduced motion', () 
   }
   assert.ok(/#iqTourOverlay[^}]*z-index:\s*2100/.test(css), 'tour overlay must use z-index 2100');
 });
+
+test('top bar exposes live sync badge and boot uses theme-aware skeleton placeholders', () => {
+  assert.ok(html.includes('id="tbSyncBadge"'), 'top bar sync badge missing');
+  assert.ok(renderDynamic.includes('renderSyncBadge'), 'core/dynamic.js must define renderSyncBadge');
+  assert.ok(renderDynamic.includes("iq:cloud-status"), 'core/dynamic.js must subscribe to iq:cloud-status');
+  assert.ok(css.includes('.tb-sync-pill') && css.includes('.tb-sync-dot'), 'sync pill CSS missing');
+  assert.ok(!html.includes('<body class="loading">'), 'blank body.loading veil should be removed');
+  assert.ok(html.includes("localStorage.getItem('iqTheme')"), 'early theme restore script missing in head');
+  assert.ok(html.includes('class="skeleton skeleton-prayer"'), 'initial prayer skeleton placeholders missing');
+});
