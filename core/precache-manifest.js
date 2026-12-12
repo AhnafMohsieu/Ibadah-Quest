@@ -123,6 +123,7 @@ self.__PRECACHE = [
   "features/iq-shell.js",
   "features/native-bridge.js",
   "features/gallery.js",
+  "features/device-gate.js",
   "features/auth.js",
   "features/analytics/analytics.js",
   "features/analytics/charts.js",
