@@ -1962,8 +1962,12 @@ function renderAll() {
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
     window.addEventListener('iq:cloud-status', function(e) {
       try { renderSyncBadge(e && e.detail); } catch (err) {}
-      if (typeof S !== 'undefined' && S && S.lastTab === 'profile') {
-        try { renderProfile(); } catch (err) {}
+      if (typeof S !== 'undefined' && S) {
+        if (S.lastTab === 'profile') {
+          try { renderProfile(); } catch (err) {}
+        } else if (S.lastTab === 'overview' || S.lastTab === 'profile_main') {
+          try { renderOverview(); } catch (err) {}
+        }
       }
     });
   }

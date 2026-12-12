@@ -118,6 +118,61 @@ img, svg {
   max-width: 100%;
 }
 
+/* Skip Link (off-screen until keyboard focus) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 9999;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: var(--sc-primary, #005F34);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: var(--fs-sm, 0.82rem);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 54, 48, 0.2);
+}
+
+.skip-link:focus-visible {
+  left: 12px;
+  outline: 2px solid var(--sc-lantern-gold, #FFC800);
+  outline-offset: 2px;
+}
+
+/* Pull-to-refresh Indicator (hidden until actively pulling) */
+.pull-refresh-indicator {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translate(-50%, -50px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pull-refresh-text {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.pull-refresh-indicator.pulling .pull-refresh-text,
+.pull-refresh-indicator.refreshing .pull-refresh-text,
+.pull-refresh-indicator.visible .pull-refresh-text {
+  height: auto;
+  opacity: 1;
+}
+
 ::selection {
   background: var(--sc-emerald-tint, #D7F9E0);
   color: var(--sc-emerald-ink, #004B25);
@@ -468,7 +523,7 @@ img, svg {
   justify-content: center;
   gap: 2px;
   min-height: 42px;
-  padding: 5px 4px;
+  padding: 5px 2px;
   border: none;
   border-radius: 9999px;
   background: transparent;
@@ -500,7 +555,7 @@ img, svg {
 }
 
 .bnav-label {
-  font-size: 0.68rem;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -971,6 +1026,102 @@ body[data-active-tab="today"] .hero-strip {
   color: #FFFFFF;
   font-size: 1.15rem;
   font-weight: 700;
+}
+
+.iq-hero-ch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.iq-hero-ring-grid {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.iq-focus-ring {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.iq-focus-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.iq-fr-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 8;
+}
+
+.iq-fr-fill {
+  fill: none;
+  stroke: var(--sc-lantern-gold, #FFC800);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.iq-fr-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  pointer-events: none;
+}
+
+.iq-fr-pct {
+  font-family: var(--iq-font-display, 'Fredoka', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.iq-fr-lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.85;
+  line-height: 1.1;
+}
+
+.iq-hero-pillars {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iq-pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  font-size: 13px;
+}
+
+.iq-pillar-lbl {
+  flex: 1;
+  min-width: 0;
 }
 
 .iq-sanctuary-card .iq-hero-sanctuary-prayer {
@@ -1633,6 +1784,35 @@ body[data-active-tab="today"] .hero-strip {
 .journey-cell.filled {
   background: var(--sc-primary, #005F34);
   color: #FFFFFF;
+}
+
+.journey-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.journey-stat-item {
+  background: var(--sc-surface-container-low, var(--sc-surface-low, #F0F5ED));
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.journey-stat-num {
+  font-family: var(--iq-font-display, 'Fredoka', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sc-primary, #005F34);
+  line-height: 1.2;
+}
+
+.journey-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sc-on-surface-variant, #3F4940);
+  margin-top: 2px;
 }
 
 /* ── 4C. WORSHIP PANEL (Tasbih, Adhkar, Duas, Quran, Calendar, Garden, Finance) ── */
@@ -2345,9 +2525,10 @@ body[data-active-tab="today"] .hero-strip {
   display: inline-flex;
 }
 
-.iq-know-search-input {
+.iq-know-search-wrap .iq-know-search-input {
   width: 100%;
-  padding: 10px 16px 10px 42px;
+  padding: 12px 16px;
+  padding-inline-start: 42px;
   border-radius: 9999px;
   background: var(--sc-surface-lowest, #FFFFFF);
   border: 2px solid var(--sc-outline-variant, #BECABE);
@@ -3123,6 +3304,9 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 .iq-ring-wrap { position: relative; min-width: 110px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 .iq-ring-track { fill: none; stroke: var(--border-light); stroke-width: 9; }
 .iq-ring-fill { fill: none; stroke: var(--sc-primary, #005F34); stroke-width: 9; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; }
+.iq-ring-hero-card .iq-fr-track { stroke: var(--sc-surface-container, #EBEFE8); }
+.iq-ring-hero-card .iq-fr-fill { stroke: var(--sc-primary, #005F34); }
+.iq-ring-hero-card .iq-fr-center { color: var(--sc-on-surface, #181D18); }
 
 /* Intro Overlay */
 .intro-overlay {
@@ -3334,6 +3518,7 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 }
 
 .fab-container{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:var(--z-fab,200);}
+#fab.fab-container { display: none; }
 
 /* Dark & OLED Night Theme Overrides */
 html[data-theme="dark"],
@@ -3358,8 +3543,8 @@ html[data-theme="oled"] .iq-know-hero-eyebrow {
   right: 14px;
 }
 
-[dir="rtl"] .iq-know-search-input {
-  padding: 10px 42px 10px 16px;
+[dir="rtl"] .iq-know-search-wrap .iq-know-search-input {
+  padding: 12px 42px 12px 16px;
 }
 
 [dir="rtl"] .iq-worship-quick-card,
