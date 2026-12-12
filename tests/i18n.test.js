@@ -46,12 +46,10 @@ test('i18n falls back to the source string for unknown keys', () => {
   I18N.lang = 'en';
 });
 
-test('tab/category labels pass through the translate helper in 3-dot drawer', () => {
-  assert.ok(iqShell.includes('tLabel(c.label)'), '3-dot drawer must translate category labels');
-  assert.ok(iqShell.includes('tLabel(grp.label)'), '3-dot drawer must translate group labels');
-  assert.ok(iqShell.includes('tLabel(tab.label)'), '3-dot drawer must translate sub-tab labels');
+test('shell and bnav labels pass through the translate helper', () => {
+  assert.ok(iqShell.includes('tLabel('), 'iq-shell must translate labels via tLabel');
   assert.ok(i18n.includes('.bnav-btn'), 'iqSetLang must update .bnav-btn labels');
-  assert.ok(i18n.includes('syncIqDrawer'), 'iqSetLang must sync 3-dot drawer labels');
+  assert.ok(fs.readFileSync(path.join(root, 'core', 'static.js'), 'utf8').includes('_t(tb.label)'), 'Worship switcher must translate tab labels');
 });
 
 test('bnav buttons carry data-i18n keys with .bnav-label spans', () => {

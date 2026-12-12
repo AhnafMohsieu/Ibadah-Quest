@@ -673,11 +673,11 @@ test('SP2: dormant features self-init and bind the real scroller', () => {
   assert.ok(pullSrc.includes('\n  init();'), 'pull-refresh must self-init at module load');
 });
 
-test('SP2: swipe nav and lazy 3-dot drawer navigation are wired', () => {
+test('SP2: swipe nav is wired and legacy drawer helpers are removed from iq-shell.js', () => {
   assert.ok(html.includes('features/swipe-nav.js?v=2'), 'swipe-nav must be script-tagged');
-  assert.ok(iqShell.includes('_drawerDirty'), '3-dot drawer must memoize/lazy-render tab DOM');
-  assert.ok(iqShell.includes('renderIqDrawerTabs'), 'features/iq-shell.js must export renderIqDrawerTabs');
-  assert.ok(iqShell.includes('filterDrawerTabs'), 'features/iq-shell.js must export filterDrawerTabs');
+  assert.ok(!iqShell.includes('openIqDrawer'), 'legacy openIqDrawer must be removed from iq-shell.js');
+  assert.ok(!iqShell.includes('renderIqDrawerTabs'), 'legacy renderIqDrawerTabs must be removed from iq-shell.js');
+  assert.ok(iqShell.includes('openPrayerQiblaSheet'), 'features/iq-shell.js must export openPrayerQiblaSheet');
 });
 
 test('SP2: scroll reset helper exists in tabs.js', () => {

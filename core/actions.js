@@ -1039,7 +1039,7 @@
       volPrayersBack: appAction('volPrayersBack'),
       openMasjidCheckins: appAction('openMasjidCheckins'),
       openChallengeDetail: appAction('openChallengeDetail'),
-      openIqDrawer: appAction('openIqDrawer'),
+      openPrayerQiblaSheet: appAction('openPrayerQiblaSheet'),
       openNotifDrawer: appAction('openNotifDrawer'),
       closeActiveSheet: appAction('closeActiveSheet'),
       openKnowledgeTopic: appAction('openKnowledgeTopic'),

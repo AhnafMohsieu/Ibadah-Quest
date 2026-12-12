@@ -30,13 +30,9 @@ function setupShell() {
   const els = {
     iqFeedArea: makeEl(),
     iqHeroChallenge: makeEl(),
-    iqDrawer: makeEl(),
     iqDrawerBackdrop: makeEl(),
-    iqDrawerCatBar: makeEl(),
-    iqDrawerTabs: makeEl(),
-    iqDrawerSearch: makeEl(),
-    iqDrawerSearchClear: makeEl(),
     iqNotifDrawer: makeEl(),
+    iqPrayerSheet: makeEl(),
     iqChallengeSheet: makeEl(),
     iqChallengeBody: makeEl(),
     iqMasjidSheet: makeEl()
@@ -111,14 +107,19 @@ test('computeDailyChallenges calculates accurate counts and clamped percentages'
   assert.strictEqual(summary.masjidToday, 1);
 });
 
-test('openIqDrawer and closeIqDrawer toggle drawer state cleanly', () => {
+test('openPrayerQiblaSheet opens #iqPrayerSheet, runs renderPrayerTimes, and closeActiveSheet dismisses it', () => {
   const { sb, els, body } = setupShell();
-  sb.window.openIqDrawer();
-  assert.strictEqual(els.iqDrawer.classList.contains('open'), true);
-  assert.strictEqual(body.classList.contains('iq-drawer-open'), true);
-  sb.window.closeIqDrawer();
-  assert.strictEqual(els.iqDrawer.classList.contains('open'), false);
-  assert.strictEqual(body.classList.contains('iq-drawer-open'), false);
+  let prayerRendered = 0;
+  sb.window.renderPrayerTimes = () => { prayerRendered++; };
+  sb.window.openPrayerQiblaSheet();
+  assert.strictEqual(els.iqPrayerSheet.classList.contains('open'), true);
+  assert.strictEqual(els.iqPrayerSheet.inert, false);
+  assert.strictEqual(body.classList.contains('iq-sheet-open'), true);
+  assert.strictEqual(prayerRendered, 1);
+  sb.window.closeActiveSheet();
+  assert.strictEqual(els.iqPrayerSheet.classList.contains('open'), false);
+  assert.strictEqual(els.iqPrayerSheet.inert, true);
+  assert.strictEqual(body.classList.contains('iq-sheet-open'), false);
 });
 
 test('openChallengeDetail renders circular progress ring sheet and closeActiveSheet dismisses it', () => {
@@ -131,31 +132,62 @@ test('openChallengeDetail renders circular progress ring sheet and closeActiveSh
   assert.strictEqual(els.iqChallengeSheet.classList.contains('open'), false);
 });
 
-test('3-dot drawer renders all 4 TAB_GROUPS categories lazily on open and switches category tabs', () => {
+test('hero Next Prayer bar and Qibla chip wire to openPrayerQiblaSheet', () => {
   const { sb, els } = setupShell();
-  assert.strictEqual(els.iqDrawerCatBar.innerHTML, '', 'drawer tabs must not build DOM before drawer opens');
-  sb.window.openIqDrawer();
-  assert.ok(els.iqDrawerCatBar.innerHTML.includes('Home'), 'drawer must list Home category');
-  assert.ok(els.iqDrawerCatBar.innerHTML.includes('Worship'), 'drawer must list Worship category');
-  assert.ok(els.iqDrawerCatBar.innerHTML.includes('Knowledge'), 'drawer must list Knowledge category');
-  assert.ok(els.iqDrawerCatBar.innerHTML.includes('Profile'), 'drawer must list Profile category');
-  assert.ok(!els.iqDrawerCatBar.innerHTML.includes('Library'), 'drawer must omit removed Library category');
-  assert.ok(els.iqDrawerTabs.innerHTML.includes("data-tab=\"today\""), 'initial drawer view shows Home subtabs');
-  assert.ok(els.iqDrawerTabs.innerHTML.includes('iq-drawer-group-chevron'), 'category groups include expand/collapse chevron');
-  assert.ok(els.iqDrawerTabs.innerHTML.includes('aria-expanded="true"') && els.iqDrawerTabs.innerHTML.includes('aria-controls='), 'category headings expose aria-expanded and aria-controls');
-  assert.ok(els.iqDrawerTabs.innerHTML.includes('aria-current="page"'), 'active drawer tab sets aria-current="page"');
-  sb.window.selectDrawerCategory('worship');
-  assert.ok(els.iqDrawerTabs.innerHTML.includes("data-tab=\"quran\""), 'switching category renders Worship subtabs');
+  sb.window.getNextPrayerInfo = () => ({ name: 'Asr', timeLabel: '3:45 PM', countdownText: '1h 12m' });
+  sb.window.getPrayerSettings = () => ({ lat: 21.4225, lng: 39.8262 });
+  sb.window.computeQiblaBearing = () => 95;
+  sb.window.renderIqFeed();
+  assert.ok(els.iqHeroChallenge.innerHTML.includes('iq-hero-next-bar'), 'hero renders next prayer bar');
+  assert.ok(els.iqHeroChallenge.innerHTML.includes('openPrayerQiblaSheet()'), 'next prayer bar and Qibla chip call openPrayerQiblaSheet');
+  assert.ok(els.iqHeroChallenge.innerHTML.includes('iq-qibla-chip'), 'Qibla chip is rendered as clickable trigger');
 });
 
-test('3-dot drawer search filters across categories and escapes HTML safely', () => {
-  const { sb, els } = setupShell();
-  sb.window.openIqDrawer();
-  sb.window.filterDrawerTabs('quran');
-  assert.ok(els.iqDrawerTabs.innerHTML.includes("data-tab=\"quran\""), 'search must match quran tab');
-  assert.ok(!els.iqDrawerTabs.innerHTML.includes("data-tab=\"dhikr\""), 'search must exclude unmatched tabs');
-  sb.window.filterDrawerTabs('<img src=x onerror=alert(1)>');
-  assert.ok(!els.iqDrawerTabs.innerHTML.includes('<img'), 'malicious search input must be escaped via escapeHTML');
+test('Worship single-row switcher and opt-in Devotions & Habits modules render and toggle cleanly', () => {
+  const dhikrCounterArea = makeEl();
+  const state = {
+    dhikrCounters: { _active: 0, 0: 10 },
+    dhikrSettings: { haptic: false },
+    morningDone: {},
+    eveningDone: {}
+  };
+  let saved = 0;
+  let overviewRendered = 0;
+  const sb = loadFile(path.join(ROOT, 'core', 'static.js'), {
+    S: state,
+    DHIKR_COUNTER_DATA: [{ arabic: 'سُبْحَانَ اللَّهِ', transliteration: 'SubhanAllah', english: 'Glory be to Allah', target: 33 }],
+    MORNING_DHIKR: [],
+    EVENING_DHIKR: [],
+    today: () => '2026-12-12',
+    iqIcon: (k) => '[' + k + ']',
+    saveState: () => { saved++; },
+    renderDhikrAnalytics: () => '',
+    window: {
+      renderOverview: () => { overviewRendered++; }
+    },
+    document: {
+      getElementById: (id) => (id === 'dhikrCounterArea' ? dhikrCounterArea : null)
+    }
+  });
+
+  const switcher = sb.window.getWorshipSwitcherHtml('dhikr');
+  assert.ok(switcher.includes('iq-single-switcher'), 'switcher uses .iq-single-switcher');
+  assert.ok(switcher.includes('Tasbih') && switcher.includes('Adhkar') && switcher.includes('Duas') && switcher.includes('Quran'), 'switcher has 4 Worship tabs');
+  assert.strictEqual(sb.window.isWorshipModuleEnabled('fasting'), true, 'fasting enabled by default when S.enabledModules absent');
+  assert.strictEqual(sb.window.isWorshipModuleEnabled('charity'), true, 'charity enabled by default');
+  assert.strictEqual(sb.window.isWorshipModuleEnabled('memorization'), true, 'memorization enabled by default');
+
+  sb.window.renderDhikrCounter();
+  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('fasting')"), 'renders Fasting quick card');
+  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('charity')"), 'renders Zakat & Sadaqah quick card');
+  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('memorization')"), 'renders Hifz & SRS quick card');
+
+  sb.window.toggleWorshipModule('charity');
+  assert.strictEqual(sb.window.isWorshipModuleEnabled('charity'), false, 'toggleWorshipModule disables charity');
+  assert.strictEqual(saved, 1, 'toggleWorshipModule saves state');
+  assert.strictEqual(overviewRendered, 1, 'toggleWorshipModule refreshes overview');
+  assert.ok(!dhikrCounterArea.innerHTML.includes("App.activateTab('charity')"), 'disabled module card is omitted');
+  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('fasting')"), 'remaining enabled module cards stay visible');
 });
 
 test('hero summary displays Today\'s Focus without duplicating Daily challenges and overlays toggle inert', () => {
@@ -169,17 +201,16 @@ test('hero summary displays Today\'s Focus without duplicating Daily challenges 
   sb.window.closeChallengeDetail();
   assert.strictEqual(els.iqChallengeSheet.inert, true, 'closed challenge sheet sets inert');
 
-  sb.window.openIqDrawer();
-  assert.strictEqual(els.iqDrawer.inert, false, 'open drawer clears inert');
-  sb.window.closeIqDrawer();
-  assert.strictEqual(els.iqDrawer.inert, true, 'closed drawer sets inert');
+  sb.window.openPrayerQiblaSheet();
+  assert.strictEqual(els.iqPrayerSheet.inert, false, 'open prayer sheet clears inert');
+  sb.window.closePrayerSheet();
+  assert.strictEqual(els.iqPrayerSheet.inert, true, 'closed prayer sheet sets inert');
 });
 
 test('logQuranMinutes records daily S.log[dk].q, grants capped XP, and updates daily Quran goal', () => {
   const els = {
-    iqFeedArea: makeEl(), iqHeroChallenge: makeEl(), iqDrawer: makeEl(),
-    iqDrawerBackdrop: makeEl(), iqDrawerCatBar: makeEl(), iqDrawerTabs: makeEl(),
-    iqDrawerSearch: makeEl(), iqDrawerSearchClear: makeEl(), iqNotifDrawer: makeEl(),
+    iqFeedArea: makeEl(), iqHeroChallenge: makeEl(),
+    iqDrawerBackdrop: makeEl(), iqNotifDrawer: makeEl(), iqPrayerSheet: makeEl(),
     iqChallengeSheet: makeEl(), iqChallengeBody: makeEl(), iqMasjidSheet: makeEl()
   };
   let saved = 0;

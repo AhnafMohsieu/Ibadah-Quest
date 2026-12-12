@@ -22,7 +22,7 @@ const expected = [
   'hadithBack','playQuranVerse','playSurah','stopSurah','setQuranReciter','playJuz','updateJuzButton',
   'calPrevMonth','calNextMonth','calGoToday','selectAvatar',
   'toggleNotifications','tapDhikr','resetDhikr','nextDhikr','toggleDhikrHaptic','activateTab',
-  'switchCategory','toggleAvatarPicker','openMasjidCheckins','openChallengeDetail','openIqDrawer','openNotifDrawer','closeActiveSheet'
+  'switchCategory','toggleAvatarPicker','openMasjidCheckins','openChallengeDetail','openPrayerQiblaSheet','openNotifDrawer','closeActiveSheet'
 ];
 
 // Build a DOM stub

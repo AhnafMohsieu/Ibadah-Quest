@@ -1382,7 +1382,10 @@ function renderAll() {
     const minsLeft = Math.max(0, quranGoal - quranToday);
     const curStreak = Math.max(0, Number(sObj.cs) || 0);
 
-    let html = '<div class="iq-quran-stitch-head iq-mushaf-plaque">' +
+    const worshipSwitcher = (typeof window !== 'undefined' && typeof window.getWorshipSwitcherHtml === 'function')
+      ? window.getWorshipSwitcherHtml('quran')
+      : '';
+    let html = worshipSwitcher + '<div class="iq-quran-stitch-head iq-mushaf-plaque">' +
       '<h1 class="iq-today-title">' + window.escapeHTML(_tr('Quran & Streaks', 'Quran & Streaks')) + '</h1>' +
       '<p class="iq-today-meta iq-tabular">' + _fmtN(curStreak) + '-' + window.escapeHTML(_tr('day reading streak', 'day reading streak')) + ' &middot; ' + _fmtN(quranGoal) + ' ' + window.escapeHTML(_tr('min goal', 'min goal')) + '</p>' +
     '</div>';
