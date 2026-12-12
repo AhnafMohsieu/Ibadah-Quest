@@ -189,3 +189,50 @@ test('knowledge-library.js exports required globals', () => {
   assert.strictEqual(typeof win.closeKnowledgeTopic, 'function');
   assert.strictEqual(typeof win.searchKnowledgeLibrary, 'function');
 });
+
+test('openKnowledgeTopic lazy-loads 40_hadith via ensureHadithLoaded with in-flight guard and re-renders', async () => {
+  let calls = 0;
+  let resolveLoad;
+  const { win, area } = createHarness({
+    HADITHS: [],
+    ensureHadithLoaded: () => {
+      calls++;
+      return new Promise((resolve) => { resolveLoad = resolve; });
+    }
+  });
+
+  win.openKnowledgeTopic('40_hadith');
+  win.openKnowledgeTopic('40_hadith');
+  assert.strictEqual(calls, 1, 'ensureHadithLoaded must be called once while in-flight');
+  assert.ok(area.innerHTML.includes('loading or not yet available'), 'shows loading placeholder initially');
+
+  win.HADITHS = [{ title: 'Loaded Hadith 1', desc: 'Actions are judged by intentions' }];
+  resolveLoad();
+  await Promise.resolve();
+  await Promise.resolve();
+
+  assert.ok(area.innerHTML.includes('Loaded Hadith 1'), 'must re-render entries after ensureHadithLoaded resolves');
+});
+
+test('openKnowledgeTopic lazy-loads pool topics via ensurePoolsForTab and re-renders', async () => {
+  const calledWith = [];
+  let resolveLoad;
+  const { win, area } = createHarness({
+    NEW_POOLS: {},
+    ensurePoolsForTab: (tabId) => {
+      calledWith.push(tabId);
+      return new Promise((resolve) => { resolveLoad = resolve; });
+    }
+  });
+
+  win.openKnowledgeTopic('salahrules');
+  assert.deepStrictEqual(calledWith, ['salahrules'], 'must call ensurePoolsForTab with topic id');
+  assert.ok(area.innerHTML.includes('loading or not yet available'), 'shows loading placeholder initially');
+
+  win.NEW_POOLS.salahrules = [{ title: 'Loaded Salah Pillar', desc: 'Opening Takbir' }];
+  resolveLoad();
+  await Promise.resolve();
+  await Promise.resolve();
+
+  assert.ok(area.innerHTML.includes('Loaded Salah Pillar'), 'must re-render entries after ensurePoolsForTab resolves');
+});

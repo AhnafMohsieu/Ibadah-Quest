@@ -2,6 +2,7 @@
   var _activeCat = 'tafsir';
   var _activeTopic = null;
   var _searchQuery = '';
+  var _inflightLoads = {};
 
   function _esc(v) {
     if (typeof window !== 'undefined' && typeof window.escapeHTML === 'function') {
@@ -434,53 +435,69 @@
     }).join('');
   }
 
-  function _renderCurrentView() {
-    var area = typeof document !== 'undefined' ? document.getElementById('knowledgeLibraryArea') : null;
-    if (!area) return;
-
-    var inner;
+  function _buildBodyHtml() {
     if (_activeTopic && TOPICS[_activeTopic]) {
-      inner = _renderTopicReader(TOPICS[_activeTopic]);
-    } else if (_searchQuery && _searchQuery.trim()) {
-      inner = _renderSearchResults(_searchQuery);
-    } else if (_activeCat === 'tafsir') {
-      inner = _renderTafsirCategory();
-    } else if (_activeCat === 'fiqh') {
-      inner = _renderFiqhCategory();
-    } else {
-      inner = _renderModuleList(_activeCat);
+      return _renderTopicReader(TOPICS[_activeTopic]);
     }
+    if (_searchQuery && _searchQuery.trim()) {
+      return _renderSearchResults(_searchQuery);
+    }
+    if (_activeCat === 'tafsir') {
+      return _renderTafsirCategory();
+    }
+    if (_activeCat === 'fiqh') {
+      return _renderFiqhCategory();
+    }
+    return _renderModuleList(_activeCat);
+  }
 
-    area.innerHTML = '<section class="iq-know-hub" aria-label="' + _esc(_t('Knowledge Library')) + '">' +
-      _renderSearchBar() +
-      _renderSwitcher(_activeCat) +
-      '<div id="iqKnowBody">' + inner + '</div>' +
-      '</section>';
-
+  function _afterBodyRender() {
     if (!_activeTopic && !(_searchQuery && _searchQuery.trim()) && _activeCat === 'tafsir' && typeof window.renderTafsirBrowser === 'function') {
       try { window.renderTafsirBrowser(); } catch (e) {}
     }
   }
 
+  function _renderCurrentView() {
+    var area = typeof document !== 'undefined' ? document.getElementById('knowledgeLibraryArea') : null;
+    if (!area) return;
+
+    area.innerHTML = '<section class="iq-know-hub" aria-label="' + _esc(_t('Knowledge Library')) + '">' +
+      _renderSearchBar() +
+      _renderSwitcher(_activeCat) +
+      '<div id="iqKnowBody">' + _buildBodyHtml() + '</div>' +
+      '</section>';
+
+    _afterBodyRender();
+  }
+
   function _renderBodyOnly() {
     var body = typeof document !== 'undefined' ? document.getElementById('iqKnowBody') : null;
     if (!body) { _renderCurrentView(); return; }
-    var inner;
-    if (_activeTopic && TOPICS[_activeTopic]) {
-      inner = _renderTopicReader(TOPICS[_activeTopic]);
-    } else if (_searchQuery && _searchQuery.trim()) {
-      inner = _renderSearchResults(_searchQuery);
-    } else if (_activeCat === 'tafsir') {
-      inner = _renderTafsirCategory();
-    } else if (_activeCat === 'fiqh') {
-      inner = _renderFiqhCategory();
-    } else {
-      inner = _renderModuleList(_activeCat);
+    body.innerHTML = _buildBodyHtml();
+    _afterBodyRender();
+  }
+
+  function _ensureTopicLoaded(topicId) {
+    if (!topicId || !TOPICS[topicId] || _inflightLoads[topicId]) return;
+    if (typeof window === 'undefined') return;
+    var topic = TOPICS[topicId];
+    if (_getTopicEntries(topic).length > 0) return;
+
+    var loader = null;
+    if (topicId === '40_hadith' && typeof window.ensureHadithLoaded === 'function') {
+      loader = window.ensureHadithLoaded();
+    } else if (typeof window.ensurePoolsForTab === 'function') {
+      loader = window.ensurePoolsForTab(topic.alias || topicId);
     }
-    body.innerHTML = inner;
-    if (!_activeTopic && !(_searchQuery && _searchQuery.trim()) && _activeCat === 'tafsir' && typeof window.renderTafsirBrowser === 'function') {
-      try { window.renderTafsirBrowser(); } catch (e) {}
-    }
+    if (!loader || typeof loader.then !== 'function') return;
+
+    _inflightLoads[topicId] = true;
+    loader.then(function() {
+      _inflightLoads[topicId] = false;
+      if (_activeTopic === topicId) _renderBodyOnly();
+    }).catch(function() {
+      _inflightLoads[topicId] = false;
+    });
   }
 
   function renderKnowledgeLibrary(catId, rawTabId) {
@@ -506,6 +523,7 @@
       window._knowledgeTopic = _activeTopic;
     }
     _renderCurrentView();
+    if (_activeTopic) _ensureTopicLoaded(_activeTopic);
   }
 
   function openKnowledgeTopic(topicId) {
@@ -519,6 +537,7 @@
       window._knowledgeTopic = _activeTopic;
     }
     _renderCurrentView();
+    _ensureTopicLoaded(resolved);
   }
 
   function closeKnowledgeTopic() {
