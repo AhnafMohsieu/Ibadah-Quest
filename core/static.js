@@ -82,7 +82,52 @@
     }).join('');
   }
 
-  function renderDuas() { poolRender('duaArea', iqIcon('hand-heart') + ' Daily Duas',DUA_POOL,'duaIdx'); }
+  function getWorshipSwitcherHtml(activeTab) {
+    const tabs = [
+      { id: 'dhikr', label: 'Tasbih' },
+      { id: 'morning', label: 'Adhkar' },
+      { id: 'duas', label: 'Duas' },
+      { id: 'quran', label: 'Quran' }
+    ];
+    return '<div class="iq-single-switcher" role="tablist" aria-label="' + escapeHTML(_t('Worship sections')) + '">' +
+      tabs.map(function(tb) {
+        const active = tb.id === activeTab;
+        return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') +
+          '" class="iq-single-switcher-tab' + (active ? ' is-active' : '') +
+          '" onclick="App.activateTab(\'' + tb.id + '\')">' + escapeHTML(_t(tb.label)) + '</button>';
+      }).join('') +
+    '</div>';
+  }
+
+  const DEFAULT_WORSHIP_MODULES = { fasting: true, charity: true, memorization: true };
+
+  function isWorshipModuleEnabled(key) {
+    const mods = (typeof S !== 'undefined' && S && S.enabledModules && typeof S.enabledModules === 'object')
+      ? S.enabledModules
+      : null;
+    if (!mods) return !!DEFAULT_WORSHIP_MODULES[key];
+    if (Object.prototype.hasOwnProperty.call(mods, key)) return !!mods[key];
+    return !!DEFAULT_WORSHIP_MODULES[key];
+  }
+
+  function toggleWorshipModule(key) {
+    if (typeof S === 'undefined' || !S) return;
+    if (!S.enabledModules || typeof S.enabledModules !== 'object') {
+      S.enabledModules = Object.assign({}, DEFAULT_WORSHIP_MODULES);
+    }
+    S.enabledModules[key] = !isWorshipModuleEnabled(key);
+    if (typeof saveState === 'function') saveState();
+    renderDhikrCounter();
+    if (typeof window !== 'undefined' && typeof window.renderOverview === 'function') {
+      window.renderOverview();
+    }
+  }
+
+  function renderDuas() {
+    poolRender('duaArea', iqIcon('hand-heart') + ' Daily Duas', DUA_POOL, 'duaIdx');
+    const el = document.getElementById('duaArea');
+    if (el) el.innerHTML = getWorshipSwitcherHtml('duas') + el.innerHTML;
+  }
 
   const EMPTY_STATES = {
     dhikr: { icon:'beads', title:'Start Your Dhikr', desc:'The Prophet ﷺ said: "Verily, in the remembrance of Allah do hearts find rest."', cta:'Begin Dhikr', tab:'dhikr' },
@@ -428,7 +473,32 @@
     const mDone = mPool.filter((_, i) => !!mDoneMap[i]).length;
     const eDone = ePool.filter((_, i) => !!eDoneMap[i]).length;
 
-    el.innerHTML = `
+    const devotions = [
+      { key: 'fasting', tab: 'fasting', icon: 'moon', icoCls: 'is-sky', title: 'Fasting', sub: 'Sunnah & Ramadan fasts' },
+      { key: 'charity', tab: 'charity', icon: 'hand-heart', icoCls: 'is-emerald', title: 'Zakat & Sadaqah', sub: 'Sadaqah & Zakat tracker' },
+      { key: 'memorization', tab: 'memorization', icon: 'book-open', icoCls: 'is-gold', title: 'Hifz & SRS', sub: 'Spaced repetition review' }
+    ].filter(item => isWorshipModuleEnabled(item.key));
+
+    const devotionsHtml = devotions.length ? `
+      <section class="iq-worship-adhkar-quick" aria-label="${escapeHTML(_t('Devotions & Habits'))}">
+        <div class="iq-worship-section-head">
+          <h3 class="iq-worship-section-title">${escapeHTML(_t('Devotions & Habits'))}</h3>
+          <span class="iq-know-emerald-pill iq-tabular">${fmt(devotions.length)} ${escapeHTML(_t('Active'))}</span>
+        </div>
+        ${devotions.map(item => `
+          <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('${item.tab}')">
+            <span class="iq-worship-quick-ico ${item.icoCls}">${iqIcon(item.icon)}</span>
+            <span class="iq-worship-quick-info">
+              <span class="iq-worship-quick-title">${escapeHTML(_t(item.title))}</span>
+              <span class="iq-worship-quick-sub">${escapeHTML(_t(item.sub))}</span>
+            </span>
+            <span class="iq-worship-xp-pill">${nextArrow}</span>
+          </button>
+        `).join('')}
+      </section>
+    ` : '';
+
+    el.innerHTML = getWorshipSwitcherHtml('dhikr') + `
       <article class="iq-worship-hero">
         <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
         <div class="iq-worship-hero-body">
@@ -483,16 +553,8 @@
           </span>
           <span class="iq-worship-xp-pill iq-tabular">+${fmt(35)} XP</span>
         </button>
-        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('fasting')">
-          <span class="iq-worship-quick-ico">${iqIcon('crescent')}</span>
-          <span class="iq-worship-quick-info">
-            <span class="iq-worship-quick-title">${escapeHTML(_t('Devotions & Habits'))}</span>
-            <span class="iq-worship-quick-sub">${escapeHTML(_t('Hifz & SRS · Fasting · Sadaqah'))}</span>
-          </span>
-          <span class="iq-know-emerald-pill iq-tabular">${fmt(3)} ${escapeHTML(_t('Active'))}</span>
-        </button>
       </section>
-    ` + renderDhikrAnalytics();
+    ` + devotionsHtml + renderDhikrAnalytics();
   }
 
   function renderInspirations() {
@@ -644,7 +706,7 @@
     const eDoneMap = (S.eveningDone && S.eveningDone[dt]) || {};
     const eDone = ePool.filter((_, i) => !!eDoneMap[i]).length;
 
-    let h = `
+    let h = getWorshipSwitcherHtml('morning') + `
       <article class="iq-hero-emerald-card">
         <div class="iq-worship-hero-top">
           <div style="min-width:0;">
@@ -724,7 +786,7 @@
     let completed = 0;
     for (let i=0; i<total; i++) { if (S.eveningDone[dt][i]) completed++; }
     
-    let h = `<div class="section-title" style="justify-content:space-between;gap:12px;">
+    let h = getWorshipSwitcherHtml('morning') + `<div class="section-title" style="justify-content:space-between;gap:12px;">
       <span>${iqIcon('moon')} ${escapeHTML(_t('Evening Adhkar (After Asr)'))}</span>
       <span class="iq-num-pill iq-tabular">${_n(completed)} / ${_n(total)}</span>
     </div><div class="adhkar-list" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:stretch;">`;
@@ -790,12 +852,12 @@
         </div>`;
       });
       h += '</div>';
-      el.innerHTML = h;
+      el.innerHTML = getWorshipSwitcherHtml('duas') + h;
       return;
     }
 
     const keys = Object.keys(SITUATIONAL_DHIKR);
-    let h = '<div class="section-title">' + iqIcon('heart') + ' ' + escapeHTML(_t('Situational Dhikr')) + '</div>';
+    let h = getWorshipSwitcherHtml('duas') + '<div class="section-title">' + iqIcon('heart') + ' ' + escapeHTML(_t('Situational Dhikr')) + '</div>';
     h += `<div style="color:var(--text2);font-size:0.84rem;margin-bottom:14px;line-height:1.5;">${escapeHTML(_t('Dhikr organized by emotional and spiritual need. Tap a category to explore.'))}</div>`;
     h += '<div class="situational-grid">';
     keys.forEach(function(key) {
@@ -1012,6 +1074,9 @@
   function openVolPrayers(key) { _volPrayersView = key; renderVolPrayers(); }
   function volPrayersBack() { _volPrayersView = null; renderVolPrayers(); }
 
+  window.getWorshipSwitcherHtml = getWorshipSwitcherHtml;
+  window.isWorshipModuleEnabled = isWorshipModuleEnabled;
+  window.toggleWorshipModule = toggleWorshipModule;
   window.renderExtraDeeds = renderExtraDeeds;
   window.openExtraDeeds = openExtraDeeds;
   window.extraDeedsBack = extraDeedsBack;

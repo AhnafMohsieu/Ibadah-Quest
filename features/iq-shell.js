@@ -1,20 +1,9 @@
-// features/iq-shell.js — Option 3 Restructured Feed, Drawers & Slide-Over Sheets
+// features/iq-shell.js — Sunlit Courtyard Feed & Slide-Over Sheets
 (function() {
   var _stopwatchSec = 0;
   var _stopwatchTimer = null;
   var _stopwatchRunning = false;
   var _activeFocusId = 'dhikr';
-  var _drawerCat = null;
-  var _drawerQuery = '';
-  var _drawerDirty = true;
-  var _lastDrawerSig = '';
-
-  var DRAWER_CATS = [
-    { id: 'ibadah', label: 'Home', icon: 'home' },
-    { id: 'worship', label: 'Worship', icon: 'beads' },
-    { id: 'knowledge', label: 'Knowledge', icon: 'book-open' },
-    { id: 'profile_main', label: 'Profile', icon: 'user' }
-  ];
 
   function tLabel(k) {
     return (typeof window !== 'undefined' && typeof window.t === 'function') ? window.t(k) : k;
@@ -261,13 +250,6 @@
       ? window.getWorshipDayCues(new Date())
       : null;
 
-    var railSumEl = document.getElementById('iqRailQuickSummary');
-    if (railSumEl) {
-      railSumEl.innerHTML =
-        '<div class="iq-rail-stat"><span class="iq-rail-stat-lbl">' + esc(tLabel('Level')) + '</span><strong class="iq-tabular">' + fmtNum(sObj.lv || 1) + '</strong></div>' +
-        '<div class="iq-rail-stat"><span class="iq-rail-stat-lbl">' + esc(tLabel('Streak')) + '</span><strong class="iq-tabular">' + fmtNum(sObj.cs || 0) + esc(tLabel('d')) + '</strong></div>';
-    }
-
     var heroEl = document.getElementById('iqHeroChallenge');
     if (heroEl) {
       var cueBadgeHtml = (worshipCues && worshipCues.fastCue)
@@ -279,7 +261,7 @@
         ? '<span class="iq-hero-hijri iq-tabular">' + esc(worshipCues.hijriText) + '</span>'
         : '';
       var nextPrayerHtml = nextP
-        ? '<button type="button" class="iq-hero-next-bar iq-hero-sanctuary-prayer" onclick="App.activateTab(\'timer\')" style="width:100%;border:none;font-family:inherit;cursor:pointer;text-align:start;">' +
+        ? '<button type="button" class="iq-hero-next-bar iq-hero-sanctuary-prayer" onclick="window.openPrayerQiblaSheet && window.openPrayerQiblaSheet()" style="width:100%;border:none;font-family:inherit;cursor:pointer;text-align:start;">' +
             '<span class="iq-hero-next-lbl">' +
               icon('clock') +
               '<span>' + esc(tLabel('Next Prayer:')) + ' <strong>' + esc(tLabel(nextP.name)) + '</strong> &middot; <bdi dir="ltr">' + esc(nextP.timeLabel) + '</bdi></span>' +
@@ -342,9 +324,12 @@
         } catch (_e) {}
       }
       var hijriTxt = (worshipCues && worshipCues.hijriText) ? worshipCues.hijriText : '';
+      var qiblaChipHtml = qiblaStr
+        ? '<button type="button" class="iq-qibla-chip" onclick="window.openPrayerQiblaSheet && window.openPrayerQiblaSheet()" style="background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px;">' + esc(qiblaStr) + '</button>'
+        : '';
       var stitchMetaParts = [];
       if (hijriTxt) stitchMetaParts.push(esc(hijriTxt));
-      if (qiblaStr) stitchMetaParts.push(esc(qiblaStr));
+      if (qiblaChipHtml) stitchMetaParts.push(qiblaChipHtml);
       var stitchMetaHtml = stitchMetaParts.length
         ? '<p class="iq-today-meta iq-tabular">' + icon('compass') + '<span>' + stitchMetaParts.join(' &middot; ') + '</span></p>'
         : '';
@@ -638,7 +623,7 @@
 
   function _anyOverlayOpen() {
     if (typeof document === 'undefined') return false;
-    var ids = ['iqDrawer', 'iqNotifDrawer', 'iqChallengeSheet', 'iqMasjidSheet'];
+    var ids = ['iqNotifDrawer', 'iqPrayerSheet', 'iqChallengeSheet', 'iqMasjidSheet'];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (el && el.classList && el.classList.contains('open')) return true;
@@ -701,222 +686,27 @@
     _restoreTriggerFocus();
   }
 
-  function drawerPoolCount(tab) {
-    try {
-      var count = 0;
-      if (tab.poolKeys) {
-        tab.poolKeys.forEach(function(k) {
-          var p = (typeof window !== 'undefined' && window[k]) || (typeof NEW_POOLS !== 'undefined' && NEW_POOLS[k]);
-          if (p && p.length) count += p.length;
-        });
-        return count;
-      }
-      var key = tab.poolKey || (tab.id ? tab.id.toUpperCase() + '_POOL' : '');
-      var pool = (key && typeof window !== 'undefined') ? window[key] : null;
-      if (!pool && typeof NEW_POOLS !== 'undefined') pool = NEW_POOLS[tab.id];
-      if (pool && pool.length) count = pool.length;
-      return count;
-    } catch (e) {
-      return 0;
-    }
-  }
-
-  function renderDrawerTabTile(tab, activeTab, badgeCatLabel) {
-    var isAct = tab.id === activeTab;
-    var count = drawerPoolCount(tab);
-    var subText = badgeCatLabel
-      ? badgeCatLabel + (count ? ' · ' + fmtNum(count) + ' entries' : '')
-      : (tab.desc || (count ? fmtNum(count) + ' entries' : ''));
-    return '<button type="button" data-tab="' + esc(tab.id) + '" class="iq-drawer-tab' + (isAct ? ' active' : '') + '"' + (isAct ? ' aria-current="page"' : '') + ' onclick="window.drawerNavigate && window.drawerNavigate(\'' + esc(tab.id) + '\')">' +
-      '<span class="iq-drawer-tab-icon" aria-hidden="true">' + icon(tab.icon || tab.id) + '</span>' +
-      '<span class="iq-drawer-tab-meta">' +
-        '<span class="iq-drawer-tab-label">' + esc(tLabel(tab.label)) + '</span>' +
-        (subText ? '<span class="iq-drawer-tab-desc">' + esc(subText) + '</span>' : '') +
-      '</span>' +
-      '<span class="iq-drawer-tab-arrow iq-mirror-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>' +
-    '</button>';
-  }
-
-  function _bindDrawerAccordionToggle(tabsBox) {
-    if (!tabsBox || tabsBox._iqToggleBound || typeof tabsBox.addEventListener !== 'function') return;
-    tabsBox._iqToggleBound = true;
-    tabsBox.addEventListener('toggle', function(ev) {
-      var det = ev && ev.target;
-      if (!det || !det.classList || !det.classList.contains('iq-drawer-group')) return;
-      var sum = det.querySelector && det.querySelector('.iq-drawer-group-head');
-      if (sum && typeof sum.setAttribute === 'function') {
-        sum.setAttribute('aria-expanded', det.open ? 'true' : 'false');
-      }
-    }, true);
-  }
-
-  function renderIqDrawerTabs(catOverride, queryOverride) {
-    if (typeof document === 'undefined') return;
-    var groupsRoot = (typeof TAB_GROUPS !== 'undefined' ? TAB_GROUPS : (typeof window !== 'undefined' ? window.TAB_GROUPS : null)) || {};
-    var catBar = document.getElementById('iqDrawerCatBar');
-    var tabsBox = document.getElementById('iqDrawerTabs');
-    var searchInp = document.getElementById('iqDrawerSearch');
-    var clearBtn = document.getElementById('iqDrawerSearchClear');
-    if (!catBar && !tabsBox) return;
-
-    var s = (typeof S !== 'undefined' && S) ? S : {};
-    var activeCat = catOverride || _drawerCat || s.lastCat || 'ibadah';
-    if (!groupsRoot[activeCat]) activeCat = 'ibadah';
-    _drawerCat = activeCat;
-    var activeTab = s.lastSub || 'today';
-    var qRaw = (queryOverride !== undefined) ? String(queryOverride == null ? '' : queryOverride) : _drawerQuery;
-    _drawerQuery = qRaw;
-    var q = qRaw.trim().toLowerCase();
-
-    if (searchInp && searchInp.value !== qRaw) searchInp.value = qRaw;
-    if (clearBtn) clearBtn.style.display = q ? 'inline-flex' : 'none';
-
-    var sig = activeCat + '|' + activeTab + '|' + q;
-    if (!_drawerDirty && sig === _lastDrawerSig) return;
-    _drawerDirty = false;
-    _lastDrawerSig = sig;
-
-    if (catBar) {
-      catBar.innerHTML = DRAWER_CATS.map(function(c) {
-        var grp = groupsRoot[c.id] || [];
-        var tabCount = 0;
-        for (var i = 0; i < grp.length; i++) {
-          tabCount += Array.isArray(grp[i].tabs) ? grp[i].tabs.length : 1;
-        }
-        var isActive = c.id === activeCat && !q;
-        return '<button type="button" class="iq-drawer-cat' + (isActive ? ' active' : '') + '" data-cat="' + esc(c.id) + '" role="tab" aria-selected="' + (isActive ? 'true' : 'false') + '" onclick="window.selectDrawerCategory && window.selectDrawerCategory(\'' + esc(c.id) + '\')">' +
-          '<span class="iq-drawer-cat-ico" aria-hidden="true">' + icon(c.icon) + '</span>' +
-          '<span class="iq-drawer-cat-label">' + esc(tLabel(c.label)) + '</span>' +
-          '<span class="iq-drawer-cat-num iq-tabular">' + fmtNum(tabCount) + '</span>' +
-        '</button>';
-      }).join('');
-    }
-
-    if (!tabsBox) return;
-    if (q) {
-      var matches = [];
-      for (var ci = 0; ci < DRAWER_CATS.length; ci++) {
-        var catMeta = DRAWER_CATS[ci];
-        var catEntries = groupsRoot[catMeta.id] || [];
-        for (var gi = 0; gi < catEntries.length; gi++) {
-          var entry = catEntries[gi];
-          if (Array.isArray(entry.tabs)) {
-            for (var ti = 0; ti < entry.tabs.length; ti++) {
-              var tb = entry.tabs[ti];
-              var hay = (tLabel(tb.label) + ' ' + tb.id + ' ' + (tb.desc || '') + ' ' + tLabel(entry.label) + ' ' + tLabel(catMeta.label)).toLowerCase();
-              if (hay.indexOf(q) > -1) {
-                matches.push(renderDrawerTabTile(tb, activeTab, tLabel(catMeta.label) + ' › ' + tLabel(entry.label)));
-              }
-            }
-          } else {
-            var flatHay = (tLabel(entry.label) + ' ' + entry.id + ' ' + tLabel(catMeta.label)).toLowerCase();
-            if (flatHay.indexOf(q) > -1) {
-              matches.push(renderDrawerTabTile(entry, activeTab, tLabel(catMeta.label)));
-            }
-          }
-        }
-      }
-      tabsBox.innerHTML = matches.length
-        ? '<div class="iq-drawer-search-count" aria-live="polite">' + fmtNum(matches.length) + ' ' + esc(tLabel('match(es) for')) + ' &ldquo;' + esc(qRaw.trim()) + '&rdquo;</div><div class="iq-drawer-grid">' + matches.join('') + '</div>'
-        : '<div class="iq-empty-card" aria-live="polite">' + esc(tLabel('No section matches')) + ' &ldquo;' + esc(qRaw.trim()) + '&rdquo;. <button type="button" class="iq-drawer-reset-btn" onclick="window.filterDrawerTabs && window.filterDrawerTabs(\'\')">' + esc(tLabel('Clear filter')) + '</button></div>';
-      return;
-    }
-
-    var group = groupsRoot[activeCat] || [];
-    if (!group.length) {
-      tabsBox.innerHTML = '<div class="iq-empty-card">No sections configured.</div>';
-      return;
-    }
-
-    var isCategorized = Array.isArray(group[0].tabs);
-    if (!isCategorized) {
-      tabsBox.innerHTML = '<div class="iq-drawer-grid">' + group.map(function(tb) {
-        return renderDrawerTabTile(tb, activeTab, '');
-      }).join('') + '</div>';
-      return;
-    }
-
-    _bindDrawerAccordionToggle(tabsBox);
-    tabsBox.innerHTML = group.map(function(grp, idx) {
-      var containsActive = grp.tabs.some(function(tb) { return tb.id === activeTab; });
-      var isOpen = (containsActive || group.length <= 2 || idx === 0);
-      var openAttr = isOpen ? ' open' : '';
-      var panelId = 'iqDrawerGrp_' + esc(activeCat) + '_' + esc(grp.id || idx);
-      return '<details class="iq-drawer-group"' + openAttr + '>' +
-        '<summary class="iq-drawer-group-head" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="' + panelId + '">' +
-          '<span class="iq-drawer-group-ico" aria-hidden="true">' + icon(grp.icon || grp.id) + '</span>' +
-          '<span class="iq-drawer-group-title">' + esc(tLabel(grp.label)) + '</span>' +
-          '<span class="iq-drawer-group-count iq-tabular">' + fmtNum(grp.tabs.length) + '</span>' +
-          '<span class="iq-drawer-group-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>' +
-        '</summary>' +
-        '<div id="' + panelId + '" class="iq-drawer-grid">' +
-          grp.tabs.map(function(tb) { return renderDrawerTabTile(tb, activeTab, ''); }).join('') +
-        '</div>' +
-      '</details>';
-    }).join('');
-  }
-
-  function markIqDrawerDirty() {
-    _drawerDirty = true;
-  }
-
-  function syncIqDrawer() {
-    _drawerDirty = true;
-    var s = (typeof S !== 'undefined' && S) ? S : {};
-    if (s.lastCat) _drawerCat = s.lastCat;
-    if (typeof document === 'undefined') return;
-    var d = document.getElementById('iqDrawer');
-    if (d && d.classList.contains('open')) {
-      renderIqDrawerTabs(_drawerCat, _drawerQuery);
-    }
-  }
-
-  function selectDrawerCategory(catId) {
-    _drawerCat = catId;
-    _drawerQuery = '';
-    _drawerDirty = true;
-    renderIqDrawerTabs(catId, '');
-    if (typeof document !== 'undefined') {
-      var tabsBox = document.getElementById('iqDrawerTabs');
-      if (tabsBox) tabsBox.scrollTop = 0;
-    }
-  }
-
-  function filterDrawerTabs(query) {
-    _drawerQuery = String(query == null ? '' : query);
-    _drawerDirty = true;
-    renderIqDrawerTabs(_drawerCat, _drawerQuery);
-  }
-
-  function openIqDrawer(focusCatId) {
+  function openPrayerQiblaSheet() {
     _captureTriggerFocus();
     _isTransitioning = true;
-    try { closeNotifDrawer(); } finally { _isTransitioning = false; }
-    if (focusCatId) _drawerCat = focusCatId;
-    else if (!_drawerCat && typeof S !== 'undefined' && S && S.lastCat) _drawerCat = S.lastCat;
-    _drawerDirty = true;
-    renderIqDrawerTabs(_drawerCat, _drawerQuery);
-    if (typeof document === 'undefined') return;
-    var d = document.getElementById('iqDrawer');
-    var bd = document.getElementById('iqDrawerBackdrop');
-    if (d) {
-      _setOverlayState(d, true);
-      _focusInside(d);
+    try { closeActiveSheet(); } finally { _isTransitioning = false; }
+    if (typeof window !== 'undefined' && typeof window.renderPrayerTimes === 'function') {
+      try { window.renderPrayerTimes(); } catch (_e) {}
     }
-    if (bd) bd.classList.add('show');
-    if (document.body) document.body.classList.add('iq-drawer-open');
+    if (typeof document === 'undefined') return;
+    var sheet = document.getElementById('iqPrayerSheet');
+    if (sheet) {
+      _setOverlayState(sheet, true);
+      _focusInside(sheet);
+    }
+    if (document.body) document.body.classList.add('iq-sheet-open');
   }
 
-  function closeIqDrawer() {
+  function closePrayerSheet() {
     if (typeof document === 'undefined') return;
-    var d = document.getElementById('iqDrawer');
-    var nr = document.getElementById('iqNotifDrawer');
-    var bd = document.getElementById('iqDrawerBackdrop');
-    _setOverlayState(d, false);
-    if (!nr || !nr.classList.contains('open')) {
-      if (bd) bd.classList.remove('show');
-      if (document.body) document.body.classList.remove('iq-drawer-open');
-    }
+    var sheet = document.getElementById('iqPrayerSheet');
+    _setOverlayState(sheet, false);
+    if (document.body) document.body.classList.remove('iq-sheet-open');
     _restoreTriggerFocus();
   }
 
@@ -941,8 +731,6 @@
 
   function openNotifDrawer() {
     _captureTriggerFocus();
-    _isTransitioning = true;
-    try { closeIqDrawer(); } finally { _isTransitioning = false; }
     renderNotifDrawerBody();
     if (typeof document === 'undefined') return;
     var d = document.getElementById('iqNotifDrawer');
@@ -958,43 +746,18 @@
   function closeNotifDrawer() {
     if (typeof document === 'undefined') return;
     var d = document.getElementById('iqNotifDrawer');
-    var dr = document.getElementById('iqDrawer');
     var bd = document.getElementById('iqDrawerBackdrop');
     _setOverlayState(d, false);
-    if (!dr || !dr.classList.contains('open')) {
-      if (bd) bd.classList.remove('show');
-      if (document.body) document.body.classList.remove('iq-drawer-open');
-    }
+    if (bd) bd.classList.remove('show');
+    if (document.body) document.body.classList.remove('iq-drawer-open');
     _restoreTriggerFocus();
   }
 
   function closeActiveSheet() {
     closeChallengeDetail();
+    closePrayerSheet();
     if (typeof window.closeMasjidCheckins === 'function') window.closeMasjidCheckins();
-    closeIqDrawer();
     closeNotifDrawer();
-  }
-
-  function drawerNavigate(target) {
-    _isTransitioning = (target === 'masjid' || target === 'challenge');
-    try { closeIqDrawer(); } finally { if (!_isTransitioning) {} }
-    var groupsRoot = (typeof TAB_GROUPS !== 'undefined' ? TAB_GROUPS : (typeof window !== 'undefined' ? window.TAB_GROUPS : null)) || {};
-    if (target === 'masjid' && typeof window.openMasjidCheckins === 'function') {
-      _isTransitioning = false;
-      window.openMasjidCheckins('map');
-    } else if (target === 'challenge') {
-      _isTransitioning = false;
-      openChallengeDetail('dhikr');
-    } else {
-      _isTransitioning = false;
-      if (target === 'names' && typeof window.switchCategory === 'function') {
-        window.switchCategory('names_main');
-      } else if (groupsRoot[target] && typeof window.switchCategory === 'function') {
-        window.switchCategory(target);
-      } else if (typeof window.activateTab === 'function') {
-        window.activateTab(target);
-      }
-    }
   }
 
   function initIqShell() {
@@ -1028,20 +791,14 @@
   window.renderIqFeed = renderIqFeed;
   window.openChallengeDetail = openChallengeDetail;
   window.closeChallengeDetail = closeChallengeDetail;
+  window.openPrayerQiblaSheet = openPrayerQiblaSheet;
+  window.closePrayerSheet = closePrayerSheet;
   window.toggleChallengeStopwatch = toggleChallengeStopwatch;
   window.quickChallengeAction = quickChallengeAction;
-  window.openIqDrawer = openIqDrawer;
-  window.closeIqDrawer = closeIqDrawer;
-  window.renderIqDrawerTabs = renderIqDrawerTabs;
-  window.selectDrawerCategory = selectDrawerCategory;
-  window.filterDrawerTabs = filterDrawerTabs;
-  window.markIqDrawerDirty = markIqDrawerDirty;
-  window.syncIqDrawer = syncIqDrawer;
   window.openNotifDrawer = openNotifDrawer;
   window.closeNotifDrawer = closeNotifDrawer;
   window.renderNotifDrawerBody = renderNotifDrawerBody;
   window.closeActiveSheet = closeActiveSheet;
-  window.drawerNavigate = drawerNavigate;
   window.initIqShell = initIqShell;
 
   initIqShell();

@@ -1024,6 +1024,7 @@
       switchCategory: appAction('switchCategory'),
       selectCategory: appAction('selectCategory'),
       activateTab: appAction('activateTab'),
+      toggleWorshipModule: appAction('toggleWorshipModule'),
       tapDhikr: appAction('tapDhikr'),
       toggleDhikrHaptic: appAction('toggleDhikrHaptic'),
       resetDhikr: appAction('resetDhikr'),
@@ -1039,9 +1040,11 @@
       volPrayersBack: appAction('volPrayersBack'),
       openMasjidCheckins: appAction('openMasjidCheckins'),
       openChallengeDetail: appAction('openChallengeDetail'),
-      openIqDrawer: appAction('openIqDrawer'),
+      openPrayerQiblaSheet: appAction('openPrayerQiblaSheet'),
       openNotifDrawer: appAction('openNotifDrawer'),
       closeActiveSheet: appAction('closeActiveSheet'),
+      openKnowledgeTopic: appAction('openKnowledgeTopic'),
+      closeKnowledgeTopic: appAction('closeKnowledgeTopic'),
       toggleAvatarPicker: function() {
         if (window.Auth && typeof window.Auth.show === 'function') {
           window.Auth.show('avatar');
@@ -1170,6 +1173,29 @@
       update();
     } catch(e) {}
   }
+  function setupGlobalActionDelegation() {
+    if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
+    if (typeof window !== 'undefined' && window._iqBadgesActionDelegated) return;
+    if (typeof window !== 'undefined') window._iqBadgesActionDelegated = true;
+    document.addEventListener('click', function(e) {
+      var target = e && e.target;
+      var btn = target && typeof target.closest === 'function' ? target.closest('[data-action]') : null;
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      if (action === 'switch-tab') {
+        var tab = btn.getAttribute('data-tab');
+        if (tab && window.App && typeof window.App.activateTab === 'function') {
+          window.App.activateTab(tab);
+        }
+      } else if (action === 'toggle-worship-module') {
+        var mod = btn.getAttribute('data-module');
+        if (mod && typeof window.toggleWorshipModule === 'function') {
+          window.toggleWorshipModule(mod);
+        }
+      }
+    });
+  }
+  setupGlobalActionDelegation();
   setupOfflineDetection();
   try {
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {

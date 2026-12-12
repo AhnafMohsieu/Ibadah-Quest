@@ -11,14 +11,14 @@ function loadSections() {
   return loadFile(path.join(ROOT, 'data', 'panel-sections.js'), {}).window.PANEL_SECTIONS;
 }
 
-test('PANEL_SECTIONS covers every consolidated section', () => {
+test('PANEL_SECTIONS covers every streamlined 5-tab section', () => {
   const s = loadSections();
-  for (const key of [
-    'home', 'worship', 'quests', 'stats', 'growth', 'profile',
-    'knowledge_quran', 'knowledge_fiqh', 'knowledge_heart', 'knowledge_history', 'names'
-  ]) {
+  assert.deepEqual(Object.keys(s), ['home', 'quests', 'worship', 'knowledge', 'profile']);
+  for (const key of Object.keys(s)) {
     assert.ok(Array.isArray(s[key]) && s[key].length > 0, 'missing section: ' + key);
   }
+  const allPanels = Object.values(s).flat();
+  assert.strictEqual(allPanels.length, 15, 'expected 15 streamlined panels across 5 sections');
 });
 
 test('every listed panel id exists in index.html', () => {
@@ -40,20 +40,23 @@ test('tabs.js consumes PANEL_SECTIONS and no second literal map remains', () => 
   assert.ok(!/var sections = \{/.test(src), 'local sections literal must be deleted');
 });
 
-test('consolidated panels & merged areas exist; retired shop/library/growth panels gone', () => {
+test('streamlined 15-panel shell & merged areas exist; retired panels gone', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   for (const p of [
-    'panel-virtues', 'panel-vices-return', 'panel-character-path',
-    'panel-worship-rulings', 'panel-wealth-oaths', 'panel-family-life',
-    'panel-community', 'panel-service', 'panel-wellness',
-    'panel-charity', 'panel-healthlog', 'panel-progress'
+    'panel-today', 'panel-journeys',
+    'panel-dhikr', 'panel-morning', 'panel-evening', 'panel-duas', 'panel-situational',
+    'panel-quran', 'panel-fasting', 'panel-charity', 'panel-memorization',
+    'panel-knowledge', 'panel-overview', 'panel-trophies', 'panel-stats'
   ]) {
     assert.ok(html.includes(`id="${p}"`), 'missing ' + p);
   }
-  // Merged containers inside consolidated panels
   assert.ok(html.includes('id="charityArea"') && html.includes('id="zakatcalcArea"') && html.includes('id="financeArea"'), 'charity/finance/zakat merged');
-  assert.ok(html.includes('id="healthlogArea"') && html.includes('id="gratitudeArea"'), 'healthlog/gratitude merged');
-  for (const retired of ['panel-rewards', 'panel-growth', 'section-library', 'panel-purification', 'panel-technology', 'panel-battles']) {
+  assert.ok(html.includes('id="knowledgeLibraryArea"'), 'knowledgeLibraryArea missing');
+  assert.ok(html.includes('id="overviewArea"'), 'overviewArea missing');
+  for (const retired of [
+    'panel-rewards', 'panel-growth', 'section-library', 'panel-purification',
+    'panel-technology', 'panel-battles', 'panel-healthlog', 'panel-gallery', 'panel-goals'
+  ]) {
     assert.ok(!html.includes(`id="${retired}"`), 'retired ' + retired + ' still present');
   }
 });
