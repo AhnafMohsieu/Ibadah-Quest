@@ -773,6 +773,10 @@ function renderAll() {
     const curStreak = S.cs || 0;
     if (lv) lv.textContent = `${_tr('Lv', 'Lv')} ${_fmtN(curLv)}`;
     if (title) title.textContent = _tr(lvTitle(curLv), lvTitle(curLv));
+    const crestNum = document.getElementById('iqTbCrestNum');
+    if (crestNum) crestNum.textContent = _fmtN(curLv);
+    const crestFill = document.getElementById('iqTbXpFill');
+    if (crestFill) crestFill.style.width = pct + '%';
     if (xp) {
       const zapImg = typeof iqIcon === 'function' ? iqIcon('zap') : '⚡';
       const escFn = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')

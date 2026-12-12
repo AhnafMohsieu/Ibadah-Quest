@@ -205,15 +205,30 @@
       <button type="button" class="iq-top-brand" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('ibadah')" aria-label="Go to Home" title="Home"><strong>IQ</strong></button>
       <span class="iq-top-brand-name">Ibadah Quest</span>
       <span class="tb-divider" aria-hidden="true"></span>
-      <button type="button" class="tb-user-meta" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('profile')" aria-label="View profile and level ranks" title="Profile &amp; Level Ranks">
-        <span class="tb-level iq-tabular" id="tbLevel">Lv 1</span>
-        <span class="tb-sep" aria-hidden="true">&middot;</span>
-        <span class="tb-title" id="tbTitle">New Seeker</span>
-      </button>
+      <div class="iq-tb-crest-wrap" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('profile')" role="button" tabindex="0" aria-label="View profile and level ranks" title="Profile &amp; Level Ranks">
+        <div class="iq-tb-crest" id="iqTbCrest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+            <polygon points="18,1 22,7 29,4 28,11 35,14 30,20 34,26 27,28 26,35 18,31 10,35 9,28 2,26 6,20 1,14 8,11 7,4 14,7" fill="#004B74" stroke="#FFC800" stroke-width="2" stroke-linejoin="round"></polygon>
+          </svg>
+          <span class="iq-tb-crest-num iq-tabular" id="iqTbCrestNum">1</span>
+        </div>
+        <div class="iq-tb-xp-track-col">
+          <div class="iq-tb-xp-labels">
+            <button type="button" class="tb-user-meta" onclick="event.stopPropagation();window.closeActiveSheet && window.closeActiveSheet();App.activateTab('profile')" aria-label="View profile and level ranks" title="Profile &amp; Level Ranks">
+              <span class="tb-level iq-tabular" id="tbLevel">Lv 1</span>
+              <span class="tb-sep" aria-hidden="true">&middot;</span>
+              <span class="tb-title" id="tbTitle">New Seeker</span>
+            </button>
+            <button type="button" class="tb-stat tb-stat-btn tb-stat-xp iq-tabular" id="tbXP" onclick="event.stopPropagation();window.closeActiveSheet && window.closeActiveSheet();App.activateTab('progress')" title="Total XP &amp; Level progress" aria-label="Level and XP progress">0 XP</button>
+          </div>
+          <div class="iq-tb-xp-bar" aria-hidden="true">
+            <div class="iq-tb-xp-fill" id="iqTbXpFill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="tb-right">
       <div class="tb-stats-cluster">
-        <button type="button" class="tb-stat tb-stat-btn tb-stat-xp iq-tabular" id="tbXP" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('progress')" title="Total XP &amp; Level progress" aria-label="Level and XP progress">Lv 1 &middot; 0 XP</button>
         <span class="tb-stat-sep" aria-hidden="true"></span>
         <button type="button" class="tb-stat tb-stat-btn tb-stat-streak iq-tabular" id="tbStreak" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('quests')" title="Consistency streak" aria-label="Consistency streak">0d</button>
       </div>
