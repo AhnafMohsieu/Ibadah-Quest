@@ -156,7 +156,7 @@
       </div>
     `;
   }
-  let activeMapTab = 'stations';
+  let activeMapTab = 'quests';
 
   function _mapEsc(s) {
     return (typeof escapeHTML === 'function') ? escapeHTML(String(s == null ? '' : s)) : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -195,14 +195,15 @@
 
   function renderMapTabs() {
     const tabs = [
+      { id: 'quests', label: _jt('Quests') },
       { id: 'stations', label: _jt('Stations') },
       { id: 'seasonal', label: _jt('Seasonal') },
-      { id: 'ranks', label: _jt('Rank Ladder') }
+      { id: 'ranks', label: _jt('Ranks') }
     ];
-    return `<div role="tablist" aria-label="${_mapEsc(_jt('Journey views'))}" class="iq-map-tabs">
+    return `<div role="tablist" aria-label="${_mapEsc(_jt('Journey views'))}" class="iq-single-switcher">
       ${tabs.map(tb => {
         const active = activeMapTab === tb.id;
-        return `<button type="button" role="tab" aria-selected="${active ? 'true' : 'false'}" class="iq-map-tab${active ? ' active' : ''}" onclick="window._switchMapTab('${tb.id}')">${_mapEsc(tb.label)}</button>`;
+        return `<button type="button" role="tab" aria-selected="${active ? 'true' : 'false'}" class="iq-single-switcher-tab${active ? ' is-active' : ''}" onclick="window._switchMapTab('${tb.id}')">${_mapEsc(tb.label)}</button>`;
       }).join('')}
     </div>`;
   }
@@ -305,20 +306,30 @@
       const analytics = getJourneyAnalytics();
       let panelHtml = '';
 
-      if (activeMapTab === 'seasonal') {
-        panelHtml = renderSeasonalPanel();
-      } else if (activeMapTab === 'ranks') {
-        panelHtml = renderRankLadderPanel();
+      const questArea = document.getElementById('questArea');
+      if (activeMapTab === 'quests') {
+        panelHtml = '';
+        if (questArea) questArea.style.display = 'block';
+        if (typeof window.renderQ === 'function' && questArea && !questArea.innerHTML.trim()) {
+          window.renderQ();
+        }
       } else {
-        panelHtml =
-          `<div class="iq-map-panel-head">
-            <h2 class="iq-map-panel-title">${iqIcon('sprout')} ${_mapEsc(_jt('Spiritual Stations'))}</h2>
-            <span class="iq-map-panel-meta iq-tabular">${_jn(analytics.activeJourneys)}/${_jn(defs.length)} ${_mapEsc(_jt('Active'))}</span>
-          </div>` +
-          renderJourneyDashboard() +
-          renderJourneyInsights() +
-          `<div class="journey-intro">${_jt('Choose a journey and go at your own pace. A missed day is not a reset — every day you return, your grid keeps growing.')}</div>` +
-          defs.map(j => journeyCard(j, t)).join('');
+        if (questArea) questArea.style.display = 'none';
+        if (activeMapTab === 'seasonal') {
+          panelHtml = renderSeasonalPanel();
+        } else if (activeMapTab === 'ranks') {
+          panelHtml = renderRankLadderPanel();
+        } else {
+          panelHtml =
+            `<div class="iq-map-panel-head">
+              <h2 class="iq-map-panel-title">${iqIcon('sprout')} ${_mapEsc(_jt('Spiritual Stations'))}</h2>
+              <span class="iq-map-panel-meta iq-tabular">${_jn(analytics.activeJourneys)}/${_jn(defs.length)} ${_mapEsc(_jt('Active'))}</span>
+            </div>` +
+            renderJourneyDashboard() +
+            renderJourneyInsights() +
+            `<div class="journey-intro">${_jt('Choose a journey and go at your own pace. A missed day is not a reset — every day you return, your grid keeps growing.')}</div>` +
+            defs.map(j => journeyCard(j, t)).join('');
+        }
       }
 
       el.innerHTML = renderMapHeroCard() + renderMapTabs() + panelHtml;
@@ -442,7 +453,7 @@
   window.getAvailableJourneys = getAvailableJourneys;
   window.checkTierUnlocking = checkTierUnlocking;
   window._switchMapTab = function(tab) {
-    activeMapTab = (tab === 'seasonal' || tab === 'ranks') ? tab : 'stations';
+    activeMapTab = (tab === 'stations' || tab === 'seasonal' || tab === 'ranks') ? tab : 'quests';
     renderJourneys();
   };
 })();

@@ -405,15 +405,6 @@
           onclick: "window.openMasjidCheckins('map')"
         },
         {
-          id: 'quests',
-          tone: 'cyan',
-          icon: 'scroll',
-          title: tLabel('Daily Quests'),
-          sub: fmtNum(summary.questsDone) + ' / ' + fmtNum(summary.questsTotal) + ' ' + tLabel('completed'),
-          pct: summary.questsPct,
-          onclick: "App.activateTab('quests')"
-        },
-        {
           id: 'vol',
           tone: 'teal',
           icon: 'moon',

@@ -258,7 +258,7 @@ function renderAll() {
   function renderQ() {
     renderHomeQuests();
     const questArea = document.getElementById('questArea');
-    const openStates = questArea ? Array.from(questArea.querySelectorAll('details.cat-details')).map(d => d.open) : [true, false, false, false, false];
+    const openStates = questArea ? Array.from(questArea.querySelectorAll('details.cat-details')).map(d => d.open) : [true, false, false, false];
     
     const renderQuestGroup = (title, quests, type, isOpen) => {
       if (!quests || quests.length===0) return '';
@@ -289,11 +289,24 @@ function renderAll() {
       return html + '</div></details>';
     };
 
-    let h = renderQuestGroup(iqIcon('clipboard') + ' ' + _escD(_tr('Daily Quests', 'Daily Quests')), S.dq, 'daily', openStates[0]);
-    h += renderQuestGroup(iqIcon('calendar') + ' ' + _escD(_tr('Weekly Quests', 'Weekly Quests')), S.wq, 'weekly', openStates[1]);
-    h += renderQuestGroup(iqIcon('calendar-days') + ' ' + _escD(_tr('Monthly Quests', 'Monthly Quests')), S.mq, 'monthly', openStates[2]);
-    h += renderQuestGroup(iqIcon('calendar-check') + ' ' + _escD(_tr('Yearly Quests', 'Yearly Quests')), S.yq, 'yearly', openStates[3]);
-    h += renderQuestGroup(iqIcon('star') + ' ' + _escD(_tr('Lifetime Quests', 'Lifetime Quests')), S.lq, 'lifetime', openStates[4]);
+    const dqArr = Array.isArray(S.dq) ? S.dq : [];
+    const dqDone = dqArr.filter(q => q && q.done).length;
+    let h = `<div class="iq-home-quests-card" style="margin-bottom:14px;">
+      <div class="iq-hq-head" style="margin-bottom:0;">
+        <div class="iq-hq-title-wrap">
+          <span class="iq-hq-ico">${iqIcon('sun')}</span>
+          <div>
+            <h3 class="iq-hq-title">${_escD(_tr('Daily Quests', 'Daily Quests'))}</h3>
+            <span style="font-size:0.78rem;color:var(--sc-on-surface-variant,#3F4940);">${_fmtN(dqDone)} / ${_fmtN(dqArr.length)} ${_escD(_tr('on Today', 'on Today'))}</span>
+          </div>
+        </div>
+        <button type="button" class="iq-text-btn" onclick="App.switchCategory('ibadah')">${_escD(_tr('Open Today', 'Open Today'))} &rsaquo;</button>
+      </div>
+    </div>`;
+    h += renderQuestGroup(iqIcon('calendar') + ' ' + _escD(_tr('Weekly Quests', 'Weekly Quests')), S.wq, 'weekly', openStates[0] !== false);
+    h += renderQuestGroup(iqIcon('calendar-days') + ' ' + _escD(_tr('Monthly Quests', 'Monthly Quests')), S.mq, 'monthly', !!openStates[1]);
+    h += renderQuestGroup(iqIcon('calendar-check') + ' ' + _escD(_tr('Yearly Quests', 'Yearly Quests')), S.yq, 'yearly', !!openStates[2]);
+    h += renderQuestGroup(iqIcon('star') + ' ' + _escD(_tr('Lifetime Quests', 'Lifetime Quests')), S.lq, 'lifetime', !!openStates[3]);
     h += `<div style="text-align:center;margin-top:20px;color:var(--text2);">${_escD(_tr('Total quests completed', 'Total quests completed'))}: <strong class="iq-tabular" style="color:var(--accent-dark)">${_fmtN(S.tq||0)}</strong></div>`;
     
     if(questArea) questArea.innerHTML = h;
