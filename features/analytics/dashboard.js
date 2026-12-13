@@ -27,14 +27,7 @@
   function renderCharts() {
     Charts.destroyAll();
 
-    // 1. Prayer Heatmap
-    const heatDays = currentRange || 365;
-    const heatData = Analytics.getHeatmapData(heatDays);
-    if (document.getElementById('chart-heatmap')) {
-      Charts.createHeatmap('chart-heatmap', heatData, 'Activity History');
-    }
-
-    // 2. Prayer Consistency Line
+    // Prayer Consistency Line
     const prayer = Analytics.getPrayerStats(currentRange);
     if (prayer.daily.length > 0 && document.getElementById('chart-prayer-line')) {
       const labels = prayer.daily.map(d => d.date.slice(5));
@@ -60,8 +53,7 @@
       <div class="insights-dashboard">
         ${dateFilter()}
         <div class="insights-charts">
-          ${chartHTML('chart-heatmap', 'Activity History', 140, false)}
-          ${prayer.daily.length > 0 ? chartHTML('chart-prayer-line', 'Prayer Consistency', 200, false) : ''}
+          ${chartHTML('chart-prayer-line', 'Prayer Consistency', 200, prayer.daily.length === 0)}
         </div>
       </div>`;
 
