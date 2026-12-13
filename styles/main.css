@@ -1772,66 +1772,39 @@ body[data-active-tab="today"] .hero-strip {
   border-radius: 9999px;
 }
 
-.iq-prayer-seg-details {
-  margin-top: 10px;
-}
-
-.iq-pseg-list {
+.iq-card-segs {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 6px 4px 4px;
-}
-
-.iq-pseg-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   flex-wrap: wrap;
-  padding: 6px 8px;
-  border-radius: 12px;
-  background: var(--sc-surface-low, #F0F5ED);
+  justify-content: center;
+  gap: 3px;
+  margin-top: 3px;
+  position: relative;
+  z-index: 2;
 }
 
-.iq-pseg-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--sc-on-surface, #181D18);
-  min-width: 62px;
-}
-
-.iq-pseg-chips {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.iq-pseg-chip {
-  min-height: 28px;
-  padding: 4px 10px;
+.iq-card-seg-btn {
+  padding: 2px 5px;
+  min-height: 20px;
+  min-width: 0;
   border-radius: 9999px;
-  border: 1.5px solid var(--sc-outline-variant, #BECABE);
-  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 1px solid var(--sc-outline-variant, #BECABE);
+  background: var(--sc-surface-low, #F0F5ED);
   color: var(--sc-on-surface-variant, #3F4940);
-  font-size: 0.72rem;
+  font-size: 0.58rem;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
-.iq-pseg-chip.is-major {
+.iq-card-seg-btn.is-witr {
   border-color: rgba(0, 95, 52, 0.35);
   color: var(--sc-primary, #005F34);
 }
 
-.iq-pseg-chip.done {
-  background: var(--sc-emerald-tint, #D7F9E0);
+.iq-card-seg-btn.done {
+  background: var(--sc-primary, #005F34);
   border-color: var(--sc-primary, #005F34);
-  color: var(--sc-emerald-ink, #004B25);
+  color: #FFFFFF;
 }
 
 /* Qada Atonement Penalty Card */

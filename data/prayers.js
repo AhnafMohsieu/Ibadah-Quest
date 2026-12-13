@@ -1,19 +1,19 @@
 const PRAYERS = [
-  { id:'fajr',    name:'Fajr',    time:'Dawn',      xp:78 },
-  { id:'dhuhr',   name:'Dhuhr',   time:'Noon',      xp:36, fri:{ name:'Jummah', xp:102 } },
-  { id:'asr',     name:'Asr',     time:'Afternoon', xp:29 },
-  { id:'maghrib', name:'Maghrib', time:'Sunset',    xp:46 },
-  { id:'isha',    name:'Isha',    time:'Night',     xp:59 }
+  { id:'fajr',    name:'Fajr',    time:'Dawn',      xp:62 },
+  { id:'dhuhr',   name:'Dhuhr',   time:'Noon',      xp:33, fri:{ name:'Jummah', xp:73 } },
+  { id:'asr',     name:'Asr',     time:'Afternoon', xp:26 },
+  { id:'maghrib', name:'Maghrib', time:'Sunset',    xp:41 },
+  { id:'isha',    name:'Isha',    time:'Night',     xp:52 }
 ];
 
-/* Deterministic daily XP bands (strictly distinct, Fajr highest regular prayer, shuffles each day) */
+/* Deterministic daily XP bands (balanced proportions, Fajr highest regular Fard, shuffles each day) */
 const _PRAYER_XP_BANDS = {
-  fajr:    [72, 88],
-  isha:    [54, 66],
-  maghrib: [42, 51],
-  dhuhr:   [34, 41],
-  asr:     [26, 33],
-  jummah:  [95, 115]
+  fajr:    [58, 66],
+  isha:    [48, 56],
+  maghrib: [38, 45],
+  dhuhr:   [30, 36],
+  asr:     [24, 29],
+  jummah:  [68, 78]
 };
 
 function _iqDayHash(seedStr) {
@@ -47,21 +47,21 @@ const PRAYER_SEGMENTS = {
 
 const _SEGMENT_BANDS = {
   sunnah: {
-    fajr:    [18, 24],
-    dhuhr:   [13, 17],
-    jummah:  [19, 25],
-    asr:     [8,  12],
-    maghrib: [12, 16],
+    fajr:    [16, 22],
+    dhuhr:   [10, 14],
+    jummah:  [16, 20],
+    asr:     [7,  11],
+    maghrib: [11, 15],
     isha:    [14, 18]
   },
   nafl: {
-    dhuhr:   [5, 8],
-    jummah:  [7, 10],
-    maghrib: [4, 7],
-    isha:    [3, 6]
+    dhuhr:   [3, 5],
+    jummah:  [5, 8],
+    maghrib: [3, 6],
+    isha:    [4, 7]
   },
   witr: {
-    isha:    [32, 42]
+    isha:    [36, 44]
   }
 };
 

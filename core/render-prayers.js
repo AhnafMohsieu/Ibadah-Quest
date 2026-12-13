@@ -482,6 +482,12 @@
       const liveTime = (cachedSlot && typeof cachedSlot.h === 'number') ? formatTime12(cachedSlot.h, cachedSlot.m) : p.time;
       const isNext = !!(nextInfo && !nextInfo.isTomorrow && nextInfo.name.toLowerCase() === p.id && !d);
       const cls = `card-item${d ? ' done' : ''}${isQada ? ' qada' : ''}${isMissed ? ' missed' : ''}${isNext ? ' iq-next-prayer-card' : ''}`;
+      const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[p.id]) ? PRAYER_SEGMENTS[p.id].filter(s => s !== 'fard') : [];
+      const segShort = { sunnah: tr('Sun'), witr: tr('Witr'), nafl: tr('Nafl') };
+      const segPills = segs.length ? `<div class="iq-card-segs">${segs.map(seg => {
+        const sDone = !!(l.pSeg && l.pSeg[p.id] && l.pSeg[p.id][seg]);
+        return `<button type="button" class="iq-card-seg-btn${sDone ? ' done' : ''}${seg === 'witr' ? ' is-witr' : ''}" aria-pressed="${sDone ? 'true' : 'false'}" onclick="event.stopPropagation();App.togglePrayerSegment('${p.id}','${seg}')">${safePrayerText(segShort[seg] || seg)}</button>`;
+      }).join('')}</div>` : '';
       return `<div class="${cls}" tabindex="0" role="button" aria-pressed="${d ? 'true' : 'false'}" onclick="App.toggleP('${p.id}')">` +
         (isNext ? `<span class="iq-next-badge">${safePrayerText(tr('UP NEXT'))}</span>` : (isMissed ? `<span class="iq-missed-badge">${safePrayerText(tr('MISSED'))}</span>` : '')) +
         `<div class="card-icon">${iqIcon(p.id)}</div>` +
@@ -490,34 +496,12 @@
         `<div class="card-xp">+${safePrayerText(nfmt(shownXp))} XP</div>` +
         (d ? `<div class="card-check" title="${isQada ? 'Made up (Qada)' : 'Completed'}">${isQada ? 'Q' : iqIcon('check')}</div>` : '') +
         `<button type="button" class="card-qada-btn${isQada ? ' active' : ''}" aria-label="Mark ${safePrayerText(nm)} made up (Qada)" title="${safePrayerText(tr('Qada'))}" onclick="event.stopPropagation();App.togglePrayerQada('${p.id}')">${safePrayerText(tr('Qada'))}</button>` +
+        segPills +
         `<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(nm)}" onclick="event.stopPropagation();App.detail('${p.id}')"><span aria-hidden="true">i</span></button>` +
       `</div>`;
     }).join('');
-    const prevSegOpen = !!area.querySelector('.iq-prayer-seg-details[open]');
-    const segRowsHtml = PRAYERS.map(p => {
-      const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[p.id]) || ['fard'];
-      const baseNm = (f && p.id === 'dhuhr' && p.fri) ? p.fri.name : p.name;
-      const segLabels = { fard: tr('Fard'), sunnah: tr('Sunnah'), nafl: tr('Nafl'), witr: tr('Witr') };
-      const chips = segs.map(seg => {
-        const isDone = seg === 'fard' ? !!(l.p && l.p[p.id]) : !!(l.pSeg && l.pSeg[p.id] && l.pSeg[p.id][seg]);
-        let segXp = (typeof getDailyPrayerSegmentXp === 'function') ? getDailyPrayerSegmentXp(p.id, seg, f) : (seg === 'fard' ? p.xp : 10);
-        if (S.ab && S.ab.exp >= today()) segXp *= 2;
-        return `<button type="button" class="iq-pseg-chip${isDone ? ' done' : ''}${seg === 'fard' || seg === 'witr' ? ' is-major' : ''}" aria-pressed="${isDone ? 'true' : 'false'}" onclick="App.togglePrayerSegment('${p.id}','${seg}')">${safePrayerText(segLabels[seg] || seg)} <span class="iq-tabular">+${safePrayerText(nfmt(segXp))}</span></button>`;
-      }).join('');
-      return `<div class="iq-pseg-row"><span class="iq-pseg-name">${safePrayerText(tr(baseNm))}</span><div class="iq-pseg-chips">${chips}</div></div>`;
-    }).join('');
-    let segDoneCount = 0;
-    let segTotalCount = 0;
-    PRAYERS.forEach(p => {
-      const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[p.id]) || ['fard'];
-      segs.forEach(seg => {
-        segTotalCount++;
-        if (seg === 'fard' ? (l.p && l.p[p.id]) : (l.pSeg && l.pSeg[p.id] && l.pSeg[p.id][seg])) segDoneCount++;
-      });
-    });
-    const segmentsHtml = `<details class="cat-details iq-prayer-seg-details"${prevSegOpen ? ' open' : ''}><summary><div style="display:flex;justify-content:space-between;align-items:center;flex:1;"><span>${iqIcon('sparkles')} ${safePrayerText(tr('Sunnah, Witr & Nafl Segments'))}</span><span class="iq-cat-badge iq-tabular">${nfmt(segDoneCount)} / ${nfmt(segTotalCount)}</span></div></summary><div class="iq-pseg-list">${segRowsHtml}</div></details>`;
     const pendingQadaHtml = _renderQadaPenaltyHtml(l, f);
-    area.innerHTML = `<div class="prayer-header-row"><div class="section-title" style="margin:0;">${safePrayerText(tr('Daily Prayers'))}</div>${_renderNextPrayerPillHtml(cached)}</div><div class="card-grid">${cards}</div>${segmentsHtml}${pendingQadaHtml}`;
+    area.innerHTML = `<div class="prayer-header-row"><div class="section-title" style="margin:0;">${safePrayerText(tr('Daily Prayers'))}</div>${_renderNextPrayerPillHtml(cached)}</div><div class="card-grid">${cards}</div>${pendingQadaHtml}`;
     if (!cached) {
       fetchPrayerTimes().then(times => {
         if (!times) return;
