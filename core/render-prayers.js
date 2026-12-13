@@ -481,7 +481,7 @@
         `<div class="card-xp">+${safePrayerText(nfmt(shownXp))} XP</div>` +
         (d ? `<div class="card-check" title="${isQada ? 'Made up (Qada)' : 'Completed'}">${isQada ? 'Q' : iqIcon('check')}</div>` : '') +
         `<button type="button" class="card-qada-btn${isQada ? ' active' : ''}" aria-label="Mark ${safePrayerText(nm)} made up (Qada)" title="${safePrayerText(tr('Qada'))}" onclick="event.stopPropagation();App.togglePrayerQada('${p.id}')">${safePrayerText(tr('Qada'))}</button>` +
-        `<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(nm)}" onclick="event.stopPropagation();App.detail('${p.id}')">${iqIcon('info')}</button>` +
+        `<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(nm)}" onclick="event.stopPropagation();App.detail('${p.id}')"><span aria-hidden="true">i</span></button>` +
       `</div>`;
     }).join('');
     const pendingQadaHtml = _renderQadaPenaltyHtml(l, f);
@@ -688,7 +688,7 @@
       const completedInCat = byCat[cat].filter(v => !!l[v.id]).length;
       const isOpen = catIdx < openStates.length ? openStates[catIdx] : false;
       html += `<details class="cat-details"${isOpen ? ' open' : ''}><summary><div style="display:flex;justify-content:space-between;align-items:center;flex:1;"><span>${catIcon} ${safePrayerText(cat)}</span><span class="iq-cat-badge">${nfmt(completedInCat)} / ${nfmt(totalInCat)}</span></div></summary><div style="padding:8px 4px;"><div class="card-grid">`;
-      html += byCat[cat].map(v => { const d=!!l[v.id]; let xp=(typeof getDailyVolXp==='function')?getDailyVolXp(v.id):v.xp; if(S.ab&&S.ab.exp>=today()) xp*=2; return `<div class="card-item${d?' done':''}" tabindex="0" role="button" onclick="App.toggleV('${v.id}')"><div class="card-icon">${iqIcon(v.icon || v.id)}</div><div class="card-name">${safePrayerText(v.name)}</div><div class="card-xp">+${nfmt(xp)} XP</div>${d?'<div class="card-check">' + iqIcon('check') + '</div>':''}<div class="card-info-btn" role="button" tabindex="0" aria-label="Details: ${safePrayerText(v.name)}" onclick="event.stopPropagation();App.detail('${v.id}')">${iqIcon('info')}</div></div>`; }).join('');
+      html += byCat[cat].map(v => { const d=!!l[v.id]; let xp=(typeof getDailyVolXp==='function')?getDailyVolXp(v.id):v.xp; if(S.ab&&S.ab.exp>=today()) xp*=2; return `<div class="card-item${d?' done':''}" tabindex="0" role="button" onclick="App.toggleV('${v.id}')"><div class="card-icon">${iqIcon(v.icon || v.id)}</div><div class="card-name">${safePrayerText(v.name)}</div><div class="card-xp">+${nfmt(xp)} XP</div>${d?'<div class="card-check">' + iqIcon('check') + '</div>':''}<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(v.name)}" onclick="event.stopPropagation();App.detail('${v.id}')"><span aria-hidden="true">i</span></button></div>`; }).join('');
       html += '</div></div></details>';
       catIdx++;
     }
@@ -720,7 +720,7 @@
       const doneCnt = items.filter(d => !!l[d.id]).length;
       const isOpen = catIdx < openStates.length ? openStates[catIdx] : false;
       html += `<details class="cat-details"${isOpen ? ' open' : ''}><summary><div style="display:flex;justify-content:space-between;align-items:center;flex:1;"><span>${disp}</span><span class="iq-cat-badge">${nfmt(doneCnt)} / ${nfmt(items.length)}</span></div></summary><div style="padding:8px 4px;"><div class="card-grid">`;
-      html += items.map(d => { const done=!!l[d.id]; const tot=S.td[d.id]||0; let xp=d.xp; if(S.ab&&S.ab.exp>=today()) xp*=2; return `<div class="card-item${done?' done':''}" tabindex="0" role="button" onclick="App.toggleD('${d.id}')"><div class="card-icon">${iqIcon(d.icon || d.id)}</div><div class="card-name">${safePrayerText(d.name)}</div><div class="card-xp">+${nfmt(xp)} XP</div>${done?'<div class="card-check">' + iqIcon('check') + '</div>':''}${tot?`<div class="card-sub">${nfmt(tot)}&times;</div>`:''}<div class="card-info-btn" role="button" tabindex="0" aria-label="Details: ${safePrayerText(d.name)}" onclick="event.stopPropagation();App.tip('${d.id}')">${iqIcon('info')}</div></div>`; }).join('');
+      html += items.map(d => { const done=!!l[d.id]; const tot=S.td[d.id]||0; let xp=d.xp; if(S.ab&&S.ab.exp>=today()) xp*=2; return `<div class="card-item${done?' done':''}" tabindex="0" role="button" onclick="App.toggleD('${d.id}')"><div class="card-icon">${iqIcon(d.icon || d.id)}</div><div class="card-name">${safePrayerText(d.name)}</div><div class="card-xp">+${nfmt(xp)} XP</div>${done?'<div class="card-check">' + iqIcon('check') + '</div>':''}${tot?`<div class="card-sub">${nfmt(tot)}&times;</div>`:''}<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(d.name)}" onclick="event.stopPropagation();App.tip('${d.id}')"><span aria-hidden="true">i</span></button></div>`; }).join('');
       html += '</div></div></details>';
       catIdx++;
     }

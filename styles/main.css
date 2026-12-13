@@ -1517,27 +1517,148 @@ body[data-active-tab="today"] .hero-strip {
 
 .card-grid .card-item .card-info-btn {
   position: absolute;
-  bottom: 4px;
-  inset-inline-end: 4px;
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  min-height: 22px;
-  border: none;
+  bottom: 6px;
+  inset-inline-end: 6px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border: 1px solid rgba(0, 95, 52, 0.18);
   border-radius: 9999px;
-  background: transparent;
-  color: var(--sc-on-surface-variant, #3F4940);
+  background: rgba(0, 95, 52, 0.08);
+  color: var(--sc-primary, #005F34);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  opacity: 0.72;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: var(--iq-font-ui, sans-serif);
+  line-height: 1;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.card-grid .card-item .card-info-btn .iq-icon {
-  width: 14px;
-  height: 14px;
+.card-grid .card-item .card-info-btn:hover,
+.card-grid .card-item .card-info-btn:focus-visible {
+  background: rgba(0, 95, 52, 0.16);
+  transform: scale(1.06);
+}
+
+.iq-info-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 18, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.iq-info-modal {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 1.5px solid var(--sc-outline-variant, #BECABE);
+  border-radius: 20px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.iq-info-close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--sc-surface-container, #EBEFE8);
+  color: var(--sc-on-surface, #181D18);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iq-info-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline-end: 28px;
+}
+
+.iq-info-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(0, 95, 52, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iq-info-ico .iq-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.iq-info-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--sc-on-surface, #181D18);
+  line-height: 1.2;
+}
+
+.iq-info-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--sc-on-surface-variant, #3F4940);
+  font-weight: 600;
+}
+
+.iq-info-xp {
+  background: var(--sc-emerald-tint, #D7F9E0);
+  color: var(--sc-emerald-ink, #004B25);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.iq-info-body {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--sc-on-surface, #181D18);
+  background: var(--sc-surface-low, #F0F5ED);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.iq-info-ok {
+  width: 100%;
+  min-height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: var(--sc-primary, #005F34);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .card-grid .card-item .card-info-btn::after { content:''; position:absolute; top:-17px; right:-3px; bottom:-3px; left:-17px; }
@@ -4177,10 +4298,10 @@ html[data-theme="oled"] .iq-know-hero-eyebrow {
 
 /* Scoped Compact Controls (specificity beats global 44px button rule cleanly) */
 #prayerArea .card-grid > .card-item .card-info-btn {
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  min-height: 22px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
   padding: 0;
 }
 

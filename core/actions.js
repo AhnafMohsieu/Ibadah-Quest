@@ -993,10 +993,95 @@
         return undefined;
       };
     }
+    function _openCardInfoModal(kind, id) {
+      const f = (typeof isFri === 'function') ? isFri() : false;
+      let item = null;
+      let subtitle = '';
+      let xp = 0;
+      let bodyText = '';
+
+      if (kind === 'detail') {
+        const pr = (typeof PRAYERS !== 'undefined') ? PRAYERS.find(x => x.id === id) : null;
+        const vp = (!pr && typeof VOLUNTARY !== 'undefined') ? VOLUNTARY.find(x => x.id === id) : null;
+        item = pr || vp;
+        if (pr) {
+          const nm = (f && pr.id === 'dhuhr' && pr.fri) ? pr.fri.name : pr.name;
+          item = { id: pr.id, name: nm };
+          subtitle = pr.time || 'Daily Prayer';
+          xp = (typeof getDailyPrayerXp === 'function') ? getDailyPrayerXp(pr.id, f) : ((f && pr.fri) ? pr.fri.xp : pr.xp);
+        } else if (vp) {
+          subtitle = vp.cat || 'Voluntary Prayer';
+          xp = (typeof getDailyVolXp === 'function') ? getDailyVolXp(vp.id) : vp.xp;
+        }
+        bodyText = (typeof DETAILS !== 'undefined' && DETAILS[id]) ? DETAILS[id] : 'Voluntary prayer performed sincerely for Allah.';
+      } else {
+        const de = (typeof DEEDS !== 'undefined') ? DEEDS.find(x => x.id === id) : null;
+        item = de;
+        if (de) {
+          subtitle = de.cat || 'Good Deed';
+          xp = de.xp;
+        }
+        bodyText = (typeof TIPS !== 'undefined' && TIPS[id]) ? TIPS[id] : 'Every sincere good deed brings barakah and nearness to Allah.';
+      }
+
+      if (typeof S !== 'undefined' && S.ab && S.ab.exp >= today() && xp > 0) xp *= 2;
+      if (typeof document === 'undefined' || !document.body) {
+        toast(iqIcon('info'), bodyText, false, 4000);
+        return;
+      }
+
+      const existing = document.getElementById('iqCardInfoOverlay');
+      if (existing) existing.remove();
+
+      const title = item ? item.name : (kind === 'detail' ? 'Prayer Details' : 'Deed Tip');
+      const ico = (typeof iqIcon === 'function') ? iqIcon((item && item.icon) || id || 'info') : '';
+      const esc = (typeof window.escapeHTML === 'function') ? window.escapeHTML : (v) => String(v);
+      const trFn = (typeof window.t === 'function') ? window.t : (s) => s;
+      const fmtN = (typeof window.iqFormatNum === 'function') ? window.iqFormatNum : (v) => String(v);
+
+      const overlay = document.createElement('div');
+      overlay.id = 'iqCardInfoOverlay';
+      overlay.className = 'iq-info-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', title);
+      overlay.innerHTML =
+        '<div class="iq-info-modal">' +
+          '<button type="button" class="iq-info-close" aria-label="Close">&times;</button>' +
+          '<div class="iq-info-head">' +
+            '<div class="iq-info-ico">' + ico + '</div>' +
+            '<div class="iq-info-titles">' +
+              '<div class="iq-info-title">' + esc(trFn(title)) + '</div>' +
+              '<div class="iq-info-meta">' +
+                (subtitle ? '<span>' + esc(trFn(subtitle)) + '</span>' : '') +
+                (xp > 0 ? '<span class="iq-info-xp iq-tabular">+' + esc(fmtN(xp)) + ' XP</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="iq-info-body">' + esc(bodyText) + '</div>' +
+          '<button type="button" class="iq-info-ok">' + esc(trFn('Got it')) + '</button>' +
+        '</div>';
+
+      function closeInfo() {
+        overlay.remove();
+        document.removeEventListener('keydown', onKey);
+      }
+      function onKey(ev) {
+        if (ev.key === 'Escape') closeInfo();
+      }
+      overlay.addEventListener('click', function(ev) {
+        if (ev.target === overlay || ev.target.closest('.iq-info-close') || ev.target.closest('.iq-info-ok')) {
+          closeInfo();
+        }
+      });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(overlay);
+    }
+
     window.App = {
       toggleP: window.toggleP, togglePrayerQada: window.togglePrayerQada, advanceQadaPenalty: appAction('advanceQadaPenalty'), togglePrayerPause: appAction('togglePrayerPause'), toggleV: window.toggleV, toggleD: window.toggleD,
-      detail: (id) => toast(iqIcon('alert-triangle'), DETAILS[id]||'Voluntary Prayer', false, 4000),
-      tip: (id) => toast(iqIcon('zap'), TIPS[id]||'A beautiful deed!', false, 4000),
+      detail: (id) => _openCardInfoModal('detail', id),
+      tip: (id) => _openCardInfoModal('tip', id),
       toggleQuest: window.toggleQuest, addGratitude: window.addGratitude, toggleFasting: window.toggleFasting, setCharityGoals: window.setCharityGoals,
       grantDailyXp: window.grantDailyXp, grantCappedDailyXp: window.grantCappedDailyXp,
       logWater: appAction('logWater'),
