@@ -1058,6 +1058,7 @@
         breakdownHtml = '<div class="iq-info-breakdown">' +
           '<div class="iq-info-bd-head"><span>' + esc(trFn('XP Breakdown')) + '</span><span class="iq-tabular">' + esc(trFn('Total')) + ': +' + esc(fmtN(totalSegXp)) + ' XP</span></div>' +
           rows +
+          '<div class="iq-info-honesty">' + esc(trFn('If you have not completed all required parts of this prayer (Fard, Sunnah, and Witr where required), please do not claim the reward. Allah is always watching, and honesty is at the heart of ibadah.')) + '</div>' +
         '</div>';
       }
 

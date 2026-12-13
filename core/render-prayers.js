@@ -482,12 +482,6 @@
       const liveTime = (cachedSlot && typeof cachedSlot.h === 'number') ? formatTime12(cachedSlot.h, cachedSlot.m) : p.time;
       const isNext = !!(nextInfo && !nextInfo.isTomorrow && nextInfo.name.toLowerCase() === p.id && !d);
       const cls = `card-item${d ? ' done' : ''}${isQada ? ' qada' : ''}${isMissed ? ' missed' : ''}${isNext ? ' iq-next-prayer-card' : ''}`;
-      const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[p.id]) ? PRAYER_SEGMENTS[p.id].filter(s => s !== 'fard') : [];
-      const segShort = { sunnah: tr('Sun'), witr: tr('Witr'), nafl: tr('Nafl') };
-      const segPills = segs.length ? `<div class="iq-card-segs">${segs.map(seg => {
-        const sDone = !!(l.pSeg && l.pSeg[p.id] && l.pSeg[p.id][seg]);
-        return `<button type="button" class="iq-card-seg-btn${sDone ? ' done' : ''}${seg === 'witr' ? ' is-witr' : ''}" aria-pressed="${sDone ? 'true' : 'false'}" onclick="event.stopPropagation();App.togglePrayerSegment('${p.id}','${seg}')">${safePrayerText(segShort[seg] || seg)}</button>`;
-      }).join('')}</div>` : '';
       return `<div class="${cls}" tabindex="0" role="button" aria-pressed="${d ? 'true' : 'false'}" onclick="App.toggleP('${p.id}')">` +
         (isNext ? `<span class="iq-next-badge">${safePrayerText(tr('UP NEXT'))}</span>` : (isMissed ? `<span class="iq-missed-badge">${safePrayerText(tr('MISSED'))}</span>` : '')) +
         `<div class="card-icon">${iqIcon(p.id)}</div>` +
@@ -496,7 +490,6 @@
         `<div class="card-xp">+${safePrayerText(nfmt(shownXp))} XP</div>` +
         (d ? `<div class="card-check" title="${isQada ? 'Made up (Qada)' : 'Completed'}">${isQada ? 'Q' : iqIcon('check')}</div>` : '') +
         `<button type="button" class="card-qada-btn${isQada ? ' active' : ''}" aria-label="Mark ${safePrayerText(nm)} made up (Qada)" title="${safePrayerText(tr('Qada'))}" onclick="event.stopPropagation();App.togglePrayerQada('${p.id}')">${safePrayerText(tr('Qada'))}</button>` +
-        segPills +
         `<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(nm)}" onclick="event.stopPropagation();App.detail('${p.id}')"><span aria-hidden="true">i</span></button>` +
       `</div>`;
     }).join('');

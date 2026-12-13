@@ -1744,6 +1744,16 @@ body[data-active-tab="today"] .hero-strip {
   color: var(--sc-primary, #005F34);
 }
 
+.iq-info-honesty {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--sc-outline-variant, #BECABE);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #7C2D12;
+  font-weight: 600;
+}
+
 .iq-info-ok {
   width: 100%;
   min-height: 42px;
