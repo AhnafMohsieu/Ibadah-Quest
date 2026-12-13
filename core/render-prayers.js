@@ -454,11 +454,20 @@
     if (!area) return;
     const l = tlog(), f = isFri();
     const cached = getPrayerTimesFromCache();
+    const fallbackTimes = !cached && typeof computeOfflinePrayerTimes === 'function'
+      ? (() => { const st = getPrayerSettings(); return computeOfflinePrayerTimes(st.lat, st.lng); })()
+      : null;
+    const refTimes = cached || fallbackTimes;
+    const nowDt = new Date();
+    const nowMins = nowDt.getHours() * 60 + nowDt.getMinutes();
+    const _endKey = { fajr: 'Sunrise', dhuhr: 'Asr', asr: 'Maghrib', maghrib: 'Isha' };
     const nextInfo = cached ? computeNextPrayer(cached) : null;
     const cards = PRAYERS.map(p => {
       const raw = l.p && l.p[p.id];
       const d = !!raw;
       const isQada = raw === 'qada';
+      const endSlot = refTimes && _endKey[p.id] ? (refTimes[_endKey[p.id]] || (p.id === 'fajr' ? refTimes.Dhuhr : null)) : null;
+      const isMissed = !d && !!(endSlot && typeof endSlot.h === 'number' && nowMins >= (endSlot.h * 60 + endSlot.m));
       let baseNm = p.name;
       if (f && p.id === 'dhuhr') baseNm = p.fri.name;
       let xp = (typeof getDailyPrayerXp === 'function')
@@ -472,9 +481,9 @@
       const cachedSlot = cached && cached[capKey];
       const liveTime = (cachedSlot && typeof cachedSlot.h === 'number') ? formatTime12(cachedSlot.h, cachedSlot.m) : p.time;
       const isNext = !!(nextInfo && !nextInfo.isTomorrow && nextInfo.name.toLowerCase() === p.id && !d);
-      const cls = `card-item${d ? ' done' : ''}${isQada ? ' qada' : ''}${isNext ? ' iq-next-prayer-card' : ''}`;
+      const cls = `card-item${d ? ' done' : ''}${isQada ? ' qada' : ''}${isMissed ? ' missed' : ''}${isNext ? ' iq-next-prayer-card' : ''}`;
       return `<div class="${cls}" tabindex="0" role="button" aria-pressed="${d ? 'true' : 'false'}" onclick="App.toggleP('${p.id}')">` +
-        (isNext ? `<span class="iq-next-badge">${safePrayerText(tr('UP NEXT'))}</span>` : '') +
+        (isNext ? `<span class="iq-next-badge">${safePrayerText(tr('UP NEXT'))}</span>` : (isMissed ? `<span class="iq-missed-badge">${safePrayerText(tr('MISSED'))}</span>` : '')) +
         `<div class="card-icon">${iqIcon(p.id)}</div>` +
         `<div class="card-name">${safePrayerText(nm)}</div>` +
         `<div class="card-sub iq-tabular iq-no-mirror">${safePrayerText(nfmt(liveTime))}</div>` +

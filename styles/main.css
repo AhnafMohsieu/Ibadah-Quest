@@ -1304,6 +1304,68 @@ body[data-active-tab="today"] .hero-strip {
   border-bottom-color: var(--sc-primary-lip, #00391C);
 }
 
+#prayerArea .card-grid > .card-item.qada {
+  background: #FEF3C7;
+  border-color: #D97706;
+  border-bottom-color: #B45309;
+}
+
+#prayerArea .card-grid > .card-item.qada .card-icon {
+  background: rgba(217, 119, 6, 0.14);
+}
+
+#prayerArea .card-grid > .card-item.qada .card-xp {
+  background: #FDE68A;
+  color: #92400E;
+}
+
+#prayerArea .card-grid > .card-item.qada .card-check {
+  background: #FEF3C7;
+  color: #B45309;
+  border-color: #D97706;
+}
+
+#prayerArea .card-grid > .card-item.qada .card-qada-btn.active {
+  background: #D97706;
+  border-color: #B45309;
+  color: #FFFFFF;
+}
+
+#prayerArea .card-grid > .card-item.missed {
+  background: #FEE2E2;
+  border-color: #DC2626;
+  border-bottom-color: #B91C1C;
+}
+
+#prayerArea .card-grid > .card-item.missed .card-icon {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+#prayerArea .card-grid > .card-item.missed .card-xp {
+  background: #FECACA;
+  color: #991B1B;
+}
+
+#prayerArea .card-grid > .card-item.missed .card-qada-btn {
+  border-color: #FCA5A5;
+  background: #FFF5F5;
+  color: #991B1B;
+}
+
+.iq-missed-badge {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.54rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 9999px;
+}
+
 #prayerArea .card-grid > .card-item.iq-next-prayer-card {
   border-color: var(--sc-primary, #005F34);
   border-bottom-color: var(--sc-primary-lip, #00391C);
