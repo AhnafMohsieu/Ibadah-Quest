@@ -172,22 +172,19 @@ test('Worship single-row switcher and opt-in Devotions & Habits modules render a
 
   const switcher = sb.window.getWorshipSwitcherHtml('dhikr');
   assert.ok(switcher.includes('iq-single-switcher'), 'switcher uses .iq-single-switcher');
-  assert.ok(switcher.includes('Tasbih') && switcher.includes('Adhkar') && switcher.includes('Duas') && switcher.includes('Quran'), 'switcher has 4 Worship tabs');
+  assert.ok(switcher.includes('Tasbih') && switcher.includes('Adhkar') && switcher.includes('Duas') && switcher.includes('Quran') && switcher.includes('Fasting'), 'switcher has Practice tabs including Fasting');
   assert.strictEqual(sb.window.isWorshipModuleEnabled('fasting'), true, 'fasting enabled by default when S.enabledModules absent');
-  assert.strictEqual(sb.window.isWorshipModuleEnabled('charity'), true, 'charity enabled by default');
-  assert.strictEqual(sb.window.isWorshipModuleEnabled('memorization'), true, 'memorization enabled by default');
 
   sb.window.renderDhikrCounter();
-  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('fasting')"), 'renders Fasting quick card');
-  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('charity')"), 'renders Zakat & Sadaqah quick card');
-  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('memorization')"), 'renders Hifz & SRS quick card');
+  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('fasting')"), 'renders Fasting tab in switcher');
+  assert.ok(!dhikrCounterArea.innerHTML.includes("App.activateTab('charity')"), 'charity module removed');
+  assert.ok(!dhikrCounterArea.innerHTML.includes("App.activateTab('memorization')"), 'memorization module removed');
 
-  sb.window.toggleWorshipModule('charity');
-  assert.strictEqual(sb.window.isWorshipModuleEnabled('charity'), false, 'toggleWorshipModule disables charity');
+  sb.window.toggleWorshipModule('fasting');
+  assert.strictEqual(sb.window.isWorshipModuleEnabled('fasting'), false, 'toggleWorshipModule disables fasting');
   assert.strictEqual(saved, 1, 'toggleWorshipModule saves state');
   assert.strictEqual(overviewRendered, 1, 'toggleWorshipModule refreshes overview');
-  assert.ok(!dhikrCounterArea.innerHTML.includes("App.activateTab('charity')"), 'disabled module card is omitted');
-  assert.ok(dhikrCounterArea.innerHTML.includes("App.activateTab('fasting')"), 'remaining enabled module cards stay visible');
+  assert.ok(!dhikrCounterArea.innerHTML.includes("App.activateTab('fasting')"), 'disabled fasting tab is omitted');
 });
 
 test('hero summary displays Today\'s Focus without duplicating Daily challenges and overlays toggle inert', () => {

@@ -248,7 +248,6 @@ function renderAll() {
             <h3 class="iq-hq-title">${_escD(_tr('Daily Quests', 'Daily Quests'))}</h3>
             <span class="iq-num-pill iq-tabular">${_fmtN(doneCount)} / ${_fmtN(daily.length)}</span>
           </div>
-          <button type="button" class="iq-text-btn" onclick="App.activateTab('quests')">${_escD(_tr('All Quests', 'All Quests'))} &rsaquo;</button>
         </div>
         <div class="iq-hq-bar" aria-hidden="true"><div class="iq-hq-fill" style="width:${pct}%"></div></div>
         <div class="iq-hq-list">${rows}</div>
@@ -289,20 +288,7 @@ function renderAll() {
       return html + '</div></details>';
     };
 
-    const dqArr = Array.isArray(S.dq) ? S.dq : [];
-    const dqDone = dqArr.filter(q => q && q.done).length;
-    let h = `<div class="iq-home-quests-card" style="margin-bottom:14px;">
-      <div class="iq-hq-head" style="margin-bottom:0;">
-        <div class="iq-hq-title-wrap">
-          <span class="iq-hq-ico">${iqIcon('sun')}</span>
-          <div>
-            <h3 class="iq-hq-title">${_escD(_tr('Daily Quests', 'Daily Quests'))}</h3>
-            <span style="font-size:0.78rem;color:var(--sc-on-surface-variant,#3F4940);">${_fmtN(dqDone)} / ${_fmtN(dqArr.length)} ${_escD(_tr('on Today', 'on Today'))}</span>
-          </div>
-        </div>
-        <button type="button" class="iq-text-btn" onclick="App.switchCategory('ibadah')">${_escD(_tr('Open Today', 'Open Today'))} &rsaquo;</button>
-      </div>
-    </div>`;
+    let h = '';
     h += renderQuestGroup(iqIcon('calendar') + ' ' + _escD(_tr('Weekly Quests', 'Weekly Quests')), S.wq, 'weekly', openStates[0] !== false);
     h += renderQuestGroup(iqIcon('calendar-days') + ' ' + _escD(_tr('Monthly Quests', 'Monthly Quests')), S.mq, 'monthly', !!openStates[1]);
     h += renderQuestGroup(iqIcon('calendar-check') + ' ' + _escD(_tr('Yearly Quests', 'Yearly Quests')), S.yq, 'yearly', !!openStates[2]);
@@ -541,9 +527,7 @@ function renderAll() {
       ? window.isWorshipModuleEnabled
       : function(k) { return !S.enabledModules || S.enabledModules[k] !== false; };
     const modules = [
-      { key: 'fasting', icon: 'moon', title: 'Fasting', desc: 'Sunnah & Ramadan fasts' },
-      { key: 'charity', icon: 'hand-heart', title: 'Zakat & Sadaqah', desc: 'Sadaqah & Zakat tracker' },
-      { key: 'memorization', icon: 'book-open', title: 'Hifz & SRS', desc: 'Spaced repetition review' }
+      { key: 'fasting', icon: 'moon', title: 'Fasting', desc: 'Sunnah & Ramadan fasts' }
     ];
     return `<section class="iq-overview-modules-card" aria-label="${_escD(_tr('Customize Worship Modules', 'Customize Worship Modules'))}">
       <div class="iq-worship-section-head">

@@ -89,20 +89,9 @@
       { id: 'duas', label: 'Duas' },
       { id: 'quran', label: 'Quran' }
     ];
-    const modDefs = [
-      { id: 'fasting', label: 'Fasting' },
-      { id: 'charity', label: 'Charity' },
-      { id: 'memorization', label: 'Hifz & SRS' }
-    ].filter(function(m) { return isWorshipModuleEnabled(m.id); });
-    const modBar = modDefs.length
-      ? '<div class="iq-worship-module-pills" role="navigation" aria-label="' + escapeHTML(_t('Worship modules')) + '">' +
-        modDefs.map(function(m) {
-          const active = m.id === activeTab;
-          return '<button type="button" class="iq-worship-mod-pill' + (active ? ' is-active' : '') +
-            '" onclick="App.activateTab(\'' + m.id + '\')">' + escapeHTML(_t(m.label)) + '</button>';
-        }).join('') +
-        '</div>'
-      : '';
+    if (isWorshipModuleEnabled('fasting')) {
+      tabs.push({ id: 'fasting', label: 'Fasting' });
+    }
     return '<div class="iq-single-switcher" role="tablist" aria-label="' + escapeHTML(_t('Worship sections')) + '">' +
       tabs.map(function(tb) {
         const active = tb.id === activeTab;
@@ -110,10 +99,10 @@
           '" class="iq-single-switcher-tab' + (active ? ' is-active' : '') +
           '" onclick="App.activateTab(\'' + tb.id + '\')">' + escapeHTML(_t(tb.label)) + '</button>';
       }).join('') +
-    '</div>' + modBar;
+    '</div>';
   }
 
-  const DEFAULT_WORSHIP_MODULES = { fasting: true, charity: true, memorization: true };
+  const DEFAULT_WORSHIP_MODULES = { fasting: true };
 
   function isWorshipModuleEnabled(key) {
     const mods = (typeof S !== 'undefined' && S && S.enabledModules && typeof S.enabledModules === 'object')
@@ -185,7 +174,8 @@
   }
   function renderDhikr() {
     if (typeof window.renderDhikrCounter === 'function') window.renderDhikrCounter();
-    if (typeof DHIKR_POOL !== 'undefined') poolRender('dhikrArea', iqIcon('beads') + ' ' + escapeHTML(_t('Dhikr Collection')),DHIKR_POOL,'dhikrIdx');
+    const da = document.getElementById('dhikrArea');
+    if (da) da.innerHTML = '';
   }
   function renderStories() { if (typeof STORIES !== 'undefined') poolRender('storiesArea', iqIcon('book-open') + ' Inspiring Stories',STORIES,'storiesIdx',true); }
   function renderNames() {
@@ -480,38 +470,6 @@
       return `<button type="button" class="iq-worship-preset${idx === activeIdx ? ' is-active' : ''}" onclick="App.selectDhikr(${idx})" aria-pressed="${idx === activeIdx ? 'true' : 'false'}">${escapeHTML(label)}</button>`;
     }).join('');
 
-    const mPool = (typeof MORNING_DHIKR !== 'undefined' && Array.isArray(MORNING_DHIKR)) ? MORNING_DHIKR : [];
-    const ePool = (typeof EVENING_DHIKR !== 'undefined' && Array.isArray(EVENING_DHIKR)) ? EVENING_DHIKR : [];
-    const mDoneMap = (S.morningDone && S.morningDone[dk]) || {};
-    const eDoneMap = (S.eveningDone && S.eveningDone[dk]) || {};
-    const mDone = mPool.filter((_, i) => !!mDoneMap[i]).length;
-    const eDone = ePool.filter((_, i) => !!eDoneMap[i]).length;
-
-    const devotions = [
-      { key: 'fasting', tab: 'fasting', icon: 'moon', icoCls: 'is-sky', title: 'Fasting', sub: 'Sunnah & Ramadan fasts' },
-      { key: 'charity', tab: 'charity', icon: 'hand-heart', icoCls: 'is-emerald', title: 'Zakat & Sadaqah', sub: 'Sadaqah & Zakat tracker' },
-      { key: 'memorization', tab: 'memorization', icon: 'book-open', icoCls: 'is-gold', title: 'Hifz & SRS', sub: 'Spaced repetition review' }
-    ].filter(item => isWorshipModuleEnabled(item.key));
-
-    const devotionsHtml = devotions.length ? `
-      <section class="iq-worship-adhkar-quick" aria-label="${escapeHTML(_t('Devotions & Habits'))}">
-        <div class="iq-worship-section-head">
-          <h3 class="iq-worship-section-title">${escapeHTML(_t('Devotions & Habits'))}</h3>
-          <span class="iq-know-emerald-pill iq-tabular">${fmt(devotions.length)} ${escapeHTML(_t('Active'))}</span>
-        </div>
-        ${devotions.map(item => `
-          <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('${item.tab}')">
-            <span class="iq-worship-quick-ico ${item.icoCls}">${iqIcon(item.icon)}</span>
-            <span class="iq-worship-quick-info">
-              <span class="iq-worship-quick-title">${escapeHTML(_t(item.title))}</span>
-              <span class="iq-worship-quick-sub">${escapeHTML(_t(item.sub))}</span>
-            </span>
-            <span class="iq-worship-xp-pill">${nextArrow}</span>
-          </button>
-        `).join('')}
-      </section>
-    ` : '';
-
     el.innerHTML = getWorshipSwitcherHtml('dhikr') + `
       <article class="iq-worship-hero">
         <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
@@ -545,30 +503,7 @@
           </div>
         </div>
       </article>
-
-      <section class="iq-worship-adhkar-quick" aria-label="${escapeHTML(_t('Daily Adhkar'))}">
-        <div class="iq-worship-section-head">
-          <h3 class="iq-worship-section-title">${escapeHTML(_t('Daily Adhkar'))}</h3>
-          <span class="iq-worship-section-meta">${escapeHTML(_t('Morning & Evening'))}</span>
-        </div>
-        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('morning')">
-          <span class="iq-worship-quick-ico is-emerald">${iqIcon('sunrise')}</span>
-          <span class="iq-worship-quick-info">
-            <span class="iq-worship-quick-title">${escapeHTML(_t('Morning Adhkar'))}</span>
-            <span class="iq-worship-quick-sub iq-tabular">${fmt(mDone)} ${escapeHTML(_t('of'))} ${fmt(mPool.length)} ${escapeHTML(_t('supplications'))}</span>
-          </span>
-          <span class="iq-worship-xp-pill iq-tabular">+${fmt(35)} XP</span>
-        </button>
-        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('evening')">
-          <span class="iq-worship-quick-ico is-sky">${iqIcon('moon')}</span>
-          <span class="iq-worship-quick-info">
-            <span class="iq-worship-quick-title">${escapeHTML(_t('Evening Adhkar'))}</span>
-            <span class="iq-worship-quick-sub iq-tabular">${fmt(eDone)} ${escapeHTML(_t('of'))} ${fmt(ePool.length)} ${escapeHTML(_t('supplications'))}</span>
-          </span>
-          <span class="iq-worship-xp-pill iq-tabular">+${fmt(35)} XP</span>
-        </button>
-      </section>
-    ` + devotionsHtml + renderDhikrAnalytics();
+    ` + renderDhikrAnalytics();
   }
 
   function renderInspirations() {

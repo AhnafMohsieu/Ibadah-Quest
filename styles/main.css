@@ -4315,6 +4315,10 @@ html[data-theme="oled"] .iq-know-hero-eyebrow {
 .iq-chevron { color: var(--sc-on-surface-variant, #3F4940); display: inline-flex; align-items: center; }
 
 .iq-bento-footer { margin-top: 14px; }
+.iq-all-acts-details:not([open]) {
+  display: none;
+}
+
 .iq-all-acts-details,
 .cat-details {
   padding: 12px 14px;

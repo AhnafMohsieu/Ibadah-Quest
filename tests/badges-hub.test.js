@@ -162,8 +162,7 @@ test('renderOverview renders switcher, streak/grace, garden/calendar summary, mo
   assert.ok(html.includes('Spiritual Garden &amp; Monthly Calendar') || html.includes('Spiritual Garden & Monthly Calendar'), 'Garden & Calendar summary missing');
   assert.ok(html.includes('Customize Worship Modules'), 'Customize Worship Modules section missing');
   assert.ok(html.includes('data-action="toggle-worship-module"') && html.includes('data-module="fasting"'), 'Fasting toggle missing');
-  assert.ok(html.includes('data-module="charity"') && html.includes('Zakat &amp; Sadaqah'), 'Charity toggle missing');
-  assert.ok(html.includes('data-module="memorization"') && html.includes('Hifz &amp; SRS'), 'Memorization toggle missing');
+  assert.ok(!html.includes('data-module="charity"') && !html.includes('data-module="memorization"'), 'removed modules stay omitted');
 
   // Settings & Account Hub controls
   assert.ok(html.includes('Settings &amp; Account Hub') || html.includes('Settings & Account Hub'), 'Settings & Account Hub heading missing');

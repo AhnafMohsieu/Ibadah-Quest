@@ -411,7 +411,7 @@
           title: tLabel('Voluntary Prayers'),
           sub: fmtNum(summary.volDone) + ' / ' + fmtNum(summary.volTotal) + ' ' + tLabel('today'),
           pct: null,
-          onclick: "App.activateTab('volprayers')"
+          onclick: "window.quickChallengeAction('vol')"
         },
         {
           id: 'deeds',
@@ -420,7 +420,7 @@
           title: tLabel('Extra Good Deeds'),
           sub: fmtNum(summary.deedsDone) + ' / ' + fmtNum(summary.deedsTotal) + ' ' + tLabel('completed'),
           pct: null,
-          onclick: "App.activateTab('extradeeds')"
+          onclick: "window.quickChallengeAction('deeds')"
         }
       ];
 
@@ -565,7 +565,6 @@
       { title: tLabel('Quran Session') + ' (+5m)', sub: fmtNum(summary.quranToday) + ' / ' + fmtNum(summary.quranGoal) + ' ' + tLabel('min logged today'), btn: '+5m ' + tLabel('Read'), act: 'quran5', icon: 'book-open' },
       { title: tLabel('Quran Reader'), sub: tLabel('Read by Surah or Juz with audio'), btn: tLabel('Open'), act: 'quran', icon: 'book-open' },
       { title: tLabel('Daily Quests'), sub: fmtNum(summary.questsDone) + ' / ' + fmtNum(summary.questsTotal) + ' ' + tLabel('completed'), btn: tLabel('Open'), act: 'quests', icon: 'scroll' },
-      { title: tLabel('Sadaqah & Charity'), sub: tLabel('Log a charity or sadaqah act'), btn: tLabel('Log'), act: 'charity', icon: 'heart' },
       { title: tLabel('Masjid Check-ins'), sub: fmtNum(summary.masjidTotal) + ' ' + tLabel('visits logged'), btn: tLabel('Map'), act: 'masjid', icon: 'mosque' },
       { title: tLabel('Voluntary & Deeds'), sub: fmtNum(summary.volDone + summary.deedsDone) + ' ' + tLabel('completed today'), btn: tLabel('Show All'), act: 'vol', icon: 'sun' }
     ];
