@@ -1772,6 +1772,110 @@ body[data-active-tab="today"] .hero-strip {
   color: var(--sc-emerald-ink, #004B25);
 }
 
+/* Qada Atonement Penalty Card */
+.iq-qada-penalty-panel {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iq-qada-penalty-card {
+  background: #FFFDF7;
+  border: 1.5px solid #E5C878;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iq-qada-penalty-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: var(--sc-on-surface, #181D18);
+}
+
+.iq-qada-penalty-xp {
+  background: #FFF4CC;
+  color: #5C3D00;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.iq-qada-penalty-sub {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.iq-qada-penalty-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iq-qada-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--sc-surface-low, #F0F5ED);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--sc-on-surface, #181D18);
+}
+
+.iq-qada-row small {
+  font-weight: 600;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.iq-qada-row.done {
+  background: var(--sc-emerald-tint, #D7F9E0);
+  color: var(--sc-emerald-ink, #004B25);
+}
+
+.iq-qada-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.iq-qada-step {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--sc-outline-variant, #BECABE);
+  background: #FFFFFF;
+  color: var(--sc-on-surface, #181D18);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iq-qada-step.primary {
+  background: var(--sc-primary, #005F34);
+  border-color: var(--sc-primary, #005F34);
+  color: #FFFFFF;
+}
+
+.iq-qada-done {
+  display: inline-flex;
+  align-items: center;
+  color: var(--sc-primary, #005F34);
+}
+
 .card-check {
   position: absolute;
   top: -9px;
