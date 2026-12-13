@@ -1321,36 +1321,24 @@ body[data-active-tab="today"] .hero-strip {
 }
 
 .iq-icon {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
+  object-fit: contain;
   vertical-align: middle;
-  flex-shrink: 0;
-}
-
-.iq-ch-icon .iq-icon {
-  width: 20px;
-  height: 20px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
 }
 
 .card-grid .card-item .card-icon {
+  width: 44px;
   height: 44px;
+  margin: 0 auto 4px;
+  border-radius: 12px;
+  background: rgba(0, 95, 52, 0.07);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--sc-primary, #005F34);
 }
 
-.card-grid .card-item .card-icon .iq-icon {
-  width: 24px;
-  height: 24px;
-}
-
-.cat-details summary .iq-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--sc-primary, #005F34);
-  margin-inline-end: 6px;
+.card-grid .card-item.done .card-icon {
+  background: rgba(0, 95, 52, 0.14);
 }
 
 #prayerArea .card-grid > .card-item .card-icon .iq-icon {
