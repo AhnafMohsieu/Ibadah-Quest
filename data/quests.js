@@ -42,7 +42,7 @@ const WQUESTS = [
   { id:'w2', d:'Tahajjud 3x this week',    c: s => cvl(s,'tahajjud',ws(),we())>=3, xp:375 },
   { id:'w3', d:'Give charity 2x this week',c: s => countDeedP(s,'charity',ws(),we())>=2, xp:235 },
   { id:'w4', d:'Read Quran 5 days',        c: s => countDeedP(s,'quran',ws(),we())>=5, xp:310 },
-  { id:'w5', d:'Pray Witr 5 times',        c: s => cvl(s,'witr',ws(),we())>=5, xp:260 },
+  { id:'w5', d:'Pray Duha 4 times',        c: s => cvl(s,'duha',ws(),we())>=4, xp:260 },
   { id:'w6', d:'Fasting 1 day (Mon/Thu)',  c: s => Object.keys(s.fastingDays||{}).filter(dk=>dk>=ws()&&dk<=we()&&s.fastingDays[dk]).length>=1, xp:340 },
   { id:'w7', d:'Read Surah Kahf (Friday)', c: s => cvl(s,'kahf',ws(),we())>=1, xp:210 },
   { id:'w8', d:'Maintain 7-day streak',    c: s => s.cs >= 7, xp:410 },
