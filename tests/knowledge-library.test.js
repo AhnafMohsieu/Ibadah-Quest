@@ -107,15 +107,13 @@ test('renderKnowledgeLibrary switches between tafsir, fiqh, heart, seerah with 4
   assert.ok((area.innerHTML.includes("Qur'an") || area.innerHTML.includes('Qur&#39;an')) && area.innerHTML.includes('Fiqh') && area.innerHTML.includes('Heart') && area.innerHTML.includes('Seerah'), 'must have all 4 category tabs');
   assert.ok(area.innerHTML.includes('hero-knowledge-library.jpg'), 'tafsir must render featured hero image');
   assert.ok(area.innerHTML.includes('Al-Kahf'), 'tafsir hero must show last-read surah');
-  assert.ok(area.innerHTML.includes('+30 XP'), 'tafsir hero must show +30 XP');
+  assert.ok(!area.innerHTML.includes('+30 XP'), 'knowledge hero must not show XP pill');
   assert.ok(area.innerHTML.includes('id="tafsirBrowser"'), 'tafsir must include #tafsirBrowser');
   assert.strictEqual(getTafsirBrowserCalls(), 1, 'tafsir must call window.renderTafsirBrowser()');
-  assert.ok(area.innerHTML.includes('40 Hadith Nawawi'), 'tafsir quick access must include 40 Hadith Nawawi');
-  assert.ok(area.innerHTML.includes('99 Names of Allah'), 'tafsir quick access must include 99 Names of Allah');
 
   win.renderKnowledgeLibrary('fiqh');
   assert.ok(area.innerHTML.includes('Pillars of Salah &amp; Wudu') || area.innerHTML.includes('Pillars of Salah & Wudu'), 'fiqh must render featured Salah & Wudu hero card');
-  assert.ok(area.innerHTML.includes('iq-hero-emerald-card'), 'fiqh must use emerald hero card');
+  assert.ok(area.innerHTML.includes('iq-know-hero'), 'fiqh must use bannered hero card');
   assert.ok(area.innerHTML.includes('Aqeedah'), 'fiqh must include Aqeedah module card');
 
   win.renderKnowledgeLibrary('heart');

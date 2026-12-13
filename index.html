@@ -258,21 +258,22 @@
         <div id="wellArea"></div>
         <div class="iq-bento-footer">
           <details id="iqAllActsDetails" class="iq-all-acts-details">
-            <summary class="iq-all-acts-summary">
-              <span class="iq-all-acts-head">
-                <span class="iq-all-acts-icon" aria-hidden="true"><img class="iq-icon" src="assets/icons/emoji_u2728.png" alt="" width="20" height="20" decoding="async"></span>
-                <span class="iq-all-acts-text">
-                  <strong data-i18n-text="All Voluntary Prayers & Extra Good Deeds">All Voluntary Prayers &amp; Extra Good Deeds</strong>
-                  <span class="iq-all-acts-sub" data-i18n-text="Tap to expand & log Sunnah prayers and good deeds">Tap to expand &amp; log Sunnah prayers and good deeds</span>
-                </span>
-              </span>
-              <svg class="iq-all-acts-chevron iq-mirror-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
+            <summary class="iq-all-acts-summary" aria-hidden="true"></summary>
             <div class="iq-all-acts-body">
-              <div class="section-title" data-i18n-text="Voluntary Prayers">Voluntary Prayers</div>
-              <div id="volArea"></div>
-              <div class="section-title" data-i18n-text="Extra Good Deeds">Extra Good Deeds</div>
-              <div id="deedArea"></div>
+              <div class="iq-acts-vol-wrap">
+                <div class="iq-acts-inline-head">
+                  <div class="section-title" data-i18n-text="Voluntary Prayers">Voluntary Prayers</div>
+                  <button type="button" class="iq-text-btn" onclick="var d=document.getElementById('iqAllActsDetails');if(d)d.open=false;" aria-label="Close">Hide &times;</button>
+                </div>
+                <div id="volArea"></div>
+              </div>
+              <div class="iq-acts-deed-wrap">
+                <div class="iq-acts-inline-head">
+                  <div class="section-title" data-i18n-text="Extra Good Deeds">Extra Good Deeds</div>
+                  <button type="button" class="iq-text-btn" onclick="var d=document.getElementById('iqAllActsDetails');if(d)d.open=false;" aria-label="Close">Hide &times;</button>
+                </div>
+                <div id="deedArea"></div>
+              </div>
             </div>
           </details>
         </div>
@@ -357,6 +358,7 @@
 <!-- Core Eager Content Pools (remaining Knowledge pools lazy-loaded on demand) -->
 <script src="data/pools/quran-meta.js?v=3"></script>
 <script src="data/pools/dua.js?v=3"></script>
+<script src="data/pools/names.js?v=3"></script>
 <script src="data/pools/sunnah.js?v=3"></script>
 <script src="data/pools/dhikr.js?v=3"></script>
 <script src="data/pools/health.js?v=4"></script>

@@ -512,13 +512,11 @@ function renderAll() {
       const cnt = log && log.p ? Object.values(log.p).filter(Boolean).length : 0;
       if (cnt >= 5) perfectDays++;
     }
-    const stageLabel = g ? `${_escD(_tr(g.name, g.name))} · ${_escD(_tr('Stage', 'Stage'))} ${_fmtN(g.stage)}/${_fmtN(7)}` : `${_fmtN(S.xp || 0)} XP`;
     return `<section class="iq-overview-garden-card" aria-label="${_escD(_tr('Spiritual Garden & Monthly Calendar', 'Spiritual Garden & Monthly Calendar'))}">
-      <div class="iq-worship-section-head">
+      <div class="iq-worship-section-head" style="margin-bottom:0;">
         <h2 class="iq-worship-section-title">${iqIcon('sprout')} ${_escD(_tr('Spiritual Garden & Monthly Calendar', 'Spiritual Garden & Monthly Calendar'))}</h2>
         <span class="iq-know-emerald-pill iq-tabular">${_fmtN(perfectDays)}/${_fmtN(dim)} ${_escD(_tr('days', 'days'))}</span>
       </div>
-      <div class="iq-overview-garden-meta iq-tabular">${stageLabel}</div>
     </section>`;
   }
 
@@ -640,7 +638,10 @@ function renderAll() {
     [-2, -1, 0, 1, 2].forEach((off) => {
       h += `<button type="button" class="iq-seg-btn${curHijriOff === off ? ' active' : ''}" onclick="App.iqSetHijriOffset && App.iqSetHijriOffset(${off})"><bdi dir="ltr">${off > 0 ? '+' + off : String(off)}d</bdi></button>`;
     });
-    h += '</div></div>';
+    h += '</div>';
+    h += `<div class="iq-setting-label" style="margin-top:14px;"><span>${esc(_tr('Quran Reading Preferences', 'Quran Reading Preferences'))}</span></div>`;
+    h += _renderQuranSanctuaryBar(_getQuranPrefs());
+    h += '</div>';
 
     // 3. Prayer Calculation Settings
     h += '<div class="iq-setting-row">';
@@ -769,10 +770,7 @@ function renderAll() {
     const stats = [
       { icon: iqIcon('mosque'), value: _fmtN(S.tp || 0), label: _tr('Prayers', 'Prayers') },
       { icon: iqIcon('calendar'), value: _fmtN(S.pd || 0), label: _tr('Perfect Days', 'Perfect Days') },
-      { icon: iqIcon('flame'), value: _fmtN(S.bs || 0), label: _tr('Best Streak', 'Best Streak') },
-      { icon: iqIcon('star'), value: _fmtN(S.lv || 1), label: _tr('Level', 'Level') },
-      { icon: iqIcon('clipboard'), value: _fmtN(S.tq || 0), label: _tr('Quests Done', 'Quests Done') },
-      { icon: iqIcon('medal'), value: _fmtN(Object.values(S.td || {}).reduce((a, b) => a + b, 0)), label: _tr('Extra Deeds', 'Extra Deeds') }
+      { icon: iqIcon('clipboard'), value: _fmtN(S.tq || 0), label: _tr('Quests Done', 'Quests Done') }
     ];
 
     const statsArea = document.getElementById('statsArea');
@@ -845,7 +843,6 @@ function renderAll() {
       `<div class="prog-stats">` +
         stats.map(s => `<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-num iq-tabular">${s.value}</div><div class="stat-label">${_escD(s.label)}</div></div>`).join('') +
       `</div>` +
-      `<div id="analyticsConsistencyArea" style="margin-bottom:16px;"></div>` +
       `<div id="analyticsDashboardArea"></div>`;
 
     if (typeof window.renderConsistencyCard === 'function') {
@@ -1339,11 +1336,13 @@ function renderAll() {
     var nextScale = Math.min(1.5, Math.max(0.85, Number((cur.fontScale + step).toFixed(2))));
     _saveQuranPrefs({ fontScale: nextScale });
     renderQuran();
+    renderOverview();
   }
   function setQuranTint(tint) {
     var valid = tint === 'sepia' || tint === 'night' ? tint : 'light';
     _saveQuranPrefs({ tint: valid });
     renderQuran();
+    renderOverview();
   }
   function _applyQuranSanctuaryHost(el, prefs) {
     if (!el) return;
@@ -1565,7 +1564,6 @@ function renderAll() {
     </section>`;
 
     html += _renderKhatamCard();
-    html += _renderQuranSanctuaryBar(prefs);
     html += '<div class="tab-bar-quran" style="display:flex;justify-content:center;gap:6px;margin:0 auto 10px;flex-wrap:wrap;">';
     html += `<button type="button" class="${quranViewMode==='surah'?'active':''}" onclick="App.setQuranView('surah')">${window.escapeHTML(_tr('Surahs', 'Surahs'))}</button>`;
     html += `<button type="button" class="${quranViewMode==='juz'?'active':''}" onclick="App.setQuranView('juz')">${window.escapeHTML(_tr('Juz', 'Juz'))}</button>`;
@@ -1617,7 +1615,6 @@ function renderAll() {
     const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
     let html = '<button type="button" class="quran-back-btn" onclick="App.quranBack()"><span class="iq-mirror-icon">◀</span> ' + window.escapeHTML(_tr('Back to Surahs', 'Back to Surahs')) + '</button>';
     html += `<div class="quran-header iq-mushaf-plaque"><h2>${s.ar}</h2><div style="font-family:var(--iq-font-quran);font-size:1.3rem;color:var(--accent-dark);margin:4px 0;">${s.en}</div><div class="quran-sub iq-tabular">${_fmtN(s.ay)} ${window.escapeHTML(_tr('verses', 'verses'))} &middot; ${window.escapeHTML(_tr(s.type, s.type))}</div></div>`;
-    html += _renderQuranSanctuaryBar(prefs);
     html += `<div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;"><button type="button" id="surahPlayBtn" class="surah-play-btn" style="min-height:44px;" onclick="App.playSurah(${surahNum})">&#9654; ${window.escapeHTML(_tr('Play Surah', 'Play Surah'))}</button><button type="button" class="surah-log-btn" style="min-height:44px;" onclick="window.logQuranMinutes && window.logQuranMinutes(5)"><bdi dir="ltr">+5m</bdi> ${window.escapeHTML(_tr('Read', 'Read'))}</button></div>`;
     if (isOffline) html += '<div class="iq-setting-sub" style="text-align:center;">Offline mode: complete Arabic &amp; translation text available offline; audio recitation requires internet connection.</div>';
     const verses = QURAN_POOL.filter(v => {
@@ -1684,7 +1681,6 @@ function renderAll() {
 
     let html = '<button type="button" class="quran-back-btn" onclick="App.quranBack()"><span class="iq-mirror-icon">◀</span> ' + window.escapeHTML(_tr('Back to Juzes', 'Back to Juzes')) + '</button>';
     html += `<div class="quran-header iq-mushaf-plaque"><h2>${window.escapeHTML(_tr('Juz', 'Juz'))} ${_fmtN(juzNum)} &middot; ${j ? j.name : ''}</h2><div style="font-family:var(--iq-font-quran);font-size:1.2rem;color:var(--accent-dark);margin:4px 0;">${startS.en} <span class="iq-mirror-icon">&rarr;</span> ${endS.en}</div><div class="quran-sub iq-tabular"><bdi dir="ltr">${_fmtN(startS.n)}:${_fmtN(firstLocal)}</bdi> &middot; <bdi dir="ltr">${_fmtN(endS.n)}:${_fmtN(lastLocal)}</bdi> &middot; ${_fmtN(verseCount)} ${window.escapeHTML(_tr('verses', 'verses'))}</div></div>`;
-    html += _renderQuranSanctuaryBar(prefs);
     html += `<div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;"><button type="button" id="juzPlayBtn" class="surah-play-btn" style="min-height:44px;" onclick="App.playJuz(${juzNum})">&#9654; ${window.escapeHTML(_tr('Play Juz', 'Play Juz'))}</button><button type="button" class="surah-log-btn" style="min-height:44px;" onclick="window.logQuranMinutes && window.logQuranMinutes(5)"><bdi dir="ltr">+5m</bdi> ${window.escapeHTML(_tr('Read', 'Read'))}</button></div>`;
     if (startS.n !== 1) { html += `<div class="iq-bismillah-banner" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`; }
 

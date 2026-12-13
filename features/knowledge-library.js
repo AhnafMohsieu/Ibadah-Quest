@@ -235,9 +235,9 @@
 
   function _renderTopicCard(topic) {
     var entries = _getTopicEntries(topic);
-    var countBadge = entries.length
+    var trailing = entries.length
       ? '<span class="iq-know-emerald-pill iq-tabular">' + _n(entries.length) + '</span>'
-      : '<span class="iq-worship-xp-pill iq-tabular">+' + _n(topic.xp || 20) + ' XP</span>';
+      : '<span class="iq-chevron iq-mirror-icon" aria-hidden="true">&rsaquo;</span>';
     return '<button type="button" class="iq-know-item" data-know-topic="' + _esc(topic.id) +
       '" onclick="window.openKnowledgeTopic(\'' + _esc(topic.id) + '\')">' +
       '<span class="iq-know-item-ico ' + _esc(topic.tone || 'is-emerald') + '">' + _icon(topic.icon || 'book-open') + '</span>' +
@@ -245,7 +245,7 @@
       '<span class="iq-know-item-title">' + _esc(_t(topic.title)) + '</span>' +
       '<span class="iq-know-item-sub">' + _esc(_t(topic.sub)) + '</span>' +
       '</span>' +
-      countBadge +
+      trailing +
       '</button>';
   }
 
@@ -260,9 +260,6 @@
     }
     if (!featured) featured = { n: 18, en: 'Al-Kahf', ar: 'الكهف' };
 
-    var hadithTotal = _getPool('HADITHS').length || 40;
-    var namesTotal = _getPool('NAMES').length || 99;
-
     return '<article class="iq-know-hero">' +
       '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
       '<div class="iq-know-hero-body">' +
@@ -271,7 +268,6 @@
       '<div class="iq-know-hero-eyebrow">' + _esc(_t('Tafsir Ibn Kathir')) + '</div>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t('Surah')) + ' ' + _esc(featured.en) + ' &middot; ' + _esc(featured.ar || '') + '</h2>' +
       '</div>' +
-      '<span class="iq-know-xp-pill iq-tabular">+' + _n(30) + ' XP</span>' +
       '</div>' +
       '<button type="button" class="iq-know-hero-btn" onclick="var b=document.getElementById(\'tafsirBrowser\');if(b)b.scrollIntoView({behavior:\'smooth\',block:\'start\'});">' +
       _icon('book-open') +
@@ -279,66 +275,46 @@
       '</button>' +
       '</div>' +
       '</article>' +
-      '<div id="tafsirBrowser"></div>' +
-      '<div class="iq-know-list" id="iqKnowList">' +
-      '<button type="button" class="iq-know-item" onclick="window.openKnowledgeTopic(\'40_hadith\')">' +
-      '<span class="iq-know-item-ico is-emerald">' + _icon('bookmarks') + '</span>' +
-      '<span class="iq-know-item-info">' +
-      '<span class="iq-know-item-title">' + _esc(_t('40 Hadith Nawawi')) + '</span>' +
-      '<span class="iq-know-item-sub iq-tabular">' + _n(hadithTotal) + ' ' + _esc(_t('Hadith')) + ' &middot; ' + _esc(_t('Sincerity & Love')) + '</span>' +
-      '</span>' +
-      '<span class="iq-worship-xp-pill iq-tabular">+' + _n(25) + ' XP</span>' +
-      '</button>' +
-      '<button type="button" class="iq-know-item" onclick="window.openKnowledgeTopic(\'seerah\')">' +
-      '<span class="iq-know-item-ico is-sky">' + _icon('scroll') + '</span>' +
-      '<span class="iq-know-item-info">' +
-      '<span class="iq-know-item-title">' + _esc(_t('Prophetic Seerah')) + '</span>' +
-      '<span class="iq-know-item-sub">' + _esc(_t('Life of the Prophet ﷺ')) + '</span>' +
-      '</span>' +
-      '<span class="iq-worship-xp-pill iq-tabular">+' + _n(40) + ' XP</span>' +
-      '</button>' +
-      '<button type="button" class="iq-know-item" onclick="window.openKnowledgeTopic(\'names_99\')">' +
-      '<span class="iq-know-item-ico is-gold">' + _icon('sparkles') + '</span>' +
-      '<span class="iq-know-item-info">' +
-      '<span class="iq-know-item-title">' + _esc(_t('99 Names of Allah')) + '</span>' +
-      '<span class="iq-know-item-sub iq-tabular">' + _n(namesTotal) + ' ' + _esc(_t('Al-Asma-ul-Husna')) + '</span>' +
-      '</span>' +
-      '<span class="iq-know-emerald-pill iq-tabular">' + _n(namesTotal) + '</span>' +
-      '</button>' +
-      '<button type="button" class="iq-know-item" onclick="window.openKnowledgeTopic(\'purification\')">' +
-      '<span class="iq-know-item-ico is-emerald">' + _icon('scales') + '</span>' +
-      '<span class="iq-know-item-info">' +
-      '<span class="iq-know-item-title">' + _esc(_t('Purification & Salah')) + '</span>' +
-      '<span class="iq-know-item-sub">' + _esc(_t('Wudu, Tayammum & prayer rules')) + '</span>' +
-      '</span>' +
-      '<span class="iq-worship-xp-pill iq-tabular">+' + _n(30) + ' XP</span>' +
-      '</button>' +
-      '</div>';
+      '<div id="tafsirBrowser"></div>';
   }
 
   function _renderFiqhCategory() {
     var list = (CATEGORY_TOPICS.fiqh || []).map(function(id) {
       return _renderTopicCard(TOPICS[id]);
     }).join('');
-    return '<article class="iq-hero-emerald-card">' +
+    return '<article class="iq-know-hero">' +
+      '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
+      '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
       '<div class="iq-know-hero-eyebrow">' + _esc(_t('Fiqh & Creed')) + '</div>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t('Pillars of Salah & Wudu')) + '</h2>' +
       '</div>' +
-      '<span class="iq-know-xp-pill iq-tabular">+' + _n(35) + ' XP</span>' +
       '</div>' +
       '<button type="button" class="iq-know-hero-btn" onclick="window.openKnowledgeTopic(\'purification\')">' +
       _icon('book-open') +
       '<span>' + _esc(_t('Start Lesson')) + '</span>' +
       '</button>' +
+      '</div>' +
       '</article>' +
       '<div class="iq-know-list" id="iqKnowList">' + list + '</div>';
   }
 
   function _renderModuleList(catId) {
     var ids = CATEGORY_TOPICS[catId] || [];
-    return '<div class="iq-know-list" id="iqKnowList">' +
+    var isHeart = catId === 'heart';
+    var banner = '<article class="iq-know-hero">' +
+      '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
+      '<div class="iq-know-hero-body">' +
+      '<div class="iq-know-hero-top">' +
+      '<div style="min-width:0;">' +
+      '<div class="iq-know-hero-eyebrow">' + _esc(_t(isHeart ? 'Heart & Character' : 'Prophetic Legacy')) + '</div>' +
+      '<h2 class="iq-know-hero-title">' + _esc(_t(isHeart ? 'Hadith, Sunnah & Purification' : 'Seerah, Prophets & Companions')) + '</h2>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
+      '</article>';
+    return banner + '<div class="iq-know-list" id="iqKnowList">' +
       ids.map(function(id) { return _renderTopicCard(TOPICS[id]); }).join('') +
       '</div>';
   }

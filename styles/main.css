@@ -204,7 +204,7 @@ img, svg {
 .iq-hero-next-eta,
 .iq-fr-pct,
 .iq-countdown {
-  font-family: var(--iq-font-mono, 'Source Code Pro', monospace);
+  font-family: var(--iq-font-ui, 'Source Sans 3', 'Hind Siliguri', sans-serif);
   font-variant-numeric: tabular-nums;
 }
 
@@ -4316,6 +4316,27 @@ html[data-theme="oled"] .iq-know-hero-eyebrow {
 
 .iq-bento-footer { margin-top: 14px; }
 .iq-all-acts-details:not([open]) {
+  display: none;
+}
+
+.iq-all-acts-details > .iq-all-acts-summary {
+  display: none;
+}
+
+.iq-acts-inline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.iq-acts-inline-head .section-title {
+  margin: 0;
+}
+
+#iqAllActsDetails[data-acts-mode="vol"] .iq-acts-deed-wrap,
+#iqAllActsDetails[data-acts-mode="deeds"] .iq-acts-vol-wrap {
   display: none;
 }
 

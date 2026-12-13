@@ -512,8 +512,14 @@
       closeChallengeDetail();
       var details = document.getElementById('iqAllActsDetails');
       if (details) {
-        details.open = true;
-        if (typeof details.scrollIntoView === 'function') details.scrollIntoView({ behavior: 'smooth' });
+        var curMode = details.getAttribute('data-acts-mode');
+        if (details.open && curMode === type) {
+          details.open = false;
+        } else {
+          details.setAttribute('data-acts-mode', type);
+          details.open = true;
+          if (typeof details.scrollIntoView === 'function') details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
       return;
     }

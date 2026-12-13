@@ -124,9 +124,9 @@
 
 :root {
   color-scheme: light;
-  --iq-font-display: 'Fredoka', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --iq-font-display: 'Source Sans 3', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --iq-font-ui: 'Source Sans 3', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --iq-font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --iq-font-mono: 'Source Sans 3', 'Hind Siliguri', system-ui, sans-serif;
   --iq-font-bn: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
   --iq-font-ar: 'Noto Sans Arabic', system-ui, sans-serif;
   --iq-font-quran: 'Amiri Quran', 'Noto Naskh Arabic', serif;

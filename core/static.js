@@ -129,7 +129,21 @@
   function renderDuas() {
     poolRender('duaArea', iqIcon('hand-heart') + ' Daily Duas', DUA_POOL, 'duaIdx');
     const el = document.getElementById('duaArea');
-    if (el) el.innerHTML = getWorshipSwitcherHtml('duas') + el.innerHTML;
+    if (!el) return;
+    const hero = `
+      <article class="iq-worship-hero">
+        <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-body">
+          <div class="iq-worship-hero-top">
+            <div style="min-width:0;">
+              <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Hisn al-Muslim'))}</div>
+              <h2 class="iq-worship-hero-title">${escapeHTML(_t('Daily Duas & Supplications'))}</h2>
+            </div>
+            <button type="button" class="iq-worship-mini-btn" onclick="App.activateTab('situational')">${escapeHTML(_t('Situational'))} &rsaquo;</button>
+          </div>
+        </div>
+      </article>`;
+    el.innerHTML = getWorshipSwitcherHtml('duas') + hero + el.innerHTML;
   }
 
   const EMPTY_STATES = {
@@ -225,7 +239,6 @@
                 <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Tafsir Ibn Kathir'))}</div>
                 <h2 class="iq-know-hero-title">${escapeHTML(_t('Surah'))} ${escapeHTML(featured.en)} &middot; ${escapeHTML(featured.ar || '')}</h2>
               </div>
-              <span class="iq-know-xp-pill iq-tabular">+${_n(30)} XP</span>
             </div>
             <button type="button" class="iq-know-hero-btn" onclick="var b=document.getElementById('tafsirBrowser');if(b)b.scrollIntoView({behavior:'smooth',block:'start'});">
               ${iqIcon('book-open')}
@@ -241,7 +254,7 @@
               <span class="iq-know-item-title">${escapeHTML(_t('40 Hadith Nawawi'))}</span>
               <span class="iq-know-item-sub iq-tabular">${_n(hadithTotal)} ${escapeHTML(_t('Hadith'))} &middot; ${escapeHTML(_t('Sincerity & Love'))}</span>
             </span>
-            <span class="iq-worship-xp-pill iq-tabular">+${_n(25)} XP</span>
+            <span class="iq-know-emerald-pill iq-tabular">${_n(hadithTotal)}</span>
           </button>
 
           <button type="button" class="iq-know-item" data-know-cat="seerah" onclick="App.activateTab('seerah')">
@@ -250,7 +263,7 @@
               <span class="iq-know-item-title">${escapeHTML(_t('Prophetic Seerah'))}</span>
               <span class="iq-know-item-sub">${escapeHTML(_t('Life of the Prophet ﷺ'))}</span>
             </span>
-            <span class="iq-worship-xp-pill iq-tabular">+${_n(40)} XP</span>
+            <span class="iq-chevron iq-mirror-icon" aria-hidden="true">&rsaquo;</span>
           </button>
 
           <button type="button" class="iq-know-item" data-know-cat="hadith" onclick="App.activateTab('allah_names')">
@@ -344,7 +357,6 @@
               <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Fiqh & Creed'))}</div>
               <h2 class="iq-know-hero-title">${escapeHTML(_t('Pillars of Salah & Wudu'))}</h2>
             </div>
-            <span class="iq-know-xp-pill iq-tabular">+${_n(35)} XP</span>
           </div>
           <button type="button" class="iq-know-hero-btn" onclick="App.activateTab('worship-rulings')">
             ${iqIcon('book-open')}
@@ -366,7 +378,7 @@
               <span class="iq-know-item-title">${escapeHTML(_t('Zakat & Fasting Fiqh'))}</span>
               <span class="iq-know-item-sub">${escapeHTML(_t('Nisab rules & Sunnah fasts'))}</span>
             </span>
-            <span class="iq-worship-xp-pill iq-tabular">+${_n(30)} XP</span>
+            <span class="iq-chevron iq-mirror-icon" aria-hidden="true">&rsaquo;</span>
           </button>
           <button type="button" class="iq-know-item" onclick="App.activateTab('aqeedah')">
             <span class="iq-know-item-ico is-sky">${iqIcon('mosque')}</span>
@@ -374,7 +386,7 @@
               <span class="iq-know-item-title">${escapeHTML(_t('6 Pillars of Iman'))}</span>
               <span class="iq-know-item-sub">${escapeHTML(_t('Foundations of Islamic Creed'))}</span>
             </span>
-            <span class="iq-worship-xp-pill iq-tabular">+${_n(40)} XP</span>
+            <span class="iq-chevron iq-mirror-icon" aria-hidden="true">&rsaquo;</span>
           </button>
         </div>
       </section>
@@ -533,7 +545,18 @@
   function renderFasting() {
     const dt = today(), fasted = !!S.fastingDays[dt];
     const cues = (typeof window !== 'undefined' && typeof window.getWorshipDayCues === 'function') ? window.getWorshipDayCues(new Date()) : null;
-    let h = getWorshipSwitcherHtml('fasting') + '<div class="section-title">' + iqIcon('calendar') + ' ' + escapeHTML(_t('Fasting Tracker')) + '</div>';
+    let h = getWorshipSwitcherHtml('fasting') + `
+      <article class="iq-worship-hero">
+        <img class="iq-hero-banner" src="assets/stitch/hero-courtyard.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-body">
+          <div class="iq-worship-hero-top">
+            <div style="min-width:0;">
+              <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Sawm & Sunnah'))}</div>
+              <h2 class="iq-worship-hero-title">${escapeHTML(_t('Fasting Tracker'))}</h2>
+            </div>
+          </div>
+        </div>
+      </article>` + '<div class="section-title">' + iqIcon('calendar') + ' ' + escapeHTML(_t('Fasting Tracker')) + '</div>';
     if (cues && (cues.hijriText || cues.fastCue)) {
       h += `<div class="content-card" style="border-color:var(--accent-soft);background:var(--accent-fill);">
         <div class="iq-card-title">${iqIcon('moon')} ${escapeHTML(cues.hijriText || '')}</div>
@@ -645,69 +668,50 @@
     renderMemorization();
   }
   window.markHifzReviewed = markHifzReviewed;
+  let _adhkarSubTab = 'morning';
+  if (typeof window !== 'undefined') {
+    window._setAdhkarSubTab = function(t) {
+      _adhkarSubTab = t === 'evening' ? 'evening' : 'morning';
+      renderMorning();
+    };
+  }
   function renderMorning() {
-    const dt = today(); if (!S.morningDone[dt]) S.morningDone[dt] = {};
-    const total = MORNING_DHIKR.length;
+    const dt = today();
+    if (!S.morningDone[dt]) S.morningDone[dt] = {};
+    if (!S.eveningDone[dt]) S.eveningDone[dt] = {};
+    const isEve = _adhkarSubTab === 'evening';
+    const pool = isEve ? EVENING_DHIKR : MORNING_DHIKR;
+    const doneMap = isEve ? S.eveningDone[dt] : S.morningDone[dt];
+    const total = pool.length;
     let completed = 0;
-    for (let i=0; i<total; i++) { if (S.morningDone[dt][i]) completed++; }
+    for (let i = 0; i < total; i++) { if (doneMap[i]) completed++; }
     const pct = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
-    const ePool = (typeof EVENING_DHIKR !== 'undefined' && Array.isArray(EVENING_DHIKR)) ? EVENING_DHIKR : [];
-    const eDoneMap = (S.eveningDone && S.eveningDone[dt]) || {};
-    const eDone = ePool.filter((_, i) => !!eDoneMap[i]).length;
 
     let h = getWorshipSwitcherHtml('morning') + `
-      <article class="iq-hero-emerald-card">
-        <div class="iq-worship-hero-top">
-          <div style="min-width:0;">
-            <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Morning Fortress'))}</div>
-            <h2 class="iq-worship-hero-title">${escapeHTML(_t('Ayat al-Kursi & 3 Quls'))}</h2>
+      <article class="iq-worship-hero">
+        <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-body">
+          <div class="iq-worship-hero-top">
+            <div style="min-width:0;">
+              <div class="iq-know-hero-eyebrow">${escapeHTML(_t(isEve ? 'Evening Fortress' : 'Morning Fortress'))}</div>
+              <h2 class="iq-worship-hero-title">${escapeHTML(_t(isEve ? 'Evening Adhkar (After Asr)' : 'Morning Adhkar (After Fajr)'))}</h2>
+            </div>
+            <span class="iq-know-xp-pill iq-tabular">${_n(completed)} / ${_n(total)}</span>
           </div>
-          <span class="iq-know-xp-pill iq-tabular">${_n(completed)} / ${_n(total)}</span>
+          <div class="iq-worship-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
+          <div class="iq-worship-presets" role="tablist" aria-label="${escapeHTML(_t('Adhkar periods'))}">
+            <button type="button" role="tab" aria-selected="${!isEve}" class="iq-worship-preset${!isEve ? ' is-active' : ''}" onclick="window._setAdhkarSubTab('morning')">${escapeHTML(_t('Morning'))}</button>
+            <button type="button" role="tab" aria-selected="${isEve}" class="iq-worship-preset${isEve ? ' is-active' : ''}" onclick="window._setAdhkarSubTab('evening')">${escapeHTML(_t('Evening'))}</button>
+            <button type="button" class="iq-worship-preset" onclick="App.activateTab('situational')">${escapeHTML(_t('Situational'))}</button>
+          </div>
         </div>
-        <div class="iq-worship-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
-        <button type="button" class="iq-worship-tap-btn" onclick="var l=document.getElementById('iqMorningList');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});">
-          ${iqIcon('sunrise')}
-          <span>${escapeHTML(completed >= total ? _t('Morning Adhkar Complete') : _t('Continue Morning Adhkar'))}</span>
-        </button>
       </article>
-      <section class="iq-worship-adhkar-quick" aria-label="${escapeHTML(_t('Daily & Situational'))}">
-        <div class="iq-worship-section-head">
-          <h3 class="iq-worship-section-title">${escapeHTML(_t('Daily & Situational'))}</h3>
-          <span class="iq-worship-section-meta">${escapeHTML(_t('Hisn al-Muslim'))}</span>
-        </div>
-        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('evening')">
-          <span class="iq-worship-quick-ico is-sky">${iqIcon('moon')}</span>
-          <span class="iq-worship-quick-info">
-            <span class="iq-worship-quick-title">${escapeHTML(_t('Evening Adhkar'))}</span>
-            <span class="iq-worship-quick-sub iq-tabular">${_n(eDone)} ${escapeHTML(_t('of'))} ${_n(ePool.length)} &middot; ${escapeHTML(_t('Starts at Asr'))}</span>
-          </span>
-          <span class="iq-worship-xp-pill iq-tabular">+${_n(35)} XP</span>
-        </button>
-        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('duas')">
-          <span class="iq-worship-quick-ico">${iqIcon('hand-heart')}</span>
-          <span class="iq-worship-quick-info">
-            <span class="iq-worship-quick-title">${escapeHTML(_t('Before Sleep Duas'))}</span>
-            <span class="iq-worship-quick-sub">${escapeHTML(_t('Surah Al-Mulk · Tasbih Fatimah'))}</span>
-          </span>
-          <span class="iq-worship-xp-pill iq-tabular">+${_n(25)} XP</span>
-        </button>
-        <button type="button" class="iq-worship-quick-card" onclick="App.activateTab('situational')">
-          <span class="iq-worship-quick-ico is-gold">${iqIcon('compass')}</span>
-          <span class="iq-worship-quick-info">
-            <span class="iq-worship-quick-title">${escapeHTML(_t('Situational Duas'))}</span>
-            <span class="iq-worship-quick-sub">${escapeHTML(_t('Masjid · Travel · Istikhara'))}</span>
-          </span>
-          <span class="iq-know-emerald-pill iq-tabular">${_n(24)} ${escapeHTML(_t('Duas'))}</span>
-        </button>
-      </section>
-      <div class="section-title" style="justify-content:space-between;gap:12px;">
-        <span>${iqIcon('sunrise')} ${escapeHTML(_t('Morning Adhkar (After Fajr)'))}</span>
-        <span class="iq-num-pill iq-tabular">${_n(completed)} / ${_n(total)}</span>
-      </div><div id="iqMorningList" class="adhkar-list" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:stretch;">`;
-    MORNING_DHIKR.forEach((item, idx) => {
-        const done = !!S.morningDone[dt][idx];
-        h += `<div class="vol-card${done?' done':''}" tabindex="0" role="button" aria-pressed="${done?'true':'false'}" aria-label="${escapeHTML(item.text)} (${item.xp} XP)" onclick="App.toggleMorning(${idx}, ${item.xp})" style="cursor:pointer;width:100%;box-sizing:border-box;">
-            <div class="prayer-check" style="font-size:1.2rem;">${done?iqIcon('check'):iqIcon('sun')}</div>
+      <div id="iqMorningList" class="adhkar-list" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:stretch;">`;
+    pool.forEach((item, idx) => {
+        const done = !!doneMap[idx];
+        const toggleFn = isEve ? 'toggleEvening' : 'toggleMorning';
+        h += `<div class="vol-card${done?' done':''}" tabindex="0" role="button" aria-pressed="${done?'true':'false'}" aria-label="${escapeHTML(item.text)} (${item.xp} XP)" onclick="App.${toggleFn}(${idx}, ${item.xp})" style="cursor:pointer;width:100%;box-sizing:border-box;">
+            <div class="prayer-check" style="font-size:1.2rem;">${done?iqIcon('check'):iqIcon(isEve ? 'moon' : 'sun')}</div>
             <div class="prayer-info">
                 <div class="content-arabic" style="font-size:1.3rem;margin-bottom:4px;color:var(--accent-dark);line-height:1.75;">${item.arabic}</div>
                 ${item.roman ? `<div class="iq-card-translit">"${escapeHTML(item.roman)}"</div>` : ''}
