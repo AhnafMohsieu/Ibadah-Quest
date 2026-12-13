@@ -1326,6 +1326,140 @@ body[data-active-tab="today"] .hero-strip {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
 }
 
+/* Weekly Comparison cards */
+.compare-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.compare-period-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sc-primary, #005F34);
+  background: var(--sc-emerald-tint, #D7F9E0);
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.compare-card {
+  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 1.5px solid var(--sc-outline-variant, #BECABE);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compare-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.compare-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.compare-label .iq-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.compare-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--sc-on-surface, #181D18);
+  line-height: 1.1;
+}
+
+.compare-unit {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.compare-change {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: var(--sc-surface-container, #EBEFE8);
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.compare-change.positive {
+  background: #D7F9E0;
+  color: #004B25;
+}
+
+.compare-change.negative {
+  background: #FDE8E8;
+  color: #9B1C1C;
+}
+
+.compare-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.compare-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compare-bar-lbl {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--sc-on-surface-variant, #3F4940);
+  width: 28px;
+}
+
+.compare-bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--sc-surface-container, #EBEFE8);
+  overflow: hidden;
+}
+
+.compare-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.compare-bar-fill.is-cur {
+  background: var(--sc-primary, #005F34);
+}
+
+.compare-bar-fill.is-prev {
+  background: #9DB5A3;
+}
+
+.compare-prev {
+  font-size: 0.7rem;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
 .card-grid .card-item .card-icon {
   width: 44px;
   height: 44px;
