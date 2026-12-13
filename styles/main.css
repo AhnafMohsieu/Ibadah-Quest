@@ -2020,6 +2020,31 @@ body[data-active-tab="today"] .hero-strip {
 
 .iq-worship-mini-btns { display: inline-flex; flex-shrink: 0; gap: 6px; }
 
+.iq-worship-module-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 14px;
+}
+
+.iq-worship-mod-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 2px solid var(--sc-outline-variant, #BECABE);
+  border-bottom-width: 3px;
+  background: var(--sc-surface-lowest, #FFFFFF);
+  color: var(--sc-on-surface-variant, #3F4940);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iq-worship-mod-pill.is-active {
+  background: var(--sc-emerald-tint, #D7F9E0);
+  border-color: var(--sc-primary, #005F34);
+  color: var(--sc-emerald-ink, #004B25);
+}
+
 .iq-worship-mini-btn {
   display: inline-flex;
   align-items: center;
@@ -4042,6 +4067,7 @@ html[data-theme="oled"] .iq-know-hero-eyebrow {
 #mainContent button.iq-quran-tool-btn,
 #mainContent button.iq-quran-tint-btn,
 #mainContent button.iq-worship-mini-btn,
+#mainContent button.iq-worship-mod-pill,
 #mainContent button.iq-seg-btn,
 #mainContent button.iq-single-switcher-tab,
 #mainContent button.iq-know-tab,

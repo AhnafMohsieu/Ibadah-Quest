@@ -89,6 +89,20 @@
       { id: 'duas', label: 'Duas' },
       { id: 'quran', label: 'Quran' }
     ];
+    const modDefs = [
+      { id: 'fasting', label: 'Fasting' },
+      { id: 'charity', label: 'Charity' },
+      { id: 'memorization', label: 'Hifz & SRS' }
+    ].filter(function(m) { return isWorshipModuleEnabled(m.id); });
+    const modBar = modDefs.length
+      ? '<div class="iq-worship-module-pills" role="navigation" aria-label="' + escapeHTML(_t('Worship modules')) + '">' +
+        modDefs.map(function(m) {
+          const active = m.id === activeTab;
+          return '<button type="button" class="iq-worship-mod-pill' + (active ? ' is-active' : '') +
+            '" onclick="App.activateTab(\'' + m.id + '\')">' + escapeHTML(_t(m.label)) + '</button>';
+        }).join('') +
+        '</div>'
+      : '';
     return '<div class="iq-single-switcher" role="tablist" aria-label="' + escapeHTML(_t('Worship sections')) + '">' +
       tabs.map(function(tb) {
         const active = tb.id === activeTab;
@@ -96,7 +110,7 @@
           '" class="iq-single-switcher-tab' + (active ? ' is-active' : '') +
           '" onclick="App.activateTab(\'' + tb.id + '\')">' + escapeHTML(_t(tb.label)) + '</button>';
       }).join('') +
-    '</div>';
+    '</div>' + modBar;
   }
 
   const DEFAULT_WORSHIP_MODULES = { fasting: true, charity: true, memorization: true };
@@ -584,7 +598,7 @@
   function renderFasting() {
     const dt = today(), fasted = !!S.fastingDays[dt];
     const cues = (typeof window !== 'undefined' && typeof window.getWorshipDayCues === 'function') ? window.getWorshipDayCues(new Date()) : null;
-    let h = '<div class="section-title">' + iqIcon('calendar') + ' ' + escapeHTML(_t('Fasting Tracker')) + '</div>';
+    let h = getWorshipSwitcherHtml('fasting') + '<div class="section-title">' + iqIcon('calendar') + ' ' + escapeHTML(_t('Fasting Tracker')) + '</div>';
     if (cues && (cues.hijriText || cues.fastCue)) {
       h += `<div class="content-card" style="border-color:var(--accent-soft);background:var(--accent-fill);">
         <div class="iq-card-title">${iqIcon('moon')} ${escapeHTML(cues.hijriText || '')}</div>
@@ -601,7 +615,7 @@
   function toggleFasting() { const dt=today(); S.fastingDays[dt]=!S.fastingDays[dt]; if(S.fastingDays[dt]) { S.td.fasting=(S.td.fasting||0)+1; applyXpDelta(50); window.playSound('pop'); if (typeof window.iqHaptic === 'function') window.iqHaptic(10); } else { S.td.fasting=Math.max(0,(S.td.fasting||0)-1); spendXp(50); } saveState(); if (typeof window !== 'undefined' && typeof window.checkQ === 'function') window.checkQ(); renderFasting(); if (typeof window !== 'undefined' && window.renderLv) window.renderLv(); if (typeof window !== 'undefined' && window.renderTopBar) window.renderTopBar(); }
   function renderCharity() {
     const cm = S.charity; if (cm.monthStart !== ms()) { cm.monthStart=ms(); cm.given=0; }
-    let h = '<div class="section-title">' + iqIcon('wallet') + ' ' + escapeHTML(_t('Charity Tracker')) + '</div>';
+    let h = getWorshipSwitcherHtml('charity') + '<div class="section-title">' + iqIcon('wallet') + ' ' + escapeHTML(_t('Charity Tracker')) + '</div>';
     h += `<div class="content-card"><label class="content-english" for="charityDaily">${escapeHTML(_t('Daily target'))}: <strong class="iq-tabular" style="color:var(--accent-dark)">${cm.daily ? _n(cm.daily) : escapeHTML(_t('Not set'))}</strong></label><input type="number" id="charityDaily" placeholder="${escapeHTML(_t('Set daily target'))}" class="profile-input" style="margin-bottom:0;"></div>`;
     h += `<div class="content-card"><label class="content-english" for="charityMonthly">${escapeHTML(_t('Monthly target'))}: <strong class="iq-tabular" style="color:var(--accent-dark)">${cm.monthly ? _n(cm.monthly) : escapeHTML(_t('Not set'))}</strong></label><input type="number" id="charityMonthly" placeholder="${escapeHTML(_t('Set monthly target'))}" class="profile-input" style="margin-bottom:0;"></div>`;
     h += `<div class="content-card"><label class="content-english" for="charityGiven">${escapeHTML(_t('Given this month'))}: <strong class="iq-tabular" style="color:var(--green)">${_n(cm.given)} / ${cm.monthly ? _n(cm.monthly) : '?'}</strong></label><input type="number" id="charityGiven" placeholder="${escapeHTML(_t('Log amount given today'))}" class="profile-input" style="margin-bottom:0;"></div>`;
@@ -644,7 +658,7 @@
       if (isDue) dueCount++;
       return { name: s, idx: idx, rec: rec, isDue: isDue };
     });
-    let h = '<div class="section-title">' + iqIcon('brain') + ' ' + escapeHTML(_t('Hifz & Spaced Repetition')) + '</div>';
+    let h = getWorshipSwitcherHtml('memorization') + '<div class="section-title">' + iqIcon('brain') + ' ' + escapeHTML(_t('Hifz & Spaced Repetition')) + '</div>';
     h += `<div class="stat-card" style="margin-bottom:14px;"><div class="stat-num iq-tabular">${fmt(S.memorized)}</div><div>${escapeHTML(_t('Surahs Memorized'))} &middot; <span class="iq-srs-badge iq-tabular">${fmt(dueCount)} ${escapeHTML(_t('Due Today'))}</span></div></div>`;
     h += `<div class="content-card"><div class="content-english" style="font-size:0.84rem;color:var(--text2);">${escapeHTML(_t('Spaced repetition schedules reviews at gentle intervals (1, 3, 7, 14, 30 days) so memorized Surahs stay anchored in memory.'))}</div></div>`;
     h += `<label class="sr-only" for="memInput">${escapeHTML(_t('Surah name or Ayah range (e.g., Al-Mulk 1-10)'))}</label><input class="profile-input" id="memInput" placeholder="${escapeHTML(_t('Surah name or Ayah range (e.g., Al-Mulk 1-10)'))}"><button type="button" class="iq-pill-btn" onclick="App.addMemorization()" style="width:100%;margin-bottom:14px;">${iqIcon('plus')} ${escapeHTML(_t('Add to Hifz Queue'))}</button>`;

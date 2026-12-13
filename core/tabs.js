@@ -97,8 +97,19 @@
     signs: 'seerah',
     prophets: 'seerah',
     sahaba: 'seerah',
+    companions: 'seerah',
     women: 'seerah',
-    scholars_names: 'seerah'
+    scholars: 'seerah',
+    scholars_names: 'seerah',
+    names: 'heart',
+    manners: 'heart',
+    family: 'heart',
+    health: 'heart',
+    ummah: 'heart',
+    character: 'heart',
+    hajj: 'fiqh',
+    qiyam: 'morning',
+    wazaif: 'duas'
   };
 
   var SECTION_TO_CAT = {
