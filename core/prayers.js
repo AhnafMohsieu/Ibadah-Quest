@@ -96,6 +96,34 @@
   function toggleP(id) { _setPrayerState(id, true); }
   function togglePrayerQada(id) { _setPrayerState(id, 'qada'); }
 
+  function togglePrayerSegment(id, seg) {
+    if (seg === 'fard') { toggleP(id); return; }
+    const allowed = (typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[id]) || [];
+    if (!allowed.includes(seg)) return;
+    const l = tlog();
+    if (!l.pSeg) l.pSeg = {};
+    if (!l.pSeg[id]) l.pSeg[id] = {};
+    const wasDone = !!l.pSeg[id][seg];
+    l.pSeg[id][seg] = !wasDone;
+    let xp = (typeof getDailyPrayerSegmentXp === 'function')
+      ? getDailyPrayerSegmentXp(id, seg, isFri())
+      : (seg === 'witr' ? 35 : (seg === 'sunnah' ? 14 : 6));
+    if (S.ab && S.ab.exp >= today()) xp *= 2;
+    if (!wasDone) {
+      if (!l.pSegXp) l.pSegXp = {};
+      if (!l.pSegXp[id]) l.pSegXp[id] = {};
+      l.pSegXp[id][seg] = xp;
+      applyXpDelta(xp);
+      playSound('pop');
+      if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
+    } else {
+      const refund = (l.pSegXp && l.pSegXp[id] && l.pSegXp[id][seg] != null) ? l.pSegXp[id][seg] : xp;
+      spendXp(refund);
+      if (l.pSegXp && l.pSegXp[id] && l.pSegXp[id][seg] != null) delete l.pSegXp[id][seg];
+    }
+    checkQ(); checkA(); saveAndRenderDirty();
+  }
+
   function toggleV(id) {
     const vp = VOLUNTARY.find(x => x.id === id);
     if (!vp) return;
@@ -199,6 +227,7 @@
 
   window.toggleP = toggleP;
   window.togglePrayerQada = togglePrayerQada;
+  window.togglePrayerSegment = togglePrayerSegment;
   window.advanceQadaPenalty = advanceQadaPenalty;
   window.toggleV = toggleV;
   window.toggleD = toggleD;

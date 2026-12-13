@@ -37,6 +37,47 @@ function getDailyPrayerXp(id, isFriday, dateKey) {
   return band[0] + (_iqDayHash(dk + ':prayer:' + key) % span);
 }
 
+const PRAYER_SEGMENTS = {
+  fajr:    ['fard', 'sunnah'],
+  dhuhr:   ['fard', 'sunnah', 'nafl'],
+  asr:     ['fard', 'sunnah'],
+  maghrib: ['fard', 'sunnah', 'nafl'],
+  isha:    ['fard', 'sunnah', 'witr', 'nafl']
+};
+
+const _SEGMENT_BANDS = {
+  sunnah: {
+    fajr:    [18, 24],
+    dhuhr:   [13, 17],
+    jummah:  [19, 25],
+    asr:     [8,  12],
+    maghrib: [12, 16],
+    isha:    [14, 18]
+  },
+  nafl: {
+    dhuhr:   [5, 8],
+    jummah:  [7, 10],
+    maghrib: [4, 7],
+    isha:    [3, 6]
+  },
+  witr: {
+    isha:    [32, 42]
+  }
+};
+
+function getDailyPrayerSegmentXp(id, seg, isFriday, dateKey) {
+  if (seg === 'fard') return getDailyPrayerXp(id, isFriday, dateKey);
+  const key = (isFriday && id === 'dhuhr') ? 'jummah' : id;
+  const segMap = _SEGMENT_BANDS[seg];
+  const band = segMap && segMap[key];
+  if (!band) return 5;
+  const dk = dateKey || (typeof today === 'function' ? today() : new Date().toISOString().slice(0, 10));
+  const span = band[1] - band[0] + 1;
+  return band[0] + (_iqDayHash(dk + ':pseg:' + key + ':' + seg) % span);
+}
+
 if (typeof window !== 'undefined') {
+  window.PRAYER_SEGMENTS = PRAYER_SEGMENTS;
   window.getDailyPrayerXp = getDailyPrayerXp;
+  window.getDailyPrayerSegmentXp = getDailyPrayerSegmentXp;
 }

@@ -1641,6 +1641,47 @@ body[data-active-tab="today"] .hero-strip {
   padding: 12px 14px;
 }
 
+.iq-info-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 1.5px solid var(--sc-outline-variant, #BECABE);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.iq-info-bd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--sc-primary, #005F34);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--sc-surface-container, #EBEFE8);
+}
+
+.iq-info-seg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sc-on-surface-variant, #3F4940);
+}
+
+.iq-info-seg-row.done {
+  color: var(--sc-primary, #005F34);
+  font-weight: 700;
+}
+
+.iq-info-seg-xp {
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--sc-primary, #005F34);
+}
+
 .iq-info-ok {
   width: 100%;
   min-height: 42px;
@@ -1667,6 +1708,68 @@ body[data-active-tab="today"] .hero-strip {
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 9999px;
+}
+
+.iq-prayer-seg-details {
+  margin-top: 10px;
+}
+
+.iq-pseg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 4px 4px;
+}
+
+.iq-pseg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--sc-surface-low, #F0F5ED);
+}
+
+.iq-pseg-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sc-on-surface, #181D18);
+  min-width: 62px;
+}
+
+.iq-pseg-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.iq-pseg-chip {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--sc-outline-variant, #BECABE);
+  background: var(--sc-surface-lowest, #FFFFFF);
+  color: var(--sc-on-surface-variant, #3F4940);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.iq-pseg-chip.is-major {
+  border-color: rgba(0, 95, 52, 0.35);
+  color: var(--sc-primary, #005F34);
+}
+
+.iq-pseg-chip.done {
+  background: var(--sc-emerald-tint, #D7F9E0);
+  border-color: var(--sc-primary, #005F34);
+  color: var(--sc-emerald-ink, #004B25);
 }
 
 .card-check {

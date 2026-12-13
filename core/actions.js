@@ -1039,6 +1039,28 @@
       const trFn = (typeof window.t === 'function') ? window.t : (s) => s;
       const fmtN = (typeof window.iqFormatNum === 'function') ? window.iqFormatNum : (v) => String(v);
 
+      let breakdownHtml = '';
+      if (kind === 'detail' && typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[id]) {
+        const l = (typeof tlog === 'function') ? tlog() : {};
+        const segs = PRAYER_SEGMENTS[id];
+        const segLabels = { fard: trFn('Fard (Major)'), sunnah: trFn('Sunnah'), witr: trFn('Witr (Wajib)'), nafl: trFn('Nafl (Extra)') };
+        const mul = (typeof S !== 'undefined' && S.ab && S.ab.exp >= today()) ? 2 : 1;
+        let totalSegXp = 0;
+        const rows = segs.map(seg => {
+          const segXp = ((typeof getDailyPrayerSegmentXp === 'function') ? getDailyPrayerSegmentXp(id, seg, f) : (seg === 'fard' ? xp : 10)) * mul;
+          totalSegXp += segXp;
+          const isDone = seg === 'fard' ? !!(l.p && l.p[id]) : !!(l.pSeg && l.pSeg[id] && l.pSeg[id][seg]);
+          return '<div class="iq-info-seg-row' + (isDone ? ' done' : '') + '">' +
+            '<span>' + esc(segLabels[seg] || seg) + '</span>' +
+            '<span class="iq-info-seg-xp iq-tabular">+' + esc(fmtN(segXp)) + ' XP</span>' +
+          '</div>';
+        }).join('');
+        breakdownHtml = '<div class="iq-info-breakdown">' +
+          '<div class="iq-info-bd-head"><span>' + esc(trFn('XP Breakdown')) + '</span><span class="iq-tabular">' + esc(trFn('Total')) + ': +' + esc(fmtN(totalSegXp)) + ' XP</span></div>' +
+          rows +
+        '</div>';
+      }
+
       const overlay = document.createElement('div');
       overlay.id = 'iqCardInfoOverlay';
       overlay.className = 'iq-info-overlay';
@@ -1059,6 +1081,7 @@
             '</div>' +
           '</div>' +
           '<div class="iq-info-body">' + esc(bodyText) + '</div>' +
+          breakdownHtml +
           '<button type="button" class="iq-info-ok">' + esc(trFn('Got it')) + '</button>' +
         '</div>';
 
@@ -1079,7 +1102,7 @@
     }
 
     window.App = {
-      toggleP: window.toggleP, togglePrayerQada: window.togglePrayerQada, advanceQadaPenalty: appAction('advanceQadaPenalty'), togglePrayerPause: appAction('togglePrayerPause'), toggleV: window.toggleV, toggleD: window.toggleD,
+      toggleP: window.toggleP, togglePrayerQada: window.togglePrayerQada, togglePrayerSegment: appAction('togglePrayerSegment'), advanceQadaPenalty: appAction('advanceQadaPenalty'), togglePrayerPause: appAction('togglePrayerPause'), toggleV: window.toggleV, toggleD: window.toggleD,
       detail: (id) => _openCardInfoModal('detail', id),
       tip: (id) => _openCardInfoModal('tip', id),
       toggleQuest: window.toggleQuest, addGratitude: window.addGratitude, toggleFasting: window.toggleFasting, setCharityGoals: window.setCharityGoals,
