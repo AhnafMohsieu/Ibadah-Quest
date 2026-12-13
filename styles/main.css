@@ -1814,41 +1814,6 @@ body[data-active-tab="today"] .hero-strip {
   border-radius: 9999px;
 }
 
-.iq-card-segs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 3px;
-  margin-top: 3px;
-  position: relative;
-  z-index: 2;
-}
-
-.iq-card-seg-btn {
-  padding: 2px 5px;
-  min-height: 20px;
-  min-width: 0;
-  border-radius: 9999px;
-  border: 1px solid var(--sc-outline-variant, #BECABE);
-  background: var(--sc-surface-low, #F0F5ED);
-  color: var(--sc-on-surface-variant, #3F4940);
-  font-size: 0.58rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.iq-card-seg-btn.is-witr {
-  border-color: rgba(0, 95, 52, 0.35);
-  color: var(--sc-primary, #005F34);
-}
-
-.iq-card-seg-btn.done {
-  background: var(--sc-primary, #005F34);
-  border-color: var(--sc-primary, #005F34);
-  color: #FFFFFF;
-}
-
 /* Qada Atonement Penalty Card */
 .iq-qada-penalty-panel {
   margin-top: 12px;
