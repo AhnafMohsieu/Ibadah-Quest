@@ -459,8 +459,11 @@
       const raw = l.p && l.p[p.id];
       const d = !!raw;
       const isQada = raw === 'qada';
-      let baseNm = p.name, xp = p.xp;
-      if (f && p.id === 'dhuhr') { baseNm = p.fri.name; xp = p.fri.xp; }
+      let baseNm = p.name;
+      if (f && p.id === 'dhuhr') baseNm = p.fri.name;
+      let xp = (typeof getDailyPrayerXp === 'function')
+        ? getDailyPrayerXp(p.id, f)
+        : ((f && p.id === 'dhuhr' && p.fri) ? p.fri.xp : p.xp);
       const nm = tr(baseNm);
       if (S.ab && S.ab.exp >= today()) xp *= 2;
       const pen = isQada && l.qadaPenalty && l.qadaPenalty[p.id];
@@ -685,7 +688,7 @@
       const completedInCat = byCat[cat].filter(v => !!l[v.id]).length;
       const isOpen = catIdx < openStates.length ? openStates[catIdx] : false;
       html += `<details class="cat-details"${isOpen ? ' open' : ''}><summary><div style="display:flex;justify-content:space-between;align-items:center;flex:1;"><span>${catIcon} ${safePrayerText(cat)}</span><span class="iq-cat-badge">${nfmt(completedInCat)} / ${nfmt(totalInCat)}</span></div></summary><div style="padding:8px 4px;"><div class="card-grid">`;
-      html += byCat[cat].map(v => { const d=!!l[v.id]; let xp=v.xp; if(S.ab&&S.ab.exp>=today()) xp*=2; return `<div class="card-item${d?' done':''}" tabindex="0" role="button" onclick="App.toggleV('${v.id}')"><div class="card-icon">${iqIcon(v.icon || v.id)}</div><div class="card-name">${safePrayerText(v.name)}</div><div class="card-xp">+${nfmt(xp)} XP</div>${d?'<div class="card-check">' + iqIcon('check') + '</div>':''}<div class="card-info-btn" role="button" tabindex="0" aria-label="Details: ${safePrayerText(v.name)}" onclick="event.stopPropagation();App.detail('${v.id}')">${iqIcon('info')}</div></div>`; }).join('');
+      html += byCat[cat].map(v => { const d=!!l[v.id]; let xp=(typeof getDailyVolXp==='function')?getDailyVolXp(v.id):v.xp; if(S.ab&&S.ab.exp>=today()) xp*=2; return `<div class="card-item${d?' done':''}" tabindex="0" role="button" onclick="App.toggleV('${v.id}')"><div class="card-icon">${iqIcon(v.icon || v.id)}</div><div class="card-name">${safePrayerText(v.name)}</div><div class="card-xp">+${nfmt(xp)} XP</div>${d?'<div class="card-check">' + iqIcon('check') + '</div>':''}<div class="card-info-btn" role="button" tabindex="0" aria-label="Details: ${safePrayerText(v.name)}" onclick="event.stopPropagation();App.detail('${v.id}')">${iqIcon('info')}</div></div>`; }).join('');
       html += '</div></div></details>';
       catIdx++;
     }

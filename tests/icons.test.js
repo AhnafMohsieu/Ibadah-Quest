@@ -28,8 +28,16 @@ test('every emoji key has a codepoint and PNG file', () => {
   }
 });
 
-test('iqIcon(key) returns a path to an existing PNG, empty for unknown', () => {
-  assert.ok(sandbox.iqIcon('fajr').includes('assets/icons/emoji_u1f305.png'));
+test('every emoji key has a vector SVG path in IQ_SVG_PATHS', () => {
+  for (const key of Object.keys(sandbox.IQ_EMOJI)) {
+    const svg = sandbox.iqIcon(key);
+    assert.ok(svg.startsWith('<svg ') && svg.includes('iq-svg-icon'), `key "${key}" must render vector SVG`);
+  }
+});
+
+test('iqIcon(key) returns a crisp vector SVG, empty for unknown', () => {
+  const fajrSvg = sandbox.iqIcon('fajr');
+  assert.ok(fajrSvg.startsWith('<svg ') && !fajrSvg.includes('emoji_u'));
   assert.strictEqual(sandbox.iqIcon('definitely_not_a_key'), '');
 });
 

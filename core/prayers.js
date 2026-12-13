@@ -14,8 +14,9 @@
     const wasDone = !!prev;
     const nextVal = targetMode === 'qada' ? (prev === 'qada' ? false : 'qada') : !wasDone;
     l.p[id] = nextVal;
-    let fullXp = pr.xp;
-    if (isFri() && id === 'dhuhr' && pr.fri) fullXp = pr.fri.xp;
+    let fullXp = (typeof getDailyPrayerXp === 'function')
+      ? getDailyPrayerXp(id, isFri())
+      : ((isFri() && id === 'dhuhr' && pr.fri) ? pr.fri.xp : pr.xp);
     if (S.ab && S.ab.exp >= today()) fullXp *= 2;
     const qadaXp = Math.floor(fullXp / 4);
 
@@ -29,20 +30,26 @@
       if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
     } else if (!wasDone && nextVal) {
       S.tp++;
+      if (!l.pXp) l.pXp = {};
+      l.pXp[id] = fullXp;
       applyXpDelta(fullXp);
       if (l.qadaPenalty && l.qadaPenalty[id]) delete l.qadaPenalty[id];
       if (isFri() && id === 'dhuhr') S.tj = (S.tj || 0) + 1;
       playSound('pop');
       if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
     } else if (prev === true && nextVal === 'qada') {
-      const deduct = Math.max(0, fullXp - qadaXp);
+      const prevGranted = (l.pXp && l.pXp[id] != null) ? l.pXp[id] : fullXp;
+      const deduct = Math.max(0, prevGranted - qadaXp);
       if (deduct > 0) spendXp(deduct);
+      if (l.pXp && l.pXp[id] != null) delete l.pXp[id];
       if (!l.qadaPenalty) l.qadaPenalty = {};
       l.qadaPenalty[id] = { fullXp: fullXp, grantedXp: qadaXp, qul: 0, istighfar: 0, kursi: 0, completed: false };
     } else if (wasDone && !nextVal) {
       S.tp = Math.max(0, S.tp - 1);
       const pen = (prev === 'qada' && l.qadaPenalty && l.qadaPenalty[id]) ? l.qadaPenalty[id] : null;
-      spendXp(pen ? pen.grantedXp : fullXp);
+      const refund = pen ? pen.grantedXp : ((l.pXp && l.pXp[id] != null) ? l.pXp[id] : fullXp);
+      spendXp(refund);
+      if (l.pXp && l.pXp[id] != null) delete l.pXp[id];
       if (l.qadaPenalty && l.qadaPenalty[id]) delete l.qadaPenalty[id];
       if (isFri() && id === 'dhuhr') S.tj = Math.max(0, (S.tj || 0) - 1);
     }
@@ -96,16 +103,20 @@
     if (!l.v) l.v = {};
     const w = !!l.v[id];
     l.v[id] = !w;
-    let xp = vp.xp;
+    let xp = (typeof getDailyVolXp === 'function') ? getDailyVolXp(id) : vp.xp;
     if (S.ab && S.ab.exp >= today()) xp *= 2;
     if (!w) {
       S.vc[id] = (S.vc[id] || 0) + 1;
+      if (!l.vXp) l.vXp = {};
+      l.vXp[id] = xp;
       applyXpDelta(xp);
       playSound('pop');
       if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
     } else {
       S.vc[id] = Math.max(0, (S.vc[id] || 0) - 1);
-      spendXp(xp);
+      const refund = (l.vXp && l.vXp[id] != null) ? l.vXp[id] : xp;
+      spendXp(refund);
+      if (l.vXp && l.vXp[id] != null) delete l.vXp[id];
     }
     checkQ(); checkA(); saveAndRenderDirty();
   }
