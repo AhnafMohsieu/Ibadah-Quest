@@ -130,6 +130,9 @@
     var firstTab = _firstTabForCategory(catId);
     activateTab(firstTab);
     var sc = document.querySelector('.app'); if (sc) sc.scrollTop = 0;
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    }
   }
 
   function getSectionPanels(sectionName) {
@@ -213,6 +216,9 @@
       ? (document.getElementById('panel-knowledge') || document.getElementById('panel-' + tabId))
       : document.getElementById('panel-' + tabId);
     if (panel) panel.classList.add('active');
+    if (!_isNavigatingBack && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    }
     if (ownerCat === 'knowledge') {
       window._knowledgeCat = tabId;
       window._knowledgeTopic = (rawTabId && rawTabId !== tabId) ? rawTabId : null;

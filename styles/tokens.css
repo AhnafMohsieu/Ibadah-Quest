@@ -342,6 +342,11 @@ html[data-theme="night"][data-season-accent="true"] {
   font-family: var(--iq-font-ar);
   line-height: 1.65;
   letter-spacing: 0 !important;
+}
+html[lang="ar"] {
+  font-size: calc(100% * 1.06 * var(--iq-script-scale, 1));
+}
+.iq-script-ar {
   font-size: calc(1em * 1.06 * var(--iq-script-scale, 1));
 }
 :lang(bn) body, body[data-lang="bn"] {

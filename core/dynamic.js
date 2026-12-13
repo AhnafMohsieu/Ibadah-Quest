@@ -370,7 +370,14 @@ function renderAll() {
   const hasArt = typeof window.renderAchievementBadge === 'function';
   const hasIcon = typeof window.renderAchievementIcon === 'function';
 
-  let h = getBadgesSwitcherHtml('trophies');
+  const swHtml = getBadgesSwitcherHtml('trophies');
+  const swEl = document.getElementById('trophiesSwitcherArea');
+  let h = '';
+  if (swEl) {
+    swEl.innerHTML = swHtml;
+  } else {
+    h += swHtml;
+  }
 
   h += '<div class="ach-header">';
   h += '<img class="iq-hero-banner" src="assets/stitch/hero-badges-treasury.jpg" alt="" decoding="async">';
@@ -733,13 +740,19 @@ function renderAll() {
 
   function renderOverview() {
     const el = document.getElementById('overviewArea');
-    if (el) {
-      el.innerHTML =
-        getBadgesSwitcherHtml('overview') +
-        renderBadgesHeaderAndStreakHtml() +
-        renderGardenCalendarSummaryHtml() +
-        renderWorshipModulesHtml() +
-        renderSettingsHubHtml();
+    const settingsEl = document.getElementById('overviewSettingsArea');
+    const topHtml =
+      getBadgesSwitcherHtml('overview') +
+      renderBadgesHeaderAndStreakHtml() +
+      renderGardenCalendarSummaryHtml();
+    const bottomHtml =
+      renderWorshipModulesHtml() +
+      renderSettingsHubHtml();
+    if (settingsEl) {
+      if (el) el.innerHTML = topHtml;
+      settingsEl.innerHTML = bottomHtml;
+    } else if (el) {
+      el.innerHTML = topHtml + bottomHtml;
     }
     if (typeof renderProg === 'function') renderProg();
   }
@@ -832,7 +845,7 @@ function renderAll() {
           <div class="iq-analytics-bar-track"><div class="iq-analytics-bar-fill is-gold" style="width:${dPct}%"></div></div>
         </div>
       </section>` +
-      `<div class="prog-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px;">` +
+      `<div class="prog-stats">` +
         stats.map(s => `<div class="stat-card"><div class="stat-icon">${s.icon}</div><div class="stat-num iq-tabular">${s.value}</div><div class="stat-label">${_escD(s.label)}</div></div>`).join('') +
       `</div>` +
       `<div id="analyticsConsistencyArea" style="margin-bottom:16px;"></div>` +

@@ -131,8 +131,9 @@
     });
     const lv = S.lv || 1;
     const curXP = S.xp || 0;
-    const nextXP = Math.floor(100 * Math.pow(lv + 1, 1.5));
-    const curLevelXP = Math.floor(100 * Math.pow(lv, 1.5));
+    const nextXP = typeof xpFor === 'function' ? xpFor(lv + 1) : Math.floor(100 * Math.pow(lv + 1, 1.5));
+    const curLevelXP = typeof xpFor === 'function' ? xpFor(lv) : (lv <= 1 ? 0 : Math.floor(100 * Math.pow(lv, 1.5)));
+    const pctRaw = nextXP > curLevelXP ? Math.round((curXP - curLevelXP) / (nextXP - curLevelXP) * 100) : 100;
     return {
       daily,
       level: lv,
@@ -140,7 +141,7 @@
       currentXP: curXP,
       nextLevelXP: nextXP,
       currentLevelXP: curLevelXP,
-      progress: nextXP > curLevelXP ? Math.round((curXP - curLevelXP) / (nextXP - curLevelXP) * 100) : 100,
+      progress: Math.max(0, Math.min(100, pctRaw)),
       questXP: S.questXP || {daily:0,weekly:0,monthly:0,yearly:0,lifetime:0}
     };
   }
