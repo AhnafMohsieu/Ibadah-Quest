@@ -759,6 +759,35 @@
     closeNotifDrawer();
   }
 
+  function _maybeShowIosInstallBanner() {
+    try {
+      if (typeof window === 'undefined' || typeof document === 'undefined' || typeof navigator === 'undefined') return;
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
+      var ua = navigator.userAgent || '';
+      var isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isStandalone = !!window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (!isIos || isStandalone) return;
+      if (localStorage.getItem('iq_ios_install_dismissed') === '1') return;
+      if (document.getElementById('iqIosInstallBanner')) return;
+      var banner = document.createElement('div');
+      banner.id = 'iqIosInstallBanner';
+      banner.className = 'iq-ios-install-banner';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-label', tLabel('Install on iPhone'));
+      banner.innerHTML =
+        '<div class="iq-ios-install-text">' +
+          '<strong>' + esc(tLabel('Install on iPhone (Free)')) + '</strong>' +
+          '<span>' + esc(tLabel('Tap Share in Safari, then choose Add to Home Screen for full offline app mode.')) + '</span>' +
+        '</div>' +
+        '<button type="button" class="iq-ios-install-close" aria-label="' + esc(tLabel('Dismiss')) + '">&times;</button>';
+      banner.querySelector('.iq-ios-install-close').addEventListener('click', function() {
+        try { localStorage.setItem('iq_ios_install_dismissed', '1'); } catch (e) {}
+        if (banner.parentNode) banner.parentNode.removeChild(banner);
+      });
+      document.body.appendChild(banner);
+    } catch (e) {}
+  }
+
   function initIqShell() {
     if (initIqShell._done) return;
     initIqShell._done = true;
@@ -768,6 +797,7 @@
         if (e.key === 'Escape') closeActiveSheet();
       });
     }
+    if (typeof setTimeout === 'function') setTimeout(_maybeShowIosInstallBanner, 1200);
   }
 
   window.iqOverlayA11y = {

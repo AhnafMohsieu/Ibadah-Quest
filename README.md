@@ -33,8 +33,9 @@
 
 ## Download & Install
 
-- **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk)
-- **iPhone / iPad:** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** → **Share** → **Add to Home Screen**
+- **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) and tap to install directly (no Play Store needed).
+- **iPhone / iPad (No App Store / No PC Needed):** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** -> **Share** -> **Add to Home Screen** for full-screen offline app mode.
+- **iPhone / iPad (Sideload `.ipa`):** Download [Ibadah-Quest-iOS-unsigned.ipa](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-iOS-unsigned.ipa) and install with a free Apple ID via AltStore, SideStore, or Sideloadly.
 - **Web / PWA:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
 
 ---
