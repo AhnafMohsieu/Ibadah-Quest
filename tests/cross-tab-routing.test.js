@@ -144,6 +144,12 @@ test('knowledge routing falls back to panel-<tabId> when panel-knowledge does no
 test('legacy knowledge aliases redirect to heart, fiqh, or seerah and pass rawTabId', () => {
   const { sandbox, dom } = createTabSandbox();
   sandbox.window.activateTab('hadith');
+  assert.strictEqual(sandbox.S.lastSub, 'hadith');
+  assert.strictEqual(sandbox.S.lastCat, 'worship');
+  assert.strictEqual(dom.attributes['data-active-segment'], 'worship');
+  assert.strictEqual(dom.attributes['data-active-tab'], 'hadith');
+
+  sandbox.window.activateTab('sunnahs');
   assert.strictEqual(sandbox.S.lastSub, 'heart');
   assert.strictEqual(sandbox.S.lastCat, 'knowledge');
   assert.strictEqual(dom.attributes['data-active-segment'], 'knowledge');
@@ -163,7 +169,7 @@ test('legacy knowledge aliases redirect to heart, fiqh, or seerah and pass rawTa
   assert.strictEqual(sandbox.S.lastCat, 'knowledge');
 
   assert.deepStrictEqual(dom.knowledgeCalls, [
-    { cat: 'heart', raw: 'hadith' },
+    { cat: 'heart', raw: 'sunnahs' },
     { cat: 'heart', raw: 'allah_names' },
     { cat: 'fiqh', raw: 'aqeedah' },
     { cat: 'seerah', raw: 'stories' }

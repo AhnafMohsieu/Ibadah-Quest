@@ -348,7 +348,6 @@ function renderAll() {
         <h1 class="iq-today-title">${_escD(_tr('Progress & Badges', 'Progress & Badges'))}</h1>
         <p class="iq-today-meta iq-tabular">${iqIcon('trophy')} <span>${_escD(_tr('Level', 'Level'))} ${_fmtN(curLv)} &middot; ${_fmtN(cnt)} ${_escD(_tr('of', 'of'))} ${_fmtN(total)} ${_escD(_tr('medals', 'medals'))}</span></p>
       </div>
-      <button type="button" class="iq-badges-map-btn" onclick="App.activateTab('journeys')">${iqIcon('map')} <span>${_escD(_tr('Quest Map', 'Quest Map'))}</span></button>
     </div>
     <section class="iq-badges-streak-card" aria-label="${_escD(_tr('Weekly Streak', 'Weekly Streak'))}">
       <div class="iq-badges-streak-top">
@@ -1361,8 +1360,8 @@ function renderAll() {
       '<div class="iq-dual-bar" style="margin-bottom:10px;"><div class="iq-dual-teal" style="width:' + pct + '%"></div></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="iq-btn-secondary" style="padding:8px 14px;min-height:44px;min-width:44px;font-size:0.8rem;" onclick="App.iqLogKhatamPages && App.iqLogKhatamPages(1)"><bdi dir="ltr">+1</bdi> ' + window.escapeHTML(_tr('Page', 'Page')) + '</button>' +
-          '<button type="button" class="iq-btn-secondary" style="padding:8px 14px;min-height:44px;min-width:44px;font-size:0.8rem;" onclick="App.iqLogKhatamPages && App.iqLogKhatamPages(5)"><bdi dir="ltr">+5</bdi> ' + window.escapeHTML(_tr('Pages', 'Pages')) + '</button>' +
+          '<button type="button" class="iq-btn-secondary" style="padding:8px 14px;min-height:44px;min-width:44px;font-size:0.8rem;" onclick="App.iqLogKhatamPages && App.iqLogKhatamPages(1)"><bdi dir="ltr">+1</bdi> ' + window.escapeHTML(_tr('Page', 'Page')) + ' <small style="opacity:0.8;">(+4 XP)</small></button>' +
+          '<button type="button" class="iq-btn-secondary" style="padding:8px 14px;min-height:44px;min-width:44px;font-size:0.8rem;" onclick="App.iqLogKhatamPages && App.iqLogKhatamPages(5)"><bdi dir="ltr">+5</bdi> ' + window.escapeHTML(_tr('Pages', 'Pages')) + ' <small style="opacity:0.8;">(+20 XP)</small></button>' +
         '</div>' +
         '<select aria-label="Khatam target days" class="iq-pt-select" style="width:auto;min-height:44px;padding:6px 12px;font-size:0.8rem;" onchange="App.iqSetKhatamGoal && App.iqSetKhatamGoal(this.value)">' +
           [15, 30, 60, 90].map(function(d){ return '<option value="' + d + '"' + (days === d ? ' selected' : '') + '>' + _fmtN(d) + ' ' + window.escapeHTML(_tr('days', 'days')) + '</option>'; }).join('') +
@@ -1834,12 +1833,15 @@ function renderAll() {
     const el = document.getElementById('hadithArea');
     if (!el) return;
     const data = _allCollections();
+    const switcher = (typeof window !== 'undefined' && typeof window.getWorshipSwitcherHtml === 'function')
+      ? window.getWorshipSwitcherHtml('hadith')
+      : '';
 
     if (hadithView.level === 'hadiths') {
       const col = data.find(c => c.id === hadithView.collectionId);
       const book = col && col.books.find(b => b.id === hadithView.bookId);
       if (!col || !book) { hadithView = { level: 'collections', collectionId: null, bookId: null }; renderHadith(); return; }
-      let html = `<button type="button" class="quran-back-btn" onclick="App.hadithBack()"><span class="iq-mirror-icon">◀</span> ${window.escapeHTML(_tr('Back to', 'Back to'))} ${window.escapeHTML(col.name)}</button>`;
+      let html = switcher + `<button type="button" class="quran-back-btn" onclick="App.hadithBack()"><span class="iq-mirror-icon">◀</span> ${window.escapeHTML(_tr('Back to', 'Back to'))} ${window.escapeHTML(col.name)}</button>`;
       html += `<div class="quran-header"><h2>${iqIcon(col.icon || colIconFor(col.id))} ${window.escapeHTML(book.name)}</h2><div class="quran-sub iq-tabular">${_fmtN(book.hadiths.length)} ${window.escapeHTML(_tr('hadiths', 'hadiths'))}</div></div>`;
       const escH = window.escapeHTML || ((v) => String(v == null ? '' : v));
       book.hadiths.forEach(h => {
@@ -1859,7 +1861,7 @@ function renderAll() {
     if (hadithView.level === 'books') {
       const col = data.find(c => c.id === hadithView.collectionId);
       if (!col) { hadithView = { level: 'collections', collectionId: null, bookId: null }; renderHadith(); return; }
-      let html = `<button type="button" class="quran-back-btn" onclick="App.hadithBack()"><span class="iq-mirror-icon">◀</span> ${window.escapeHTML(_tr('Back to Collections', 'Back to Collections'))}</button>`;
+      let html = switcher + `<button type="button" class="quran-back-btn" onclick="App.hadithBack()"><span class="iq-mirror-icon">◀</span> ${window.escapeHTML(_tr('Back to Collections', 'Back to Collections'))}</button>`;
       html += `<div class="quran-header"><h2>${iqIcon(col.icon || colIconFor(col.id))} ${window.escapeHTML(col.name)}</h2><div class="quran-sub iq-tabular">${_fmtN(col.books.length)} ${window.escapeHTML(_tr('books', 'books'))} &middot; ${_fmtN(col.books.reduce((s, b) => s + b.hadiths.length, 0))} ${window.escapeHTML(_tr('hadiths', 'hadiths'))}</div></div>`;
       html += '<div class="surah-grid">';
       col.books.forEach(book => {
@@ -1874,7 +1876,7 @@ function renderAll() {
       return;
     }
 
-    let html = '<div class="quran-header"><h2>' + iqIcon('book') + ' ' + window.escapeHTML(_tr('The Hadith Collections', 'The Hadith Collections')) + '</h2><div class="quran-sub">' + window.escapeHTML(_tr('Authentic narrations of the Prophet Muhammad ﷺ', 'Authentic narrations of the Prophet Muhammad ﷺ')) + '</div></div>';
+    let html = switcher + '<div class="quran-header"><h2>' + iqIcon('book') + ' ' + window.escapeHTML(_tr('The Hadith Collections', 'The Hadith Collections')) + '</h2><div class="quran-sub">' + window.escapeHTML(_tr('Authentic narrations of the Prophet Muhammad ﷺ', 'Authentic narrations of the Prophet Muhammad ﷺ')) + '</div></div>';
     html += '<div class="surah-grid">';
     _allCollections().forEach(c => {
       const total = (c.books || []).reduce((s, b) => s + b.hadiths.length, 0);
@@ -1882,18 +1884,25 @@ function renderAll() {
       /* Bundled cols (bukhari/muslim/nawawi) resolve via icon aliases; remote/pending
          ids don't resolve in data/icons.js, so fall back to colIconFor for those. */
       const iconHtml = (c.remote || c.remotePending) ? iqIcon(colIconFor(c.id)) : iqIcon(c.icon || c.id);
-      const badge = pending ? '<span class="iq-num-pill">' + window.escapeHTML(_tr('Online', 'Online')) + '</span>' : '';
       html += `<div class="surah-card" onclick="App.openHadithCollection('${c.id}')">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;">
-          <div class="surah-num">${iconHtml}</div>${badge}
+          <div class="surah-num">${iconHtml}</div>
         </div>
         <div class="surah-name-en">${window.escapeHTML(c.name)}</div>
-        <div class="surah-meta iq-tabular">${pending ? window.escapeHTML(_tr('Tap to download', 'Tap to download')) : (_fmtN(c.books.length) + ' ' + window.escapeHTML(_tr('books', 'books')) + ' · ' + _fmtN(total) + ' ' + window.escapeHTML(_tr('hadiths', 'hadiths')))}</div>
+        <div class="surah-meta iq-tabular">${pending ? window.escapeHTML(_tr('Preparing offline…', 'Preparing offline…')) : (_fmtN(c.books.length) + ' ' + window.escapeHTML(_tr('books', 'books')) + ' · ' + _fmtN(total) + ' ' + window.escapeHTML(_tr('hadiths', 'hadiths')))}</div>
         <div style="font-size:0.74rem;color:var(--text2);margin-top:4px;line-height:1.45;">${window.escapeHTML(c.desc)}</div>
       </div>`;
     });
     html += '</div>';
     el.innerHTML = html;
+    if (typeof HadithLibrary !== 'undefined' && typeof HadithLibrary.preloadRemoteCollections === 'function') {
+      HadithLibrary.preloadRemoteCollections(col => {
+        if (col && col.id && !_remoteCols[col.id]) {
+          _remoteCols[col.id] = col;
+          if (hadithView.level === 'collections' && document.getElementById('hadithArea')) renderHadith();
+        }
+      });
+    }
   }
 
   function openHadithBook(colId, bookId) { hadithView = { level: 'hadiths', collectionId: colId, bookId }; renderHadith(); }

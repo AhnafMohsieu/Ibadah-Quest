@@ -254,8 +254,14 @@ function getWeekAgoKey() { var d = new Date(); d.setDate(d.getDate() - 7); retur
 function tlog() { const t = today(); if (!S.log[t]) S.log[t] = {p:{},d:{},v:{}}; return S.log[t]; }
 function isFri() { return new Date().getDay() === 5; }
 function xpFor(lv) { if (lv <= 1) return 0; return Math.floor(100 * Math.pow(lv, 1.5)); }
-function lvFrom(xp) { let lv = 1; while (xp >= xpFor(lv+1)) lv++; return lv; }
-function lvTitle(lv) { for (const lt of LEVELS) if (lv <= lt.m) return lt.t; return 'Legend'; }
+function lvFrom(xp) { const cap = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999); let lv = 1; while (lv < cap && xp >= xpFor(lv + 1)) lv++; return lv; }
+function lvTitle(lv) {
+  const cap = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999);
+  const clamped = Math.max(1, Math.min(cap, Math.floor(Number(lv) || 1)));
+  if (typeof LEVEL_TITLES !== 'undefined' && LEVEL_TITLES[clamped]) return LEVEL_TITLES[clamped];
+  for (const lt of LEVELS) if (clamped <= lt.m) return lt.t;
+  return 'Steadfast Companion';
+}
 function ws(d) { const dd = d || new Date(); const day = dd.getDay(); const diff = dd.getDate() - day + (day===0?-6:1); const m = new Date(dd); m.setDate(diff); return today(m); }
 function we(d) { const dd = d || new Date(); const s = new Date(dd); s.setDate(s.getDate() + (7-s.getDay())%7); return today(s); }
 function ms() { const d = new Date(); return today(new Date(d.getFullYear(), d.getMonth(), 1)); }

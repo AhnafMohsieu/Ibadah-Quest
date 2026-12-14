@@ -254,7 +254,7 @@
     const sObj = (typeof S === 'object' && S) ? S : {};
     const curLv = Math.max(1, Number(sObj.lv) || 1);
     const curXp = Math.max(0, Number(sObj.xp) || 0);
-    const maxLv = 100;
+    const maxLv = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999);
     const nextLevels = [];
     for (let lv = curLv + 1; lv <= Math.min(maxLv, curLv + 5); lv++) {
       nextLevels.push(lv);

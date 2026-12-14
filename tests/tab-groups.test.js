@@ -35,7 +35,7 @@ test('worship and quests groups declare the streamlined core tabs', () => {
   const g = loadGroups();
   assert.deepEqual(g.ibadah.map(t => t.id), ['today']);
   assert.deepEqual(g.quests.map(t => t.id), ['journeys']);
-  assert.deepEqual(g.worship.map(t => t.id), ['dhikr', 'morning', 'quran']);
+  assert.deepEqual(g.worship.map(t => t.id), ['dhikr', 'morning', 'quran', 'hadith']);
 });
 
 test('every declared tab id in TAB_GROUPS maps to a panel in index.html', () => {

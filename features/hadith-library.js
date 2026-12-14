@@ -5,10 +5,10 @@
   const CDN = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
 
   const REMOTE_COLLECTIONS = [
-    { id:'abudawud', name: 'Sunan Abi Dawud', desc: 'Compiled by Abu Dawud al-Sijistani (d. 889 CE) · On-demand download (fawazahmed0/hadith-api, Unlicense)' },
-    { id:'tirmidhi', name: 'Jami at-Tirmidhi', desc: 'Compiled by Imam at-Tirmidhi (d. 892 CE) · On-demand download' },
-    { id:'nasai', name: "Sunan an-Nasa'i", desc: "Compiled by Imam an-Nasa'i (d. 915 CE) · On-demand download" },
-    { id:'ibnmajah', name: 'Sunan Ibn Majah', desc: 'Compiled by Ibn Majah (d. 887 CE) · On-demand download' },
+    { id:'abudawud', name: 'Sunan Abi Dawud', desc: 'Compiled by Abu Dawud al-Sijistani (d. 889 CE) · Authentic Sunan collection' },
+    { id:'tirmidhi', name: 'Jami at-Tirmidhi', desc: 'Compiled by Imam at-Tirmidhi (d. 892 CE) · Authentic Sunan collection' },
+    { id:'nasai', name: "Sunan an-Nasa'i", desc: "Compiled by Imam an-Nasa'i (d. 915 CE) · Authentic Sunan collection" },
+    { id:'ibnmajah', name: 'Sunan Ibn Majah', desc: 'Compiled by Ibn Majah (d. 887 CE) · Authentic Sunan collection' },
     { id:'malik', name: 'Muwatta Imam Malik', desc: 'Earliest compiled fiqh & hadith collection by Malik ibn Anas (d. 795 CE)' },
     { id:'qudsi', name: 'Forty Hadith Qudsi', desc: 'Forty narrations transmitting sacred meanings conveyed by the Prophet \uFDFA' }
   ];
@@ -99,9 +99,33 @@
     }).catch(() => col);
   }
 
-  function preloadRemoteCollections() {
-    // Explicit user-invoked preload only (never fired automatically on boot)
-    return Promise.all(REMOTE_COLLECTIONS.map(function(c) { return ensureHadithCollection(c.id).catch(() => null); }));
+  let _preloadPromise = null;
+  function preloadRemoteCollections(onLoaded) {
+    if (_preloadPromise) return _preloadPromise;
+    if (typeof ContentCache === 'undefined' || typeof fetch !== 'function') return Promise.resolve([]);
+    const tasks = REMOTE_COLLECTIONS.map(function(c) {
+      return ensureHadithCollection(c.id).then(function(col) {
+        if (col && typeof onLoaded === 'function') {
+          try { onLoaded(col); } catch (e) {}
+        }
+        return col;
+      }).catch(() => null);
+    });
+    BUNDLED_IDS.forEach(function(id) { ensureBundledArabic(id).catch(() => null); });
+    _preloadPromise = Promise.all(tasks);
+    return _preloadPromise;
+  }
+
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    const _schedulePreload = function() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      setTimeout(function() { preloadRemoteCollections(); }, 1500);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', _schedulePreload, { once: true });
+    } else {
+      _schedulePreload();
+    }
   }
 
   window.HadithLibrary = { REMOTE_COLLECTIONS, ensureHadithCollection, ensureBundledArabic, preloadRemoteCollections, sanitizePlainText };

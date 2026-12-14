@@ -87,7 +87,8 @@
     const tabs = [
       { id: 'dhikr', label: 'Dhikr' },
       { id: 'morning', label: 'Dua' },
-      { id: 'quran', label: 'Quran' }
+      { id: 'quran', label: 'Quran' },
+      { id: 'hadith', label: 'Hadith' }
     ];
     return '<div class="iq-single-switcher" role="tablist" aria-label="' + escapeHTML(_t('Worship sections')) + '">' +
       tabs.map(function(tb) {

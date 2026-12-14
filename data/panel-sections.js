@@ -3,7 +3,7 @@
   window.PANEL_SECTIONS = {
     home: ['panel-today'],
     quests: ['panel-journeys'],
-    worship: ['panel-dhikr', 'panel-morning', 'panel-evening', 'panel-duas', 'panel-situational', 'panel-quran', 'panel-fasting', 'panel-charity', 'panel-memorization'],
+    worship: ['panel-dhikr', 'panel-morning', 'panel-evening', 'panel-duas', 'panel-situational', 'panel-quran', 'panel-hadith', 'panel-fasting', 'panel-charity', 'panel-memorization'],
     knowledge: ['panel-knowledge'],
     profile: ['panel-overview', 'panel-trophies', 'panel-stats']
   };

@@ -846,9 +846,13 @@
   }
   function iqLogKhatamPages(pages) {
     var p = Math.max(1, parseInt(pages, 10) || 1);
+    var prev = 0;
+    var next = 0;
     if (S) {
       if (!S.khatamGoal) S.khatamGoal = { targetDays: 30, pagesRead: 0, startDate: today() };
-      S.khatamGoal.pagesRead = Math.min(604, (S.khatamGoal.pagesRead || 0) + p);
+      prev = Math.max(0, Number(S.khatamGoal.pagesRead) || 0);
+      next = Math.min(604, prev + p);
+      S.khatamGoal.pagesRead = next;
       var l = tlog();
       if (l && l.d && !l.d.quran) {
         l.d.quran = true;
@@ -857,10 +861,24 @@
       }
       saveState();
     }
-    if (typeof window.grantCappedDailyXp === 'function') window.grantCappedDailyXp(p * 3, 'quran_pages', 15);
+    var added = Math.max(0, next - prev);
+    var xpEarned = added * 4;
+    var granted = false;
+    if (xpEarned > 0 && typeof window.grantCappedDailyXp === 'function') {
+      granted = !!window.grantCappedDailyXp(xpEarned, 'quran_pages', 20);
+    }
+    if (next >= 604 && prev < 604 && typeof window.grantDailyXp === 'function') {
+      window.grantDailyXp(100, 'khatam_complete|' + ((S && S.khatamGoal && S.khatamGoal.startDate) || today()));
+    }
     if (typeof window.checkQ === 'function') window.checkQ();
     if (typeof window.renderQuran === 'function') window.renderQuran();
-    toast(iqIcon('book-open'), '+' + p + ' Quran page(s) logged', false, 1800);
+    if (next >= 604 && prev < 604) {
+      toast(iqIcon('trophy'), 'Khatam complete! (+100 XP bonus)', false, 2800);
+    } else if (added > 0) {
+      toast(iqIcon('book-open'), '+' + added + ' Quran page' + (added === 1 ? '' : 's') + ' logged' + (granted ? ' (+' + xpEarned + ' XP)' : ''), false, 2000);
+    } else {
+      toast(iqIcon('book-open'), 'Khatam 604/604 already complete — Alhamdulillah!', false, 2000);
+    }
   }
   function openContentErrorModal(refLabel) {
     var esc = window.escapeHTML || function(s){ return String(s == null ? '' : s); };

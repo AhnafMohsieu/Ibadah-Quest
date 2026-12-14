@@ -8,7 +8,8 @@
   worship: [
     { id: 'dhikr', icon: 'beads', label: 'Dhikr' },
     { id: 'morning', icon: 'sunrise', label: 'Dua' },
-    { id: 'quran', icon: 'book-open', label: 'Quran' }
+    { id: 'quran', icon: 'book-open', label: 'Quran' },
+    { id: 'hadith', icon: 'bookmarks', label: 'Hadith' }
   ],
   knowledge: [
     { id: 'tafsir', icon: 'book-open', label: "Qur'an" },

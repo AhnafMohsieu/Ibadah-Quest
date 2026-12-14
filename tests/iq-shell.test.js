@@ -172,7 +172,7 @@ test('Worship single-row switcher and opt-in Devotions & Habits modules render a
 
   const switcher = sb.window.getWorshipSwitcherHtml('dhikr');
   assert.ok(switcher.includes('iq-single-switcher'), 'switcher uses .iq-single-switcher');
-  assert.ok(switcher.includes('Dhikr') && switcher.includes('Dua') && switcher.includes('Quran'), 'switcher has Practice tabs Dhikr, Dua, Quran');
+  assert.ok(switcher.includes('Dhikr') && switcher.includes('Dua') && switcher.includes('Quran') && switcher.includes('Hadith'), 'switcher has Practice tabs Dhikr, Dua, Quran, Hadith');
   assert.strictEqual(sb.window.isWorshipModuleEnabled('fasting'), true, 'fasting enabled by default when S.enabledModules absent');
 
   sb.window.renderDhikrCounter();

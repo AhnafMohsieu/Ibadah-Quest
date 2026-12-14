@@ -18,7 +18,7 @@ test('PANEL_SECTIONS covers every streamlined 5-tab section', () => {
     assert.ok(Array.isArray(s[key]) && s[key].length > 0, 'missing section: ' + key);
   }
   const allPanels = Object.values(s).flat();
-  assert.strictEqual(allPanels.length, 15, 'expected 15 streamlined panels across 5 sections');
+  assert.strictEqual(allPanels.length, 16, 'expected 16 streamlined panels across 5 sections');
 });
 
 test('every listed panel id exists in index.html', () => {
@@ -45,7 +45,7 @@ test('streamlined 15-panel shell & merged areas exist; retired panels gone', () 
   for (const p of [
     'panel-today', 'panel-journeys',
     'panel-dhikr', 'panel-morning', 'panel-evening', 'panel-duas', 'panel-situational',
-    'panel-quran', 'panel-fasting', 'panel-charity', 'panel-memorization',
+    'panel-quran', 'panel-hadith', 'panel-fasting', 'panel-charity', 'panel-memorization',
     'panel-knowledge', 'panel-overview', 'panel-trophies', 'panel-stats'
   ]) {
     assert.ok(html.includes(`id="${p}"`), 'missing ' + p);
