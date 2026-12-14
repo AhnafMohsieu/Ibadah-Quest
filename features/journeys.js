@@ -177,12 +177,17 @@
       ? `${_jn(streak)} ${_jt('day streak')} · ${_jt('Alhamdulillah — steady consistency')}`
       : _jt('Alhamdulillah — steady consistency');
 
+    const maxLv = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999);
+    const remXp = Math.max(0, nextTarget - curXp);
+    const nextHint = curLv < maxLv
+      ? `${_jn(remXp)} ${_mapEsc(_jt('XP to Lv'))} ${_jn(curLv + 1)}`
+      : _mapEsc(_jt('Max Level'));
     return `<article class="iq-map-hero-card">
       <img class="iq-hero-banner" src="assets/stitch/hero-garden-map.jpg" alt="" decoding="async">
       <div class="iq-map-hero-body">
         <div class="iq-map-hero-top">
           <div style="min-width:0;">
-            <div class="iq-map-hero-eyebrow iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} &middot; ${_mapEsc(_jt('Next:'))} ${_mapEsc(_jt(nextRankName))}</div>
+            <div class="iq-map-hero-eyebrow iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} &middot; ${nextHint}</div>
             <h1 class="iq-map-hero-title">${_mapEsc(_jt(rankName))}</h1>
             <p class="iq-map-hero-sub">${_mapEsc(subText)}</p>
           </div>

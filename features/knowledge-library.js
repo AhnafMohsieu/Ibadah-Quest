@@ -480,6 +480,9 @@
       window._knowledgeCat = _activeCat;
       window._knowledgeTopic = _activeTopic;
     }
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'knowledge', topic: resolved }, ''); } catch (e) {}
+    }
     _renderCurrentView();
     if (_activeTopic) _ensureTopicLoaded(_activeTopic);
   }
@@ -494,6 +497,9 @@
       window._knowledgeCat = _activeCat;
       window._knowledgeTopic = _activeTopic;
     }
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'knowledge', topic: resolved }, ''); } catch (e) {}
+    }
     _renderCurrentView();
     _ensureTopicLoaded(resolved);
   }
@@ -502,6 +508,9 @@
     _activeTopic = null;
     if (typeof window !== 'undefined') {
       window._knowledgeTopic = null;
+    }
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'knowledge', topic: resolved }, ''); } catch (e) {}
     }
     _renderCurrentView();
   }

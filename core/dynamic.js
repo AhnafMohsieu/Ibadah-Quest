@@ -172,13 +172,17 @@ function renderAll() {
     const prefix = document.getElementById('lvPrefix');
     if (!lv || !title || !bar || !label) return;
     const xp = S.xp || 0;
+    const maxLv = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999);
     const cur = xpFor(S.lv), nxt = xpFor(S.lv + 1);
     const prog = xp - cur, need = (nxt - cur) || 1;
+    const rem = Math.max(0, nxt - xp);
     if (prefix) prefix.textContent = _tr('Level', 'Level');
     lv.textContent = _fmtN(S.lv);
     title.textContent = _tr(lvTitle(S.lv), lvTitle(S.lv));
-    bar.style.width = Math.min(100, (prog / need) * 100) + '%';
-    label.textContent = _fmtN(prog) + ' / ' + _fmtN(need) + ' XP';
+    bar.style.width = (S.lv >= maxLv ? 100 : Math.min(100, (prog / need) * 100)) + '%';
+    label.textContent = (S.lv >= maxLv)
+      ? (_fmtN(xp) + ' XP · ' + _tr('Max Level', 'Max Level'))
+      : (_fmtN(prog) + ' / ' + _fmtN(need) + ' XP · ' + _fmtN(rem) + ' ' + _tr('to Lv', 'to Lv') + ' ' + _fmtN(S.lv + 1));
   }
   function renderStr() {
     const fire = document.getElementById('streakFire');
@@ -1736,6 +1740,9 @@ function renderAll() {
   function openQuranSurah(num) {
     quranCurrentSurah = num;
     quranCurrentJuz = null;
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'quran', surah: num }, ''); } catch (e) {}
+    }
     if (Number.isInteger(num) && num >= 1 && num <= 114) {
       _saveQuranPrefs({ lastSurah: num });
       if (typeof S === 'object' && S) {
@@ -1749,8 +1756,12 @@ function renderAll() {
   function openQuranJuz(juzNum) {
     quranCurrentJuz = juzNum;
     quranCurrentSurah = null;
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'quran', juz: juzNum }, ''); } catch (e) {}
+    }
     renderQuran();
   }
+  window._isQuranSubViewOpen = () => quranCurrentSurah !== null || quranCurrentJuz !== null;
 
   function globalAyahOf(surah, ayah) {
     let cum = 0;
@@ -1905,9 +1916,18 @@ function renderAll() {
     }
   }
 
-  function openHadithBook(colId, bookId) { hadithView = { level: 'hadiths', collectionId: colId, bookId }; renderHadith(); }
+  function openHadithBook(colId, bookId) {
+    hadithView = { level: 'hadiths', collectionId: colId, bookId };
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'hadith', colId: colId, bookId: bookId }, ''); } catch (e) {}
+    }
+    renderHadith();
+  }
 
   function openHadithCollection(id) {
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ subview: 'hadith', colId: id }, ''); } catch (e) {}
+    }
     const col = _allCollections().find(c => c.id === id);
     if (col && !col.remotePending) { hadithView = { level: 'books', collectionId: id, bookId: null }; renderHadith(); return; }
     const el = document.getElementById('hadithArea');
@@ -1928,6 +1948,7 @@ function renderAll() {
     else { hadithView = { level: 'collections', collectionId: null, bookId: null }; }
     renderHadith();
   }
+  window._isHadithSubViewOpen = () => hadithView.level !== 'collections';
 
   // -------------------------------------------------------
   // SCREEN READER & ACCESSIBILITY

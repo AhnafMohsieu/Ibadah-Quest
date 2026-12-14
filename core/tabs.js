@@ -435,8 +435,51 @@
   window.initBnavKeyboardNav = initBnavKeyboardNav;
   window.populateTier1Icons = populateTier1Icons;
 
+  function iqHandleBackGesture() {
+    if (typeof document !== 'undefined') {
+      var infoOv = document.getElementById('iqCardInfoOverlay');
+      if (infoOv) {
+        var cBtn = infoOv.querySelector('.iq-info-close');
+        if (cBtn) cBtn.click();
+        else if (infoOv.parentNode) infoOv.parentNode.removeChild(infoOv);
+        return true;
+      }
+      var notif = document.getElementById('iqNotifDrawer');
+      if (notif && notif.classList.contains('open') && typeof window.closeNotifDrawer === 'function') {
+        window.closeNotifDrawer();
+        return true;
+      }
+      for (var i = 0; i < ['iqPrayerSheet', 'iqChallengeSheet', 'iqMasjidSheet'].length; i++) {
+        var sh = document.getElementById(['iqPrayerSheet', 'iqChallengeSheet', 'iqMasjidSheet'][i]);
+        if (sh && sh.classList.contains('open') && typeof window.closeActiveSheet === 'function') {
+          window.closeActiveSheet();
+          return true;
+        }
+      }
+    }
+    if (typeof window.iqStepBackDua === 'function' && window.iqStepBackDua()) return true;
+    var qPanel = typeof document !== 'undefined' ? document.getElementById('panel-quran') : null;
+    if (qPanel && qPanel.classList.contains('active') && typeof window._isQuranSubViewOpen === 'function' && window._isQuranSubViewOpen()) {
+      if (window.App && typeof window.App.quranBack === 'function') window.App.quranBack();
+      return true;
+    }
+    var hPanel = typeof document !== 'undefined' ? document.getElementById('panel-hadith') : null;
+    if (hPanel && hPanel.classList.contains('active') && typeof window._isHadithSubViewOpen === 'function' && window._isHadithSubViewOpen()) {
+      if (window.App && typeof window.App.hadithBack === 'function') window.App.hadithBack();
+      return true;
+    }
+    var kPanel = typeof document !== 'undefined' ? document.getElementById('panel-knowledge') : null;
+    if (kPanel && kPanel.classList.contains('active') && window._knowledgeTopic && typeof window.closeKnowledgeTopic === 'function') {
+      window.closeKnowledgeTopic();
+      return true;
+    }
+    return false;
+  }
+
+  window.iqHandleBackGesture = iqHandleBackGesture;
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
     window.addEventListener('popstate', function(e) {
+      if (iqHandleBackGesture()) return;
       if (e && e.state && e.state.tab) {
         _isNavigatingBack = true;
         window._hashNavigating = true;
@@ -449,6 +492,13 @@
         }
       } else {
         goBackTab();
+      }
+    });
+  }
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('backbutton', function(e) {
+      if (iqHandleBackGesture() || goBackTab()) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
       }
     });
   }

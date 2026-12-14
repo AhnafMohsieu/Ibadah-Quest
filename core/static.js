@@ -678,7 +678,9 @@
   window.markHifzReviewed = markHifzReviewed;
   let _adhkarSubTab = 'morning';
   if (typeof window !== 'undefined') {
-    window._setAdhkarSubTab = function(t, sitKey) {
+    window._setAdhkarSubTab = function(t, sitKey, skipPush) {
+      const prevSub = _adhkarSubTab;
+      const prevSit = _situationalView;
       if (t === 'evening' || t === 'duas' || t === 'situational') {
         _adhkarSubTab = t;
       } else {
@@ -686,14 +688,33 @@
       }
       if (t !== 'situational') _situationalView = null;
       else if (sitKey !== undefined) _situationalView = sitKey;
+      if (!skipPush && typeof history !== 'undefined' && typeof history.pushState === 'function') {
+        if ((_situationalView && _situationalView !== prevSit) || (_adhkarSubTab !== 'morning' && _adhkarSubTab !== prevSub)) {
+          try { history.pushState({ subview: 'dua', sub: _adhkarSubTab, sit: _situationalView }, ''); } catch (e) {}
+        }
+      }
       renderMorning();
+    };
+    window.iqStepBackDua = function() {
+      const morningPanel = typeof document !== 'undefined' ? document.getElementById('panel-morning') : null;
+      if (!morningPanel || !morningPanel.classList.contains('active')) return false;
+      if (_adhkarSubTab === 'situational' && _situationalView) {
+        window._setAdhkarSubTab('situational', null, true);
+        return true;
+      }
+      if (_adhkarSubTab !== 'morning') {
+        window._setAdhkarSubTab('morning', null, true);
+        return true;
+      }
+      return false;
     };
   }
   function _renderMorningSituationalCards() {
     const keys = Object.keys(SITUATIONAL_DHIKR);
     if (_situationalView && SITUATIONAL_DHIKR[_situationalView]) {
       const cat = SITUATIONAL_DHIKR[_situationalView];
-      let sh = `<div class="section-title">${iqIcon(cat.icon)} ${escapeHTML(_t(cat.label))}</div>`;
+      let sh = `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('situational',null,true)"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Categories'))}</button>`;
+      sh += `<div class="section-title">${iqIcon(cat.icon)} ${escapeHTML(_t(cat.label))}</div>`;
       sh += '<div class="adhkar-list" style="display:flex;flex-direction:column;gap:12px;width:100%;align-items:stretch;">';
       const favs = S.sitFavs || [];
       const sorted = cat.dhikr.map(function(item, idx) { return { item: item, idx: idx }; }).sort(function(a, b) {
@@ -757,9 +778,9 @@
     const eyebrow = isDuas ? 'Hisn al-Muslim' : (isSit ? 'By Situation' : (isEve ? 'Evening Fortress' : 'Morning Fortress'));
     const title = isDuas ? 'Daily Duas & Supplications' : (isSit ? 'Situational Duas & Dhikr' : (isEve ? 'Evening Adhkar (After Asr)' : 'Morning Adhkar (After Fajr)'));
     const backBtnHtml = (isSit && _situationalView)
-      ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('situational',null)"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Categories'))}</button>`
+      ? ''
       : ((isDuas || isSit || isEve)
-        ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('morning')"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Morning'))}</button>`
+        ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('morning',null,true)"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Morning'))}</button>`
         : `<button type="button" class="quran-back-btn" onclick="App.activateTab('dhikr')"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Dhikr'))}</button>`);
 
     let h = getWorshipSwitcherHtml('morning') + backBtnHtml + `

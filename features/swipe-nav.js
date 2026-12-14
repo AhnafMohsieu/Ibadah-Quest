@@ -45,6 +45,7 @@
       var dy = e.changedTouches[0].clientY - startY;
       var dir = _swipeDir(startX, dx, dy, window.innerWidth);
       if (!dir) return;
+      if (dir === -1 && typeof window.iqHandleBackGesture === 'function' && window.iqHandleBackGesture()) return;
       var btns = document.querySelectorAll('.bnav-btn');
       var active = document.querySelector('.bnav-btn.active');
       if (!btns.length || !active) return;
