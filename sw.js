@@ -1,9 +1,11 @@
+/* eslint-env serviceworker */
 (function() {
   // Manifest-driven precache (core/precache-manifest.js).
   const CACHE_NAME = 'iq-cache-manifest';
   // Bump MANIFEST_REV whenever precache-manifest.js (or any precached URL) changes:
   // any byte change to this file forces browsers to install the new worker.
   // (Replaces the old CACHE_NAME v51/v52 bump discipline.)
+  // eslint-disable-next-line no-unused-vars
   const MANIFEST_REV = 112;
   const CDN_CACHE = 'iq-cdn-v1';
   const IS_LOCALHOST = !!(self.location && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname || ''));

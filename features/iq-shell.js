@@ -257,9 +257,6 @@
         : (worshipCues && worshipCues.isFriday
           ? '<button type="button" class="iq-cue-pill" onclick="App.activateTab(\'jumuah\')">' + icon('mosque') + ' <span>' + esc(tLabel("Jumu'ah Mubarak")) + '</span></button>'
           : '');
-      var hijriChipHtml = (worshipCues && worshipCues.hijriText)
-        ? '<span class="iq-hero-hijri iq-tabular">' + esc(worshipCues.hijriText) + '</span>'
-        : '';
       var nextPrayerHtml = nextP
         ? '<button type="button" class="iq-hero-next-bar iq-hero-sanctuary-prayer" onclick="window.openPrayerQiblaSheet && window.openPrayerQiblaSheet()" style="width:100%;border:none;font-family:inherit;cursor:pointer;text-align:start;">' +
             '<span class="iq-hero-next-lbl">' +
