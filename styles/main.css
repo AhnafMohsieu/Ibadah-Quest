@@ -4376,12 +4376,19 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px 24px calc(28px + env(safe-area-inset-bottom, 0px));
-  background: #FFF8F2;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: -22px;
+  padding: 0 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  z-index: 2;
   text-align: center;
+}
+
+.intro-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .intro-bismillah-card {
@@ -4390,7 +4397,7 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   border-radius: 20px;
   background: #FFFFFF;
   border: 1.5px solid #BEC9C6;
-  border-bottom-width: 3px;
+  box-shadow: 0 6px 18px rgba(0, 73, 69, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4407,7 +4414,7 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 }
 
 .intro-bismillah-divider {
-  width: 44px;
+  width: 48px;
   height: 2px;
   border-radius: 9999px;
   background: #D4AF37;
@@ -4415,8 +4422,8 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 
 .intro-subtitle {
   font-family: var(--iq-font-ui, 'Hind Siliguri', sans-serif);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: #3F4947;
   letter-spacing: 0.2px;
   text-align: center;
@@ -4425,25 +4432,230 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   opacity: 0;
 }
 
-.intro-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+.intro-welcome-card {
   width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1.5px solid #BEC9C6;
+  box-shadow: 0 4px 14px rgba(0, 73, 69, 0.06);
 }
 
-.intro-pillar-pill {
-  padding: 6px 12px;
-  border-radius: 9999px;
-  background: #FFF2DD;
-  border: 1.5px solid #F0D7A6;
+.intro-welcome-banner {
+  position: relative;
+  height: 138px;
+  overflow: hidden;
+}
+
+.intro-welcome-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.intro-welcome-banner-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 73, 69, 0.92) 0%, rgba(0, 73, 69, 0.45) 55%, transparent 100%);
+}
+
+.intro-welcome-headline {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.intro-welcome-copy {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.intro-welcome-msg {
+  margin: 0;
+  font-size: 0.92rem;
   color: #251A00;
+  line-height: 1.5;
+}
+
+.intro-welcome-hadith {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 0.82rem;
+  color: #3F4947;
+  line-height: 1.45;
+}
+
+.intro-cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro-restore-link {
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  color: #004945;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intro-restore-link:hover {
+  text-decoration: underline;
+}
+
+.intro-setup-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  background: #FFF8F2;
+  text-align: left;
+}
+
+.intro-setup-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.intro-setup-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.intro-setup-back {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #BEC9C6;
+  color: #251A00;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.intro-setup-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #3F4947;
+}
+
+.intro-setup-skip {
+  background: transparent;
+  border: none;
+  color: #004945;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.intro-setup-heading h2 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #251A00;
+  line-height: 1.2;
+}
+
+.intro-setup-heading p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #3F4947;
+  line-height: 1.45;
+}
+
+.intro-setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-setup-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #251A00;
+}
+
+.intro-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.intro-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-choice-card,
+.intro-choice-row {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1.5px solid #BEC9C6;
+  color: #251A00;
+  text-align: left;
+  cursor: pointer;
+}
+
+.intro-choice-card.active,
+.intro-choice-row.active {
+  border: 2px solid #004945;
+}
+
+.intro-choice-title {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #251A00;
+}
+
+.intro-choice-sub {
+  display: block;
   font-size: 0.78rem;
+  color: #3F4947;
+}
+
+.intro-choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
+.intro-choice-check {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #889391;
+}
+
+.intro-choice-row.active .intro-choice-check {
+  color: #004945;
+}
+
 .intro-btn{min-height:48px;width:100%;margin-top:4px;padding:13px 24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--iq-font-display,'Hind Siliguri',sans-serif);font-size:1.02rem;font-weight:700;background:#D4AF37;color:#1B1200;border:2px solid #A8841D;border-bottom:4px solid #A8841D;border-radius:999px;cursor:pointer;opacity:0;}
+.intro-btn.intro-btn-visible{opacity:1;}
 
 .intro-btn:active {
   border-bottom-width: 2px;

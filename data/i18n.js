@@ -589,7 +589,18 @@
     'Daily Salah': { ar: 'الصلوات اليومية', bn: 'দৈনিক নামাজ' },
     'Dhikr & Quran': { ar: 'الذكر والقرآن', bn: 'জিকির ও কুরআন' },
     'Gentle Streaks': { ar: 'استمرارية هادئة', bn: 'সহজ ধারাবাহিকতা' },
-    'Begin Your Quest': { ar: 'ابدأ رحلتك', bn: 'আপনার যাত্রা শুরু করুন' }
+    'Begin Your Quest': { ar: 'ابدأ رحلتك الآن', bn: 'আপনার যাত্রা শুরু করুন' },
+    'Ibadah Quest': { ar: 'عبادة كويست', bn: 'ইবাদাহ কোয়েস্ট' },
+    'A quiet home for your daily ibadah.': { ar: 'مساحة هادئة لعبادتك اليومية.', bn: 'আপনার প্রতিদিনের ইবাদতের শান্ত ঠিকানা।' },
+    'Settle into your prayers, Quran, and dhikr at your own pace, one sincere day at a time.': { ar: 'حافظ على صلاتك وتلاوتك وذكرك على مهلك، يوماً هادئاً بعد يوم.', bn: 'নিজের গতিতে নামাজ, কুরআন ও জিকিরে মন দিন, প্রতিটি দিন হোক প্রশান্ত ও আন্তরিক।' },
+    '“The most beloved deeds to Allah are those done consistently, even if small.”': { ar: '«أحب الأعمال إلى الله أدومها وإن قل»', bn: '“আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।”' },
+    'Already have progress? Cloud Sync or Restore': { ar: 'هل لديك تقدم سابق؟ المزامنة السحابية أو الاستعادة', bn: 'আগের অগ্রগতি আছে? ক্লাউড সিঙ্ক বা রিস্টোর করুন' },
+    'QUICK SETUP': { ar: 'إعداد سريع', bn: 'দ্রুত সেটআপ' },
+    'Personalize Your Sanctuary': { ar: 'خصّص ملاذك اليومي', bn: 'আপনার ইবাদতের পরিবেশ সাজিয়ে নিন' },
+    'Pick your Quran script and regional prayer calculation method.': { ar: 'اختر خط المصحف وطريقة حساب أوقات الصلاة.', bn: 'আপনার পছন্দের কুরআনের লিপি ও নামাজের সময় গণনার পদ্ধতি বেছে নিন।' },
+    'Quran Script': { ar: 'خط القرآن', bn: 'কুরআনের লিপি' },
+    'Prayer Calculation': { ar: 'حساب أوقات الصلاة', bn: 'নামাজের সময় গণনা' },
+    "Enter Today's Sanctuary": { ar: 'ادخل ملاذ اليوم', bn: 'আজকের স্যাঙ্কচুয়ারিতে প্রবেশ করুন' }
   };
 
   function detectDefaultLang() {

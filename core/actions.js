@@ -1421,6 +1421,69 @@
   }
   window.startJourney = startJourney;
 
+  function iqOpenIntroSetup() {
+    var mainView = document.getElementById('introMainView');
+    var setupView = document.getElementById('introSetupView');
+    if (mainView && setupView) {
+      mainView.setAttribute('hidden', '');
+      setupView.removeAttribute('hidden');
+      return;
+    }
+    startJourney();
+  }
+  function iqBackToIntroMain() {
+    var mainView = document.getElementById('introMainView');
+    var setupView = document.getElementById('introSetupView');
+    if (mainView && setupView) {
+      setupView.setAttribute('hidden', '');
+      mainView.removeAttribute('hidden');
+    }
+  }
+  function iqSelectIntroChoice(btn) {
+    if (!btn) return;
+    var group = btn.getAttribute('data-group');
+    if (!group) return;
+    document.querySelectorAll('#introSetupView [data-group="' + group + '"]').forEach(function (other) {
+      var active = other === btn;
+      other.setAttribute('aria-pressed', active ? 'true' : 'false');
+      other.classList.toggle('active', active);
+      var chk = other.querySelector('.intro-choice-check');
+      if (chk) chk.innerHTML = active ? '&#10003;' : '&#9675;';
+    });
+  }
+  function iqFinishIntroSetup() {
+    var activeScript = document.querySelector('#introSetupView [data-group="script"][aria-pressed="true"]');
+    var activeCalc = document.querySelector('#introSetupView [data-group="calc"][aria-pressed="true"]');
+    if (activeScript) iqSetQuranScript(activeScript.getAttribute('data-value') || 'uthmani');
+    if (activeCalc && typeof window.updatePrayerSettings === 'function') {
+      var m = parseInt(activeCalc.getAttribute('data-value'), 10);
+      if (!isNaN(m)) window.updatePrayerSettings({ method: m });
+    }
+    startJourney();
+  }
+  function iqRestoreFromIntro() {
+    try { S.introSeen = true; } catch (e) {}
+    try { localStorage.setItem('iq_intro_seen', '1'); } catch (e) {}
+    try { saveState(); } catch (e) {}
+    var overlay = document.getElementById('introOverlay');
+    if (overlay) {
+      overlay.classList.remove('visible');
+      overlay.style.display = 'none';
+      overlay.style.opacity = '0';
+      overlay.style.pointerEvents = 'none';
+    }
+    if (window.Auth && typeof window.Auth.show === 'function') {
+      window.Auth.show('login');
+    } else {
+      startJourney();
+    }
+  }
+  window.iqOpenIntroSetup = iqOpenIntroSetup;
+  window.iqBackToIntroMain = iqBackToIntroMain;
+  window.iqSelectIntroChoice = iqSelectIntroChoice;
+  window.iqFinishIntroSetup = iqFinishIntroSetup;
+  window.iqRestoreFromIntro = iqRestoreFromIntro;
+
   function setupOfflineDetection() {
     try {
       if (typeof navigator === 'undefined' || typeof window === 'undefined') return;

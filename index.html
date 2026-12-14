@@ -156,33 +156,96 @@
           <div class="intro-emblem-card" aria-hidden="true">
             <img src="assets/stitch/emblem-lantern.jpg" alt="" width="80" height="80" decoding="async">
           </div>
-          <div class="intro-salam-pill">
-            <span class="intro-salam-dot" aria-hidden="true"></span>
-            <span data-i18n-text="As-salamu alaykum">As-salamu alaykum</span>
-          </div>
           <div class="intro-brand-mark">
-            <h1 class="iq-wordmark">Ibadah Quest</h1>
+            <h1 class="iq-wordmark" data-i18n-text="Ibadah Quest">Ibadah Quest</h1>
             <p class="iq-brand-tag" data-i18n-text="Your Daily Spiritual Sanctuary">Your Daily Spiritual Sanctuary</p>
           </div>
         </div>
       </div>
     </header>
-    <div class="intro-body">
-      <div class="intro-bismillah-card">
-        <div id="introBismillah" class="intro-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-        <div class="intro-bismillah-divider" aria-hidden="true"></div>
-        <div id="introSub" class="intro-subtitle" data-i18n-text="In the Name of Allah, The Most Merciful">In the Name of Allah,<br>The Most Merciful</div>
+    <main id="introMainView" class="intro-body">
+      <section aria-label="Opening invocation" class="intro-section-stack">
+        <article class="intro-bismillah-card">
+          <div id="introBismillah" class="intro-bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+          <div class="intro-bismillah-divider" aria-hidden="true"></div>
+          <div id="introSub" class="intro-subtitle" data-i18n-text="In the Name of Allah, The Most Merciful">In the Name of Allah,<br>The Most Merciful</div>
+        </article>
+
+        <article class="intro-welcome-card">
+          <div class="intro-welcome-banner">
+            <img src="assets/stitch/hero-garden-map.jpg" alt="Peaceful sunlit courtyard garden" decoding="async">
+            <div class="intro-welcome-banner-grad" aria-hidden="true"></div>
+            <p class="intro-welcome-headline" data-i18n-text="A quiet home for your daily ibadah.">A quiet home for your daily ibadah.</p>
+          </div>
+          <div class="intro-welcome-copy">
+            <p class="intro-welcome-msg" data-i18n-text="Settle into your prayers, Quran, and dhikr at your own pace, one sincere day at a time.">Settle into your prayers, Quran, and dhikr at your own pace, one sincere day at a time.</p>
+            <p class="intro-welcome-hadith" data-i18n-text="“The most beloved deeds to Allah are those done consistently, even if small.”">“The most beloved deeds to Allah are those done consistently, even if small.”</p>
+          </div>
+        </article>
+      </section>
+
+      <section aria-label="Get started" class="intro-cta-stack">
+        <button type="button" id="introBtn" class="intro-btn" onclick="window.iqOpenIntroSetup ? window.iqOpenIntroSetup() : window.startJourney()" aria-label="Begin Your Quest">
+          <span data-i18n-text="Begin Your Quest">Begin Your Quest</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" class="intro-restore-link" onclick="window.iqRestoreFromIntro && window.iqRestoreFromIntro()">
+          <span data-i18n-text="Already have progress? Cloud Sync or Restore">Already have progress? Cloud Sync or Restore</span>
+        </button>
+      </section>
+    </main>
+
+    <section id="introSetupView" hidden aria-label="Quick setup" class="intro-setup-view">
+      <div class="intro-setup-stack">
+        <div class="intro-setup-topbar">
+          <button type="button" class="intro-setup-back" aria-label="Back to welcome" onclick="window.iqBackToIntroMain && window.iqBackToIntroMain()">&larr;</button>
+          <span class="intro-setup-kicker" data-i18n-text="QUICK SETUP">QUICK SETUP</span>
+          <button type="button" class="intro-setup-skip" onclick="window.startJourney()" data-i18n-text="Skip">Skip</button>
+        </div>
+
+        <div class="intro-setup-heading">
+          <h2 data-i18n-text="Personalize Your Sanctuary">Personalize Your Sanctuary</h2>
+          <p data-i18n-text="Pick your Quran script and regional prayer calculation method.">Pick your Quran script and regional prayer calculation method.</p>
+        </div>
+
+        <div class="intro-setup-group">
+          <span class="intro-setup-label" data-i18n-text="Quran Script">Quran Script</span>
+          <div class="intro-choice-grid">
+            <button type="button" data-group="script" data-value="uthmani" aria-pressed="true" class="intro-choice-card active" onclick="window.iqSelectIntroChoice && window.iqSelectIntroChoice(this)">
+              <span class="intro-choice-title">Uthmani</span>
+              <span class="intro-choice-sub">Madani Mushaf</span>
+            </button>
+            <button type="button" data-group="script" data-value="indopak" aria-pressed="false" class="intro-choice-card" onclick="window.iqSelectIntroChoice && window.iqSelectIntroChoice(this)">
+              <span class="intro-choice-title">Indo-Pak</span>
+              <span class="intro-choice-sub">South Asian</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="intro-setup-group">
+          <span class="intro-setup-label" data-i18n-text="Prayer Calculation">Prayer Calculation</span>
+          <div class="intro-choice-list">
+            <button type="button" data-group="calc" data-value="3" aria-pressed="true" class="intro-choice-row active" onclick="window.iqSelectIntroChoice && window.iqSelectIntroChoice(this)">
+              <span>Muslim World League (MWL)</span>
+              <span class="intro-choice-check" aria-hidden="true">&#10003;</span>
+            </button>
+            <button type="button" data-group="calc" data-value="2" aria-pressed="false" class="intro-choice-row" onclick="window.iqSelectIntroChoice && window.iqSelectIntroChoice(this)">
+              <span>ISNA (North America)</span>
+              <span class="intro-choice-check" aria-hidden="true">&#9675;</span>
+            </button>
+            <button type="button" data-group="calc" data-value="1" aria-pressed="false" class="intro-choice-row" onclick="window.iqSelectIntroChoice && window.iqSelectIntroChoice(this)">
+              <span>Karachi (South Asia)</span>
+              <span class="intro-choice-check" aria-hidden="true">&#9675;</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="intro-pillars" aria-label="Highlights">
-        <span class="intro-pillar-pill" data-i18n-text="Daily Salah">Daily Salah</span>
-        <span class="intro-pillar-pill" data-i18n-text="Dhikr &amp; Quran">Dhikr &amp; Quran</span>
-        <span class="intro-pillar-pill" data-i18n-text="Gentle Streaks">Gentle Streaks</span>
-      </div>
-      <button id="introBtn" class="intro-btn" onclick="window.startJourney()" aria-label="Begin Your Quest">
-        <span data-i18n-text="Begin Your Quest">Begin Your Quest</span>
+
+      <button type="button" class="intro-btn intro-btn-visible" onclick="window.iqFinishIntroSetup ? window.iqFinishIntroSetup() : window.startJourney()">
+        <span data-i18n-text="Enter Today's Sanctuary">Enter Today's Sanctuary</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
-    </div>
+    </section>
   </div>
 </div>
 
