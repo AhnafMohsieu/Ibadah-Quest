@@ -5904,7 +5904,8 @@ html[data-theme="oled"] .verify-btn {
   justify-content: center;
   border-radius: 9999px;
 }
-.showcase-badge-wrap { margin: 4px 0; }
+.showcase-badge-wrap { width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; margin: 4px 0; }
+.showcase-badge-wrap img, .showcase-badge-wrap svg { max-width: 52px; max-height: 52px; object-fit: contain; display: block; }
 .showcase-rarity {
   display: inline-flex;
   align-items: center;
@@ -5916,7 +5917,8 @@ html[data-theme="oled"] .verify-btn {
 }
 .showcase-name { font-weight: 700; font-size: var(--fs-sm); color: var(--sc-on-surface, #181D18); }
 .showcase-desc { font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); line-height: 1.35; }
-.showcase-empty-icon { color: var(--sc-primary, #005F34); font-size: 1.5rem; }
+.showcase-empty-icon { color: var(--sc-primary, #005F34); width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.showcase-empty-icon img, .showcase-empty-icon svg { width: 32px; height: 32px; object-fit: contain; display: block; }
 .showcase-unlocked h4 { font-size: var(--fs-sm); font-weight: 700; margin: 12px 0 8px; color: var(--sc-on-surface, #181D18); }
 .showcase-unlocked-list { display: flex; flex-direction: column; gap: 8px; }
 .showcase-item {
@@ -5931,7 +5933,8 @@ html[data-theme="oled"] .verify-btn {
   border-inline-start-width: 5px;
 }
 .showcase-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-.showcase-item-thumb { display: inline-flex; align-items: center; flex-shrink: 0; }
+.showcase-item-thumb { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.showcase-item-thumb img, .showcase-item-thumb svg { max-width: 38px; max-height: 38px; object-fit: contain; display: block; }
 .showcase-item-meta { display: flex; flex-direction: column; min-width: 0; }
 .showcase-item-name { font-size: var(--fs-sm); font-weight: 700; color: var(--sc-on-surface, #181D18); }
 .showcase-item-tier { font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase; color: var(--sc-on-surface-variant, #3F4940); }
