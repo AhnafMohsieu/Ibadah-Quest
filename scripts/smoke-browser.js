@@ -79,8 +79,14 @@ async function run() {
     await page.goBack();
     await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
 
-    // 2. Inline Quick Setup flow (script + city + prayer calc)
+    // 2. Begin Your Quest opens Sign In first, then Quick Setup runs after Sign In
     await page.click('#introBtn');
+    await page.waitForSelector('#cloudAuthBackWelcomeBtn', { timeout: 5000 });
+    await page.click('#cloudAuthBackWelcomeBtn');
+    await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
+
+    // Open Quick Setup (as triggered after Sign In) and complete it
+    await page.evaluate(() => { window.iqOpenIntroSetup(); });
     await page.waitForSelector('#introSetupView:not([hidden])', { timeout: 5000 });
     await page.click('#introSetupView [data-group="script"][data-value="indopak"]');
     await page.selectOption('#introCitySelect', '1');

@@ -10,7 +10,22 @@
     } catch (e) {}
   }
 
+  function iqBeginFromWelcome() {
+    if (window.CloudSync && typeof window.CloudSync.getCachedUser === 'function' && !window.CloudSync.getCachedUser()) {
+      iqRestoreFromIntro();
+      return;
+    }
+    iqOpenIntroSetup();
+  }
+
   function iqOpenIntroSetup() {
+    var overlay = document.getElementById('introOverlay');
+    if (overlay) {
+      overlay.style.display = 'flex';
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+      overlay.classList.add('visible');
+    }
     var mainView = document.getElementById('introMainView');
     var setupView = document.getElementById('introSetupView');
     if (mainView && setupView) {
@@ -112,6 +127,7 @@
     }
   }
 
+  window.iqBeginFromWelcome = iqBeginFromWelcome;
   window.iqOpenIntroSetup = iqOpenIntroSetup;
   window.iqBackToIntroMain = iqBackToIntroMain;
   window.iqSelectIntroChoice = iqSelectIntroChoice;

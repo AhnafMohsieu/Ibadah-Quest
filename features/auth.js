@@ -709,20 +709,21 @@
         localStorage.setItem('iq_intro_seen', '1');
         if (typeof S !== 'undefined' && S) S.introSeen = true;
       } catch(e) {}
+      closeAuthOverlay();
+      if (typeof window.isOnboardingComplete === 'function' && !window.isOnboardingComplete() && typeof window.iqOpenIntroSetup === 'function') {
+        window.iqOpenIntroSetup();
+        return;
+      }
       var introOv = document.getElementById('introOverlay');
       if (introOv) {
         introOv.classList.remove('visible');
         introOv.style.display = 'none';
       }
-      closeAuthOverlay();
       if (typeof window.toast === 'function') {
         const ico = typeof window.iqIcon === 'function' ? window.iqIcon('sparkles') : '';
         window.toast(ico || '✨', 'Welcome to Ibadah Quest!');
       }
       if (typeof window.renderAll === 'function') window.renderAll();
-      if (typeof window.isOnboardingComplete === 'function' && !window.isOnboardingComplete()) {
-        setTimeout(function() { if (typeof window.startOnboarding === 'function') window.startOnboarding(); }, 350);
-      }
     },
 
     togglePinVisibility: function() {

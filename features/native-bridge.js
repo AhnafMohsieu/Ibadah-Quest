@@ -160,6 +160,9 @@
   }
 
   function _handleBackPress(appPlugin) {
+    if (typeof window.iqHandleBackGesture === 'function' && window.iqHandleBackGesture()) {
+      return;
+    }
     if (_hasOpenOverlay()) {
       if (typeof window.closeActiveSheet === 'function') {
         try { window.closeActiveSheet(); } catch (e) {}

@@ -186,7 +186,7 @@
       </section>
 
       <section aria-label="Get started" class="intro-cta-stack">
-        <button type="button" id="introBtn" class="intro-btn" onclick="window.iqOpenIntroSetup ? window.iqOpenIntroSetup() : window.startJourney()" aria-label="Begin Your Quest">
+        <button type="button" id="introBtn" class="intro-btn" onclick="window.iqBeginFromWelcome ? window.iqBeginFromWelcome() : (window.iqOpenIntroSetup ? window.iqOpenIntroSetup() : window.startJourney())" aria-label="Begin Your Quest">
           <span data-i18n-text="Begin Your Quest">Begin Your Quest</span>
           <span aria-hidden="true">&rarr;</span>
         </button>

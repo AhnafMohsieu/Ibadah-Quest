@@ -28,6 +28,31 @@
     if (!content) return;
 
     var startX = 0, startY = 0, track = false;
+    var edgeStartX = 0, edgeStartY = 0, edgeTrack = false;
+
+    document.addEventListener('touchstart', function(e) {
+      if (e.touches.length !== 1) { edgeTrack = false; return; }
+      var x = e.touches[0].clientX;
+      if (x <= 48) {
+        edgeTrack = true;
+        edgeStartX = x;
+        edgeStartY = e.touches[0].clientY;
+      } else {
+        edgeTrack = false;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function(e) {
+      if (!edgeTrack) return;
+      edgeTrack = false;
+      if (e.changedTouches.length !== 1) return;
+      var dx = e.changedTouches[0].clientX - edgeStartX;
+      var dy = e.changedTouches[0].clientY - edgeStartY;
+      if (dx >= 50 && Math.abs(dx) >= 1.4 * Math.abs(dy)) {
+        if (typeof window.iqHandleBackGesture === 'function' && window.iqHandleBackGesture()) return;
+        if (typeof window.goBackTab === 'function') window.goBackTab();
+      }
+    }, { passive: true });
 
     content.addEventListener('touchstart', function(e) {
       if (e.touches.length !== 1) { track = false; return; }

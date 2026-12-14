@@ -449,6 +449,13 @@
         if (typeof window.iqBackToIntroMain === 'function') window.iqBackToIntroMain();
         return true;
       }
+      for (var mi = 0; mi < ['confirmOverlay', 'iqPromptOverlay', 'iqAlertOverlay', 'amountModal', 'toastOverlay'].length; mi++) {
+        var mod = document.getElementById(['confirmOverlay', 'iqPromptOverlay', 'iqAlertOverlay', 'amountModal', 'toastOverlay'][mi]);
+        if (mod && mod.style.display && mod.style.display !== 'none') {
+          mod.style.display = 'none';
+          return true;
+        }
+      }
       var infoOv = document.getElementById('iqCardInfoOverlay');
       if (infoOv) {
         var cBtn = infoOv.querySelector('.iq-info-close');
