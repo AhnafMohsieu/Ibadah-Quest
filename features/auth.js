@@ -285,13 +285,14 @@
       : function(s) { return String(s == null ? '' : s); };
 
     if (!hasCloud) {
-      // Fallback for isolated unit-test environments without CloudSync
+      container.classList.remove('auth-overlay-stitch');
       const userLabel = user === 'default' ? _at('Account') : user;
       container.innerHTML = `<div class="auth-card" role="dialog" aria-modal="true"><h2 id="authLoginTitle" class="auth-title">${_at('Welcome to Ibadah Quest')}</h2><div class="auth-badge">${esc(userLabel)}</div></div>`;
       return;
     }
 
     if (isReset) {
+      container.classList.remove('auth-overlay-stitch');
       container.innerHTML = `
         <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
           <div class="auth-header">
@@ -320,78 +321,117 @@
       return;
     }
 
+    container.classList.add('auth-overlay-stitch');
+    const curLang = (typeof I18N !== 'undefined' && I18N.lang) || 'en';
+
     if (isForgot) {
       container.innerHTML = `
-        <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
-          <div class="auth-header">
-            <div class="auth-bismillah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-            <div class="auth-icon-crescent" style="font-size:2.1rem;margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--accent-bg);border:2px solid var(--accent);color:var(--accent-dark);">
-              ${userAvatar}
+        <div class="auth-stitch-frame">
+          <header class="auth-stitch-crest">
+            <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
+            <div class="intro-crest-gradient" aria-hidden="true"></div>
+            <div class="auth-stitch-crest-inner">
+              <div class="auth-stitch-topbar">
+                <button type="button" class="auth-stitch-back-pill" onclick="window.Auth.setCloudAuthTab('signin')" aria-label="Back to Sign In">&larr; ${_at('Back')}</button>
+              </div>
+              <div class="auth-stitch-brand">
+                <div class="auth-stitch-emblem"><img src="assets/stitch/emblem-lantern.jpg" alt="Ibadah Quest" width="64" height="64" decoding="async"></div>
+                <h1 class="auth-stitch-title">${_at('Ibadah Quest')}</h1>
+                <p class="auth-stitch-sub">${_at('Your Daily Spiritual Sanctuary')}</p>
+                <p class="auth-stitch-bismillah" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+              </div>
             </div>
-            <h2 id="authLoginTitle" class="auth-title">${_at('Reset Password')}</h2>
-            <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
-              ${_at('Enter your email and we will send a password reset link.')}
-            </p>
-          </div>
-          <form onsubmit="event.preventDefault(); window.Auth.submitPasswordReset();" class="auth-security-form" style="text-align:start;">
-            <div class="auth-field" style="margin-bottom:12px;">
-              <label for="cloudAuthEmail" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Email')}</label>
-              <input type="email" id="cloudAuthEmail" class="auth-text-input" placeholder="you@example.com" autocomplete="email" required style="width:100%;" />
-            </div>
-            <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
-            <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
-            <div class="auth-actions" style="display:flex;flex-direction:column;gap:8px;">
-              <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">${_at('Send Reset Link')}</button>
-              <button type="button" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Back to Sign In')}</button>
-            </div>
-          </form>
+          </header>
+          <main class="auth-stitch-main">
+            <section class="auth-stitch-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
+              <div class="auth-stitch-heading">
+                <h2 id="authLoginTitle">${_at('Reset Password')}</h2>
+                <p>${_at('Enter your email and we will send a Supabase password reset link.')}</p>
+              </div>
+              <form onsubmit="event.preventDefault(); window.Auth.submitPasswordReset();" class="auth-stitch-form">
+                <div class="auth-stitch-field">
+                  <label for="cloudAuthEmail">${_at('Email')}</label>
+                  <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+                <div id="cloudAuthError" class="auth-error-msg" style="display:none;"></div>
+                <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;"></div>
+                <button type="submit" id="cloudAuthSubmitBtn" class="auth-stitch-gold-btn">${_at('Send Reset Link')} &rarr;</button>
+                <button type="button" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Back to Sign In')}</button>
+              </form>
+            </section>
+          </main>
         </div>
       `;
       return;
     }
 
     let h = `
-      <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
-        <div class="auth-header">
-          <div class="auth-bismillah" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-          <div class="auth-icon-crescent" style="margin:4px auto 10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--sc-outline-variant, #BECABE);">
-            <img src="assets/icons/app-icon-192.png" alt="Ibadah Quest" width="64" height="64" style="display:block;width:100%;height:100%;object-fit:cover;" />
+      <div class="auth-stitch-frame">
+        <header class="auth-stitch-crest">
+          <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
+          <div class="intro-crest-gradient" aria-hidden="true"></div>
+          <div class="auth-stitch-crest-inner">
+            <div class="auth-stitch-topbar">
+              <button type="button" id="cloudAuthBackWelcomeBtn" class="auth-stitch-back-pill" onclick="window.iqBackFromAuthToWelcome ? window.iqBackFromAuthToWelcome() : window.Auth.close()">&larr; ${_at('Back to Welcome')}</button>
+              <div role="group" aria-label="Language" class="auth-stitch-lang-pill">
+                <button type="button" class="auth-stitch-lang-btn${curLang === 'en' ? ' active' : ''}" onclick="window.Auth.setAuthLang('en')">EN</button>
+                <button type="button" class="auth-stitch-lang-btn${curLang === 'bn' ? ' active' : ''}" onclick="window.Auth.setAuthLang('bn')">বাংলা</button>
+                <button type="button" class="auth-stitch-lang-btn${curLang === 'ar' ? ' active' : ''}" onclick="window.Auth.setAuthLang('ar')">العربية</button>
+              </div>
+            </div>
+            <div class="auth-stitch-brand">
+              <div class="auth-stitch-emblem"><img src="assets/stitch/emblem-lantern.jpg" alt="Ibadah Quest" width="64" height="64" decoding="async"></div>
+              <h1 class="auth-stitch-title">${_at('Ibadah Quest')}</h1>
+              <p class="auth-stitch-sub">${_at('Your Daily Spiritual Sanctuary')}</p>
+              <p class="auth-stitch-bismillah" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+            </div>
           </div>
-          <h2 id="authLoginTitle" class="auth-title">${_at(isSignup ? 'Create Your Account' : 'Sign In to Ibadah Quest')}</h2>
-          <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
-            ${_at('Sync your prayers, dhikr, streaks, and Qada backlog securely across devices.')}
-          </p>
-        </div>
+        </header>
 
-        <div class="iq-seg-group" role="tablist" aria-label="Authentication mode" style="margin-bottom:14px;">
-          <button type="button" role="tab" aria-selected="${!isSignup}" class="iq-seg-btn${!isSignup ? ' active' : ''}" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Sign In')}</button>
-          <button type="button" role="tab" aria-selected="${isSignup}" class="iq-seg-btn${isSignup ? ' active' : ''}" onclick="window.Auth.setCloudAuthTab('signup')">${_at('Create Account')}</button>
-        </div>
+        <main class="auth-stitch-main">
+          <section class="auth-stitch-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
+            <div class="auth-stitch-heading">
+              <h2 id="authLoginTitle">${_at(isSignup ? 'Create your account' : 'Welcome to the Sanctuary')}</h2>
+              <p>${_at(isSignup ? 'Save your prayers, Quran progress, and daily streaks across devices.' : 'Sync your prayers, Quran progress, and daily streaks across devices.')}</p>
+            </div>
 
-        <form onsubmit="event.preventDefault(); window.Auth.submitCloudAuth('${isSignup ? 'signup' : 'signin'}');" class="auth-security-form" style="text-align:start;">
-          <div class="auth-field" style="margin-bottom:10px;">
-            <label for="cloudAuthEmail" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Email')}</label>
-            <input type="email" id="cloudAuthEmail" class="auth-text-input" placeholder="you@example.com" autocomplete="email" required style="width:100%;" />
-          </div>
-          <div class="auth-field" style="margin-bottom:8px;">
-            <label for="cloudAuthPassword" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('Password')}</label>
-            <input type="password" id="cloudAuthPassword" class="auth-text-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" required style="width:100%;" />
-          </div>
-          ${!isSignup ? `<div style="text-align:end;margin-bottom:10px;"><button type="button" onclick="window.Auth.setCloudAuthTab('forgot')" style="background:none;border:none;color:var(--accent);font-size:0.8rem;font-weight:600;cursor:pointer;padding:4px 0;min-height:32px;">${_at('Forgot password?')}</button></div>` : ''}
+            <div class="auth-stitch-tabs" role="tablist" aria-label="Authentication mode">
+              <button type="button" role="tab" aria-selected="${!isSignup}" class="auth-stitch-tab${!isSignup ? ' active' : ''}" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Sign In')}</button>
+              <button type="button" role="tab" aria-selected="${isSignup}" class="auth-stitch-tab${isSignup ? ' active' : ''}" onclick="window.Auth.setCloudAuthTab('signup')">${_at('Create Account')}</button>
+            </div>
 
-          <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
-          <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
+            <form onsubmit="event.preventDefault(); window.Auth.submitCloudAuth('${isSignup ? 'signup' : 'signin'}');" class="auth-stitch-form">
+              <div class="auth-stitch-field">
+                <label for="cloudAuthEmail">${_at('Email')}</label>
+                <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" required />
+              </div>
 
-          <div class="auth-actions" style="display:flex;flex-direction:column;gap:8px;">
-            <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">
-              ${_at(isSignup ? 'Create Account & Start' : 'Sign In & Sync')}
-            </button>
-            <button type="button" id="cloudAuthBackWelcomeBtn" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.iqBackFromAuthToWelcome ? window.iqBackFromAuthToWelcome() : window.Auth.close()">
-              &larr; ${_at('Back to Welcome')}
-            </button>
-          </div>
-          <p style="margin:8px 0 0;font-size:0.75rem;text-align:center;color:var(--text2);">${_at('Sign in with your Supabase account to sync your progress online.')}</p>
-        </form>
+              <div class="auth-stitch-field">
+                <div class="auth-stitch-pw-row">
+                  <label for="cloudAuthPassword">${_at('Password')}</label>
+                  ${!isSignup ? `<button type="button" class="auth-stitch-forgot" onclick="window.Auth.setCloudAuthTab('forgot')">${_at('Forgot password?')}</button>` : ''}
+                </div>
+                <div class="auth-stitch-pw-wrap">
+                  <input type="password" id="cloudAuthPassword" class="auth-stitch-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" required />
+                  <button type="button" id="cloudAuthTogglePw" class="auth-stitch-eye" aria-label="Show password" onclick="window.Auth.toggleCloudPassword()">${_eyeSvg(false)}</button>
+                </div>
+              </div>
+
+              <div id="cloudAuthError" class="auth-error-msg" style="display:none;"></div>
+              <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;"></div>
+
+              <button type="submit" id="cloudAuthSubmitBtn" class="auth-stitch-gold-btn">
+                <span>${_at(isSignup ? 'Create Account & Begin' : 'Sign In & Begin Quest')}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+
+            <div class="auth-stitch-footer">
+              <span aria-hidden="true">&#128737;</span>
+              <span>${_at('Encrypted cloud backup powered by Supabase.')}</span>
+            </div>
+          </section>
+        </main>
       </div>
     `;
 

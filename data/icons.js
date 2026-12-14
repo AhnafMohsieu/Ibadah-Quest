@@ -272,13 +272,58 @@ function _iqAutoResolve(key) {
   return '';
 }
 
+const IQ_STITCH_ICONS = {
+  'ibadah_quest': 'assets/stitch/icons/ibadah_quest_app_icon.png',
+  'today': 'assets/stitch/icons/iq_icon_today.jpg',
+  'home': 'assets/stitch/icons/iq_icon_today.jpg',
+  'quests': 'assets/stitch/icons/iq_icon_quests.jpg',
+  'scroll': 'assets/stitch/icons/iq_icon_quests.jpg',
+  'practice': 'assets/stitch/icons/iq_icon_practice.jpg',
+  'knowledge': 'assets/stitch/icons/iq_icon_knowledge.jpg',
+  'garden': 'assets/stitch/icons/iq_icon_garden.jpg',
+  'fajr': 'assets/stitch/icons/iq_icon_fajr.jpg',
+  'dhuhr': 'assets/stitch/icons/iq_icon_dhuhr.jpg',
+  'asr': 'assets/stitch/icons/iq_icon_asr.jpg',
+  'maghrib': 'assets/stitch/icons/iq_icon_maghrib.jpg',
+  'isha': 'assets/stitch/icons/iq_icon_isha.jpg',
+  'tahajjud': 'assets/stitch/icons/iq_icon_tahajjud.jpg',
+  'duha': 'assets/stitch/icons/iq_icon_duha.jpg',
+  'jummah': 'assets/stitch/icons/iq_icon_jumuah.jpg',
+  'jumuah': 'assets/stitch/icons/iq_icon_jumuah.jpg',
+  'witr': 'assets/stitch/icons/iq_icon_witr.jpg',
+  'tarawih': 'assets/stitch/icons/iq_icon_taraweeh.jpg',
+  'taraweeh': 'assets/stitch/icons/iq_icon_taraweeh.jpg',
+  'adhkar': 'assets/stitch/icons/iq_icon_adhkar.jpg',
+  'dhikr': 'assets/stitch/icons/iq_icon_adhkar.jpg',
+  'beads': 'assets/stitch/icons/iq_icon_adhkar.jpg',
+  'dua': 'assets/stitch/icons/iq_icon_dua.jpg',
+  'duas': 'assets/stitch/icons/iq_icon_dua.jpg',
+  'istighfar': 'assets/stitch/icons/iq_icon_istighfar.jpg',
+  'salawat': 'assets/stitch/icons/iq_icon_salawat.jpg',
+  'mosque': 'assets/stitch/icons/iq_icon_mosque.jpg',
+  'masjid': 'assets/stitch/icons/iq_icon_mosque.jpg',
+  'quran': 'assets/stitch/icons/icon_sample_quran.jpg',
+  'book-open': 'assets/stitch/icons/icon_sample_quran.jpg',
+  'qibla': 'assets/stitch/icons/iq_icon_qibla.jpg',
+  'kaaba': 'assets/stitch/icons/iq_icon_qibla.jpg',
+  'streak': 'assets/stitch/icons/iq_icon_streak.jpg',
+  'flame': 'assets/stitch/icons/iq_icon_streak.jpg',
+  'charity': 'assets/stitch/icons/iq_icon_charity.jpg',
+  'fasting': 'assets/stitch/icons/iq_icon_fasting.jpg',
+  'xp': 'assets/stitch/icons/iq_icon_xp.jpg',
+  'hasana': 'assets/stitch/icons/iq_icon_xp.jpg'
+};
+
 /* Same keyword fallback but ranked by precedence: explicit map → keyword → none */
 function _iqResolve(key) {
   if (typeof key !== 'string') key = '';
   return IQ_IDS[key] || _iqAutoResolve(key) || key;
 }
 function _iqFile(key) {
-  const code = IQ_CODES[_iqResolve(key)];
+  if (typeof key === 'string' && IQ_STITCH_ICONS[key]) return IQ_STITCH_ICONS[key];
+  const resolved = _iqResolve(key);
+  if (IQ_STITCH_ICONS[resolved]) return IQ_STITCH_ICONS[resolved];
+  const code = IQ_CODES[resolved];
   return code ? 'assets/icons/emoji_u' + code.toLowerCase() + '.png' : '';
 }
 
@@ -301,6 +346,7 @@ function iqSrc(key) { return _iqFile(key); }
 window.IQ_EMOJI = IQ_EMOJI;
 window.IQ_CODES = IQ_CODES;
 window.IQ_IDS = IQ_IDS;
+window.IQ_STITCH_ICONS = IQ_STITCH_ICONS;
 window.iqIcon = iqIcon;
 window.iqEmoji = iqEmoji;
 window.iqSrc = iqSrc;

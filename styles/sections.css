@@ -573,3 +573,317 @@
 
 
 .intro-city-select{width:100%;padding:11px 14px;border-radius:14px;background:#FFFFFF;border:1.5px solid #BEC9C6;color:#251A00;font-size:0.92rem;font-weight:600;}
+
+/* Stitch Combined Welcome + Sign In */
+.auth-overlay.auth-overlay-stitch {
+  background: #FFF2DD;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.auth-stitch-frame {
+  width: 100%;
+  min-height: 100dvh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #FFF8F2;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .auth-overlay.auth-overlay-stitch {
+    padding: 24px;
+  }
+  .auth-stitch-frame {
+    max-width: 448px;
+    min-height: auto;
+    margin: auto 0;
+    border-radius: 28px;
+    border: 1.5px solid #BEC9C6;
+    box-shadow: 0 20px 50px rgba(0, 73, 69, 0.16);
+  }
+}
+
+.auth-stitch-crest {
+  position: relative;
+  flex-shrink: 0;
+  background: #004945;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 20px 44px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.auth-stitch-crest-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-stitch-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.auth-stitch-back-pill {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-stitch-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: #07635D;
+  border: 1px solid rgba(146, 220, 212, 0.25);
+}
+
+.auth-stitch-lang-btn {
+  padding: 4px 9px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #92DCD4;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-stitch-lang-btn.active {
+  background: #D4AF37;
+  color: #1B1200;
+}
+
+.auth-stitch-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.auth-stitch-emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  border: 2px solid #D4AF37;
+  overflow: hidden;
+  background: #004945;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  margin-bottom: 4px;
+}
+
+.auth-stitch-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-stitch-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.auth-stitch-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #92DCD4;
+}
+
+.auth-stitch-bismillah {
+  margin: 4px 0 0;
+  font-family: var(--iq-font-quran, 'Amiri Quran', serif);
+  font-size: 1.15rem;
+  color: rgba(255, 248, 242, 0.92);
+}
+
+.auth-stitch-main {
+  flex: 1;
+  padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  margin-top: -26px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-stitch-card {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1.5px solid #BEC9C6;
+  border-radius: 22px;
+  padding: 22px 18px 18px;
+  box-shadow: 0 8px 24px rgba(0, 73, 69, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.auth-stitch-heading {
+  text-align: center;
+}
+
+.auth-stitch-heading h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #251A00;
+}
+
+.auth-stitch-heading p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #3F4947;
+  line-height: 1.45;
+}
+
+.auth-stitch-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #FFF2DD;
+  border: 1px solid #BEC9C6;
+}
+
+.auth-stitch-tab {
+  padding: 8px 12px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #3F4947;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-stitch-tab.active {
+  background: #004945;
+  color: #FFFFFF;
+}
+
+.auth-stitch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.auth-stitch-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-stitch-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #251A00;
+}
+
+.auth-stitch-pw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-stitch-forgot {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #004945;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-stitch-pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-stitch-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #FFF8F2;
+  border: 1.5px solid #BEC9C6;
+  color: #251A00;
+  font-size: 0.96rem;
+}
+
+.auth-stitch-pw-wrap .auth-stitch-input {
+  padding-right: 42px;
+}
+
+.auth-stitch-eye {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #3F4947;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.auth-stitch-gold-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background: #D4AF37;
+  color: #1B1200;
+  border: 2px solid #A8841D;
+  border-bottom-width: 4px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.auth-stitch-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #BEC9C6;
+  font-size: 0.78rem;
+  color: #3F4947;
+  text-align: center;
+}
+
+.iq-icon {
+  border-radius: 6px;
+  object-fit: cover;
+}

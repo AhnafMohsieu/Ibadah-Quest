@@ -28,13 +28,25 @@ test('every emoji key has a codepoint and PNG file', () => {
   }
 });
 
-test('iqIcon(key) returns a path to an existing PNG, empty for unknown', () => {
-  assert.ok(sandbox.iqIcon('fajr').includes('assets/icons/emoji_u1f305.png'));
+test('iqIcon(key) returns a path to an existing icon asset, empty for unknown', () => {
+  assert.ok(sandbox.iqIcon('fajr').includes('assets/stitch/icons/iq_icon_fajr.jpg'));
   assert.strictEqual(sandbox.iqIcon('definitely_not_a_key'), '');
+});
+
+test('every Stitch icon asset in IQ_STITCH_ICONS exists on disk and is valid PNG/JPEG', () => {
+  const root = path.join(__dirname, '..');
+  for (const [k, rel] of Object.entries(sandbox.IQ_STITCH_ICONS || {})) {
+    const full = path.join(root, rel);
+    assert.ok(fs.existsSync(full), `missing Stitch icon for "${k}": ${rel}`);
+    const hdr = fs.readFileSync(full).slice(0, 4);
+    const isPng = hdr[0] === 0x89 && hdr[1] === 0x50 && hdr[2] === 0x4e && hdr[3] === 0x47;
+    const isJpg = hdr[0] === 0xff && hdr[1] === 0xd8 && hdr[2] === 0xff;
+    assert.ok(isPng || isJpg, `invalid image header for "${k}": ${rel}`);
+  }
 });
 
 test('iqSrc resolves ids through grammar maps', () => {
   const resolved = sandbox.iqSrc('quran');
   assert.ok(/<\/?.+>/.test(resolved) === false); // iqSrc returns a path, not a tag
-  assert.ok(resolved.endsWith('.png'));
+  assert.ok(/\.(png|jpg)$/i.test(resolved));
 });
