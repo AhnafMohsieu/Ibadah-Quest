@@ -59,6 +59,7 @@
     .tab-panel.active{display:block}
   </style>
   <link rel="stylesheet" href="styles/main.css?v=68">
+  <link rel="stylesheet" href="styles/sections.css?v=1">
   <script>
     window.__iqBootT0 = Date.now();
     window.__iqReload = function() { location.reload(); };
@@ -200,7 +201,7 @@
         <div class="intro-setup-topbar">
           <button type="button" class="intro-setup-back" aria-label="Back to welcome" onclick="window.iqBackToIntroMain && window.iqBackToIntroMain()">&larr;</button>
           <span class="intro-setup-kicker" data-i18n-text="QUICK SETUP">QUICK SETUP</span>
-          <button type="button" class="intro-setup-skip" onclick="window.startJourney()" data-i18n-text="Skip">Skip</button>
+          <button type="button" class="intro-setup-skip" onclick="window.iqSkipIntroSetup ? window.iqSkipIntroSetup() : window.startJourney()" data-i18n-text="Skip">Skip</button>
         </div>
 
         <div class="intro-setup-heading">
@@ -220,6 +221,18 @@
               <span class="intro-choice-sub">South Asian</span>
             </button>
           </div>
+        </div>
+
+        <div class="intro-setup-group">
+          <label class="intro-setup-label" for="introCitySelect" data-i18n-text="City / Location">City / Location</label>
+          <select id="introCitySelect" class="intro-city-select">
+            <option value="0">Dhaka (Bangladesh)</option>
+            <option value="1">Chattogram (Bangladesh)</option>
+            <option value="3">Makkah (Saudi Arabia)</option>
+            <option value="7">London (United Kingdom)</option>
+            <option value="8">New York (USA)</option>
+            <option value="">Other (Use Prayer Tab Later)</option>
+          </select>
         </div>
 
         <div class="intro-setup-group">
@@ -512,6 +525,7 @@
 
 <div id="onboardingOverlay" style="display:none"></div>
 <script src="features/onboarding.js?v=2" defer></script>
+<script src="features/intro-setup.js?v=1" defer></script>
 <script src="features/masjid-checkins.js?v=3" defer></script>
 <script src="features/qada-consistency.js?v=1" defer></script>
 <script src="features/iq-shell.js?v=11"></script>

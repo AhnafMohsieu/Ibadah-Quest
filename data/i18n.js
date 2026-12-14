@@ -599,6 +599,7 @@
     'Personalize Your Sanctuary': { ar: 'خصّص ملاذك اليومي', bn: 'আপনার ইবাদতের পরিবেশ সাজিয়ে নিন' },
     'Pick your Quran script and regional prayer calculation method.': { ar: 'اختر خط المصحف وطريقة حساب أوقات الصلاة.', bn: 'আপনার পছন্দের কুরআনের লিপি ও নামাজের সময় গণনার পদ্ধতি বেছে নিন।' },
     'Quran Script': { ar: 'خط القرآن', bn: 'কুরআনের লিপি' },
+    'City / Location': { ar: 'المدينة / الموقع', bn: 'শহর / অবস্থান' },
     'Prayer Calculation': { ar: 'حساب أوقات الصلاة', bn: 'নামাজের সময় গণনা' },
     "Enter Today's Sanctuary": { ar: 'ادخل ملاذ اليوم', bn: 'আজকের স্যাঙ্কচুয়ারিতে প্রবেশ করুন' }
   };

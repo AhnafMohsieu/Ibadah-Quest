@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node --test",
+    "test:browser": "node scripts/smoke-browser.js",
     "check-syntax": "node scripts/check-syntax.js",
     "check-precache": "node scripts/check-precache.js",
     "lint": "eslint --no-eslintrc -c .eslintrc.json \"**/*.js\" --ignore-pattern node_modules --ignore-pattern docs --ignore-pattern src --ignore-pattern tests --ignore-pattern assets/vendor --ignore-pattern www --ignore-pattern android --ignore-pattern ios --quiet",
