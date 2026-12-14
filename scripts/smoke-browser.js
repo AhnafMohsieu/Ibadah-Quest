@@ -73,17 +73,22 @@ async function run() {
     await page.click('.intro-lang-btn[data-lang="en"]');
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute('dir')), 'ltr');
 
-    // 1b. Open Sign In from Welcome, verify Google button, then go Back to Welcome
+    // 1b. Open Sign In from Welcome, verify Google button & language switch, then go Back to Welcome
     await page.click('.intro-restore-link');
-    await page.waitForSelector('#cloudAuthBackWelcomeBtn', { timeout: 5000 });
     await page.waitForSelector('#cloudAuthGoogleBtn', { timeout: 5000 });
+    await page.click('#authOverlay .intro-lang-btn[data-lang="bn"]');
+    assert.equal(await page.evaluate(() => document.getElementById('cloudAuthGoogleBtn').textContent.includes('Google')), true);
+    await page.click('#authOverlay .intro-lang-btn[data-lang="ar"]');
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('dir')), 'rtl');
+    await page.click('#authOverlay .intro-lang-btn[data-lang="en"]');
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('dir')), 'ltr');
     await page.goBack();
     await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
 
     // 2. Begin Your Quest opens Sign In first, then Quick Setup runs after Sign In
     await page.click('#introBtn');
-    await page.waitForSelector('#cloudAuthBackWelcomeBtn', { timeout: 5000 });
-    await page.click('#cloudAuthBackWelcomeBtn');
+    await page.waitForSelector('#cloudAuthGoogleBtn', { timeout: 5000 });
+    await page.goBack();
     await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
 
     // Open Quick Setup (as triggered after Sign In) and complete it

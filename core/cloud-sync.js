@@ -255,7 +255,13 @@
         provider: 'google',
         options: { redirectTo: redirectUrl }
       });
-      if (res && res.error) return { ok: false, error: res.error.message || 'Google sign-in failed.' };
+      if (res && res.error) {
+        var msg = String(res.error.message || 'Google sign-in failed.');
+        if (/unsupported provider|not enabled/i.test(msg)) {
+          msg = 'Google sign-in is not enabled on Supabase yet. Use Email & Password below, or enable Google in Supabase Authentication -> Providers.';
+        }
+        return { ok: false, error: msg };
+      }
       return { ok: true };
     } catch (e) {
       return { ok: false, error: (e && e.message) || 'Network error during Google sign-in.' };

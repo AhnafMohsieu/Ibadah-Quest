@@ -331,9 +331,6 @@
             <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
             <div class="intro-crest-gradient" aria-hidden="true"></div>
             <div class="auth-stitch-crest-inner">
-              <div class="auth-stitch-topbar">
-                <button type="button" class="auth-stitch-back-pill" onclick="window.Auth.setCloudAuthTab('signin')" aria-label="Back to Sign In">&larr; ${_at('Back')}</button>
-              </div>
               <div class="auth-stitch-brand">
                 <div class="auth-stitch-emblem"><img src="assets/stitch/emblem-lantern.jpg" alt="Ibadah Quest" width="64" height="64" decoding="async"></div>
                 <h1 class="auth-stitch-title">${_at('Ibadah Quest')}</h1>
@@ -371,12 +368,11 @@
           <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
           <div class="intro-crest-gradient" aria-hidden="true"></div>
           <div class="auth-stitch-crest-inner">
-            <div class="auth-stitch-topbar">
-              <button type="button" id="cloudAuthBackWelcomeBtn" class="auth-stitch-back-pill" onclick="window.iqBackFromAuthToWelcome ? window.iqBackFromAuthToWelcome() : window.Auth.close()">&larr; ${_at('Back to Welcome')}</button>
-              <div role="group" aria-label="Language" class="auth-stitch-lang-pill">
-                <button type="button" class="auth-stitch-lang-btn${curLang === 'en' ? ' active' : ''}" onclick="window.Auth.setAuthLang('en')">EN</button>
-                <button type="button" class="auth-stitch-lang-btn${curLang === 'bn' ? ' active' : ''}" onclick="window.Auth.setAuthLang('bn')">বাংলা</button>
-                <button type="button" class="auth-stitch-lang-btn${curLang === 'ar' ? ' active' : ''}" onclick="window.Auth.setAuthLang('ar')">العربية</button>
+            <div class="auth-stitch-topbar" style="justify-content:flex-end;">
+              <div role="group" aria-label="Language" class="intro-lang-pill">
+                <button type="button" data-lang="en" aria-pressed="${curLang === 'en'}" class="intro-lang-btn${curLang === 'en' ? ' active' : ''}" onclick="window.Auth.setAuthLang('en')">EN</button>
+                <button type="button" data-lang="bn" aria-pressed="${curLang === 'bn'}" class="intro-lang-btn${curLang === 'bn' ? ' active' : ''}" onclick="window.Auth.setAuthLang('bn')">বাংলা</button>
+                <button type="button" data-lang="ar" aria-pressed="${curLang === 'ar'}" class="intro-lang-btn${curLang === 'ar' ? ' active' : ''}" onclick="window.Auth.setAuthLang('ar')">العربية</button>
               </div>
             </div>
             <div class="auth-stitch-brand">
@@ -683,6 +679,24 @@
         return false;
       }
       return true;
+    },
+
+    setAuthLang: function(lang) {
+      if (typeof window.iqSetIntroLang === 'function') window.iqSetIntroLang(lang);
+      else if (typeof window.iqSetLang === 'function') window.iqSetLang(lang);
+      showAuthOverlay('login');
+    },
+
+    toggleCloudPassword: function() {
+      const inp = document.getElementById('cloudAuthPassword');
+      const btn = document.getElementById('cloudAuthTogglePw');
+      if (!inp) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = _eyeSvg(isHidden);
+        btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      }
     },
 
     setCloudAuthTab: function(mode) {
