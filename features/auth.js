@@ -401,6 +401,12 @@
             </div>
 
             <form onsubmit="event.preventDefault(); window.Auth.submitCloudAuth('${isSignup ? 'signup' : 'signin'}');" class="auth-stitch-form">
+              ${isSignup ? `
+              <div class="auth-stitch-field">
+                <label for="cloudAuthName">${_at('Full Name')}</label>
+                <input type="text" id="cloudAuthName" class="auth-stitch-input" placeholder="${_at('Your name')}" autocomplete="name" />
+              </div>` : ''}
+
               <div class="auth-stitch-field">
                 <label for="cloudAuthEmail">${_at('Email')}</label>
                 <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" required />
@@ -417,6 +423,17 @@
                 </div>
               </div>
 
+              ${isSignup ? `
+              <div class="auth-stitch-field">
+                <label for="cloudAuthConfirm">${_at('Confirm Password')}</label>
+                <input type="password" id="cloudAuthConfirm" class="auth-stitch-input" placeholder="${_at('Re-enter password')}" autocomplete="new-password" minlength="6" required />
+              </div>` : ''}
+
+              <label class="auth-stitch-remember">
+                <input type="checkbox" id="cloudAuthRemember" checked />
+                <span>${_at('Keep me signed in on this device')}</span>
+              </label>
+
               <div id="cloudAuthError" class="auth-error-msg" style="display:none;"></div>
               <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;"></div>
 
@@ -425,6 +442,23 @@
                 <span aria-hidden="true">&rarr;</span>
               </button>
             </form>
+
+            <div class="auth-stitch-oauth">
+              <div class="auth-stitch-divider">
+                <span></span>
+                <small>${_at('or')}</small>
+                <span></span>
+              </div>
+              <button type="button" id="cloudAuthGoogleBtn" class="auth-stitch-google-btn" onclick="window.Auth.submitGoogleAuth()">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+                  <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.05 21.17 7.21 24 12 24Z"></path>
+                  <path fill="#FBBC05" d="M5.03 14.02A7.19 7.19 0 0 1 4.65 12c0-.7.12-1.38.38-2.02V6.84H1.03A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.03 5.16l4-3.14Z"></path>
+                  <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.83 1.03 6.84l4 3.14C6.01 6.94 8.76 4.75 12 4.75Z"></path>
+                </svg>
+                <span>${_at('Continue with Google')}</span>
+              </button>
+            </div>
 
             <div class="auth-stitch-footer">
               <span aria-hidden="true">&#128737;</span>
@@ -696,10 +730,28 @@
       window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
     },
 
+    submitGoogleAuth: async function() {
+      const errEl = document.getElementById('cloudAuthError');
+      const gBtn = document.getElementById('cloudAuthGoogleBtn');
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      if (!window.CloudSync || typeof window.CloudSync.signInWithGoogle !== 'function') {
+        if (errEl) { errEl.textContent = _at('Google sign-in is unavailable offline.'); errEl.style.display = 'block'; }
+        return;
+      }
+      if (gBtn) gBtn.disabled = true;
+      const res = await window.CloudSync.signInWithGoogle();
+      if (gBtn) gBtn.disabled = false;
+      if (!res || !res.ok) {
+        if (errEl) { errEl.textContent = (res && res.error) || _at('Google sign-in failed.'); errEl.style.display = 'block'; }
+      }
+    },
+
     submitCloudAuth: async function(mode) {
       if (typeof window === 'undefined' || !window.CloudSync) return;
       const emailEl = document.getElementById('cloudAuthEmail');
       const passEl = document.getElementById('cloudAuthPassword');
+      const nameEl = document.getElementById('cloudAuthName');
+      const confirmEl = document.getElementById('cloudAuthConfirm');
       const errEl = document.getElementById('cloudAuthError');
       const okEl = document.getElementById('cloudAuthSuccess');
       const btnEl = document.getElementById('cloudAuthSubmitBtn');
@@ -708,6 +760,15 @@
       const password = passEl.value;
       if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
       if (okEl) { okEl.style.display = 'none'; okEl.textContent = ''; }
+      if (mode === 'signup' && confirmEl && confirmEl.value !== password) {
+        if (errEl) { errEl.textContent = _at('Passwords do not match. Please check and try again.'); errEl.style.display = 'block'; }
+        confirmEl.focus();
+        return;
+      }
+      if (mode === 'signup' && nameEl && nameEl.value.trim() && typeof window.S !== 'undefined' && window.S) {
+        window.S.name = nameEl.value.trim();
+        if (typeof window.saveState === 'function') window.saveState();
+      }
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at(mode === 'signup' ? 'Creating account…' : 'Signing in…'); }
 
       const res = mode === 'signup'

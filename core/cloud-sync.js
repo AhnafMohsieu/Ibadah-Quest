@@ -244,6 +244,24 @@
     }
   }
 
+  async function signInWithGoogle() {
+    var client = _ensureClient();
+    if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
+    try {
+      var redirectUrl = (typeof window !== 'undefined' && window.location && /^https?:/.test(window.location.protocol))
+        ? (window.location.origin + window.location.pathname)
+        : 'https://ahnafmohsieu.github.io/Ibadah-Quest/';
+      var res = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: redirectUrl }
+      });
+      if (res && res.error) return { ok: false, error: res.error.message || 'Google sign-in failed.' };
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: (e && e.message) || 'Network error during Google sign-in.' };
+    }
+  }
+
   async function signIn(email, password) {
     var client = _ensureClient();
     if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
@@ -611,6 +629,7 @@
     init: init,
     signUp: signUp,
     signIn: signIn,
+    signInWithGoogle: signInWithGoogle,
     resetPassword: resetPassword,
     updatePassword: updatePassword,
     signOut: signOut,

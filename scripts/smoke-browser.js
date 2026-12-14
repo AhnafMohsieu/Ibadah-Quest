@@ -73,9 +73,10 @@ async function run() {
     await page.click('.intro-lang-btn[data-lang="en"]');
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute('dir')), 'ltr');
 
-    // 1b. Open Sign In from Welcome, then go Back to Welcome via button & browser back
+    // 1b. Open Sign In from Welcome, verify Google button, then go Back to Welcome
     await page.click('.intro-restore-link');
     await page.waitForSelector('#cloudAuthBackWelcomeBtn', { timeout: 5000 });
+    await page.waitForSelector('#cloudAuthGoogleBtn', { timeout: 5000 });
     await page.goBack();
     await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
 

@@ -887,3 +887,64 @@
   border-radius: 6px;
   object-fit: cover;
 }
+
+.auth-stitch-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #3F4947;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auth-stitch-remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: #004945;
+}
+
+.auth-stitch-oauth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-stitch-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-stitch-divider span {
+  flex: 1;
+  height: 1px;
+  background: #BEC9C6;
+}
+
+.auth-stitch-divider small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3F4947;
+}
+
+.auth-stitch-google-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: #FFF8F2;
+  border: 1.5px solid #BEC9C6;
+  color: #251A00;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.auth-stitch-google-btn:hover {
+  background: #DAE5E2;
+}

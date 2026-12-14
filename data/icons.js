@@ -278,6 +278,7 @@ const IQ_STITCH_ICONS = {
   'home': 'assets/stitch/icons/iq_icon_today.jpg',
   'quests': 'assets/stitch/icons/iq_icon_quests.jpg',
   'scroll': 'assets/stitch/icons/iq_icon_quests.jpg',
+  'dailyquest': 'assets/stitch/icons/iq_icon_dailyquest.png',
   'practice': 'assets/stitch/icons/iq_icon_practice.jpg',
   'knowledge': 'assets/stitch/icons/iq_icon_knowledge.jpg',
   'garden': 'assets/stitch/icons/iq_icon_garden.jpg',
@@ -311,7 +312,21 @@ const IQ_STITCH_ICONS = {
   'charity': 'assets/stitch/icons/iq_icon_charity.jpg',
   'fasting': 'assets/stitch/icons/iq_icon_fasting.jpg',
   'xp': 'assets/stitch/icons/iq_icon_xp.jpg',
-  'hasana': 'assets/stitch/icons/iq_icon_xp.jpg'
+  'hasana': 'assets/stitch/icons/iq_icon_xp.jpg',
+  'levelup': 'assets/stitch/icons/iq_icon_levelup.png',
+  'badges': 'assets/stitch/icons/iq_icon_badge.png',
+  'award': 'assets/stitch/icons/iq_icon_badge.png',
+  'trophy': 'assets/stitch/icons/iq_icon_badge.png',
+  'leaderboard': 'assets/stitch/icons/iq_icon_leaderboard.png',
+  'profile': 'assets/stitch/icons/iq_icon_profile.png',
+  'user': 'assets/stitch/icons/iq_icon_profile.png',
+  'adhan': 'assets/stitch/icons/iq_icon_adhan.png',
+  'bell': 'assets/stitch/icons/iq_icon_adhan.png',
+  'hijri': 'assets/stitch/icons/iq_icon_hijri.png',
+  'calendar-days': 'assets/stitch/icons/iq_icon_hijri.png',
+  'language': 'assets/stitch/icons/iq_icon_language.png',
+  'globe': 'assets/stitch/icons/iq_icon_language.png',
+  'settings': 'assets/stitch/icons/iq_icon_settings.png'
 };
 
 /* Same keyword fallback but ranked by precedence: explicit map → keyword → none */
