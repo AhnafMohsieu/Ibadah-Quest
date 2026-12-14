@@ -1,21 +1,21 @@
 # Contributing to Ibadah Quest
 
-Thank you for helping improve **Ibadah Quest**! Follow the conventions below to keep the PWA, native Capacitor build, and test suite clean.
+Thanks for helping improve **Ibadah Quest**. Follow the notes below to keep the web app, native mobile builds, and test suite in good shape.
 
 ## Local Setup
 
-1. Clone the repository and install dev dependencies:
+1. Clone the repository and install development dependencies:
    ```bash
    npm install
    ```
-2. Serve the app locally (required for Service Worker & ES/asset fetches):
+2. Start a local static server so the service worker and scripts load properly:
    ```bash
    python -m http.server 8000
    ```
 
-## Verification Gates
+## Checks Before Committing
 
-Run every check before committing or opening a pull request:
+Run all of these commands before committing or opening a pull request:
 
 ```bash
 npm run prepare:native
@@ -25,9 +25,9 @@ npm test
 npm run lint
 ```
 
-## Project Conventions
+## Conventions
 
-- **No bundler:** Scripts load via `<script>` tags in `index.html` using IIFEs with explicit `window.*` / `window.App` exports.
-- **Precache manifest:** If you add or rename runtime files, update `core/precache-manifest.js`, bump `MANIFEST_REV` in `sw.js`, and verify with `npm run check-precache`.
-- **XSS safety:** Always escape user/external strings with `escapeHTML()` before inserting into `innerHTML`.
-- **Tests:** Add or update unit tests in `tests/` alongside any feature, routing, schema, or UI contract changes.
+- **No bundler:** Scripts load via `<script>` tags in `index.html` using IIFEs that export functions on `window` and `window.App`.
+- **Precache manifest:** Whenever you add or rename runtime files, update `core/precache-manifest.js`, bump `MANIFEST_REV` in `sw.js`, and verify with `npm run check-precache`.
+- **HTML escaping:** Escape dynamic or external text with `escapeHTML()` before inserting it into `innerHTML`.
+- **Tests:** Add or update tests in `tests/` whenever you change behavior, routing, schemas, or UI contracts.

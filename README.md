@@ -2,7 +2,7 @@
 
 [![Live App](https://img.shields.io/badge/live-demo-005F34?style=flat-square)](https://ahnafmohsieu.github.io/Ibadah-Quest/) [![Android APK](https://img.shields.io/badge/Android-APK-147A46?style=flat-square)](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
-> **Prayer · Deeds · Knowledge · Growth** — an online Islamic worship tracker, PWA, and Capacitor mobile app (English, Bangla, Arabic with full RTL).
+> **Prayer, Deeds, Knowledge, and Growth.** An online Islamic worship tracker for Android, iPhone, and the web in English, Bangla, and Arabic.
 
 <p align="center">
   <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
@@ -10,122 +10,92 @@
   </a>
 </p>
 
----
+## What Is Inside
 
-## Core Experience (5-Pillar Navigation)
+The app is organized around five main sections at the bottom of your screen:
 
-- **Today**
-  - Log **Fajr, Dhuhr, Asr, Maghrib, and Isha** as **On Time**, **Qada**, or **Missed**, with daily shuffled XP rewards, segment breakdowns (`Fard`, `Sunnah`, `Witr`, `Nafl`), and a Qada recovery checklist (`3 Qul`, `100× Istighfar`, `10× Ayatul Kursi`) featuring inline Surah & verse previews.
-  - Live **Prayer Times & Qibla Compass** slide-over sheet powered by `adhan@4.4.6` (city presets, GPS, Hanafi/Shafi'i Asr, High-Latitude rules, Hijri offset), **Masjid Check-ins**, **Voluntary Prayers**, **Extra Good Deeds**, and **Daily Challenges**.
-- **Quests**
-  - Daily quests, streak milestones, and **Ranks** (`Levels 1–999` with 999 unique rank titles, moderate exponential XP curve, and next-5-level XP roadmap).
-- **Practice**
-  - **Dhikr:** Focused Tasbih counter with presets, progress tracking, haptics toggle, and daily XP caps.
-  - **Dua:** Unified **Morning**, **Evening**, **Daily Duas**, and **Situational** supplications with step-by-step back navigation & swipe gesture support.
-  - **Quran:** Complete `114` Surahs & `30` Juz (Uthmani & Indo-Pak scripts, English & Bangla translations), verse bookmarks, audio recitation bar, and **Khatam Planner** (`604` pages with `+4 XP/page` + `+100 XP` completion bonus).
-  - **Hadith:** Bundled and auto-cached authentic collections (*Sahih al-Bukhari*, *Sahih Muslim*, *40 Hadith Nawawi*, *Sunan Abi Dawud*, *Jami at-Tirmidhi*, *Sunan an-Nasa'i*, *Sunan Ibn Majah*, *Muwatta Malik*, *Hadith Qudsi*) with Arabic audio & source verification.
-- **Knowledge**
-  - Searchable library organized into **Tafsir** (Ibn Kathir browser), **Fiqh** (jurisprudence, Aqeedah, `99 Names of Allah`, Wudu), **Sunnah** (Prophetic ways, virtues, family, community, wellness, Jumu'ah), and **Seerah** (Prophets, Companions, Scholars, Hereafter).
-- **Profile**
-  - Collectible **Achievement Showcase** & **Trophy Cabinet**, **Spiritual Garden**, **Analytics** (weekly comparisons & smart insights), **Zakat Calculator**, **Cloud Sync** (Supabase Auth + PostgreSQL RLS), JSON/CSV backup & restore, and **Theme/Language/Reminder Settings**.
+- **Today** lets you log Fajr, Dhuhr, Asr, Maghrib, and Isha as On Time, Qada, or Missed. Each prayer gives daily XP with a clear breakdown across Fard, Sunnah, Witr, and Nafl. Qada prayers include a recovery checklist (3 Qul, 100x Istighfar, and 10x Ayatul Kursi) with clickable Surah and verse previews so you know exactly what to recite. You also get live prayer times, a Qibla compass, Masjid check-ins, voluntary prayers, extra good deeds, and daily challenges.
+- **Quests** tracks your daily goals, streaks, and your rank journey across 999 unique levels, showing exactly how much XP you need for the next level and the next five ranks ahead.
+- **Practice** brings together **Dhikr** (with a focused Tasbih counter, presets, and haptics), **Dua** (combining Morning Adhkar, Evening Adhkar, Daily Duas, and Situational supplications with easy back buttons and swipe gestures), **Quran** (all 114 Surahs and 30 Juz in Uthmani or Indo-Pak script with English and Bangla translations, bookmarks, audio playback, and a Khatam Planner that rewards XP per page), and **Hadith** (authentic collections pre-loaded for fast access with Arabic audio).
+- **Knowledge** gives you a searchable library split into **Tafsir** (Ibn Kathir commentary), **Fiqh** (everyday rulings, Aqeedah, 99 Names of Allah, and Wudu), **Sunnah** (Prophetic character, family, community, wellness, and Jumu'ah), and **Seerah** (lives of the Prophets, Companions, and Scholars).
+- **Profile** holds your Achievement Showcase, Trophy Cabinet, Spiritual Garden, weekly analytics, Zakat calculator, Cloud Sync (via Supabase), JSON/CSV backup and restore, and theme or language settings.
 
----
+## Download and Install
 
-## Download & Install
+You do not need the Play Store or App Store to use Ibadah Quest on your phone:
 
-- **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) and tap to install directly (no Play Store needed).
-- **iPhone / iPad (No App Store / No PC Needed):** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** -> **Share** -> **Add to Home Screen** for full-screen app mode.
-- **iPhone / iPad (Sideload `.ipa`):** Download [Ibadah-Quest-iOS-unsigned.ipa](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-iOS-unsigned.ipa) and install with a free Apple ID via AltStore, SideStore, or Sideloadly.
-- **Web / PWA:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
-
----
+- **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) and tap to install directly.
+- **iPhone and iPad (Instant Install):** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari**, tap **Share**, and choose **Add to Home Screen**. It opens full-screen like a native app with your progress saved.
+- **iPhone and iPad (Sideload `.ipa`):** Download [Ibadah-Quest-iOS-unsigned.ipa](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-iOS-unsigned.ipa) and install it with a free Apple ID using AltStore, SideStore, or Sideloadly.
+- **Web Browser:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| **UI & Styling** | Vanilla JavaScript (IIFE modules) + CSS Design System (`styles/main.css`) |
-| **Prayer & Qibla** | Bundled `adhan@4.4.6` (MIT) + Hijri calendar |
-| **Storage & Sync** | IndexedDB + `localStorage` (`iq9_user_*`) + Supabase Auth & PostgreSQL RLS |
-| **PWA & Native** | Service Worker (`sw.js`, `core/precache-manifest.js`) + Capacitor (`android/`, `ios/`) |
-| **Fonts & i18n** | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (EN, BN, AR/RTL) |
-| **Fonts & i18n** | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (EN, BN, AR/RTL) |
-| **Charts & QA** | Canvas 2D API, Node.js test runner (`node --test`), ESLint |
+| Area | Built With |
+| --- | --- |
+| Interface and Styling | Vanilla JavaScript and custom CSS (`styles/main.css`) |
+| Prayer Times and Qibla | `adhan@4.4.6` and Hijri calendar calculations |
+| Storage and Sync | IndexedDB, `localStorage`, and Supabase Auth + PostgreSQL RLS |
+| Mobile Packaging | Service Worker (`sw.js`) and Capacitor (`android/`, `ios/`) |
+| Fonts and Languages | `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (English, Bangla, Arabic RTL) |
+| Charts and Testing | Canvas 2D API, Node.js test runner (`node --test`), and ESLint |
 
----
+## Running Locally
 
-## Getting Started
-
-### Run Locally
+Serve the folder with any local static server so the service worker and scripts load properly:
 
 ```bash
-# Recommended for PWA / Service Worker testing
 npx serve .
 # or
 python -m http.server 8000
 ```
 
-### Verification & Tooling
+Run checks and tests:
 
 ```bash
-npm test                 # Run unit & contract test suite (node --test)
-npm run check-syntax     # Parse all JS files as classic scripts
-npm run check-precache   # Verify sw.js & core/precache-manifest.js coverage
-npm run lint             # Run ESLint across core, data, features, and scripts
-npm run prepare:native   # Build web bundle into www/ for Capacitor
+npm test                 # Run unit and contract tests
+npm run check-syntax     # Check syntax across all JS files
+npm run check-precache   # Verify sw.js and precache manifest coverage
+npm run lint             # Run ESLint
+npm run prepare:native   # Build the www/ bundle for Capacitor
 ```
 
----
-
-## Project Structure
+## Project Layout
 
 ```text
 IQ/
-├── index.html                   # Single-page app shell & 5-pillar viewports
-├── manifest.json                # Web App Manifest & PWA widget definitions
-├── sw.js                        # Service worker (cache-first core + CDN runtime cache)
-├── capacitor.config.json        # Capacitor Android / iOS wrapper configuration
-├── core/                        # Boot, state, XP, prayers, rendering & storage engine
-│   ├── actions.js               # App facade, modals, Khatam & Qada info actions
-│   ├── dynamic.js               # Dynamic UI renderers (Quran, Hadith, Analytics, Profile)
-│   ├── static.js                # Worship switchers, Dhikr counter, unified Dua views
-│   ├── render-prayers.js        # Prayer cards, Qada penalties & Prayer/Qibla sheet
-│   ├── state.js                 # State schema, xpFor/lvFrom/lvTitle, migrations
-│   ├── tabs.js                  # 5-pillar routing, back-gesture & history stack
-│   ├── storage.js / backup.js / recovery.js / cloud-sync.js
-│   └── xp.js / prayers.js / dhikr.js / quests.js / precache-manifest.js
-├── data/                        # Static data, translations, 999 level titles & pools
-│   ├── levels.js                # 999 unique level titles (LEVELS + LEVEL_TITLES)
-│   ├── tab-groups.js            # 5-pillar tab definitions
-│   ├── panel-sections.js        # Section-to-panel mapping
-│   ├── hadith-collections.js    # Bundled Bukhari, Muslim & 40 Hadith Nawawi
-│   ├── i18n.js / icons.js / prayers.js / quests.js / achievements.js
-│   └── pools/                   # Quran, Bangla/Indo-Pak scripts, Tafsir, Fiqh, Seerah
-├── features/                    # Modular feature & analytics scripts
-│   ├── iq-shell.js              # Sunlit Courtyard hero, sheets, notification drawer
-│   ├── knowledge-library.js     # Unified Tafsir, Fiqh, Sunnah & Seerah browser
-│   ├── hadith-library.js        # Background pre-loader & normalizer for Hadith collections
-│   ├── journeys.js              # Quests & Next-5 Ranks progression view
-│   ├── qada-consistency.js      # Qada backlog & prayer consistency insights
-│   ├── analytics/               # Weekly comparisons, smart insights & Canvas charts
-│   └── widgets/                 # PWA widget data providers
-├── styles/main.css              # Complete Sunlit Courtyard theme & responsive layout CSS
-├── assets/                      # Icons, fonts, Stitch artwork & bundled vendor libs
-├── scripts/                     # Syntax check, precache verifier & Capacitor bundle prep
-├── supabase/                    # SQL migrations & schema policies for Cloud Sync
-├── tests/                       # 570+ unit, routing, schema, security & UI contract tests
-├── docs/                        # Audit notes, architecture docs, user guide & screenshots
-├── android/ & ios/              # Native Capacitor projects
-└── .github/workflows/           # CI checks & Android release build workflows
+├── index.html                   App shell and 5-pillar viewports
+├── manifest.json                Web App Manifest and widget metadata
+├── sw.js                        Service worker and cache manifest
+├── capacitor.config.json        Capacitor Android and iOS configuration
+├── core/                        State, XP, prayers, renderers, storage, and routing
+│   ├── actions.js               App facade, modals, Khatam and Qada info popups
+│   ├── dynamic.js               Quran, Hadith, Analytics, and Profile renderers
+│   ├── static.js                Practice switchers, Dhikr counter, and Dua views
+│   ├── render-prayers.js        Prayer cards, Qada penalties, and Qibla sheet
+│   ├── state.js                 State schema, level math, and migrations
+│   ├── tabs.js                  Tab routing, history stack, and back gestures
+│   └── ...
+├── data/                        Translations, 999 level names, quests, and content pools
+│   ├── levels.js                999 unique level titles
+│   ├── tab-groups.js            Navigation tab groups
+│   ├── panel-sections.js        Section to panel mappings
+│   ├── hadith-collections.js    Bundled Bukhari, Muslim, and 40 Hadith Nawawi
+│   └── pools/                   Quran, Bangla/Indo-Pak scripts, Tafsir, Fiqh, and Seerah
+├── features/                    Feature modules, analytics, and widgets
+├── styles/main.css              Theme tokens and responsive layout styles
+├── assets/                      Icons, fonts, artwork, and vendor scripts
+├── scripts/                     Build, syntax, and precache verification scripts
+├── supabase/                    Database migrations and Row-Level Security policies
+├── tests/                       Unit, routing, schema, and UI contract tests
+├── docs/                        Notes, user guide, and screenshots
+├── android/ & ios/              Native Capacitor projects
+└── .github/workflows/           CI checks and direct APK / IPA release builds
 ```
 
----
+## Contributing
 
-## Architecture & Contributing
-
-- Modules use an IIFE pattern exposing clean hooks on `window.*` and `window.App` (no bundler required).
-- Whenever adding new JS/CSS/assets loaded by `index.html`, update `core/precache-manifest.js`, bump `MANIFEST_REV` in `sw.js`, and verify with `npm run check-precache`.
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for local workflow, coding guidelines, and PR checklist.
+Code is written as plain script modules using IIFEs with explicit exports on `window` and `window.App`, with no bundler step. If you add or rename files loaded by `index.html`, update `core/precache-manifest.js` and bump `MANIFEST_REV` in `sw.js`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist.
 
 ## License
 
