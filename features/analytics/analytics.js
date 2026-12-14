@@ -116,10 +116,21 @@
     const dates = getLogDates(range);
     let cumXP = 0;
     const daily = dates.map(d => {
-      const p = S.log[d].p || {};
-      const dDeeds = S.log[d].d || {};
+      const entry = S.log[d] || {};
+      const p = entry.p || {};
+      const pXp = entry.pXp || {};
+      const dDeeds = entry.d || {};
       let dayXP = 0;
-      PRAYERS.forEach(pr => { if (p[pr.id]) dayXP += pr.xp; });
+      PRAYERS.forEach(pr => { if (p[pr.id]) dayXP += (pXp[pr.id] != null) ? Number(pXp[pr.id]) : pr.xp; });
+      if (typeof VOLUNTARY !== 'undefined' && entry.v) {
+        const vXp = entry.vXp || {};
+        Object.keys(entry.v).forEach(id => {
+          if (entry.v[id]) {
+            const vp = VOLUNTARY.find(x => x.id === id);
+            if (vp) dayXP += (vXp[id] != null) ? Number(vXp[id]) : vp.xp;
+          }
+        });
+      }
       Object.keys(dDeeds).forEach(id => {
         if (dDeeds[id]) {
           const deed = DEEDS.find(dd => dd.id === id);

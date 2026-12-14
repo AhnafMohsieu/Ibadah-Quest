@@ -292,8 +292,11 @@
       }
       var actionRowHtml = '';
       if (targetPrayer && targetPrayer.id) {
-        var tpName = tLabel(targetPrayer.name || targetPrayer.id);
-        var tpXp = Number(targetPrayer.xp) || 40;
+        var isFriday = (typeof window.isFri === 'function') ? window.isFri() : (new Date().getDay() === 5);
+        var tpName = tLabel((isFriday && targetPrayer.id === 'dhuhr' && targetPrayer.fri) ? targetPrayer.fri.name : (targetPrayer.name || targetPrayer.id));
+        var tpXp = (typeof window.getDailyPrayerXp === 'function')
+          ? window.getDailyPrayerXp(targetPrayer.id, isFriday)
+          : ((isFriday && targetPrayer.id === 'dhuhr' && targetPrayer.fri) ? Number(targetPrayer.fri.xp) : (Number(targetPrayer.xp) || 40));
         if (sObj.ab && sObj.ab.exp >= dkToday) tpXp *= 2;
         actionRowHtml =
           '<div class="iq-hero-action-row">' +
@@ -730,7 +733,7 @@
     renderNotifDrawerBody();
     if (typeof document === 'undefined') return;
     var d = document.getElementById('iqNotifDrawer');
-    var bd = document.getElementById('iqDrawerBackdrop');
+    var bd = document.getElementById('iqNotifBackdrop') || document.getElementById('iqDrawerBackdrop');
     if (d) {
       _setOverlayState(d, true);
       _focusInside(d);
@@ -742,7 +745,7 @@
   function closeNotifDrawer() {
     if (typeof document === 'undefined') return;
     var d = document.getElementById('iqNotifDrawer');
-    var bd = document.getElementById('iqDrawerBackdrop');
+    var bd = document.getElementById('iqNotifBackdrop') || document.getElementById('iqDrawerBackdrop');
     _setOverlayState(d, false);
     if (bd) bd.classList.remove('show');
     if (document.body) document.body.classList.remove('iq-drawer-open');

@@ -517,6 +517,7 @@
 </script>
 
 <!-- Slide-over Detail Sheets & Drawers -->
+<div id="iqNotifBackdrop" class="iq-drawer-backdrop" aria-hidden="true" onclick="window.closeNotifDrawer && window.closeNotifDrawer()"></div>
 <aside id="iqNotifDrawer" class="iq-drawer iq-drawer-right" aria-hidden="true" inert aria-label="Notifications">
   <div class="iq-drawer-head">
     <div class="iq-drawer-brand"><strong>Reminders</strong></div>
@@ -573,7 +574,7 @@
   <div class="fab-actions" id="fabActions" style="display:none;">
     <button class="fab-action" onclick="App.toggleP('fajr')" title="Log Prayer"><span class="fab-action-icon"></span><span class="fab-action-label">Prayer</span></button>
     <button class="fab-action" onclick="App.tapDhikr()" title="Dhikr"><span class="fab-action-icon"></span><span class="fab-action-label">Dhikr</span></button>
-    <button class="fab-action" onclick="financeTracker.logCharity('sadaqah')" title="Charity"><span class="fab-action-icon"></span><span class="fab-action-label">Charity</span></button>
+    <button class="fab-action" onclick="App.toggleD('charity')" title="Charity"><span class="fab-action-icon"></span><span class="fab-action-label">Charity</span></button>
     <button class="fab-action" onclick="App.activateTab('quests')" title="Quests"><span class="fab-action-icon"></span><span class="fab-action-label">Quests</span></button>
   </div>
   <button class="fab-main" id="fabMain" onclick="window.toggleFAB()" aria-label="Quick actions" aria-expanded="false">

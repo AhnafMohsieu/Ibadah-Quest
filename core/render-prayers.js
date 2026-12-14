@@ -398,9 +398,9 @@
     const nextInfo = cachedTimes ? computeNextPrayer(cachedTimes) : null;
     const bearing = Math.round(computeQiblaBearing(settings.lat, settings.lng));
     const pill = nextInfo
-      ? `<button type="button" id="iqNextPrayerPill" class="iq-next-prayer-pill" onclick="App.activateTab('timer')">${safePrayerText(tr('Next'))}: <strong>${safePrayerText(tr(nextInfo.name))}</strong> &middot; <span class="iq-no-mirror">${safePrayerText(nfmt(nextInfo.timeLabel))}</span> <span class="iq-pill-eta">${safePrayerText(nfmt(nextInfo.shortRemaining))}</span></button>`
-      : `<button type="button" id="iqNextPrayerPill" class="iq-next-prayer-pill" onclick="App.activateTab('timer')">${safePrayerText(tr('Prayer Times'))} &middot; ${safePrayerText(settings.label)} &rsaquo;</button>`;
-    const qiblaBtn = `<button type="button" class="iq-qibla-mini-btn" onclick="App.activateTab('timer')" aria-label="Qibla ${bearing} degrees">${iqIcon('compass')} <span class="iq-tabular iq-no-mirror">${safePrayerText(nfmt(bearing))}&deg;</span></button>`;
+      ? `<button type="button" id="iqNextPrayerPill" class="iq-next-prayer-pill" onclick="window.openPrayerQiblaSheet ? window.openPrayerQiblaSheet() : App.activateTab('timer')">${safePrayerText(tr('Next'))}: <strong>${safePrayerText(tr(nextInfo.name))}</strong> &middot; <span class="iq-no-mirror">${safePrayerText(nfmt(nextInfo.timeLabel))}</span> <span class="iq-pill-eta">${safePrayerText(nfmt(nextInfo.shortRemaining))}</span></button>`
+      : `<button type="button" id="iqNextPrayerPill" class="iq-next-prayer-pill" onclick="window.openPrayerQiblaSheet ? window.openPrayerQiblaSheet() : App.activateTab('timer')">${safePrayerText(tr('Prayer Times'))} &middot; ${safePrayerText(settings.label)} &rsaquo;</button>`;
+    const qiblaBtn = `<button type="button" class="iq-qibla-mini-btn" onclick="window.openPrayerQiblaSheet ? window.openPrayerQiblaSheet() : App.activateTab('timer')" aria-label="Qibla ${bearing} degrees">${iqIcon('compass')} <span class="iq-tabular iq-no-mirror">${safePrayerText(nfmt(bearing))}&deg;</span></button>`;
     const pauseBtn = `<button type="button" class="iq-pause-btn${settings.paused ? ' active' : ''}" onclick="App.togglePrayerPause()" aria-pressed="${!!settings.paused}" title="Rest or travel grace pause (nothing personal is stored)">${safePrayerText(settings.paused ? tr('Rest Mode Active') : tr('Grace Mode'))}</button>`;
     return `<div class="iq-prayer-header-actions">${pill}${qiblaBtn}${pauseBtn}</div>`;
   }

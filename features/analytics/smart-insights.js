@@ -14,10 +14,11 @@
       const dow = dt.getDay();
       dayCount[dow]++;
       const p = entry.p || {};
+      const pXp = entry.pXp || {};
       const deeds = entry.d || {};
       let xp = 0;
       if (typeof PRAYERS !== 'undefined') {
-        PRAYERS.forEach(pr => { if (p[pr.id]) xp += pr.xp; });
+        PRAYERS.forEach(pr => { if (p[pr.id]) xp += (pXp[pr.id] != null) ? Number(pXp[pr.id]) : pr.xp; });
       }
       Object.keys(deeds).forEach(id => {
         if (deeds[id] && typeof DEEDS !== 'undefined') {
@@ -100,9 +101,10 @@
     let recentXP = 0;
     recentDates.forEach(d => {
       const p = log[d].p || {};
+      const pXp = log[d].pXp || {};
       const deeds = log[d].d || {};
       if (typeof PRAYERS !== 'undefined') {
-        PRAYERS.forEach(pr => { if (p[pr.id]) recentXP += pr.xp; });
+        PRAYERS.forEach(pr => { if (p[pr.id]) recentXP += (pXp[pr.id] != null) ? Number(pXp[pr.id]) : pr.xp; });
       }
       Object.keys(deeds).forEach(id => {
         if (deeds[id] && typeof DEEDS !== 'undefined') {
