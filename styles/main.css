@@ -4182,8 +4182,8 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   inset: 0;
   width: 100%;
   height: 100dvh;
-  background: var(--sc-surface, #F6FBF3);
-  color: var(--sc-on-surface, #181D18);
+  background: #FFF2DD;
+  color: #251A00;
   z-index: 99999;
   display: none;
   flex-direction: column;
@@ -4193,62 +4193,137 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   overflow-y: auto;
 }
 
-.intro-overlay .iq-lattice-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.45;
-  z-index: 0;
-}
-
 .intro-overlay.visible { display: flex; }
 .intro-overlay.visible .intro-bismillah { animation: introFadeUp 0.9s ease-out forwards; }
 .intro-overlay.visible .intro-subtitle { animation: introFadeUp 0.7s ease-out 0.2s forwards; }
 .intro-overlay.visible .intro-btn { animation: introFadeUp 0.7s ease-out 0.35s forwards; }
 
-.intro-content {
+.intro-card-frame {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #FFF8F2;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .intro-overlay {
+    padding: 24px;
+  }
+  .intro-card-frame {
+    max-width: min(42rem, 94vw);
+    min-height: auto;
+    border-radius: 28px;
+    border: 1.5px solid #BEC9C6;
+    box-shadow: 0 20px 50px rgba(0, 73, 69, 0.16);
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro-card-frame {
+    max-width: 448px;
+  }
+}
+
+.intro-crest {
+  position: relative;
+  background: #004945;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 24px 34px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.intro-crest-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.intro-crest-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 73, 69, 0.76) 0%, rgba(0, 73, 69, 0.85) 60%, #004945 100%);
+  pointer-events: none;
+}
+
+.intro-crest-inner {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
-  max-width: min(42rem, 94vw);
-  width: 100%;
+  gap: 20px;
 }
 
-.intro-shell {
-  width: 100%;
-  max-width: 372px;
+.intro-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.intro-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #BEC9C6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.intro-lang-btn {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: #251A00;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.intro-lang-btn:hover {
+  background: #DAE5E2;
+}
+
+.intro-lang-btn.active {
+  background: #004945;
+  color: #FFFFFF;
+}
+
+.intro-crest-brand {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  text-align: center;
+  gap: 10px;
 }
 
 .intro-emblem-card {
-  width: 78px;
-  height: 78px;
-  border-radius: 22px;
-  background: var(--sc-primary, #005F34);
-  border: 2px solid var(--sc-primary-lip, #00391C);
-  border-bottom-width: 4px;
-  padding: 4px;
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  background: #004945;
+  border: 2px solid #D4AF37;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 95, 52, 0.14);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
 }
 
 .intro-emblem-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 16px;
 }
 
 .intro-salam-pill {
@@ -4257,9 +4332,9 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   gap: 7px;
   padding: 5px 14px;
   border-radius: 9999px;
-  background: var(--sc-emerald-tint, #D7F9E0);
-  color: var(--sc-emerald-ink, #004B25);
-  border: 1.5px solid #9AD3AF;
+  background: rgba(255, 248, 242, 0.14);
+  color: #FFECC8;
+  border: 1px solid rgba(212, 175, 55, 0.55);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -4268,7 +4343,7 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: var(--sc-primary, #005F34);
+  background: #D4AF37;
 }
 
 .intro-brand-mark {
@@ -4279,29 +4354,43 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 }
 
 .iq-wordmark {
+  margin: 0;
   display: block;
   text-align: center;
-  font-family: var(--iq-font-display, 'Fredoka', sans-serif);
-  font-size: clamp(1.85rem, 6vw, 2.25rem);
+  font-family: var(--iq-font-display, 'Hind Siliguri', sans-serif);
+  font-size: clamp(1.85rem, 6vw, 2.2rem);
   font-weight: 700;
-  line-height: 1.1;
-  color: var(--sc-primary, #005F34);
+  line-height: 1.15;
+  color: #FFFFFF;
   letter-spacing: -0.02em;
 }
 
 .iq-brand-tag {
+  margin: 0;
   font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--sc-on-surface-variant, #3F4940);
+  font-weight: 500;
+  color: #92DCD4;
+}
+
+.intro-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  background: #FFF8F2;
+  text-align: center;
 }
 
 .intro-bismillah-card {
   width: 100%;
   padding: 20px 18px;
-  border-radius: 22px;
-  background: var(--sc-surface-lowest, #FFFFFF);
-  border: 2px solid var(--sc-outline-variant, #BECABE);
-  border-bottom-width: 4px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1.5px solid #BEC9C6;
+  border-bottom-width: 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4310,8 +4399,8 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 
 .intro-bismillah {
   font-family: var(--iq-font-quran, 'Amiri Quran', serif);
-  font-size: clamp(1.55rem, 5.2vw, 2rem);
-  color: var(--sc-primary, #005F34);
+  font-size: clamp(1.55rem, 5.2vw, 1.95rem);
+  color: #004945;
   text-align: center;
   line-height: 1.8;
   opacity: 0;
@@ -4321,17 +4410,17 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   width: 44px;
   height: 2px;
   border-radius: 9999px;
-  background: var(--sc-outline-variant, #BECABE);
+  background: #D4AF37;
 }
 
 .intro-subtitle {
-  font-family: var(--iq-font-ui, 'Source Sans 3', sans-serif);
-  font-size: 0.84rem;
+  font-family: var(--iq-font-ui, 'Hind Siliguri', sans-serif);
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--sc-on-surface-variant, #3F4940);
-  letter-spacing: 0.3px;
+  color: #3F4947;
+  letter-spacing: 0.2px;
   text-align: center;
-  line-height: 1.45;
+  line-height: 1.5;
   margin-top: 0;
   opacity: 0;
 }
@@ -4347,15 +4436,14 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 .intro-pillar-pill {
   padding: 6px 12px;
   border-radius: 9999px;
-  background: var(--sc-surface-lowest, #FFFFFF);
-  border: 2px solid var(--sc-outline-variant, #BECABE);
-  border-bottom-width: 3px;
-  color: var(--sc-on-surface, #181D18);
-  font-size: 0.76rem;
-  font-weight: 700;
+  background: #FFF2DD;
+  border: 1.5px solid #F0D7A6;
+  color: #251A00;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
-.intro-btn{min-height:48px;width:100%;margin-top:6px;padding:13px 24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--iq-font-display,'Fredoka',sans-serif);font-size:1.02rem;font-weight:700;background:var(--sc-lantern-gold,#FFC800);color:var(--sc-on-gold,#12261C);border:2px solid var(--sc-gold-lip,#CC9600);border-bottom:4px solid var(--sc-gold-lip,#CC9600);border-radius:999px;cursor:pointer;opacity:0;}
+.intro-btn{min-height:48px;width:100%;margin-top:4px;padding:13px 24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--iq-font-display,'Hind Siliguri',sans-serif);font-size:1.02rem;font-weight:700;background:#D4AF37;color:#1B1200;border:2px solid #A8841D;border-bottom:4px solid #A8841D;border-radius:999px;cursor:pointer;opacity:0;}
 
 .intro-btn:active {
   border-bottom-width: 2px;

@@ -582,7 +582,14 @@
     'Offline State': { ar: 'وضع عدم الاتصال', bn: 'অফলাইন অবস্থা' },
     'Using offline Adhan prayer times & local database cleanly.': { ar: 'استخدام أوقات الصلاة المحسوبة محليًا وقاعدة البيانات دون اتصال.', bn: 'ইন্টারনেট ছাড়াই স্থানীয় নামাজের সময় ও ডাটাবেস ব্যবহৃত হচ্ছে।' },
     'Error / Permission Denied': { ar: 'خطأ / تم رفض الإذن', bn: 'ত্রুটি / অনুমতি মেলেনি' },
-    'Location permission declined — choose any city preset manually.': { ar: 'تم رفض إذن الموقع — اختر أي مدينة يدويًا من القائمة.', bn: 'লোকেশনের অনুমতি মেলেনি — তালিকা থেকে যেকোনো শহর বেছে নিন।' }
+    'Location permission declined — choose any city preset manually.': { ar: 'تم رفض إذن الموقع — اختر أي مدينة يدويًا من القائمة.', bn: 'লোকেশনের অনুমতি মেলেনি — তালিকা থেকে যেকোনো শহর বেছে নিন।' },
+    'As-salamu alaykum': { ar: 'السلام عليكم', bn: 'আসসালামু আলাইকুম' },
+    'Your Daily Spiritual Sanctuary': { ar: 'ملاذك الروحي اليومي', bn: 'আপনার প্রতিদিনের আত্মিক প্রশান্তির ঠিকানা' },
+    'In the Name of Allah, The Most Merciful': { ar: 'بسم الله الرحمن الرحيم', bn: 'পরম করুণাময় অসীম দয়ালু আল্লাহর নামে' },
+    'Daily Salah': { ar: 'الصلوات اليومية', bn: 'দৈনিক নামাজ' },
+    'Dhikr & Quran': { ar: 'الذكر والقرآن', bn: 'জিকির ও কুরআন' },
+    'Gentle Streaks': { ar: 'استمرارية هادئة', bn: 'সহজ ধারাবাহিকতা' },
+    'Begin Your Quest': { ar: 'ابدأ رحلتك', bn: 'আপনার যাত্রা শুরু করুন' }
   };
 
   function detectDefaultLang() {
@@ -705,6 +712,11 @@
       inp.setAttribute('placeholder', t('Search anything...'));
       inp.setAttribute('aria-label', t('Search anything...'));
     });
+    document.querySelectorAll('.intro-lang-btn[data-lang]').forEach(function(btn) {
+      var active = btn.getAttribute('data-lang') === I18N.lang;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (btn.classList) btn.classList.toggle('active', active);
+    });
   }
 
   function iqSetLang(lang) {
@@ -767,6 +779,7 @@
 
   window.t = t;
   window.iqSetLang = iqSetLang;
+  window.iqSetIntroLang = iqSetLang;
   window.setLanguage = iqSetLang;
   window.iqSyncLangDir = iqSyncLangDir;
   window.iqSetNumerals = iqSetNumerals;

@@ -140,44 +140,50 @@
 
 <!-- INTRO OVERLAY -->
 <div id="introOverlay" class="intro-overlay">
-    <svg class="iq-lattice-bg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id="iqIntroStar" width="80" height="80" patternUnits="userSpaceOnUse">
-          <rect x="20" y="20" width="40" height="40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-          <rect x="20" y="20" width="40" height="40" fill="none" stroke="rgba(212,175,55,0.08)" stroke-width="1" transform="rotate(45 40 40)"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#iqIntroStar)"/>
-    </svg>
-    <div class="intro-content">
-      <div class="intro-shell">
-        <div class="intro-emblem-card" aria-hidden="true">
-          <img src="assets/stitch/emblem-lantern.jpg" alt="" width="72" height="72" decoding="async">
+  <div class="intro-card-frame">
+    <header class="intro-crest">
+      <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
+      <div class="intro-crest-gradient" aria-hidden="true"></div>
+      <div class="intro-crest-inner">
+        <div class="intro-lang-row">
+          <div role="group" aria-label="Choose language" class="intro-lang-pill">
+            <button type="button" data-lang="en" aria-pressed="true" class="intro-lang-btn active" onclick="window.iqSetIntroLang && window.iqSetIntroLang('en')">EN</button>
+            <button type="button" data-lang="bn" aria-pressed="false" class="intro-lang-btn" onclick="window.iqSetIntroLang && window.iqSetIntroLang('bn')">বাংলা</button>
+            <button type="button" data-lang="ar" aria-pressed="false" class="intro-lang-btn" onclick="window.iqSetIntroLang && window.iqSetIntroLang('ar')">العربية</button>
+          </div>
         </div>
-        <div class="intro-salam-pill" data-i18n="As-salamu alaykum">
-          <span class="intro-salam-dot" aria-hidden="true"></span>
-          <span>As-salamu alaykum</span>
+        <div class="intro-crest-brand">
+          <div class="intro-emblem-card" aria-hidden="true">
+            <img src="assets/stitch/emblem-lantern.jpg" alt="" width="80" height="80" decoding="async">
+          </div>
+          <div class="intro-salam-pill">
+            <span class="intro-salam-dot" aria-hidden="true"></span>
+            <span data-i18n-text="As-salamu alaykum">As-salamu alaykum</span>
+          </div>
+          <div class="intro-brand-mark">
+            <h1 class="iq-wordmark">Ibadah Quest</h1>
+            <p class="iq-brand-tag" data-i18n-text="Your Daily Spiritual Sanctuary">Your Daily Spiritual Sanctuary</p>
+          </div>
         </div>
-        <div class="intro-brand-mark">
-          <span class="iq-wordmark">Ibadah Quest</span>
-          <span class="iq-brand-tag" data-i18n="Your Daily Spiritual Sanctuary">Your Daily Spiritual Sanctuary</span>
-        </div>
-        <div class="intro-bismillah-card">
-          <div id="introBismillah" class="intro-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
-          <div class="intro-bismillah-divider" aria-hidden="true"></div>
-          <div id="introSub" class="intro-subtitle">In the Name of Allah,<br>The Most Merciful</div>
-        </div>
-        <div class="intro-pillars" aria-label="Highlights">
-          <span class="intro-pillar-pill">Daily Salah</span>
-          <span class="intro-pillar-pill">Dhikr &amp; Quran</span>
-          <span class="intro-pillar-pill">Gentle Streaks</span>
-        </div>
-        <button id="introBtn" class="intro-btn" onclick="window.startJourney()" aria-label="Begin Your Quest">
-          <span>Begin Your Quest</span>
-          <span aria-hidden="true">&rarr;</span>
-        </button>
       </div>
+    </header>
+    <div class="intro-body">
+      <div class="intro-bismillah-card">
+        <div id="introBismillah" class="intro-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+        <div class="intro-bismillah-divider" aria-hidden="true"></div>
+        <div id="introSub" class="intro-subtitle" data-i18n-text="In the Name of Allah, The Most Merciful">In the Name of Allah,<br>The Most Merciful</div>
+      </div>
+      <div class="intro-pillars" aria-label="Highlights">
+        <span class="intro-pillar-pill" data-i18n-text="Daily Salah">Daily Salah</span>
+        <span class="intro-pillar-pill" data-i18n-text="Dhikr &amp; Quran">Dhikr &amp; Quran</span>
+        <span class="intro-pillar-pill" data-i18n-text="Gentle Streaks">Gentle Streaks</span>
+      </div>
+      <button id="introBtn" class="intro-btn" onclick="window.startJourney()" aria-label="Begin Your Quest">
+        <span data-i18n-text="Begin Your Quest">Begin Your Quest</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
     </div>
+  </div>
 </div>
 
 <!-- AUTH & SECURITY OVERLAY -->
