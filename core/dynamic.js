@@ -937,11 +937,13 @@ function renderAll() {
     if (menuLbl) menuLbl.textContent = _tr('All Sections', 'All Sections');
     const curLv = S.lv || 1;
     const curXp = S.xp || 0;
+    const maxLv = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999);
     const curFloor = typeof xpFor === 'function' ? xpFor(curLv) : 0;
     const nextTarget = typeof xpFor === 'function' ? xpFor(curLv + 1) : 282;
+    const progXp = Math.max(0, curXp - curFloor);
     const remXp = Math.max(0, nextTarget - curXp);
     const span = Math.max(1, nextTarget - curFloor);
-    const pct = Math.min(100, Math.max(0, Math.round(((curXp - curFloor) / span) * 100)));
+    const pct = curLv >= maxLv ? 100 : Math.min(100, Math.max(0, Math.round((progXp / span) * 100)));
     const curStreak = S.cs || 0;
     if (lv) lv.textContent = `${_tr('Lv', 'Lv')} ${_fmtN(curLv)}`;
     if (title) title.textContent = _tr(lvTitle(curLv), lvTitle(curLv));
@@ -954,13 +956,18 @@ function renderAll() {
       const escFn = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')
         ? window.escapeHTML
         : function(v) { return String(v == null ? '' : v); };
-      const nextShort = _fmtN(remXp) + ' ' + _tr('to', 'to') + ' ' + _tr('Lv', 'Lv') + ' ' + _fmtN(curLv + 1);
+      const xpRatioText = curLv >= maxLv
+        ? (_fmtN(curXp) + ' XP')
+        : (_fmtN(progXp) + '/' + _fmtN(span) + ' XP');
+      const nextShort = curLv >= maxLv
+        ? _tr('Max Level', 'Max Level')
+        : (_fmtN(remXp) + ' ' + _tr('to', 'to') + ' ' + _tr('Lv', 'Lv') + ' ' + _fmtN(curLv + 1));
       const xpSummary = `${_tr('Level', 'Level')} ${_fmtN(curLv)} · ${_fmtN(curXp)} XP · ${_fmtN(remXp)} XP ${_tr('needed for', 'needed for')} ${_tr('Level', 'Lv')} ${_fmtN(curLv + 1)}`;
       xp.title = xpSummary;
       xp.setAttribute('aria-label', xpSummary);
       xp.innerHTML = zapImg +
         '<span class="tb-xp-meta">' +
-          '<span class="tb-xp-main"><bdi dir="ltr">' + _fmtN(curXp) + ' XP</bdi></span>' +
+          '<span class="tb-xp-main"><bdi dir="ltr">' + escFn(xpRatioText) + '</bdi></span>' +
           '<span class="tb-xp-next"><bdi dir="ltr">' + escFn(nextShort) + '</bdi></span>' +
         '</span>' +
         '<span class="tb-xp-bar" aria-hidden="true"><span class="tb-xp-fill" style="width:' + pct + '%"></span></span>';
