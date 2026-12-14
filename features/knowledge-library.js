@@ -64,16 +64,16 @@
   }
 
   var CATEGORIES = [
-    { id: 'tafsir', label: "Qur'an" },
+    { id: 'tafsir', label: 'Tafsir' },
     { id: 'fiqh', label: 'Fiqh' },
-    { id: 'heart', label: 'Heart' },
+    { id: 'heart', label: 'Sunnah' },
     { id: 'seerah', label: 'Seerah' }
   ];
 
   var TOPICS = {
     tafsir_pool: { id: 'tafsir_pool', cat: 'tafsir', title: 'Tafsir Ibn Kathir', sub: 'Quranic explanations & context', icon: 'book-open', tone: 'is-emerald', xp: 30, pools: ['TAFSIR_POOL'] },
     '40_hadith': { id: '40_hadith', cat: 'heart', title: '40 Hadith Nawawi', sub: 'Foundational prophetic narrations', icon: 'bookmarks', tone: 'is-emerald', xp: 25, pools: ['HADITHS'] },
-    names_99: { id: 'names_99', cat: 'heart', title: '99 Names of Allah', sub: 'Al-Asma-ul-Husna', icon: 'sparkles', tone: 'is-gold', xp: 25, grid: true, pools: ['NAMES'] },
+    names_99: { id: 'names_99', cat: 'fiqh', title: '99 Names of Allah', sub: 'Al-Asma-ul-Husna', icon: 'sparkles', tone: 'is-gold', xp: 25, grid: true, pools: ['NAMES'] },
     sunnah: { id: 'sunnah', cat: 'heart', title: 'Prophetic Ways', sub: 'Daily Sunnah habits & etiquette', icon: 'sun', tone: 'is-gold', xp: 20, pools: ['SUNNAH_POOL'] },
 
     fiqh_pool: { id: 'fiqh_pool', cat: 'fiqh', title: 'Islamic Jurisprudence', sub: 'Core rulings across daily worship', icon: 'scales', tone: 'is-emerald', xp: 30, pools: ['FIQH_POOL'] },
@@ -95,7 +95,7 @@
     service: { id: 'service', cat: 'heart', title: 'Service & Care', sub: 'Orphans, elderly & volunteering', icon: 'hand-heart', tone: 'is-gold', xp: 25, pools: ['ORPHANS2', 'ELDERLY', 'DISABLED', 'POVERTY', 'VOLUNTEERING'] },
     wellness: { id: 'wellness', cat: 'heart', title: 'Wellness', sub: 'Health, Tibb Nabawi & peace of mind', icon: 'leaf', tone: 'is-emerald', xp: 25, pools: ['HEALTH_POOL', 'TIBB_POOL', 'MENTALHEALTH'] },
     jumuah: { id: 'jumuah', cat: 'heart', title: "Jumu'ah", sub: 'Virtues & Sunnahs of Friday', icon: 'mosque', tone: 'is-emerald', xp: 20, pools: ['JUMUAH_POOL'] },
-    wudu: { id: 'wudu', cat: 'heart', title: 'Wudu', sub: 'Steps & spiritual purity of ablution', icon: 'droplets', tone: 'is-sky', xp: 20, pools: ['WUDU_POOL'] },
+    wudu: { id: 'wudu', cat: 'fiqh', title: 'Wudu', sub: 'Steps & spiritual purity of ablution', icon: 'droplets', tone: 'is-sky', xp: 20, pools: ['WUDU_POOL'] },
 
     seerah: { id: 'seerah', cat: 'seerah', title: 'Prophetic Seerah', sub: 'Life of the Prophet ﷺ', icon: 'scroll', tone: 'is-sky', xp: 40, pools: ['SEERAH_POOL'] },
     prophets: { id: 'prophets', cat: 'seerah', title: 'Stories of the Prophets', sub: 'Lives & lessons of the Messengers', icon: 'book-open', tone: 'is-emerald', xp: 35, grid: true, pools: ['PROPHETS_POOL'] },
@@ -123,8 +123,8 @@
   };
 
   var CATEGORY_TOPICS = {
-    fiqh: ['purification', 'salahrules', 'sawmrules', 'hajjrules', 'zakatrules', 'trade', 'inheritance', 'oaths', 'aqeedah', 'fiqh_pool'],
-    heart: ['40_hadith', 'names_99', 'sunnah', 'virtues', 'vices_return', 'character_path', 'family_life', 'community', 'service', 'wellness', 'jumuah', 'wudu'],
+    fiqh: ['purification', 'wudu', 'salahrules', 'sawmrules', 'hajjrules', 'zakatrules', 'trade', 'inheritance', 'oaths', 'aqeedah', 'names_99', 'fiqh_pool'],
+    heart: ['40_hadith', 'sunnah', 'virtues', 'vices_return', 'character_path', 'family_life', 'community', 'service', 'wellness', 'jumuah'],
     seerah: ['seerah', 'prophets', 'stories', 'sahaba', 'women', 'scholars', 'akhirah', 'jannah', 'jahannam', 'grave', 'signs']
   };
 
@@ -308,7 +308,7 @@
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
-      '<div class="iq-know-hero-eyebrow">' + _esc(_t(isHeart ? 'Heart & Character' : 'Prophetic Legacy')) + '</div>' +
+      '<div class="iq-know-hero-eyebrow">' + _esc(_t(isHeart ? 'Sunnah & Character' : 'Prophetic Legacy')) + '</div>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t(isHeart ? 'Hadith, Sunnah & Purification' : 'Seerah, Prophets & Companions')) + '</h2>' +
       '</div>' +
       '</div>' +

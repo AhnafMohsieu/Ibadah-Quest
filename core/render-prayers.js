@@ -425,19 +425,19 @@
         `<div class="iq-qada-penalty-sub">${safePrayerText(tr('Recite 3 Qul, 100× Istighfar & 10× Ayatul Kursi to unlock full prayer XP (no extra deed XP).'))}</div>` +
         `<div class="iq-qada-penalty-rows">` +
           `<div class="iq-qada-row${qul >= 3 ? ' done' : ''}">` +
-            `<span>${safePrayerText(tr('3 Qul'))} <small class="iq-tabular">(${safePrayerText(nfmt(qul))}/3)</small></span>` +
+            `<span class="iq-qada-row-label">${safePrayerText(tr('3 Qul'))} <small class="iq-tabular">(${safePrayerText(nfmt(qul))}/3)</small><button type="button" class="iq-qada-info-btn" aria-label="${safePrayerText(tr('3 Qul details'))}" onclick="window.openQadaTaskInfo && window.openQadaTaskInfo('qul')">i</button></span>` +
             `<div class="iq-qada-btns">` +
               (qul < 3 ? `<button type="button" class="iq-qada-step" onclick="App.advanceQadaPenalty('${p.id}','qul',1)">+1</button><button type="button" class="iq-qada-step primary" onclick="App.advanceQadaPenalty('${p.id}','qul',3)">${safePrayerText(tr('Done'))}</button>` : `<span class="iq-qada-done">${iqIcon('check')}</span>`) +
             `</div>` +
           `</div>` +
           `<div class="iq-qada-row${ist >= 100 ? ' done' : ''}">` +
-            `<span>${safePrayerText(tr('100× Istighfar'))} <small class="iq-tabular">(${safePrayerText(nfmt(ist))}/100)</small></span>` +
+            `<span class="iq-qada-row-label">${safePrayerText(tr('100× Istighfar'))} <small class="iq-tabular">(${safePrayerText(nfmt(ist))}/100)</small><button type="button" class="iq-qada-info-btn" aria-label="${safePrayerText(tr('Istighfar details'))}" onclick="window.openQadaTaskInfo && window.openQadaTaskInfo('istighfar')">i</button></span>` +
             `<div class="iq-qada-btns">` +
               (ist < 100 ? `<button type="button" class="iq-qada-step" onclick="App.advanceQadaPenalty('${p.id}','istighfar',1)">+1</button><button type="button" class="iq-qada-step" onclick="App.advanceQadaPenalty('${p.id}','istighfar',10)">+10</button><button type="button" class="iq-qada-step" onclick="App.advanceQadaPenalty('${p.id}','istighfar',33)">+33</button><button type="button" class="iq-qada-step primary" onclick="App.advanceQadaPenalty('${p.id}','istighfar',100)">${safePrayerText(tr('Done'))}</button>` : `<span class="iq-qada-done">${iqIcon('check')}</span>`) +
             `</div>` +
           `</div>` +
           `<div class="iq-qada-row${kur >= 10 ? ' done' : ''}">` +
-            `<span>${safePrayerText(tr('10× Ayatul Kursi'))} <small class="iq-tabular">(${safePrayerText(nfmt(kur))}/10)</small></span>` +
+            `<span class="iq-qada-row-label">${safePrayerText(tr('10× Ayatul Kursi'))} <small class="iq-tabular">(${safePrayerText(nfmt(kur))}/10)</small><button type="button" class="iq-qada-info-btn" aria-label="${safePrayerText(tr('Ayatul Kursi details'))}" onclick="window.openQadaTaskInfo && window.openQadaTaskInfo('kursi')">i</button></span>` +
             `<div class="iq-qada-btns">` +
               (kur < 10 ? `<button type="button" class="iq-qada-step" onclick="App.advanceQadaPenalty('${p.id}','kursi',1)">+1</button><button type="button" class="iq-qada-step" onclick="App.advanceQadaPenalty('${p.id}','kursi',5)">+5</button><button type="button" class="iq-qada-step primary" onclick="App.advanceQadaPenalty('${p.id}','kursi',10)">${safePrayerText(tr('Done'))}</button>` : `<span class="iq-qada-done">${iqIcon('check')}</span>`) +
             `</div>` +

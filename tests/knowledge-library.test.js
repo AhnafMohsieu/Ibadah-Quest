@@ -104,7 +104,7 @@ test('renderKnowledgeLibrary switches between tafsir, fiqh, heart, seerah with 4
 
   win.renderKnowledgeLibrary('tafsir');
   assert.ok(area.innerHTML.includes('iq-single-switcher'), 'must render single-row switcher');
-  assert.ok((area.innerHTML.includes("Qur'an") || area.innerHTML.includes('Qur&#39;an')) && area.innerHTML.includes('Fiqh') && area.innerHTML.includes('Heart') && area.innerHTML.includes('Seerah'), 'must have all 4 category tabs');
+  assert.ok(area.innerHTML.includes('Tafsir') && area.innerHTML.includes('Fiqh') && area.innerHTML.includes('Sunnah') && area.innerHTML.includes('Seerah'), 'must have all 4 category tabs');
   assert.ok(area.innerHTML.includes('hero-knowledge-library.jpg'), 'tafsir must render featured hero image');
   assert.ok(area.innerHTML.includes('Al-Kahf'), 'tafsir hero must show last-read surah');
   assert.ok(!area.innerHTML.includes('+30 XP'), 'knowledge hero must not show XP pill');
@@ -115,9 +115,11 @@ test('renderKnowledgeLibrary switches between tafsir, fiqh, heart, seerah with 4
   assert.ok(area.innerHTML.includes('Pillars of Salah &amp; Wudu') || area.innerHTML.includes('Pillars of Salah & Wudu'), 'fiqh must render featured Salah & Wudu hero card');
   assert.ok(area.innerHTML.includes('iq-know-hero'), 'fiqh must use bannered hero card');
   assert.ok(area.innerHTML.includes('Aqeedah'), 'fiqh must include Aqeedah module card');
+  assert.ok(area.innerHTML.includes('99 Names of Allah'), 'fiqh must include 99 Names of Allah module card');
+  assert.ok(area.innerHTML.includes('Wudu'), 'fiqh must include Wudu module card');
 
   win.renderKnowledgeLibrary('heart');
-  for (const label of ['40 Hadith Nawawi', '99 Names of Allah', 'Prophetic Ways', 'Virtues', 'Vices &amp; Repentance', 'Family Life', 'Community', 'Wellness']) {
+  for (const label of ['40 Hadith Nawawi', 'Prophetic Ways', 'Virtues', 'Vices &amp; Repentance', 'Family Life', 'Community', 'Wellness']) {
     assert.ok(area.innerHTML.includes(label) || area.innerHTML.includes(label.replace('&amp;', '&')), 'heart must include ' + label);
   }
 

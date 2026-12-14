@@ -196,8 +196,6 @@
   function renderMapTabs() {
     const tabs = [
       { id: 'quests', label: _jt('Quests') },
-      { id: 'stations', label: _jt('Stations') },
-      { id: 'seasonal', label: _jt('Seasonal') },
       { id: 'ranks', label: _jt('Ranks') }
     ];
     return `<div role="tablist" aria-label="${_mapEsc(_jt('Journey views'))}" class="iq-single-switcher">
@@ -255,45 +253,47 @@
   function renderRankLadderPanel() {
     const sObj = (typeof S === 'object' && S) ? S : {};
     const curLv = Math.max(1, Number(sObj.lv) || 1);
-    const lvList = (typeof LEVELS !== 'undefined' && Array.isArray(LEVELS) && LEVELS.length) ? LEVELS : [
-      { m: 1, t: 'New Seeker' }, { m: 5, t: 'Whispered Dua' }, { m: 10, t: 'Calm Spirit' },
-      { m: 15, t: 'Stillness in Prayer' }, { m: 20, t: 'Steady Pace' }, { m: 30, t: 'Grounded Habit' }
-    ];
-    let currentIdx = lvList.findIndex(item => curLv <= item.m);
-    if (currentIdx === -1) currentIdx = lvList.length - 1;
-    const minIdx = Math.max(0, currentIdx - 2);
-    const maxIdx = Math.min(lvList.length - 1, currentIdx + 5);
-    const visibleTiers = lvList.slice(minIdx, maxIdx + 1);
+    const curXp = Math.max(0, Number(sObj.xp) || 0);
+    const maxLv = 100;
+    const nextLevels = [];
+    for (let lv = curLv + 1; lv <= Math.min(maxLv, curLv + 5); lv++) {
+      nextLevels.push(lv);
+    }
 
-    const rowsHtml = visibleTiers.map(tier => {
-      const idx = lvList.indexOf(tier);
-      const isCurrent = idx === currentIdx;
-      const isPassed = idx < currentIdx;
-      const prevM = idx > 0 ? (lvList[idx - 1].m + 1) : 1;
-      const rangeLbl = prevM === tier.m
-        ? `${_jt('Level')} ${_jn(tier.m)}`
-        : `${_jt('Levels')} ${_jn(prevM)} – ${_jn(tier.m)}`;
-      const cls = isCurrent ? ' is-gold' : (isPassed ? ' is-emerald' : '');
-      const badgeIcon = isCurrent ? iqIcon('star') : (isPassed ? iqIcon('check') : iqIcon('lock'));
-      const rightLabel = isCurrent
-        ? `${_jt('Lv')} ${_jn(curLv)}`
-        : (isPassed ? _jt('Passed') : `${_jn((typeof xpFor === 'function') ? xpFor(prevM) : prevM * 100)} ${_jt('XP')}`);
-      return `<div class="iq-map-station${cls}">
-        <span class="iq-map-station-ico">${badgeIcon}</span>
+    const curTitle = (typeof lvTitle === 'function') ? lvTitle(curLv) : (`Level ${curLv}`);
+    const currentRow = `<div class="iq-map-station is-gold">
+      <span class="iq-map-station-ico">${iqIcon('star')}</span>
+      <div class="iq-map-station-info">
+        <div class="iq-map-station-eyebrow">${_mapEsc(_jt('Level'))} ${_jn(curLv)} (${_mapEsc(_jt('Current'))})</div>
+        <div class="iq-map-station-title">${_mapEsc(_jt(curTitle))}</div>
+      </div>
+      <span class="iq-map-station-xp iq-tabular">${_jn(curXp)} ${_mapEsc(_jt('XP'))}</span>
+    </div>`;
+
+    const nextRowsHtml = nextLevels.map(lv => {
+      const reqXp = (typeof xpFor === 'function') ? xpFor(lv) : (lv * 100);
+      const remXp = Math.max(0, reqXp - curXp);
+      const title = (typeof lvTitle === 'function') ? lvTitle(lv) : (`Level ${lv}`);
+      return `<div class="iq-map-station">
+        <span class="iq-map-station-ico">${iqIcon('lock')}</span>
         <div class="iq-map-station-info">
-          <div class="iq-map-station-eyebrow">${_mapEsc(rangeLbl)}${isCurrent ? ' (' + _mapEsc(_jt('Current')) + ')' : ''}</div>
-          <div class="iq-map-station-title">${_mapEsc(_jt(tier.t))}</div>
+          <div class="iq-map-station-eyebrow">${_mapEsc(_jt('Level'))} ${_jn(lv)} &middot; ${_jn(reqXp)} ${_mapEsc(_jt('XP required'))}</div>
+          <div class="iq-map-station-title">${_mapEsc(_jt(title))}</div>
         </div>
-        <span class="iq-map-station-xp iq-tabular">${_mapEsc(rightLabel)}</span>
+        <span class="iq-map-station-xp iq-tabular">+${_jn(remXp)} ${_mapEsc(_jt('XP'))}</span>
       </div>`;
     }).join('');
 
+    const emptyMaxHtml = nextLevels.length === 0
+      ? `<div class="iq-empty-card">${_mapEsc(_jt('Maximum rank reached — Alhamdulillah!'))}</div>`
+      : '';
+
     return `<section class="iq-map-panel" role="tabpanel">
       <div class="iq-map-panel-head">
-        <h2 class="iq-map-panel-title">${_mapEsc(_jt('Rank Progression'))}</h2>
-        <span class="iq-map-panel-meta iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} / ${_jn(100)}</span>
+        <h2 class="iq-map-panel-title">${_mapEsc(_jt('Next 5 Ranks'))}</h2>
+        <span class="iq-map-panel-meta iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} / ${_jn(maxLv)}</span>
       </div>
-      <div class="iq-map-stations-list">${rowsHtml}</div>
+      <div class="iq-map-stations-list">${currentRow}${nextRowsHtml}${emptyMaxHtml}</div>
     </section>`;
   }
 
@@ -301,34 +301,17 @@
     try {
       const el = document.getElementById('journeyArea');
       if (!el) return;
-      const t = today();
-      const defs = getAvailableJourneys();
-      const analytics = getJourneyAnalytics();
       let panelHtml = '';
 
       const questArea = document.getElementById('questArea');
-      if (activeMapTab === 'quests') {
+      if (activeMapTab === 'ranks') {
+        if (questArea) questArea.style.display = 'none';
+        panelHtml = renderRankLadderPanel();
+      } else {
         panelHtml = '';
         if (questArea) questArea.style.display = 'block';
         if (typeof window.renderQ === 'function' && questArea && !questArea.innerHTML.trim()) {
           window.renderQ();
-        }
-      } else {
-        if (questArea) questArea.style.display = 'none';
-        if (activeMapTab === 'seasonal') {
-          panelHtml = renderSeasonalPanel();
-        } else if (activeMapTab === 'ranks') {
-          panelHtml = renderRankLadderPanel();
-        } else {
-          panelHtml =
-            `<div class="iq-map-panel-head">
-              <h2 class="iq-map-panel-title">${iqIcon('sprout')} ${_mapEsc(_jt('Spiritual Stations'))}</h2>
-              <span class="iq-map-panel-meta iq-tabular">${_jn(analytics.activeJourneys)}/${_jn(defs.length)} ${_mapEsc(_jt('Active'))}</span>
-            </div>` +
-            renderJourneyDashboard() +
-            renderJourneyInsights() +
-            `<div class="journey-intro">${_jt('Choose a journey and go at your own pace. A missed day is not a reset — every day you return, your grid keeps growing.')}</div>` +
-            defs.map(j => journeyCard(j, t)).join('');
         }
       }
 
@@ -453,7 +436,7 @@
   window.getAvailableJourneys = getAvailableJourneys;
   window.checkTierUnlocking = checkTierUnlocking;
   window._switchMapTab = function(tab) {
-    activeMapTab = (tab === 'stations' || tab === 'seasonal' || tab === 'ranks') ? tab : 'quests';
+    activeMapTab = (tab === 'ranks') ? 'ranks' : 'quests';
     renderJourneys();
   };
 })();

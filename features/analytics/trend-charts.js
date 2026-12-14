@@ -17,19 +17,7 @@
 
   function renderTrendCharts() {
     const container = document.getElementById('trendCharts');
-    if (!container) return;
-
-    const trend = getPrayerTrend(30);
-    if (trend.labels.length > 0 && document.getElementById('prayerTrendCanvas')) {
-      Charts.createLine('prayerTrendCanvas', trend.labels, [
-        { label: 'Prayer Consistency %', data: trend.values, borderColor: Charts.COLORS.primary, backgroundColor: Charts.COLORS.bg }
-      ], 'Prayer Consistency Trend');
-    }
-
-    const xp = getXPTrend(30);
-    if (xp.labels.length > 0 && document.getElementById('xpTrendCanvas')) {
-      Charts.createBar('xpTrendCanvas', xp.labels, xp.values, Charts.COLORS.accent, 'XP Accumulation Trend');
-    }
+    if (container) container.innerHTML = '';
   }
 
   window.renderTrendCharts = renderTrendCharts;

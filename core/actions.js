@@ -1102,6 +1102,141 @@
       document.body.appendChild(overlay);
     }
 
+    function _renderQadaVerseHtml(pool, surahNum, ayahFilter) {
+      const esc = (typeof window.escapeHTML === 'function') ? window.escapeHTML : (v) => String(v);
+      const verses = (pool || []).filter(v => {
+        if (!v || !v.source) return false;
+        const m = String(v.source).match(/(\d+):(\d+)/);
+        if (!m || parseInt(m[1], 10) !== surahNum) return false;
+        if (ayahFilter && parseInt(m[2], 10) !== ayahFilter) return false;
+        return true;
+      });
+      if (!verses.length) return '';
+      return verses.map(v => {
+        const m = String(v.source).match(/(\d+):(\d+)/);
+        const aNum = m ? m[2] : '';
+        return '<div class="iq-qada-verse-item">' +
+          '<div class="iq-qada-verse-ar" dir="rtl">' + esc(v.arabic || '') + (aNum ? ' <span class="iq-qada-verse-num">(' + esc(aNum) + ')</span>' : '') + '</div>' +
+          (v.roman ? '<div class="iq-qada-verse-roman">' + esc(v.roman) + '</div>' : '') +
+          (v.english ? '<div class="iq-qada-verse-en">' + esc(v.english) + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function _previewQadaSurah(surahNum, ayahFilter, btnEl) {
+      if (typeof document === 'undefined') return;
+      const box = document.getElementById('iqQadaSurahPreview');
+      if (!box) return;
+      const esc = (typeof window.escapeHTML === 'function') ? window.escapeHTML : (v) => String(v);
+      const trFn = (typeof window.t === 'function') ? window.t : (s) => s;
+      const modal = document.getElementById('iqCardInfoOverlay');
+      if (modal) {
+        modal.querySelectorAll('.iq-qada-surah-btn').forEach(b => b.classList.remove('is-active'));
+      }
+      if (btnEl && btnEl.classList) btnEl.classList.add('is-active');
+
+      const titles = {
+        112: 'Surah Al-Ikhlas (112)',
+        113: 'Surah Al-Falaq (113)',
+        114: 'Surah An-Nas (114)',
+        2: 'Ayat al-Kursi (Al-Baqarah 2:255)'
+      };
+      const showVerses = () => {
+        const pool = (typeof QURAN_POOL !== 'undefined' && Array.isArray(QURAN_POOL)) ? QURAN_POOL : (Array.isArray(window.QURAN_POOL) ? window.QURAN_POOL : []);
+        const html = _renderQadaVerseHtml(pool, surahNum, ayahFilter);
+        box.innerHTML = '<div class="iq-qada-surah-head">' + esc(trFn(titles[surahNum] || ('Surah ' + surahNum))) + '</div>' +
+          (html || '<div class="iq-qada-surah-empty">' + esc(trFn('Could not load verses right now.')) + '</div>');
+        box.style.display = 'block';
+      };
+      if (typeof QURAN_POOL === 'undefined' && typeof window.ensureQuranLoaded === 'function') {
+        box.innerHTML = '<div class="iq-qada-surah-empty">' + esc(trFn('Loading Surah…')) + '</div>';
+        box.style.display = 'block';
+        window.ensureQuranLoaded().then(showVerses).catch(showVerses);
+      } else {
+        showVerses();
+      }
+    }
+
+    function openQadaTaskInfo(taskKey) {
+      if (typeof document === 'undefined') return;
+      const existing = document.getElementById('iqCardInfoOverlay');
+      if (existing) existing.remove();
+      const esc = (typeof window.escapeHTML === 'function') ? window.escapeHTML : (v) => String(v);
+      const trFn = (typeof window.t === 'function') ? window.t : (s) => s;
+      const ico = (typeof iqIcon === 'function') ? iqIcon('book-open') : '';
+
+      let title = 'Qada Recitation';
+      let sub = '';
+      let bodyHtml = '';
+
+      if (taskKey === 'qul') {
+        title = trFn('3 Qul (Al-Mu\'awwidhat)');
+        sub = trFn('Tap a Surah name below to read it.');
+        bodyHtml = '<p class="iq-info-desc">' + esc(trFn('Recite all three short Surahs below (Al-Ikhlas, Al-Falaq, and An-Nas) to complete 1 set of 3 Qul.')) + '</p>' +
+          '<div class="iq-qada-surah-list">' +
+            '<button type="button" class="iq-qada-surah-btn" onclick="window._previewQadaSurah && window._previewQadaSurah(112, null, this)"><strong>1. Surah Al-Ikhlas</strong><span>112 · 4 verses</span></button>' +
+            '<button type="button" class="iq-qada-surah-btn" onclick="window._previewQadaSurah && window._previewQadaSurah(113, null, this)"><strong>2. Surah Al-Falaq</strong><span>113 · 5 verses</span></button>' +
+            '<button type="button" class="iq-qada-surah-btn" onclick="window._previewQadaSurah && window._previewQadaSurah(114, null, this)"><strong>3. Surah An-Nas</strong><span>114 · 6 verses</span></button>' +
+          '</div>' +
+          '<div id="iqQadaSurahPreview" class="iq-qada-surah-preview" style="display:none;"></div>';
+      } else if (taskKey === 'istighfar') {
+        title = trFn('100× Istighfar');
+        sub = trFn('Seeking forgiveness');
+        bodyHtml = '<p class="iq-info-desc">' + esc(trFn('Recite Istighfar 100 times with sincerity and regret for delaying your prayer:')) + '</p>' +
+          '<div class="iq-qada-surah-preview">' +
+            '<div class="iq-qada-verse-ar" dir="rtl">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</div>' +
+            '<div class="iq-qada-verse-roman">Astaghfirullah al-Azim (or Astaghfirullah)</div>' +
+            '<div class="iq-qada-verse-en">' + esc(trFn('I seek forgiveness from Allah, the Almighty.')) + '</div>' +
+          '</div>';
+      } else {
+        title = trFn('10× Ayatul Kursi');
+        sub = trFn('Surah Al-Baqarah 2:255');
+        bodyHtml = '<p class="iq-info-desc">' + esc(trFn('Recite Ayat al-Kursi (Surah Al-Baqarah 2:255) 10 times. Tap below to read the verse:')) + '</p>' +
+          '<div class="iq-qada-surah-list">' +
+            '<button type="button" class="iq-qada-surah-btn" onclick="window._previewQadaSurah && window._previewQadaSurah(2, 255, this)"><strong>Ayat al-Kursi</strong><span>Al-Baqarah 2:255</span></button>' +
+          '</div>' +
+          '<div id="iqQadaSurahPreview" class="iq-qada-surah-preview" style="display:none;"></div>';
+      }
+
+      const overlay = document.createElement('div');
+      overlay.id = 'iqCardInfoOverlay';
+      overlay.className = 'iq-info-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', title);
+      overlay.innerHTML =
+        '<div class="iq-info-modal">' +
+          '<button type="button" class="iq-info-close" aria-label="Close">&times;</button>' +
+          '<div class="iq-info-head">' +
+            '<div class="iq-info-ico">' + ico + '</div>' +
+            '<div class="iq-info-titles">' +
+              '<h3 class="iq-info-title">' + esc(title) + '</h3>' +
+              '<div class="iq-info-sub">' + esc(sub) + '</div>' +
+            '</div>' +
+          '</div>' +
+          bodyHtml +
+          '<button type="button" class="iq-info-ok">' + esc(trFn('Got it')) + '</button>' +
+        '</div>';
+
+      function closeInfo() {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        document.removeEventListener('keydown', onKey);
+      }
+      function onKey(ev) {
+        if (ev.key === 'Escape') closeInfo();
+      }
+      overlay.addEventListener('click', function(ev) {
+        if (ev.target === overlay || ev.target.closest('.iq-info-close') || ev.target.closest('.iq-info-ok')) {
+          closeInfo();
+        }
+      });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(overlay);
+    }
+
+    window._previewQadaSurah = _previewQadaSurah;
+    window.openQadaTaskInfo = openQadaTaskInfo;
+
     window.App = {
       toggleP: window.toggleP, togglePrayerQada: window.togglePrayerQada, togglePrayerSegment: appAction('togglePrayerSegment'), advanceQadaPenalty: appAction('advanceQadaPenalty'), togglePrayerPause: appAction('togglePrayerPause'), toggleV: window.toggleV, toggleD: window.toggleD,
       detail: (id) => _openCardInfoModal('detail', id),
