@@ -593,7 +593,11 @@
     checkStartupAuth: function() {
       if (_isIntroVisible()) return true;
       if (typeof window !== 'undefined' && window.CloudSync && !window.CloudSync.getCachedUser()) {
-        showAuthOverlay('login');
+        if (typeof window.iqShowWelcomeOverlay === 'function') {
+          window.iqShowWelcomeOverlay();
+        } else {
+          showAuthOverlay('login');
+        }
         return false;
       }
       const activeUser = typeof currentUser !== 'undefined' ? currentUser : 'default';

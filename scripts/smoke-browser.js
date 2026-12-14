@@ -131,6 +131,16 @@ async function run() {
     });
     assert.equal(authVisibleAfterReset, false, 'Resetting profile must show Welcome page, not Sign In modal');
 
+    // 3c. Verify reloading while signed out (even with iq_intro_seen=1) still shows Welcome page first
+    await page.evaluate(() => { localStorage.setItem('iq_intro_seen', '1'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
+    const authVisibleOnReload = await page.evaluate(() => {
+      const auth = document.getElementById('authOverlay');
+      return !!auth && getComputedStyle(auth).display !== 'none';
+    });
+    assert.equal(authVisibleOnReload, false, 'Reloading while signed out must show Welcome page first, not Sign In modal');
+
     assert.deepEqual(pageErrors, [], `Uncaught page errors: ${pageErrors.join(' | ')}`);
 
     // 4. Desktop viewport (1280x800) welcome screen check

@@ -163,9 +163,7 @@
         try { await window.CloudSync.flushPending(); } catch (e) {}
       }
       try { await window.CloudSync.signOut(); } catch (e) {}
-      if (window.Auth && typeof window.Auth.show === 'function') {
-        window.Auth.show('login');
-      }
+      _showWelcomeOverlay();
       if (typeof window.renderProfile === 'function') window.renderProfile();
       return;
     }
@@ -718,12 +716,10 @@
   var mirrorSeen = false;
   try { mirrorSeen = localStorage.getItem('iq_intro_seen') === '1'; } catch (e) {}
   const introSeen = (S ? !!S.introSeen : true) || mirrorSeen;
+  const needsAuthLogin = !!(window.CloudSync && typeof window.CloudSync.getCachedUser === 'function' && !window.CloudSync.getCachedUser());
   if (overlay) {
-    if (!introSeen) {
-      overlay.style.display = 'flex';
-      overlay.style.opacity = '1';
-      overlay.style.pointerEvents = 'auto';
-      overlay.classList.add('visible');
+    if (!introSeen || needsAuthLogin) {
+      _showWelcomeOverlay();
     } else {
       overlay.classList.remove('visible');
       overlay.style.display = 'none';
