@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
-    <img src="docs/screenshots/mobile.png" alt="Ibadah Quest mobile dashboard with prayer tracking and XP progress" width="340">
+    <img src="docs/screenshots/mobile.png?v=20261215" alt="Ibadah Quest mobile dashboard with prayer tracking and XP progress" width="340">
   </a>
 </p>
 
