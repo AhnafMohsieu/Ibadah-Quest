@@ -181,6 +181,24 @@
       initApp();
     }
   }
+  function _showWelcomeOverlay() {
+    if (window.Auth && typeof window.Auth.close === 'function') {
+      try { window.Auth.close(); } catch (e) {}
+    }
+    var mainView = document.getElementById('introMainView');
+    var setupView = document.getElementById('introSetupView');
+    if (setupView) setupView.setAttribute('hidden', '');
+    if (mainView) mainView.removeAttribute('hidden');
+    var overlay = document.getElementById('introOverlay');
+    if (overlay) {
+      overlay.style.display = 'flex';
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+      overlay.classList.add('visible');
+    }
+  }
+  window.iqShowWelcomeOverlay = _showWelcomeOverlay;
+
   function _performResetAll() {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -193,9 +211,11 @@
       window.Storage.destroy(currentUser).catch(function() {});
     }
     S = freshState();
+    S.introSeen = false;
     saveState();
     iqApplyTheme();
     renderAll();
+    _showWelcomeOverlay();
   }
   function resetAll(force) {
     if (force === true) { _performResetAll(); return; }
@@ -224,17 +244,16 @@
           if (k && (k.indexOf('iq') === 0)) keys.push(k);
         }
         keys.forEach(function(k) { try { localStorage.removeItem(k); } catch (e) {} });
+        try { localStorage.removeItem('iq_intro_seen'); } catch (e) {}
         if (window.Storage && window.Storage.destroy) {
           try { window.Storage.destroy(currentUser).catch(function(){}); } catch (e) {}
         }
         S = freshState();
-        S.introSeen = true;
+        S.introSeen = false;
         saveState();
         iqApplyTheme();
         renderAll();
-        if (window.CloudSync && window.Auth && typeof window.Auth.show === 'function') {
-          window.Auth.show('login');
-        }
+        _showWelcomeOverlay();
         toast(iqIcon('check'), 'All personal worship data cleared', false, 2600);
       },
       true

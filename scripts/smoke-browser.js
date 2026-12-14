@@ -122,6 +122,15 @@ async function run() {
       assert.deepEqual(report.brokenImgs, [], `Tab "${cat}" has broken images: ${report.brokenImgs.join(', ')}`);
     }
 
+    // 3b. Verify resetting profile data returns user to Welcome page (#introOverlay)
+    await page.evaluate(() => { window.App.resetAll(true); });
+    await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
+    const authVisibleAfterReset = await page.evaluate(() => {
+      const auth = document.getElementById('authOverlay');
+      return !!auth && getComputedStyle(auth).display !== 'none';
+    });
+    assert.equal(authVisibleAfterReset, false, 'Resetting profile must show Welcome page, not Sign In modal');
+
     assert.deepEqual(pageErrors, [], `Uncaught page errors: ${pageErrors.join(' | ')}`);
 
     // 4. Desktop viewport (1280x800) welcome screen check
