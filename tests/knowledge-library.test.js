@@ -106,7 +106,7 @@ test('renderKnowledgeLibrary switches between tafsir, fiqh, heart, seerah with 4
   assert.ok(area.innerHTML.includes('iq-single-switcher'), 'must render single-row switcher');
   assert.ok(area.innerHTML.includes('Tafsir') && area.innerHTML.includes('Fiqh') && area.innerHTML.includes('Sunnah') && area.innerHTML.includes('Seerah'), 'must have all 4 category tabs');
   assert.ok(area.innerHTML.includes('hero-knowledge-library.jpg'), 'tafsir must render featured hero image');
-  assert.ok(area.innerHTML.includes('Al-Kahf'), 'tafsir hero must show last-read surah');
+  assert.ok(area.innerHTML.includes('Quranic Commentary'), 'tafsir hero must show Tafsir banner title');
   assert.ok(!area.innerHTML.includes('+30 XP'), 'knowledge hero must not show XP pill');
   assert.ok(area.innerHTML.includes('id="tafsirBrowser"'), 'tafsir must include #tafsirBrowser');
   assert.strictEqual(getTafsirBrowserCalls(), 1, 'tafsir must call window.renderTafsirBrowser()');

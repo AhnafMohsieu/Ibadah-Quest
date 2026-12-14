@@ -5798,7 +5798,16 @@ html[data-theme="oled"] .verify-btn {
 .iq-timer-display { font-weight: 800; color: var(--sc-primary, #005F34); text-align: center; }
 .iq-timer-sublabel { font-size: 0.82rem; color: var(--sc-on-surface-variant, #3F4940); text-align: center; margin-bottom: 10px; }
 .iq-names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.iq-khatam-bar-wrap { height: 8px; border-radius: 9999px; background: var(--sc-surface-container, #EBEFE8); overflow: hidden; margin: 8px 0; }
+.iq-khatam-bar-wrap {
+  background: var(--sc-surface-lowest, #FFFFFF);
+  border: 2px solid var(--sc-outline-variant, #BECABE);
+  border-bottom-width: 4px;
+  border-radius: 20px;
+  padding: 14px;
+  margin: 0 0 14px;
+}
+.iq-dual-bar { height: 8px; border-radius: 9999px; background: var(--sc-surface-container, #EBEFE8); overflow: hidden; }
+.iq-dual-teal { height: 100%; background: var(--sc-primary, #005F34); border-radius: 9999px; transition: width 0.25s ease; }
 .quran-sub { font-size: 0.8rem; color: var(--sc-on-surface-variant, #3F4940); }
 .recovery-box { background: var(--sc-surface-lowest, #FFFFFF); border-radius: 18px; padding: 18px; max-width: 400px; width: 100%; border: 2px solid var(--sc-outline-variant, #BECABE); }
 .recovery-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }

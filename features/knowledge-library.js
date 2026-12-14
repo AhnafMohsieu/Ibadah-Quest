@@ -250,23 +250,13 @@
   }
 
   function _renderTafsirCategory() {
-    var lastSNum = (typeof window.S === 'object' && window.S && window.S.quranLastRead && window.S.quranLastRead.surah)
-      ? Number(window.S.quranLastRead.surah)
-      : 18;
-    var surahs = _getPool('QURAN_SURAHS');
-    var featured = null;
-    for (var i = 0; i < surahs.length; i++) {
-      if (surahs[i] && surahs[i].n === lastSNum) { featured = surahs[i]; break; }
-    }
-    if (!featured) featured = { n: 18, en: 'Al-Kahf', ar: 'الكهف' };
-
     return '<article class="iq-know-hero">' +
       '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
       '<div class="iq-know-hero-eyebrow">' + _esc(_t('Tafsir Ibn Kathir')) + '</div>' +
-      '<h2 class="iq-know-hero-title">' + _esc(_t('Surah')) + ' ' + _esc(featured.en) + ' &middot; ' + _esc(featured.ar || '') + '</h2>' +
+      '<h2 class="iq-know-hero-title">' + _esc(_t('Quranic Commentary & Context')) + '</h2>' +
       '</div>' +
       '</div>' +
       '</div>' +

@@ -6,9 +6,8 @@
     { id: 'journeys', icon: 'map', label: 'Quests' }
   ],
   worship: [
-    { id: 'dhikr', icon: 'beads', label: 'Tasbih' },
-    { id: 'morning', icon: 'sunrise', label: 'Adhkar' },
-    { id: 'duas', icon: 'hand-heart', label: 'Duas' },
+    { id: 'dhikr', icon: 'beads', label: 'Dhikr' },
+    { id: 'morning', icon: 'sunrise', label: 'Dua' },
     { id: 'quran', icon: 'book-open', label: 'Quran' }
   ],
   knowledge: [
