@@ -30,12 +30,6 @@ const EXCLUDED = new Set([
 const failures = [];
 let fileCount = 0;
 
-function isModuleFile() {
-  return false;
-}
-
-function checkModule() {}
-
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, entry.name);
@@ -46,7 +40,6 @@ function walk(dir) {
       if (!EXCLUDED.has(rel.split('/')[0])) walk(abs);
     } else if (entry.name.endsWith('.js')) {
       fileCount++;
-      if (isModuleFile(rel)) { checkModule(abs, rel); continue; }
       try {
         const code = fs.readFileSync(abs, 'utf8');
         new vm.Script(code, { filename: rel });
