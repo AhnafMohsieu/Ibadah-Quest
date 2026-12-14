@@ -437,6 +437,18 @@
 
   function iqHandleBackGesture() {
     if (typeof document !== 'undefined') {
+      var authOv = document.getElementById('authOverlay');
+      if (authOv && authOv.style.display !== 'none' && !document.getElementById('authPinInput')) {
+        if (typeof window.iqBackFromAuthToWelcome === 'function') window.iqBackFromAuthToWelcome();
+        else if (window.Auth && typeof window.Auth.close === 'function') window.Auth.close();
+        return true;
+      }
+      var introOv = document.getElementById('introOverlay');
+      var setupView = document.getElementById('introSetupView');
+      if (introOv && introOv.classList.contains('visible') && setupView && !setupView.hasAttribute('hidden')) {
+        if (typeof window.iqBackToIntroMain === 'function') window.iqBackToIntroMain();
+        return true;
+      }
       var infoOv = document.getElementById('iqCardInfoOverlay');
       if (infoOv) {
         var cBtn = infoOv.querySelector('.iq-info-close');
@@ -479,7 +491,11 @@
   window.iqHandleBackGesture = iqHandleBackGesture;
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
     window.addEventListener('popstate', function(e) {
-      if (iqHandleBackGesture()) return;
+      if (iqHandleBackGesture()) {
+        window._iqBackHandledInPopstate = true;
+        setTimeout(function() { window._iqBackHandledInPopstate = false; }, 0);
+        return;
+      }
       if (e && e.state && e.state.tab) {
         _isNavigatingBack = true;
         window._hashNavigating = true;

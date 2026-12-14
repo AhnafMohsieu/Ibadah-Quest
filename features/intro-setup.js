@@ -14,6 +14,9 @@
     var mainView = document.getElementById('introMainView');
     var setupView = document.getElementById('introSetupView');
     if (mainView && setupView) {
+      if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+        try { history.pushState({ introSetup: true }, ''); } catch (e) {}
+      }
       mainView.setAttribute('hidden', '');
       setupView.removeAttribute('hidden');
       return;
@@ -71,6 +74,9 @@
     try { if (typeof S !== 'undefined' && S) S.introSeen = true; } catch (e) {}
     try { localStorage.setItem('iq_intro_seen', '1'); } catch (e) {}
     try { if (typeof saveState === 'function') saveState(); } catch (e) {}
+    if (typeof history !== 'undefined' && typeof history.pushState === 'function') {
+      try { history.pushState({ authModal: 'login' }, ''); } catch (e) {}
+    }
     var overlay = document.getElementById('introOverlay');
     if (overlay) {
       overlay.classList.remove('visible');
@@ -85,10 +91,32 @@
     }
   }
 
+  function iqBackFromAuthToWelcome() {
+    if (window.Auth && typeof window.Auth.close === 'function') {
+      try { window.Auth.close(); } catch (e) {}
+    }
+    if (typeof window.iqShowWelcomeOverlay === 'function') {
+      window.iqShowWelcomeOverlay();
+    } else {
+      var mainView = document.getElementById('introMainView');
+      var setupView = document.getElementById('introSetupView');
+      if (setupView) setupView.setAttribute('hidden', '');
+      if (mainView) mainView.removeAttribute('hidden');
+      var overlay = document.getElementById('introOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.style.opacity = '1';
+        overlay.style.pointerEvents = 'auto';
+        overlay.classList.add('visible');
+      }
+    }
+  }
+
   window.iqOpenIntroSetup = iqOpenIntroSetup;
   window.iqBackToIntroMain = iqBackToIntroMain;
   window.iqSelectIntroChoice = iqSelectIntroChoice;
   window.iqFinishIntroSetup = iqFinishIntroSetup;
   window.iqSkipIntroSetup = iqSkipIntroSetup;
   window.iqRestoreFromIntro = iqRestoreFromIntro;
+  window.iqBackFromAuthToWelcome = iqBackFromAuthToWelcome;
 })();

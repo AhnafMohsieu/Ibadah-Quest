@@ -702,6 +702,7 @@
   function _initHashRouting() {
     if (typeof window.addEventListener !== 'function') return;
     window.addEventListener('popstate', function(e) {
+      if (window._iqBackHandledInPopstate) return;
       if (e.state && e.state.cat && e.state.tab) {
         window._hashNavigating = true;
         window.switchCategory(e.state.cat, _findBnavByCat(e.state.cat));

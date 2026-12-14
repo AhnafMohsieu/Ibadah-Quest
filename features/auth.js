@@ -386,6 +386,9 @@
             <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">
               ${_at(isSignup ? 'Create Account & Start' : 'Sign In & Sync')}
             </button>
+            <button type="button" id="cloudAuthBackWelcomeBtn" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.iqBackFromAuthToWelcome ? window.iqBackFromAuthToWelcome() : window.Auth.close()">
+              &larr; ${_at('Back to Welcome')}
+            </button>
           </div>
           <p style="margin:8px 0 0;font-size:0.75rem;text-align:center;color:var(--text2);">${_at('Sign in with your Supabase account to sync your progress online.')}</p>
         </form>

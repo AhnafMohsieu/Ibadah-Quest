@@ -595,6 +595,7 @@
     'Settle into your prayers, Quran, and dhikr at your own pace, one sincere day at a time.': { ar: 'حافظ على صلاتك وتلاوتك وذكرك على مهلك، يوماً هادئاً بعد يوم.', bn: 'নিজের গতিতে নামাজ, কুরআন ও জিকিরে মন দিন, প্রতিটি দিন হোক প্রশান্ত ও আন্তরিক।' },
     '“The most beloved deeds to Allah are those done consistently, even if small.”': { ar: '«أحب الأعمال إلى الله أدومها وإن قل»', bn: '“আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।”' },
     'Already have progress? Cloud Sync or Restore': { ar: 'هل لديك تقدم سابق؟ المزامنة السحابية أو الاستعادة', bn: 'আগের অগ্রগতি আছে? ক্লাউড সিঙ্ক বা রিস্টোর করুন' },
+    'Back to Welcome': { ar: 'العودة إلى الترحيب', bn: 'স্বাগতম পাতায় ফিরুন' },
     'QUICK SETUP': { ar: 'إعداد سريع', bn: 'দ্রুত সেটআপ' },
     'Personalize Your Sanctuary': { ar: 'خصّص ملاذك اليومي', bn: 'আপনার ইবাদতের পরিবেশ সাজিয়ে নিন' },
     'Pick your Quran script and regional prayer calculation method.': { ar: 'اختر خط المصحف وطريقة حساب أوقات الصلاة.', bn: 'আপনার পছন্দের কুরআনের লিপি ও নামাজের সময় গণনার পদ্ধতি বেছে নিন।' },

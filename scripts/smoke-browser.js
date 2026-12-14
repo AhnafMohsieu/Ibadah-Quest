@@ -73,6 +73,12 @@ async function run() {
     await page.click('.intro-lang-btn[data-lang="en"]');
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute('dir')), 'ltr');
 
+    // 1b. Open Sign In from Welcome, then go Back to Welcome via button & browser back
+    await page.click('.intro-restore-link');
+    await page.waitForSelector('#cloudAuthBackWelcomeBtn', { timeout: 5000 });
+    await page.goBack();
+    await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
+
     // 2. Inline Quick Setup flow (script + city + prayer calc)
     await page.click('#introBtn');
     await page.waitForSelector('#introSetupView:not([hidden])', { timeout: 5000 });
