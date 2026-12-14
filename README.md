@@ -2,7 +2,7 @@
 
 [![Live App](https://img.shields.io/badge/live-demo-005F34?style=flat-square)](https://ahnafmohsieu.github.io/Ibadah-Quest/) [![Android APK](https://img.shields.io/badge/Android-APK-147A46?style=flat-square)](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
-> **Prayer · Deeds · Knowledge · Growth** — an offline-first Islamic worship tracker, PWA, and Capacitor mobile app (English, Bangla, Arabic with full RTL).
+> **Prayer · Deeds · Knowledge · Growth** — an online Islamic worship tracker, PWA, and Capacitor mobile app (English, Bangla, Arabic with full RTL).
 
 <p align="center">
   <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
@@ -16,16 +16,16 @@
 
 - **Today**
   - Log **Fajr, Dhuhr, Asr, Maghrib, and Isha** as **On Time**, **Qada**, or **Missed**, with daily shuffled XP rewards, segment breakdowns (`Fard`, `Sunnah`, `Witr`, `Nafl`), and a Qada recovery checklist (`3 Qul`, `100× Istighfar`, `10× Ayatul Kursi`) featuring inline Surah & verse previews.
-  - Live **Prayer Times & Qibla Compass** slide-over sheet powered offline by `adhan@4.4.6` (city presets, GPS, Hanafi/Shafi'i Asr, High-Latitude rules, Hijri offset), **Masjid Check-ins**, **Voluntary Prayers**, **Extra Good Deeds**, and **Daily Challenges**.
+  - Live **Prayer Times & Qibla Compass** slide-over sheet powered by `adhan@4.4.6` (city presets, GPS, Hanafi/Shafi'i Asr, High-Latitude rules, Hijri offset), **Masjid Check-ins**, **Voluntary Prayers**, **Extra Good Deeds**, and **Daily Challenges**.
 - **Quests**
   - Daily quests, streak milestones, and **Ranks** (`Levels 1–999` with 999 unique rank titles, moderate exponential XP curve, and next-5-level XP roadmap).
 - **Practice**
   - **Dhikr:** Focused Tasbih counter with presets, progress tracking, haptics toggle, and daily XP caps.
   - **Dua:** Unified **Morning**, **Evening**, **Daily Duas**, and **Situational** supplications with step-by-step back navigation & swipe gesture support.
-  - **Quran:** Complete `114` Surahs & `30` Juz offline (Uthmani & Indo-Pak scripts, English & Bangla translations), verse bookmarks, audio recitation bar, and **Khatam Planner** (`604` pages with `+4 XP/page` + `+100 XP` completion bonus).
+  - **Quran:** Complete `114` Surahs & `30` Juz (Uthmani & Indo-Pak scripts, English & Bangla translations), verse bookmarks, audio recitation bar, and **Khatam Planner** (`604` pages with `+4 XP/page` + `+100 XP` completion bonus).
   - **Hadith:** Bundled and auto-cached authentic collections (*Sahih al-Bukhari*, *Sahih Muslim*, *40 Hadith Nawawi*, *Sunan Abi Dawud*, *Jami at-Tirmidhi*, *Sunan an-Nasa'i*, *Sunan Ibn Majah*, *Muwatta Malik*, *Hadith Qudsi*) with Arabic audio & source verification.
 - **Knowledge**
-  - Searchable offline-first library organized into **Tafsir** (Ibn Kathir browser), **Fiqh** (jurisprudence, Aqeedah, `99 Names of Allah`, Wudu), **Sunnah** (Prophetic ways, virtues, family, community, wellness, Jumu'ah), and **Seerah** (Prophets, Companions, Scholars, Hereafter).
+  - Searchable library organized into **Tafsir** (Ibn Kathir browser), **Fiqh** (jurisprudence, Aqeedah, `99 Names of Allah`, Wudu), **Sunnah** (Prophetic ways, virtues, family, community, wellness, Jumu'ah), and **Seerah** (Prophets, Companions, Scholars, Hereafter).
 - **Profile**
   - Collectible **Achievement Showcase** & **Trophy Cabinet**, **Spiritual Garden**, **Analytics** (weekly comparisons & smart insights), **Zakat Calculator**, **Cloud Sync** (Supabase Auth + PostgreSQL RLS), JSON/CSV backup & restore, and **Theme/Language/Reminder Settings**.
 
@@ -34,7 +34,7 @@
 ## Download & Install
 
 - **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) and tap to install directly (no Play Store needed).
-- **iPhone / iPad (No App Store / No PC Needed):** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** -> **Share** -> **Add to Home Screen** for full-screen offline app mode.
+- **iPhone / iPad (No App Store / No PC Needed):** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** -> **Share** -> **Add to Home Screen** for full-screen app mode.
 - **iPhone / iPad (Sideload `.ipa`):** Download [Ibadah-Quest-iOS-unsigned.ipa](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-iOS-unsigned.ipa) and install with a free Apple ID via AltStore, SideStore, or Sideloadly.
 - **Web / PWA:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
 
@@ -45,9 +45,10 @@
 | Layer | Technology |
 |-------|-----------|
 | **UI & Styling** | Vanilla JavaScript (IIFE modules) + CSS Design System (`styles/main.css`) |
-| **Prayer & Qibla** | Bundled `adhan@4.4.6` (MIT) + offline Hijri calendar |
+| **Prayer & Qibla** | Bundled `adhan@4.4.6` (MIT) + Hijri calendar |
 | **Storage & Sync** | IndexedDB + `localStorage` (`iq9_user_*`) + Supabase Auth & PostgreSQL RLS |
-| **Offline & Native** | Service Worker (`sw.js`, `core/precache-manifest.js`) + Capacitor (`android/`, `ios/`) |
+| **PWA & Native** | Service Worker (`sw.js`, `core/precache-manifest.js`) + Capacitor (`android/`, `ios/`) |
+| **Fonts & i18n** | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (EN, BN, AR/RTL) |
 | **Fonts & i18n** | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (EN, BN, AR/RTL) |
 | **Charts & QA** | Canvas 2D API, Node.js test runner (`node --test`), ESLint |
 
@@ -103,7 +104,7 @@ IQ/
 ├── features/                    # Modular feature & analytics scripts
 │   ├── iq-shell.js              # Sunlit Courtyard hero, sheets, notification drawer
 │   ├── knowledge-library.js     # Unified Tafsir, Fiqh, Sunnah & Seerah browser
-│   ├── hadith-library.js        # Offline pre-loader & normalizer for remote collections
+│   ├── hadith-library.js        # Background pre-loader & normalizer for Hadith collections
 │   ├── journeys.js              # Quests & Next-5 Ranks progression view
 │   ├── qada-consistency.js      # Qada backlog & prayer consistency insights
 │   ├── analytics/               # Weekly comparisons, smart insights & Canvas charts
