@@ -123,7 +123,19 @@ async function run() {
     }
 
     assert.deepEqual(pageErrors, [], `Uncaught page errors: ${pageErrors.join(' | ')}`);
-    console.log('OK — Playwright browser layout smoke passed across welcome, Quick Setup, and all 5 tabs.');
+
+    // 4. Desktop viewport (1280x800) welcome screen check
+    const dctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const dpage = await dctx.newPage();
+    dpage.on('pageerror', (err) => pageErrors.push(err.message));
+    await dpage.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
+    await dpage.waitForSelector('#introOverlay.visible', { timeout: 10000 });
+    const deskOverflow = await dpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.equal(deskOverflow, false, 'Desktop welcome screen must not overflow horizontally at 1280px');
+    assert.deepEqual(pageErrors, [], `Uncaught desktop page errors: ${pageErrors.join(' | ')}`);
+    await dctx.close();
+
+    console.log('OK — Playwright browser layout smoke passed across mobile (welcome, Quick Setup, 5 tabs) and desktop welcome.');
   } finally {
     await browser.close();
     if (typeof server.closeAllConnections === 'function') server.closeAllConnections();

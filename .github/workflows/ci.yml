@@ -30,6 +30,11 @@ jobs:
       - name: Syntax-check all JS
         run: node scripts/check-syntax.js
 
+      - name: Verify precache manifest & native bundle
+        run: |
+          node scripts/check-precache.js
+          node scripts/prepare-native.js
+
       # Gate 1b: lint for common JS issues (undef, unused, dupe keys)
       - name: Install ESLint
         run: npm install --no-save eslint@8
