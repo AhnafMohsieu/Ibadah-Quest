@@ -60,6 +60,10 @@ npm run lint             # Run ESLint
 npm run prepare:native   # Build the www/ bundle for Capacitor
 ```
 
+## Environment Variables
+
+The web/PWA client runs directly as static files with no build-time `.env` required. Optional environment variables for signed Android release builds are documented in [`.env.example`](.env.example).
+
 ## Project Layout
 
 ```text

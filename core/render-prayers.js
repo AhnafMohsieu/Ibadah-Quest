@@ -676,6 +676,7 @@
     }
     fetchPrayerTimes().then(times => {
       if (!times) return;
+      if (window.timerInt) clearInterval(window.timerInt);
       tick(times);
       window.timerInt = setInterval(() => tick(times), 1000);
     });

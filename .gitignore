@@ -1,4 +1,6 @@
 *.log
+.DS_Store
+Thumbs.db
 .worktrees
 .playwright-mcp/
 dist/
@@ -17,6 +19,7 @@ test-output.txt
 # Environment variables & secrets (NEVER commit or push)
 .env
 .env.*
+!.env.example
 *.env
 *.env.local
 *.env.development
