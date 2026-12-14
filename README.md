@@ -1,12 +1,8 @@
 # Ibadah Quest
 
-[![Live site](https://img.shields.io/badge/live-view-0e5a6b?style=flat-square)](https://ahnafmohsieu.github.io/Ibadah-Quest/) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
+[![Live App](https://img.shields.io/badge/live-demo-005F34?style=flat-square)](https://ahnafmohsieu.github.io/Ibadah-Quest/) [![Android APK](https://img.shields.io/badge/Android-APK-147A46?style=flat-square)](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
 
-> ← [All projects](https://ahnafmohsieu.github.io/Portfolio/hub/)
-
-**Prayer · Deeds · Knowledge · Growth** — an online Islamic worship tracker mobile app & PWA powered by Supabase.
-
-Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. Earn XP, level up, unlock achievements, and build lasting streaks on your spiritual journey.
+> **Prayer · Deeds · Knowledge · Growth** — an offline-first Islamic worship tracker, PWA, and Capacitor mobile app (English, Bangla, Arabic with full RTL).
 
 <p align="center">
   <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
@@ -14,141 +10,121 @@ Track your five daily prayers, dhikr, Quran reading, voluntary acts, and more. E
   </a>
 </p>
 
-## Features
+---
 
-- **Daily Prayer Tracking** — Log Fajr, Dhuhr, Asr, Maghrib, and Isha with one tap
-- **Dhikr Counter** — Track morning/evening adhkar with audio support and custom sessions
-- **Combo Streaks** — Maintain consistency across multiple worship categories
-- **Achievement Showcase** — Unlock badges and milestones as you progress
-- **Seasonal Events** — Ramadan tracker, Laylat al-Qadr guidance, and themed content
-- **Automatic Seasons** — Ramadan and Dhul Hijjah modes activate automatically by Hijri date
-- **Tafsir Library** — Browse tafsir by surah/ayah with multiple editions
-- **Analytics Dashboard** — Weekly comparisons, trend charts, and smart insights
-- **Personal Goals** — Set and track custom worship targets
-- **Spiritual Growth** — Progressive content system with themed journeys
-- **Recovery System** — Automatic data backup, corruption quarantine, and one-click restore
-- **Onboarding** — Guided first-run experience
-- **PWA + Widgets** — Installable app with Daily Progress, Dhikr Counter, and Streak Calendar widgets
-- **Accessibility** — Full keyboard navigation and screen reader support
-- **Cloud Sync & Auth** — Private Supabase Auth & PostgreSQL storage (`user_states` with Row-Level Security)
-- **Native Mobile & PWA** — Android `.apk` via Capacitor + installable iPhone/Web PWA
-- **Pull-to-Refresh** — Mobile-friendly gesture support
+## Core Experience (5-Pillar Navigation)
 
-## Download & Install (No App Store Needed)
+- **Today**
+  - Log **Fajr, Dhuhr, Asr, Maghrib, and Isha** as **On Time**, **Qada**, or **Missed**, with daily shuffled XP rewards, segment breakdowns (`Fard`, `Sunnah`, `Witr`, `Nafl`), and a Qada recovery checklist (`3 Qul`, `100× Istighfar`, `10× Ayatul Kursi`) featuring inline Surah & verse previews.
+  - Live **Prayer Times & Qibla Compass** slide-over sheet powered offline by `adhan@4.4.6` (city presets, GPS, Hanafi/Shafi'i Asr, High-Latitude rules, Hijri offset), **Masjid Check-ins**, **Voluntary Prayers**, **Extra Good Deeds**, and **Daily Challenges**.
+- **Quests**
+  - Daily quests, streak milestones, and **Ranks** (`Levels 1–999` with 999 unique rank titles, moderate exponential XP curve, and next-5-level XP roadmap).
+- **Practice**
+  - **Dhikr:** Focused Tasbih counter with presets, progress tracking, haptics toggle, and daily XP caps.
+  - **Dua:** Unified **Morning**, **Evening**, **Daily Duas**, and **Situational** supplications with step-by-step back navigation & swipe gesture support.
+  - **Quran:** Complete `114` Surahs & `30` Juz offline (Uthmani & Indo-Pak scripts, English & Bangla translations), verse bookmarks, audio recitation bar, and **Khatam Planner** (`604` pages with `+4 XP/page` + `+100 XP` completion bonus).
+  - **Hadith:** Bundled and auto-cached authentic collections (*Sahih al-Bukhari*, *Sahih Muslim*, *40 Hadith Nawawi*, *Sunan Abi Dawud*, *Jami at-Tirmidhi*, *Sunan an-Nasa'i*, *Sunan Ibn Majah*, *Muwatta Malik*, *Hadith Qudsi*) with Arabic audio & source verification.
+- **Knowledge**
+  - Searchable offline-first library organized into **Tafsir** (Ibn Kathir browser), **Fiqh** (jurisprudence, Aqeedah, `99 Names of Allah`, Wudu), **Sunnah** (Prophetic ways, virtues, family, community, wellness, Jumu'ah), and **Seerah** (Prophets, Companions, Scholars, Hereafter).
+- **Profile**
+  - Collectible **Achievement Showcase** & **Trophy Cabinet**, **Spiritual Garden**, **Analytics** (weekly comparisons & smart insights), **Zakat Calculator**, **Cloud Sync** (Supabase Auth + PostgreSQL RLS), JSON/CSV backup & restore, and **Theme/Language/Reminder Settings**.
 
-- **Android App (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk)
-- **iPhone / iPad:** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** → tap **Share** → **Add to Home Screen**
-- **Web App:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
+---
+
+## Download & Install
+
+- **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk)
+- **iPhone / iPad:** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** → **Share** → **Add to Home Screen**
+- **Web / PWA:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
+
+---
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| UI | Vanilla JavaScript + Noor & Rhythm Design Tokens (`styles/tokens.css`, `styles/main.css`) |
-| Prayer Math | `adhan@4.4.6` (MIT) + Qibla bearing |
-| Charts | Dependency-free Canvas 2D API |
-| Storage | Supabase Auth + PostgreSQL (`user_states` with RLS) + local cache |
-| PWA | Service Worker (`sw.js`, `MANIFEST_REV`) + Web App Manifest + Capacitor scaffold |
-| Fonts | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (SIL OFL v1.1) |
-| Languages | English (`en`), Bangla (`bn`), Arabic (`ar` + full RTL) |
-| Testing | Node.js built-in test runner (`node --test`) |
+| **UI & Styling** | Vanilla JavaScript (IIFE modules) + CSS Design System (`styles/main.css`) |
+| **Prayer & Qibla** | Bundled `adhan@4.4.6` (MIT) + offline Hijri calendar |
+| **Storage & Sync** | IndexedDB + `localStorage` (`iq9_user_*`) + Supabase Auth & PostgreSQL RLS |
+| **Offline & Native** | Service Worker (`sw.js`, `core/precache-manifest.js`) + Capacitor (`android/`, `ios/`) |
+| **Fonts & i18n** | Bundled `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (EN, BN, AR/RTL) |
+| **Charts & QA** | Canvas 2D API, Node.js test runner (`node --test`), ESLint |
 
-No framework dependencies required for runtime execution (`package.json` tracks `adhan` & test checks).
+---
 
 ## Getting Started
 
-### Quick Start
+### Run Locally
 
 ```bash
-# Option 1: Open directly in a browser
-open index.html
-
-# Option 2: Use a local server (recommended for PWA/service worker)
+# Recommended for PWA / Service Worker testing
 npx serve .
 # or
 python -m http.server 8000
 ```
 
-### Running Tests
+### Verification & Tooling
 
 ```bash
-node --test
+npm test                 # Run unit & contract test suite (node --test)
+npm run check-syntax     # Parse all JS files as classic scripts
+npm run check-precache   # Verify sw.js & core/precache-manifest.js coverage
+npm run lint             # Run ESLint across core, data, features, and scripts
+npm run prepare:native   # Build web bundle into www/ for Capacitor
 ```
+
+---
 
 ## Project Structure
 
+```text
+IQ/
+├── index.html                   # Single-page app shell & 5-pillar viewports
+├── manifest.json                # Web App Manifest & PWA widget definitions
+├── sw.js                        # Service worker (cache-first core + CDN runtime cache)
+├── capacitor.config.json        # Capacitor Android / iOS wrapper configuration
+├── core/                        # Boot, state, XP, prayers, rendering & storage engine
+│   ├── actions.js               # App facade, modals, Khatam & Qada info actions
+│   ├── dynamic.js               # Dynamic UI renderers (Quran, Hadith, Analytics, Profile)
+│   ├── static.js                # Worship switchers, Dhikr counter, unified Dua views
+│   ├── render-prayers.js        # Prayer cards, Qada penalties & Prayer/Qibla sheet
+│   ├── state.js                 # State schema, xpFor/lvFrom/lvTitle, migrations
+│   ├── tabs.js                  # 5-pillar routing, back-gesture & history stack
+│   ├── storage.js / backup.js / recovery.js / cloud-sync.js
+│   └── xp.js / prayers.js / dhikr.js / quests.js / precache-manifest.js
+├── data/                        # Static data, translations, 999 level titles & pools
+│   ├── levels.js                # 999 unique level titles (LEVELS + LEVEL_TITLES)
+│   ├── tab-groups.js            # 5-pillar tab definitions
+│   ├── panel-sections.js        # Section-to-panel mapping
+│   ├── hadith-collections.js    # Bundled Bukhari, Muslim & 40 Hadith Nawawi
+│   ├── i18n.js / icons.js / prayers.js / quests.js / achievements.js
+│   └── pools/                   # Quran, Bangla/Indo-Pak scripts, Tafsir, Fiqh, Seerah
+├── features/                    # Modular feature & analytics scripts
+│   ├── iq-shell.js              # Sunlit Courtyard hero, sheets, notification drawer
+│   ├── knowledge-library.js     # Unified Tafsir, Fiqh, Sunnah & Seerah browser
+│   ├── hadith-library.js        # Offline pre-loader & normalizer for remote collections
+│   ├── journeys.js              # Quests & Next-5 Ranks progression view
+│   ├── qada-consistency.js      # Qada backlog & prayer consistency insights
+│   ├── analytics/               # Weekly comparisons, smart insights & Canvas charts
+│   └── widgets/                 # PWA widget data providers
+├── styles/main.css              # Complete Sunlit Courtyard theme & responsive layout CSS
+├── assets/                      # Icons, fonts, Stitch artwork & bundled vendor libs
+├── scripts/                     # Syntax check, precache verifier & Capacitor bundle prep
+├── supabase/                    # SQL migrations & schema policies for Cloud Sync
+├── tests/                       # 570+ unit, routing, schema, security & UI contract tests
+├── docs/                        # Audit notes, architecture docs, user guide & screenshots
+├── android/ & ios/              # Native Capacitor projects
+└── .github/workflows/           # CI checks & Android release build workflows
 ```
-Ibadah Quest/
-├── index.html              # Single-page app entry point
-├── manifest.json           # PWA manifest with widget definitions
-├── sw.js                   # Service worker (cache-first for assets)
-├── core/                   # Core modules
-│   ├── actions.js          # App facade + boot modal queue
-│   ├── xp.js               # XP pipeline (applyXpDelta, spendXp)
-│   ├── random.js           # Weighted random selection
-│   ├── helpers.js          # Shared utilities (escapeHTML)
-│   ├── backup.js           # Data export/import
-│   ├── recovery.js         # Corruption quarantine + repair
-│   └── storage.js          # Schema-versioned localStorage
-├── state/                  # App state + localStorage wrapper
-│   └── state.js            # freshState, today/yesterdayKey, normalizeState
-├── features/               # Feature modules
-│   ├── tafsir-library.js   # Tafsir browser
-│   ├── daily-ritual.js     # Daily worship checklist
-│   ├── daily-summary.js    # End-of-day summary modal
-│   ├── consistency-bonuses.js
-│   ├── streak-milestones.js
-│   ├── surprise-rewards.js
-│   ├── personal-goals.js
-│   ├── finance.js          # Sadaqah tracker
-│   ├── health.js           # Health habits
-│   ├── search.js           # Global search
-│   ├── seasonal-events.js  # Ramadan / Dhul Hijjah auto-activation
-│   ├── spiritual-growth/   # Themed journeys + content pools
-│   └── ...
-├── analytics/              # Charts, dashboards, insights
-├── widgets/                # PWA widget implementations
-├── render/                 # DOM rendering (static + dynamic)
-├── data/                   # Static data (prayers, achievements, panel sections)
-├── styles/                 # CSS (main.css)
-├── assets/icons/           # App icons (SVG)
-└── tests/                  # Unit, contract, prayer, RTL/numerals & ethics test suites
-```
 
-## Architecture
+---
 
-The app uses an IIFE-per-module pattern with `window.*` exports. No bundler — script tags load in dependency order with `defer`.
+## Architecture & Contributing
 
-**Key abstractions:**
-- `applyXpDelta(delta, opts?)` / `spendXp(amount, opts?)` — single source of truth for all XP mutations
-- `openToastModal(html, overlayId?)` / `closeToastOverlay()` — shared modal lifecycle
-- `appAction(name)` — fail-loud facade for feature calls
-- `getTodayKey()` / `getYesterdayKey()` / `getWeekAgoKey()` — consistent local-date keys
-- `escapeHTML(str)` — XSS-safe rendering
-- `weightedPick(pool)` — weighted random selection
-- `__iqErrorTap` — global error/rejection tap: records every runtime error, logs it, and surfaces a one-time toast (sees errors that would otherwise fail silently)
-
-## Quality & Tooling
-
-- **CI (`.github/workflows/ci.yml`)** — runs on push/PR to `main` and feature branches. Gates: (1) `node scripts/check-syntax.js` parses every JS file as a classic script, (2) `node --test` runs the full suite.
-- **`scripts/check-syntax.js`** — fast in-process syntax gate over every repo JS file (faster than per-file `node --check`, service-worker-safe). Local check: `node scripts/check-syntax.js`.
-- **Global error tap (`core/error-tap.js`)** — installed early in `<head>`; catches `window.onerror` + `unhandledrejection`, buffers the last 25, logs details, and shows a single non-intrusive toast per session.
-- **No-silent-stub enforcement** — `tests/app-registry.test.js` scans the `App` facade for `() => {}` / `function () {}` no-op stubs (now a real, matching scan).
-
-## Development
-
-### Adding a Feature
-
-1. Create a new file in `features/`
-2. Add corresponding tests in `tests/`
-3. Import in `index.html` via `<script>` tag (order matters)
-4. Add entry in `data/tab-groups.js` if it's a new panel
-
-### Data Structure
-
-All user data is persisted in localStorage under the `iq9_user_` prefix. The state object tracks prayers, deeds, XP, level, streaks, achievements, and more. Schema migrations run automatically via `normalizeState()`.
+- Modules use an IIFE pattern exposing clean hooks on `window.*` and `window.App` (no bundler required).
+- Whenever adding new JS/CSS/assets loaded by `index.html`, update `core/precache-manifest.js`, bump `MANIFEST_REV` in `sw.js`, and verify with `npm run check-precache`.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for local workflow, coding guidelines, and PR checklist.
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE). The code and content are published
-for viewing and evaluation only.
+All rights reserved. See [LICENSE](LICENSE). The code and content are published for viewing and evaluation only.
