@@ -1,4 +1,6 @@
 *.log
+.DS_Store
+Thumbs.db
 .worktrees
 .playwright-mcp/
 dist/
