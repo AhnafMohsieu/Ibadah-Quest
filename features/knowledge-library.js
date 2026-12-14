@@ -269,10 +269,6 @@
       '<h2 class="iq-know-hero-title">' + _esc(_t('Surah')) + ' ' + _esc(featured.en) + ' &middot; ' + _esc(featured.ar || '') + '</h2>' +
       '</div>' +
       '</div>' +
-      '<button type="button" class="iq-know-hero-btn" onclick="var b=document.getElementById(\'tafsirBrowser\');if(b)b.scrollIntoView({behavior:\'smooth\',block:\'start\'});">' +
-      _icon('book-open') +
-      '<span>' + _esc(_t('Open Tafsir')) + '</span>' +
-      '</button>' +
       '</div>' +
       '</article>' +
       '<div id="tafsirBrowser"></div>';
@@ -291,10 +287,6 @@
       '<h2 class="iq-know-hero-title">' + _esc(_t('Pillars of Salah & Wudu')) + '</h2>' +
       '</div>' +
       '</div>' +
-      '<button type="button" class="iq-know-hero-btn" onclick="window.openKnowledgeTopic(\'purification\')">' +
-      _icon('book-open') +
-      '<span>' + _esc(_t('Start Lesson')) + '</span>' +
-      '</button>' +
       '</div>' +
       '</article>' +
       '<div class="iq-know-list" id="iqKnowList">' + list + '</div>';
