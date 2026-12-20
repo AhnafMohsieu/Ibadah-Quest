@@ -5840,3 +5840,72 @@ html[data-theme="oled"] .verify-btn {
   color: #00391C;
 }
 
+/* Dark / Night / OLED overrides for hardcoded light-surface header & prayer states */
+html[data-theme="dark"] .iq-curved-header .tb-stat-streak,
+html[data-theme="night"] .iq-curved-header .tb-stat-streak,
+html[data-theme="oled"] .iq-curved-header .tb-stat-streak {
+  background: rgba(235, 191, 90, 0.14);
+  color: #f6d57a;
+  border-color: rgba(235, 191, 90, 0.4);
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.done,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.done,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #34d399;
+  border-bottom-color: #059669;
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.qada,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.qada,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.qada {
+  background: rgba(217, 119, 6, 0.16);
+  border-color: #f59e0b;
+  border-bottom-color: #b45309;
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.qada .card-xp,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.qada .card-xp,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.qada .card-xp {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.qada .card-check,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.qada .card-check,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.qada .card-check {
+  background: #451a03;
+  color: #fcd34d;
+  border-color: #f59e0b;
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.missed,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.missed,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.missed {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: #f87171;
+  border-bottom-color: #b91c1c;
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.missed .card-icon,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.missed .card-icon,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.missed .card-icon {
+  background: rgba(248, 113, 113, 0.18);
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.missed .card-xp,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.missed .card-xp,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.missed .card-xp {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fecaca;
+}
+
+html[data-theme="dark"] #prayerArea .card-grid > .card-item.missed .card-qada-btn,
+html[data-theme="night"] #prayerArea .card-grid > .card-item.missed .card-qada-btn,
+html[data-theme="oled"] #prayerArea .card-grid > .card-item.missed .card-qada-btn {
+  background: rgba(127, 29, 29, 0.45);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+

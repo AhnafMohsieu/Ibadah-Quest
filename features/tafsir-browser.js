@@ -57,7 +57,24 @@
       var style = t.dir === 'rtl'
         ? 'dir="rtl" style="font-family:var(--iq-font-ar);font-size:1.05rem;line-height:2;color:var(--text);"'
         : 'style="font-size:0.92rem;line-height:1.8;color:var(--text);"';
-      el.innerHTML = '<div ' + style + '>' + TafsirLibrary.sanitizeRichText(t.text) + '</div>';
+      el.innerHTML = '<div class="tafsir-prose" ' + style + '>' + TafsirLibrary.sanitizeRichText(t.text) + '</div>';
+      // Arabic quotations inside the English commentary should render RTL in
+      // the Arabic font instead of inheriting LTR Latin typography.
+      try {
+        if (t.dir !== 'rtl' && typeof el.querySelectorAll === 'function') {
+          var paras = el.querySelectorAll('p');
+          for (var pi = 0; pi < paras.length; pi++) {
+            var txt = paras[pi].textContent || '';
+            var ar = (txt.match(/[\u0600-\u06FF]/g) || []).length;
+            var lat = (txt.match(/[A-Za-z]/g) || []).length;
+            if (ar > 0 && ar > lat * 2) {
+              paras[pi].setAttribute('dir', 'rtl');
+              paras[pi].setAttribute('lang', 'ar');
+              paras[pi].className = (paras[pi].className ? paras[pi].className + ' ' : '') + 'tafsir-ar';
+            }
+          }
+        }
+      } catch (e) {}
     }).catch(function() {
       var el = (typeof document !== 'undefined') ? document.getElementById('tafsirBrowserResult') : null;
       if (!el) return;

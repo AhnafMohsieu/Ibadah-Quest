@@ -24,6 +24,8 @@ self.__PRECACHE = [
   "core/state.js",
   "core/static.js",
   "core/dynamic.js",
+  "core/render-quran.js",
+  "core/render-hadith.js",
   "core/tabs.js",
   "core/render-prayers.js",
   "core/calendar.js",

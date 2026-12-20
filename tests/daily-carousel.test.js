@@ -56,3 +56,14 @@ test('_carouselNext and _carouselPrev advance and wrap slide index', () => {
   assert.strictEqual(el.innerHTML, slide0, 'prev button must return cleanly to previous slide');
   if (sb.window._stopCarouselTimer) sb.window._stopCarouselTimer();
 });
+
+test('renderDailyContent reads HADITHS global from data/pools/hadiths.js', () => {
+  const { sb, el } = setupCarousel({
+    HADITHS_POOL: undefined,
+    HADITHS: [{ text: 'The best among you are those who learn the Quran.', source: 'Sahih al-Bukhari 5027' }]
+  });
+  sb.window.renderDailyContent();
+  const dotCount = (el.innerHTML.match(/carousel-dot/g) || []).length;
+  assert.ok(dotCount >= 4, 'HADITHS global should populate the daily hadith slide');
+  if (sb.window._stopCarouselTimer) sb.window._stopCarouselTimer();
+});

@@ -116,7 +116,7 @@ test('Quiet hours helper blocks notifications between 22:30 and 04:30 unless byp
 test('Hadith renderer HTML-escapes untrusted Arabic and translation fields safely', () => {
   const hadithArea = { innerHTML: '' };
   const S = { xp: 0, lv: 1, cs: 0, td: {}, ua: {}, activeTitle: null, notificationsEnabled: false };
-  const sb = loadMods(['core/dynamic.js'], {
+  const sb = loadMods(['core/dynamic.js', 'core/render-hadith.js'], {
     S,
     QURAN_SURAHS: [], QURAN_JUZ: [], SHOP: [], ACHS: [], PRAYERS: [], VOLUNTARY: [], DEEDS: [], DQ: [], WQ: [], MQ: [], YQ: [], LQ: [],
     currentUser: 'default',

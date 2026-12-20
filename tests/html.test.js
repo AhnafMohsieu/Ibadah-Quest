@@ -9,6 +9,8 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const tabs = fs.readFileSync(path.join(root, 'data', 'tab-groups.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles', 'main.css'), 'utf8');
 const renderDynamic = fs.readFileSync(path.join(root, 'core', 'dynamic.js'), 'utf8');
+const renderQuranSrc = fs.readFileSync(path.join(root, 'core', 'render-quran.js'), 'utf8');
+const renderHadithSrc = fs.readFileSync(path.join(root, 'core', 'render-hadith.js'), 'utf8');
 const renderStatic = fs.readFileSync(path.join(root, 'core', 'static.js'), 'utf8');
 const renderPrayers = fs.readFileSync(path.join(root, 'core', 'render-prayers.js'), 'utf8');
 const renderCalendar = fs.readFileSync(path.join(root, 'core', 'calendar.js'), 'utf8');
@@ -75,7 +77,7 @@ test('main.css uses Noor & Rhythm AA teal-emerald tokens', () => {
 });
 
 test('index.html registers the service worker and update banner', () => {
-  assert.ok(html.includes("navigator.serviceWorker.register('sw.js?v=68')"));
+  assert.ok(html.includes("navigator.serviceWorker.register('sw.js?v=70')"));
   assert.ok(html.includes("'SKIP_WAITING'"));
   assert.ok(html.includes('swUpdateBanner'));
 });
@@ -97,10 +99,10 @@ test('hadith/dhikr audio, offline fonts, and adhan modules wired cleanly', () =>
   assert.ok(html.includes('<script src="core/audio.js?v=4"></script>'));
   assert.ok(html.includes('<script src="data/hadith-normalize.js?v=1"></script>'));
   assert.ok(html.includes('<script src="features/hadith-library.js?v=3" defer></script>'));
-  assert.ok(html.includes('<script src="features/tafsir-library.js?v=3" defer></script>'));
+  assert.ok(html.includes('<script src="features/tafsir-library.js?v=4" defer></script>'));
   assert.ok(html.includes('styles/tokens.css?v=3'));
-  assert.ok(html.includes('styles/main.css?v=68'));
-  assert.ok(html.includes('features/daily-content.js?v=4'));
+  assert.ok(html.includes('styles/main.css?v=69'));
+  assert.ok(html.includes('features/daily-content.js?v=5'));
   assert.ok(html.includes('features/notifications.js?v=3'));
   assert.ok(html.includes('assets/vendor/adhan.umd.min.js'));
   assert.ok(!html.includes('fonts.googleapis.com'), 'Google Fonts CDN removed for offline privacy');
@@ -628,7 +630,7 @@ test('prayer last row centers under the grid', () => {
 });
 
 test('interpretation tab mounts the tafsir browser', () => {
-  assert.ok(html.includes('<script src="features/tafsir-browser.js?v=2" defer></script>'),
+  assert.ok(html.includes('<script src="features/tafsir-browser.js?v=3" defer></script>'),
     'browser script tag missing');
   const st = fs.readFileSync(path.join(root, 'core', 'state.js'), 'utf8');
   assert.ok(st.includes('tafsirLookup:{surah:1,ayah:1}'),
@@ -710,15 +712,18 @@ test('Sunlit Courtyard 5-tab shell removes legacy drawer/rail/subtabs and adds i
   assert.ok(html.includes('core/prayers.js?v=7'), 'core/prayers.js script v=7 missing');
   assert.ok(html.includes('core/render-prayers.js?v=11'), 'render-prayers.js script v=11 missing');
   assert.ok(html.includes('core/static.js?v=13'), 'core/static.js script v=13 missing');
-  assert.ok(html.includes('core/dynamic.js?v=26'), 'dynamic.js script v=26 missing');
+  assert.ok(html.includes('core/dynamic.js?v=27'), 'dynamic.js script v=27 missing');
+  assert.ok(html.includes('core/render-quran.js?v=2'), 'render-quran.js script v=2 missing');
+  assert.ok(html.includes('core/render-hadith.js?v=2'), 'render-hadith.js script v=2 missing');
   assert.ok(html.includes('core/tabs.js?v=20'), 'core/tabs.js script v=20 missing');
   assert.ok(html.includes('features/daily-summary.js?v=4'), 'daily-summary script v=4 missing');
   assert.ok(html.includes('core/actions.js?v=32'), 'core/actions.js script v=32 missing');
   assert.ok(renderPrayers.includes('computeNextPrayer'), 'render-prayers.js must expose computeNextPrayer');
   assert.ok(renderPrayers.includes('updatePrayerSettings'), 'render-prayers.js must expose updatePrayerSettings');
   assert.ok(renderPrayers.includes('togglePrayerPause'), 'render-prayers.js must expose togglePrayerPause');
-  assert.ok(renderDynamic.includes('logQuranMinutes'), 'dynamic.js must offer Quran reading quick log');
-  assert.ok(renderDynamic.includes('adjustQuranFont') && renderDynamic.includes('setQuranTint'), 'dynamic.js must offer Quran Sanctuary typography and tint controls');
+  assert.ok(renderQuranSrc.includes('logQuranMinutes'), 'render-quran.js must offer Quran reading quick log');
+  assert.ok(renderQuranSrc.includes('adjustQuranFont') && renderQuranSrc.includes('setQuranTint'), 'render-quran.js must offer Quran Sanctuary typography and tint controls');
+  assert.ok(renderHadithSrc.includes('function renderHadith') && renderHadithSrc.includes('window.renderHadith = renderHadith'), 'render-hadith.js must define and export renderHadith');
   assert.ok(renderStatic.includes('iq-worship-hero') && renderStatic.includes('iq-know-hub'), 'static.js must render Stitch Worship hero and Knowledge Hub');
   assert.ok(iqShell.includes('logQuranMinutes') && iqShell.includes('updateDailyChallengeGoals'), 'iq-shell.js must expose logQuranMinutes and updateDailyChallengeGoals');
   assert.ok(html.includes('class="iq-top-brand"') && html.includes('<strong>IQ</strong>'), 'top-left brand must render uppercase IQ');

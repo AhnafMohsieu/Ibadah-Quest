@@ -74,7 +74,9 @@ IQ/
 ├── capacitor.config.json        Capacitor Android and iOS configuration
 ├── core/                        State, XP, prayers, renderers, storage, and routing
 │   ├── actions.js               App facade, modals, Khatam and Qada info popups
-│   ├── dynamic.js               Quran, Hadith, Analytics, and Profile renderers
+│   ├── dynamic.js               Render orchestration, Quests, Analytics, and Profile
+│   ├── render-quran.js          Quran reader, audio player, bookmarks, and preferences
+│   ├── render-hadith.js         Hadith collections browser and Arabic TTS
 │   ├── static.js                Practice switchers, Dhikr counter, and Dua views
 │   ├── render-prayers.js        Prayer cards, Qada penalties, and Qibla sheet
 │   ├── state.js                 State schema, level math, and migrations
@@ -87,7 +89,7 @@ IQ/
 │   ├── hadith-collections.js    Bundled Bukhari, Muslim, and 40 Hadith Nawawi
 │   └── pools/                   Quran, Bangla/Indo-Pak scripts, Tafsir, Fiqh, and Seerah
 ├── features/                    Feature modules, analytics, and widgets
-├── styles/main.css              Theme tokens and responsive layout styles
+├── styles/                      Design tokens (`tokens.css`), main layout (`main.css`), and sections (`sections.css`)
 ├── assets/                      Icons, fonts, artwork, and vendor scripts
 ├── scripts/                     Build, syntax, and precache verification scripts
 ├── supabase/                    Database migrations and Row-Level Security policies

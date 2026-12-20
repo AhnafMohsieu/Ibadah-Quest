@@ -104,12 +104,20 @@
     const items = [];
     const tip = TIPS[dayOfYear % TIPS.length];
 
+    // The CTA must match the citation: Qur'an refs open the cited Surah,
+    // Hadith refs open the Hadith library (previously always "Quran").
+    const quranRef = /^Qur'?an\s+(\d{1,3}):\d+/i.exec(tip.ref || '');
+    const surahNum = quranRef ? parseInt(quranRef[1], 10) : 0;
     items.push({
       badge: _tr('Daily Reminder') + ' · ' + tip.ref,
       text: _pickLangField(tip),
       icon: 'sparkles',
-      ctaLabel: _tr('Quran'),
-      ctaAction: "App.activateTab('quran')"
+      ctaLabel: quranRef ? _tr('Quran') : _tr('Hadith'),
+      ctaAction: quranRef
+        ? (surahNum >= 1 && surahNum <= 114
+          ? "App.activateTab('quran');window.openQuranSurah&&window.openQuranSurah(" + surahNum + ")"
+          : "App.activateTab('quran')")
+        : "App.activateTab('hadith')"
     });
 
     items.push({
@@ -134,8 +142,11 @@
       }
     }
 
-    if (typeof HADITHS_POOL !== 'undefined' && HADITHS_POOL.length) {
-      const h = getDailyItem(HADITHS_POOL, dayOfYear);
+    const hadithPool = (typeof HADITHS !== 'undefined' && Array.isArray(HADITHS) && HADITHS.length)
+      ? HADITHS
+      : ((typeof HADITHS_POOL !== 'undefined' && Array.isArray(HADITHS_POOL) && HADITHS_POOL.length) ? HADITHS_POOL : null);
+    if (hadithPool) {
+      const h = getDailyItem(hadithPool, dayOfYear);
       items.push({
         badge: h.source || _tr('Hadith'),
         text: h.text || h.desc || h.english,

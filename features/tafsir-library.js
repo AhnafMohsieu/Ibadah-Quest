@@ -8,9 +8,16 @@
     return String(html || '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
       .replace(/<style[\s\S]*?<\/style>/gi, '')
+      // Embedding / navigation-capable elements are never needed for tafsir prose.
+      .replace(/<\/?(?:iframe|object|embed|link|meta|base|form|frame|frameset|svg|math)\b[^>]*>/gi, '')
       .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, '')
       .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, '')
-      .replace(/javascript:/gi, '');
+      // Unquoted handlers, e.g. <img src=x onerror=alert(1)>
+      .replace(/\son[a-z]+\s*=\s*[^\s>]+/gi, '')
+      // Upstream inline colours (e.g. rgb(59,62,102)) break the theme and dark mode.
+      .replace(/\sstyle\s*=\s*"[^"]*"/gi, '')
+      .replace(/\sstyle\s*=\s*'[^']*'/gi, '')
+      .replace(/(?:javascript|vbscript):/gi, '');
   }
 
   function fetchJSON(url) {

@@ -119,10 +119,14 @@ function loadBadgesContext(opts) {
 
   const staticCode = fs.readFileSync(path.join(ROOT, 'core', 'static.js'), 'utf8');
   const dynamicCode = fs.readFileSync(path.join(ROOT, 'core', 'dynamic.js'), 'utf8');
+  const quranCode = fs.readFileSync(path.join(ROOT, 'core', 'render-quran.js'), 'utf8');
+  const hadithCode = fs.readFileSync(path.join(ROOT, 'core', 'render-hadith.js'), 'utf8');
   const actionsCode = fs.readFileSync(path.join(ROOT, 'core', 'actions.js'), 'utf8');
 
   vm.runInNewContext(staticCode, sandbox);
   vm.runInNewContext(dynamicCode, sandbox);
+  vm.runInNewContext(quranCode, sandbox);
+  vm.runInNewContext(hadithCode, sandbox);
   vm.runInNewContext(actionsCode, sandbox);
 
   return {

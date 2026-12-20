@@ -17,6 +17,9 @@ test('sanitizeRichText strips scripts, styles, handlers, javascript: urls', () =
   assert.equal(T.sanitizeRichText('<style>.x{}</style><b>keep</b>'), '<b>keep</b>');
   assert.equal(T.sanitizeRichText('<a href="javascript:alert(1)">x</a>'), '<a href="alert(1)">x</a>');
   assert.equal(T.sanitizeRichText("<p onmouseover='bad()'>y</p>"), '<p>y</p>');
+  assert.equal(T.sanitizeRichText('<iframe src="https://evil.example"></iframe><p style="color:rgb(59,62,102)">hi</p>'), '<p>hi</p>');
+  assert.equal(T.sanitizeRichText('<img src=x onerror=alert(1)>'), '<img src=x>');
+  assert.equal(T.sanitizeRichText('<a href="vbscript:msgbox(1)">z</a>'), '<a href="msgbox(1)">z</a>');
   assert.equal(T.sanitizeRichText(null), '');
 });
 

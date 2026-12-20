@@ -948,3 +948,37 @@
 .auth-stitch-google-btn:hover {
   background: #DAE5E2;
 }
+
+/* ── Tafsir prose (Knowledge → Tafsir) ──────────────────────────────
+ * Upstream HTML ships raw h1/h2 + inline colours; give it calm,
+ * theme-aware typography that also works in Dark / OLED Night. */
+.tafsir-prose {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 18px 16px 8px;
+  overflow-wrap: anywhere;
+}
+.tafsir-prose h1,
+.tafsir-prose h2,
+.tafsir-prose h3 {
+  font-family: var(--iq-font-display);
+  color: var(--accent);
+  line-height: 1.3;
+  margin: 1.1em 0 0.45em;
+}
+.tafsir-prose h1 { font-size: 1.3rem; margin-top: 0; }
+.tafsir-prose h2 { font-size: 1.08rem; }
+.tafsir-prose h3 { font-size: 1rem; }
+.tafsir-prose p { margin: 0 0 0.75em; color: var(--text); }
+.tafsir-prose strong { color: inherit; }
+.tafsir-prose .tafsir-ar {
+  font-family: var(--iq-font-quran);
+  font-size: 1.2rem;
+  line-height: 2.1;
+  text-align: right;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
