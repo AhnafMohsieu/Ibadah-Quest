@@ -77,7 +77,7 @@ test('main.css uses Noor & Rhythm AA teal-emerald tokens', () => {
 });
 
 test('index.html registers the service worker and update banner', () => {
-  assert.ok(html.includes("navigator.serviceWorker.register('sw.js?v=70')"));
+  assert.ok(html.includes("navigator.serviceWorker.register('sw.js?v=71')"));
   assert.ok(html.includes("'SKIP_WAITING'"));
   assert.ok(html.includes('swUpdateBanner'));
 });
@@ -101,7 +101,7 @@ test('hadith/dhikr audio, offline fonts, and adhan modules wired cleanly', () =>
   assert.ok(html.includes('<script src="features/hadith-library.js?v=3" defer></script>'));
   assert.ok(html.includes('<script src="features/tafsir-library.js?v=4" defer></script>'));
   assert.ok(html.includes('styles/tokens.css?v=3'));
-  assert.ok(html.includes('styles/main.css?v=69'));
+  assert.ok(html.includes('styles/main.css?v=70'));
   assert.ok(html.includes('features/daily-content.js?v=5'));
   assert.ok(html.includes('features/notifications.js?v=3'));
   assert.ok(html.includes('assets/vendor/adhan.umd.min.js'));
@@ -617,16 +617,16 @@ test('prayer card icons sit in fixed boxes so rows align', () => {
     'card icon box must have a fixed height');
 });
 
-test('prayer last row centers under the grid', () => {
+test('prayer cards stay on one 5-column row on phones and touch devices', () => {
   const i600 = css.lastIndexOf('@media (max-width: 600px)');
   assert.ok(i600 > -1, 'phone block missing');
   const phoneBlock = css.slice(i600, i600 + 2500);
-  assert.ok(phoneBlock.includes('#prayerArea .card-grid{display:flex;flex-wrap:wrap;justify-content:center'),
-    'prayer grid must center rows on phones');
+  assert.ok(phoneBlock.includes('#prayerArea .card-grid{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))'),
+    'prayer grid must lay out 5 prayers in 1 row on phones');
   const i = css.indexOf('@media (pointer:coarse)');
   assert.ok(i > -1, 'coarse block missing');
-  assert.ok(css.slice(i, i + 1500).includes('#prayerArea .card-grid'),
-    'prayer grid must center rows on touch devices');
+  assert.ok(css.slice(i, i + 1500).includes('#prayerArea .card-grid{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))'),
+    'prayer grid must lay out 5 prayers in 1 row on touch devices');
 });
 
 test('interpretation tab mounts the tafsir browser', () => {
@@ -640,8 +640,8 @@ test('interpretation tab mounts the tafsir browser', () => {
 test('SP1: equal prayer cards, info hit area, FAB a11y', () => {
   const calGutter = '.cal-header .cal-nav:last-child{padding-right:64px}';
   assert.ok(!css.includes(calGutter), 'calendar header must stay symmetric without corner FAB gutter');
-  const thirds = '#prayerArea .card-grid > .card-item{flex:0 0 calc((100% - 16px)/3);}';
-  assert.strictEqual(css.split(thirds).length, 3, 'prayer cards must be equal thirds in both phone blocks');
+  const fiveCol = '#prayerArea .card-grid{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:4px;}';
+  assert.strictEqual(css.split(fiveCol).length, 3, 'prayer cards must use a 5-column single row in both phone blocks');
   assert.ok(css.includes(".card-grid .card-item .card-info-btn::after { content:''; position:absolute; top:-17px; right:-3px; bottom:-3px; left:-17px; }"),
     'info button needs a 44px hit area');
   assert.ok(html.includes('aria-label="Quick actions"'), 'FAB main button needs an accessible name');

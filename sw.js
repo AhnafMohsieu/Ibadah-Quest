@@ -6,7 +6,7 @@
   // any byte change to this file forces browsers to install the new worker.
   // (Replaces the old CACHE_NAME v51/v52 bump discipline.)
   // eslint-disable-next-line no-unused-vars
-  const MANIFEST_REV = 114;
+  const MANIFEST_REV = 115;
   const CDN_CACHE = 'iq-cdn-v1';
   const IS_LOCALHOST = !!(self.location && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname || ''));
   importScripts('./core/precache-manifest.js');
