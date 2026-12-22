@@ -67,7 +67,7 @@ The web/PWA client runs directly as static files with no build-time `.env` requi
 ## Project Layout
 
 ```text
-IQ/
+Ibadah-Quest/
 ├── index.html                   App shell and 5-pillar viewports
 ├── manifest.json                Web App Manifest and widget metadata
 ├── sw.js                        Service worker and cache manifest
@@ -89,12 +89,14 @@ IQ/
 │   ├── hadith-collections.js    Bundled Bukhari, Muslim, and 40 Hadith Nawawi
 │   └── pools/                   Quran, Bangla/Indo-Pak scripts, Tafsir, Fiqh, and Seerah
 ├── features/                    Feature modules, analytics, and widgets
+│   ├── analytics/               Charts, trend analysis, weekly comparisons, and insights
+│   └── widgets/                 Home-screen widget data providers and schemas
 ├── styles/                      Design tokens (`tokens.css`), main layout (`main.css`), and sections (`sections.css`)
 ├── assets/                      Icons, fonts, artwork, and vendor scripts
 ├── scripts/                     Build, syntax, and precache verification scripts
 ├── supabase/                    Database migrations and Row-Level Security policies
 ├── tests/                       Unit, routing, schema, and UI contract tests
-├── docs/                        Notes, user guide, and screenshots
+├── docs/                        User guide, signing notes, screenshots, and archived reports
 ├── android/ & ios/              Native Capacitor projects
 └── .github/workflows/           CI checks and direct APK / IPA release builds
 ```
