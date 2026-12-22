@@ -23,6 +23,7 @@
     progress: renderProg,
     profile: renderProfile,
     overview: renderOverview,
+    settings: renderSettings,
     stats: renderStats,
     timer: renderTimer,
     prayertimes: renderPrayerTimes,
@@ -314,7 +315,8 @@ function renderAll() {
     const tabs = [
       { id: 'overview', label: 'Overview' },
       { id: 'trophies', label: 'Badges' },
-      { id: 'stats', label: 'Analytics' }
+      { id: 'stats', label: 'Analytics' },
+      { id: 'settings', label: 'Settings' }
     ];
     return `<div class="iq-single-switcher" role="tablist" aria-label="${_escD(_tr('Badges and Progress', 'Badges and Progress'))}">` +
       tabs.map(function(tb) {
@@ -739,9 +741,39 @@ function renderAll() {
     return h;
   }
 
+  function renderSettings() {
+    const settingsPanelEl = document.getElementById('settingsArea');
+    if (!settingsPanelEl) return;
+    const guideCard = `<section class="iq-settings-guide-card" aria-label="${_escD(_tr('App Guide & Tour', 'App Guide & Tour'))}">
+      <div class="iq-settings-guide-copy">
+        <span class="iq-settings-guide-badge" aria-hidden="true">?</span>
+        <div style="min-width:0;">
+          <strong>${_escD(_tr('Quick Guide & Interactive Tour', 'Quick Guide & Interactive Tour'))}</strong>
+          <p>${_escD(_tr('See where every section lives or replay the 1-minute walkthrough anytime.', 'See where every section lives or replay the 1-minute walkthrough anytime.'))}</p>
+        </div>
+      </div>
+      <div class="iq-settings-guide-actions">
+        <button type="button" class="iq-worship-mini-btn" onclick="window.openQuickGuide && window.openQuickGuide()">${_escD(_tr('Open Guide', 'Open Guide'))}</button>
+        <button type="button" class="iq-worship-mini-btn is-gold" onclick="window.startGuidedTour && window.startGuidedTour()">${_escD(_tr('Replay Tour', 'Replay Tour'))}</button>
+      </div>
+    </section>`;
+    settingsPanelEl.innerHTML =
+      getBadgesSwitcherHtml('settings') +
+      `<div class="iq-badges-stitch-head">
+        <div style="min-width:0;">
+          <h1 class="iq-today-title">${_escD(_tr('Settings & Account', 'Settings & Account'))}</h1>
+          <p class="iq-today-meta">${_escD(_tr('Personalize themes, language, reminders, and cloud backup', 'Personalize themes, language, reminders, and cloud backup'))}</p>
+        </div>
+      </div>` +
+      guideCard +
+      renderWorshipModulesHtml() +
+      renderSettingsHubHtml();
+  }
+
   function renderOverview() {
     const el = document.getElementById('overviewArea');
-    const settingsEl = document.getElementById('overviewSettingsArea');
+    const legacySettingsEl = document.getElementById('overviewSettingsArea');
+    const dedicatedSettingsEl = document.getElementById('settingsArea');
     const topHtml =
       getBadgesSwitcherHtml('overview') +
       renderBadgesHeaderAndStreakHtml() +
@@ -749,9 +781,12 @@ function renderAll() {
     const bottomHtml =
       renderWorshipModulesHtml() +
       renderSettingsHubHtml();
-    if (settingsEl) {
+    if (dedicatedSettingsEl) {
       if (el) el.innerHTML = topHtml;
-      settingsEl.innerHTML = bottomHtml;
+      renderSettings();
+    } else if (legacySettingsEl) {
+      if (el) el.innerHTML = topHtml;
+      legacySettingsEl.innerHTML = bottomHtml;
     } else if (el) {
       el.innerHTML = topHtml + bottomHtml;
     }
@@ -973,13 +1008,34 @@ function renderAll() {
         '<span class="tb-xp-bar" aria-hidden="true"><span class="tb-xp-fill" style="width:' + pct + '%"></span></span>';
     }
     if (streak) {
-      const flameImg = typeof iqIcon === 'function' ? iqIcon('flame') : '🔥';
+      const flameSvg =
+        '<span class="iq-streak-flame' + (curStreak > 0 ? ' is-lit' : ' is-idle') + '" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+              '<linearGradient id="iqFlameOuter" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#FFE066"/>' +
+                '<stop offset="48%" stop-color="#F59E0B"/>' +
+                '<stop offset="100%" stop-color="#EA580C"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="iqFlameInner" x1="12" y1="9" x2="12" y2="20" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#FFFBEB"/>' +
+                '<stop offset="100%" stop-color="#FCD34D"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<path d="M12.6 2.3c.3 2.5-1.1 4.1-2.5 5.4-1.5 1.4-3.1 3-3.1 5.8 0 3.4 2.5 6.2 5.9 6.2 3.6 0 6.1-2.7 6.1-6.2 0-2.6-1.3-4.9-3.1-6.7-.2 1.2-.8 2.1-1.6 2.6.2-2.4-.5-5-1.7-7.1z" fill="url(#iqFlameOuter)"/>' +
+            '<path d="M12.4 10.6c-.9 1.1-1.9 2.2-1.9 3.9 0 1.7 1.1 3 2.6 3 1.6 0 2.7-1.2 2.7-2.9 0-1.5-.8-2.8-1.9-3.9-.2.8-.6 1.3-1.1 1.6.1-.6 0-1.2-.4-1.7z" fill="url(#iqFlameInner)"/>' +
+          '</svg>' +
+        '</span>';
       if (streak.classList) streak.classList.toggle('is-zero', curStreak === 0);
       const streakSummary = `${_tr('Consistency streak', 'Consistency streak')}: ${_fmtN(curStreak)} ${_tr('days', 'days')}`;
       streak.title = streakSummary;
       streak.setAttribute('aria-label', streakSummary);
-      streak.innerHTML = flameImg + '<span>' + _fmtN(curStreak) + 'd</span>';
+      streak.innerHTML = flameSvg + '<span>' + _fmtN(curStreak) + 'd</span>';
     }
+    const railLv = document.getElementById('iqRailLevel');
+    if (railLv) railLv.textContent = _tr('Lv', 'Lv') + ' ' + _fmtN(curLv);
+    const railStreak = document.getElementById('iqRailStreak');
+    if (railStreak) railStreak.textContent = _fmtN(curStreak) + 'd';
     if (typeof window.renderIqFeed === 'function') {
       try { window.renderIqFeed(); } catch (e) {}
     }
@@ -998,6 +1054,26 @@ function renderAll() {
     }
   }
 
+  function _spawnXpFloat(amount) {
+    if (!amount || amount <= 0 || typeof document === 'undefined' || !document.body) return;
+    try {
+      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const xpBtn = document.getElementById('tbXP');
+      if (xpBtn && xpBtn.classList) {
+        xpBtn.classList.remove('iq-xp-pulse');
+        void xpBtn.offsetWidth;
+        xpBtn.classList.add('iq-xp-pulse');
+        setTimeout(() => { try { xpBtn.classList.remove('iq-xp-pulse'); } catch (e) {} }, 650);
+      }
+      const badge = document.createElement('div');
+      badge.className = 'iq-xp-float iq-tabular';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = '+' + _fmtN(amount) + ' XP';
+      document.body.appendChild(badge);
+      setTimeout(() => { try { badge.remove(); } catch (e) {} }, 950);
+    } catch (e) {}
+  }
+
   const _origGrantDailyXp = window.grantDailyXp;
   const _origGrantCappedDailyXp = window.grantCappedDailyXp;
   const _origLevelUpToast = window.levelUpToast;
@@ -1005,14 +1081,20 @@ function renderAll() {
   if (typeof _origGrantDailyXp === 'function') {
     window.grantDailyXp = function(amount, key) {
       const result = _origGrantDailyXp(amount, key);
-      if (result) announceToScreenReader('+' + amount + ' XP earned');
+      if (result) {
+        announceToScreenReader('+' + amount + ' XP earned');
+        _spawnXpFloat(amount);
+      }
       return result;
     };
   }
   if (typeof _origGrantCappedDailyXp === 'function') {
     window.grantCappedDailyXp = function(amount, key, cap) {
       const result = _origGrantCappedDailyXp(amount, key, cap);
-      if (result) announceToScreenReader('+' + amount + ' XP earned');
+      if (result) {
+        announceToScreenReader('+' + amount + ' XP earned');
+        _spawnXpFloat(amount);
+      }
       return result;
     };
   }
@@ -1033,6 +1115,8 @@ function renderAll() {
       if (typeof S !== 'undefined' && S) {
         if (S.lastTab === 'profile') {
           try { renderProfile(); } catch (err) {}
+        } else if (S.lastTab === 'settings') {
+          try { renderSettings(); } catch (err) {}
         } else if (S.lastTab === 'overview' || S.lastTab === 'profile_main') {
           try { renderOverview(); } catch (err) {}
         }
@@ -1040,6 +1124,7 @@ function renderAll() {
     });
   }
 
+  window._spawnXpFloat = _spawnXpFloat;
   window.renderDynamic = renderDynamic;
   window.renderStatic = renderStatic;
   window.toggleGraceMode = function() {
@@ -1056,6 +1141,7 @@ function renderAll() {
   };
   window.getBadgesSwitcherHtml = getBadgesSwitcherHtml;
   window.renderOverview = renderOverview;
+  window.renderSettings = renderSettings;
   window.renderAll = renderAll;
   window.renderDeferred = renderDeferred;
   window.markDirty = markDirty;

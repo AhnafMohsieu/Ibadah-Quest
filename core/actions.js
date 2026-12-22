@@ -1077,21 +1077,46 @@
       if (kind === 'detail' && typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[id]) {
         const l = (typeof tlog === 'function') ? tlog() : {};
         const segs = PRAYER_SEGMENTS[id];
-        const segLabels = { fard: trFn('Fard (Major)'), sunnah: trFn('Sunnah'), witr: trFn('Witr (Wajib)'), nafl: trFn('Nafl (Extra)') };
+        const segLabels = {
+          fard: trFn('Fard (Major)'),
+          sunnah: trFn('Sunnah'),
+          witr: trFn('Witr (Wajib)'),
+          nafl: trFn('Nafl (Extra)')
+        };
+        const segHints = {
+          fajr: { fard: '2 Rakat', sunnah: '2 Before' },
+          dhuhr: { fard: f ? '2 Khutbah+Fard' : '4 Rakat', sunnah: f ? '4 Before & After' : '4 Before · 2 After', nafl: '2 Extra' },
+          asr: { fard: '4 Rakat', sunnah: '4 Before (Ghayr Muakkadah)' },
+          maghrib: { fard: '3 Rakat', sunnah: '2 After', nafl: '2 Extra' },
+          isha: { fard: '4 Rakat', sunnah: '2 After', witr: '3 Rakat', nafl: '2 Extra' }
+        };
         const mul = (typeof S !== 'undefined' && S.ab && S.ab.exp >= today()) ? 2 : 1;
         let totalSegXp = 0;
+        let earnedSegXp = 0;
+        let allSegsDone = true;
         const rows = segs.map(seg => {
           const segXp = ((typeof getDailyPrayerSegmentXp === 'function') ? getDailyPrayerSegmentXp(id, seg, f) : (seg === 'fard' ? xp : 10)) * mul;
           totalSegXp += segXp;
           const isDone = seg === 'fard' ? !!(l.p && l.p[id]) : !!(l.pSeg && l.pSeg[id] && l.pSeg[id][seg]);
-          return '<div class="iq-info-seg-row' + (isDone ? ' done' : '') + '">' +
-            '<span>' + esc(segLabels[seg] || seg) + '</span>' +
+          if (isDone) earnedSegXp += segXp;
+          else allSegsDone = false;
+          const hint = (segHints[id] && segHints[id][seg]) ? segHints[id][seg] : '';
+          return '<button type="button" class="iq-info-seg-row iq-info-seg-btn' + (isDone ? ' done' : '') + '" data-seg-prayer="' + esc(id) + '" data-seg-name="' + esc(seg) + '" aria-pressed="' + (isDone ? 'true' : 'false') + '">' +
+            '<span class="iq-info-seg-check" aria-hidden="true">' + (isDone ? '&#10003;' : '') + '</span>' +
+            '<span class="iq-info-seg-label">' +
+              '<strong>' + esc(segLabels[seg] || seg) + '</strong>' +
+              (hint ? '<small>' + esc(trFn(hint)) + '</small>' : '') +
+            '</span>' +
             '<span class="iq-info-seg-xp iq-tabular">+' + esc(fmtN(segXp)) + ' XP</span>' +
-          '</div>';
+          '</button>';
         }).join('');
+        const markAllBtn = !allSegsDone
+          ? '<button type="button" class="iq-info-mark-all" data-seg-mark-all="' + esc(id) + '">' + esc(trFn('Claim All Remaining')) + ' (+' + esc(fmtN(Math.max(0, totalSegXp - earnedSegXp))) + ' XP)</button>'
+          : '<div class="iq-info-all-done">&#10003; ' + esc(trFn('All parts completed today!')) + '</div>';
         breakdownHtml = '<div class="iq-info-breakdown">' +
-          '<div class="iq-info-bd-head"><span>' + esc(trFn('XP Breakdown')) + '</span><span class="iq-tabular">' + esc(trFn('Total')) + ': +' + esc(fmtN(totalSegXp)) + ' XP</span></div>' +
+          '<div class="iq-info-bd-head"><span>' + esc(trFn('Tap to Log Prayer Parts')) + '</span><span class="iq-tabular">' + esc(fmtN(earnedSegXp)) + ' / +' + esc(fmtN(totalSegXp)) + ' XP</span></div>' +
           rows +
+          markAllBtn +
           '<div class="iq-info-honesty">' + esc(trFn('If you have not completed all required parts of this prayer (Fard, Sunnah, and Witr where required), please do not claim the reward. Allah is always watching, and honesty is at the heart of ibadah.')) + '</div>' +
         '</div>';
       }
@@ -1117,7 +1142,7 @@
           '</div>' +
           '<div class="iq-info-body">' + esc(bodyText) + '</div>' +
           breakdownHtml +
-          '<button type="button" class="iq-info-ok">' + esc(trFn('Got it')) + '</button>' +
+          '<button type="button" class="iq-info-ok">' + esc(trFn('Done')) + '</button>' +
         '</div>';
 
       function closeInfo() {
@@ -1128,6 +1153,32 @@
         if (ev.key === 'Escape') closeInfo();
       }
       overlay.addEventListener('click', function(ev) {
+        const segBtn = ev.target && ev.target.closest ? ev.target.closest('[data-seg-prayer][data-seg-name]') : null;
+        if (segBtn) {
+          const pid = segBtn.getAttribute('data-seg-prayer');
+          const seg = segBtn.getAttribute('data-seg-name');
+          if (typeof window.togglePrayerSegment === 'function') {
+            window.togglePrayerSegment(pid, seg);
+            closeInfo();
+            _openCardInfoModal(kind, id);
+          }
+          return;
+        }
+        const allBtn = ev.target && ev.target.closest ? ev.target.closest('[data-seg-mark-all]') : null;
+        if (allBtn) {
+          const pid = allBtn.getAttribute('data-seg-mark-all');
+          const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && PRAYER_SEGMENTS[pid]) || [];
+          const curLog = (typeof tlog === 'function') ? tlog() : {};
+          segs.forEach(function(seg) {
+            const done = seg === 'fard' ? !!(curLog.p && curLog.p[pid]) : !!(curLog.pSeg && curLog.pSeg[pid] && curLog.pSeg[pid][seg]);
+            if (!done && typeof window.togglePrayerSegment === 'function') {
+              window.togglePrayerSegment(pid, seg);
+            }
+          });
+          closeInfo();
+          _openCardInfoModal(kind, id);
+          return;
+        }
         if (ev.target === overlay || ev.target.closest('.iq-info-close') || ev.target.closest('.iq-info-ok')) {
           closeInfo();
         }

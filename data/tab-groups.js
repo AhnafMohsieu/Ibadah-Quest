@@ -20,7 +20,8 @@
   profile_main: [
     { id: 'overview', icon: 'user', label: 'Overview' },
     { id: 'trophies', icon: 'trophy', label: 'Badges' },
-    { id: 'stats', icon: 'trending-up', label: 'Analytics' }
+    { id: 'stats', icon: 'trending-up', label: 'Analytics' },
+    { id: 'settings', icon: 'settings', label: 'Settings' }
   ]
 };
 

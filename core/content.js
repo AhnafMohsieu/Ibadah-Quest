@@ -45,19 +45,32 @@
     return _loadingScripts[srcUrl];
   }
 
-  // Lazy pool file map per tab ID (loaded on demand instead of upfront on index.html boot)
+  // Lazy pool file map per tab / topic ID (loaded on demand instead of upfront on index.html boot)
   const TAB_POOL_SCRIPTS = {
     wudu: ['data/pools/wudu.js'],
     jumuah: ['data/pools/jumuah.js'],
     tafsir: ['data/pools/tafsir.js'],
+    tafsir_pool: ['data/pools/tafsir.js'],
     aqeedah: ['data/pools/aqeedah.js'],
     fiqh: ['data/pools/fiqh.js'],
-    'worship-rulings': ['data/pools/hajj.js', 'data/pools/new-pools.js'],
+    fiqh_pool: ['data/pools/fiqh.js'],
+    purification: ['data/pools/wudu.js', 'data/pools/new-pools.js'],
+    salahrules: ['data/pools/new-pools.js'],
+    sawmrules: ['data/pools/new-pools.js'],
+    hajjrules: ['data/pools/hajj.js', 'data/pools/new-pools.js'],
+    zakatrules: ['data/pools/new-pools.js'],
+    trade: ['data/pools/new-pools.js'],
+    inheritance: ['data/pools/new-pools.js'],
+    oaths: ['data/pools/new-pools.js'],
+    'worship-rulings': ['data/pools/hajj.js', 'data/pools/wudu.js', 'data/pools/new-pools.js'],
     'wealth-oaths': ['data/pools/new-pools.js'],
-    virtues: ['data/pools/ikhlas.js', 'data/pools/tawakkul.js', 'data/pools/patience.js', 'data/pools/new-pools.js'],
+    virtues: ['data/pools/ikhlas.js', 'data/pools/tawakkul.js', 'data/pools/patience.js', 'data/pools/heart.js', 'data/pools/new-pools.js'],
     'vices-return': ['data/pools/heart.js', 'data/pools/sins.js', 'data/pools/repentance.js'],
+    vices_return: ['data/pools/heart.js', 'data/pools/sins.js', 'data/pools/repentance.js'],
     'character-path': ['data/pools/manners.js', 'data/pools/zuhd.js', 'data/pools/inspirations.js', 'data/pools/knowledge.js', 'data/pools/new-pools.js'],
+    character_path: ['data/pools/manners.js', 'data/pools/zuhd.js', 'data/pools/inspirations.js', 'data/pools/knowledge.js', 'data/pools/new-pools.js'],
     'family-life': ['data/pools/family.js', 'data/pools/marriage.js', 'data/pools/parenting.js'],
+    family_life: ['data/pools/family.js', 'data/pools/marriage.js', 'data/pools/parenting.js'],
     community: ['data/pools/neighbors.js', 'data/pools/community.js', 'data/pools/ummah.js', 'data/pools/new-pools.js'],
     service: ['data/pools/new-pools.js'],
     wellness: ['data/pools/tibb.js', 'data/pools/new-pools.js'],
@@ -69,10 +82,12 @@
     grave: ['data/pools/grave.js'],
     signs: ['data/pools/signs.js'],
     allah_names: ['data/pools/names.js'],
+    names_99: ['data/pools/names.js'],
     prophets: ['data/pools/prophets.js'],
     sahaba: ['data/pools/sahaba.js'],
     women: ['data/pools/women.js'],
-    scholars_names: ['data/pools/scholars.js']
+    scholars_names: ['data/pools/scholars.js'],
+    scholars: ['data/pools/scholars.js']
   };
 
   function ensurePoolsForTab(tabId) {
@@ -92,7 +107,7 @@
   let _allSearchPoolsPromise = null;
   function ensureAllSearchPoolsLoaded() {
     if (_allSearchPoolsPromise) return _allSearchPoolsPromise;
-    const unique = Array.from(new Set(Object.values(TAB_POOL_SCRIPTS).flat()));
+    const unique = Array.from(new Set(Object.values(TAB_POOL_SCRIPTS).flat().concat(['data/pools/hadiths.js'])));
     _allSearchPoolsPromise = Promise.all(unique.map((u) => loadScript(u).catch(() => null))).then(() => {
       if (typeof window !== 'undefined' && typeof window.exposePoolGlobals === 'function') {
         window.exposePoolGlobals();

@@ -15,10 +15,40 @@
     return qi === query.length;
   }
 
+  function matchScore(query, text) {
+    if (!query || text == null) return 0;
+    const q = String(query).toLowerCase().trim();
+    const s = String(text).toLowerCase();
+    if (!q || !s) return 0;
+    if (s === q) return 4;
+    if (s.startsWith(q)) return 3;
+    if (s.includes(q)) return 2;
+    return fuzzyMatch(q, s) ? 1 : 0;
+  }
+
+  const QUICK_DESTINATIONS = [
+    { label: 'Prayer Times & Qibla Compass', keywords: 'prayer times qibla compass adhan countdown', section: 'Quick Jump', action: 'qibla' },
+    { label: 'Quick Guide & Interactive Tour', keywords: 'guide help tour walkthrough map', section: 'Quick Jump', action: 'guide' },
+    { label: 'Daily Quests & 40-Day Journeys', keywords: 'quests journeys streaks level rank', section: 'Quick Jump', tab: 'journeys' },
+    { label: 'Dhikr & Tasbih Counter', keywords: 'dhikr tasbih counter subhanallah alhamdulillah istighfar', section: 'Quick Jump', tab: 'dhikr' },
+    { label: 'Morning Adhkar', keywords: 'morning adhkar fajr fortress ayat kursi', section: 'Quick Jump', tab: 'morning' },
+    { label: 'Evening Adhkar', keywords: 'evening adhkar maghrib night protection', section: 'Quick Jump', tab: 'evening' },
+    { label: 'Daily Duas', keywords: 'daily duas supplications hisn muslim', section: 'Quick Jump', tab: 'duas' },
+    { label: 'Situational Duas', keywords: 'situational duas anxiety travel sleep rain', section: 'Quick Jump', tab: 'situational' },
+    { label: 'Quran Reader & Khatam Planner', keywords: 'quran surah juz khatam recitation audio', section: 'Quick Jump', tab: 'quran' },
+    { label: 'Hadith Collections (Bukhari, Muslim, Nawawi)', keywords: 'hadith bukhari muslim nawawi', section: 'Quick Jump', tab: 'hadith' },
+    { label: 'Fasting Tracker (Sawm)', keywords: 'fasting sawm ramadan monday thursday white days', section: 'Quick Jump', tab: 'fasting' },
+    { label: 'Tafsir Ibn Kathir', keywords: 'tafsir ibn kathir commentary explanation', section: 'Quick Jump', tab: 'tafsir' },
+    { label: 'Trophy Cabinet & Badges', keywords: 'badges trophies achievements medals', section: 'Quick Jump', tab: 'trophies' },
+    { label: 'Analytics & Weekly Consistency', keywords: 'analytics stats charts weekly trends', section: 'Quick Jump', tab: 'stats' },
+    { label: 'Settings, Theme, Language & Cloud Sync', keywords: 'settings theme dark oled bangla arabic cloud sync backup pin', section: 'Quick Jump', tab: 'settings' }
+  ];
+
   const SEARCH_POOLS = [
     { var: 'DUA_POOL', cat: 'Duas', tab: 'duas', fields: ['english','desc','text','title'] },
-    { var: 'SUNNAH_POOL', cat: 'Sunnah', tab: 'sunnahs', fields: ['english','desc','text','title'] },
+    { var: 'SUNNAH_POOL', cat: 'Sunnah', tab: 'sunnahs', fields: ['english','desc','text','title','cat'] },
     { var: 'DHIKR_POOL', cat: 'Dhikr', tab: 'dhikr', fields: ['english','desc','text','roman'] },
+    { var: 'TAFSIR_POOL', cat: 'Tafsir', tab: 'tafsir', fields: ['title','desc','text','english'] },
     { var: 'STORIES', cat: 'Stories', tab: 'stories', fields: ['title','desc','text','english'] },
     { var: 'NAMES', cat: 'Names of Allah', tab: 'allah_names', fields: ['name','english','desc'] },
     { var: 'HADITHS', cat: 'Hadith', tab: 'hadith', fields: ['text','desc','english','source'] },
@@ -59,26 +89,104 @@
   ];
 
   function searchAll(term) {
-    if (!term || term.length < 2) return [];
-    const results = [];
+    const q = String(term || '').trim();
+    if (!q || q.length < 2) return [];
+
+    const candidates = [];
+    const seen = new Set();
+
+    // 1. Quick jump destinations (substring/prefix match only to avoid noise)
+    const qLow = q.toLowerCase();
+    for (const dest of QUICK_DESTINATIONS) {
+      const hay = (dest.label + ' ' + dest.keywords).toLowerCase();
+      if (hay.includes(qLow)) {
+        const sc = dest.label.toLowerCase().startsWith(qLow) ? 4 : 3;
+        candidates.push({
+          text: dest.label,
+          section: dest.section,
+          tab: dest.tab || 'today',
+          action: dest.action || null,
+          _score: sc
+        });
+      }
+    }
+
+    // 2. Quran Surahs (if metadata loaded)
+    const surahs = (typeof window !== 'undefined' && Array.isArray(window.QURAN_SURAH_META))
+      ? window.QURAN_SURAH_META
+      : (typeof QURAN_SURAH_META !== 'undefined' && Array.isArray(QURAN_SURAH_META) ? QURAN_SURAH_META : []);
+    let surahHits = 0;
+    for (let si = 0; si < surahs.length && surahHits < 4; si++) {
+      const s = surahs[si];
+      if (!s) continue;
+      const num = s.n || s.number || (si + 1);
+      const label = (s.en || s.name || s.englishName || '') + (s.meaning ? ' — ' + s.meaning : '');
+      const hay = (num + ' ' + label + ' ' + (s.ar || s.arabic || '')).toLowerCase();
+      if (hay.includes(qLow)) {
+        surahHits++;
+        candidates.push({
+          text: 'Surah ' + num + ': ' + label.slice(0, 88),
+          section: 'Quran Surahs',
+          tab: 'quran',
+          surahNum: num,
+          _score: (s.en || s.name || '').toLowerCase().includes(qLow) ? 3.5 : 2.5
+        });
+      }
+    }
+
+    // 3. Content pools (fair per-category cap so one pool never hogs all 20 results)
     for (const { var: varName, cat, tab, fields } of SEARCH_POOLS) {
-      const pool = typeof window[varName] !== 'undefined' ? window[varName] : [];
+      const pool = typeof window[varName] !== 'undefined' && Array.isArray(window[varName]) ? window[varName] : [];
+      if (!pool.length) continue;
+      let poolHits = [];
       for (const item of pool) {
         if (typeof item === 'string') {
-          if (fuzzyMatch(term, item)) results.push({ text: item.slice(0, 100), section: cat, tab });
+          const sc = matchScore(q, item);
+          if (sc > 0) poolHits.push({ text: item.slice(0, 100), section: cat, tab, _score: sc });
           continue;
         }
+        if (!item || typeof item !== 'object') continue;
+        let best = 0;
+        let matchedVal = '';
         for (const f of fields) {
-          if (item[f] && fuzzyMatch(term, item[f])) {
-            results.push({ text: (item.title || item.name || item[f]).slice(0, 100), section: cat, tab });
-            break;
+          if (item[f]) {
+            const sc = matchScore(q, item[f]);
+            if (sc > best) {
+              best = sc;
+              matchedVal = String(item[f]);
+            }
           }
         }
-        if (results.length >= 20) break;
+        if (best > 0) {
+          const label = String(item.title || item.name || matchedVal).slice(0, 100);
+          poolHits.push({ text: label, section: cat, tab, _score: best });
+        }
       }
-      if (results.length >= 20) break;
+      if (poolHits.length) {
+        poolHits.sort((a, b) => b._score - a._score);
+        // Prefer real substring matches when available in this pool
+        const strong = poolHits.filter(h => h._score >= 2);
+        const picked = (strong.length ? strong : poolHits).slice(0, 4);
+        for (const h of picked) {
+          const key = h.section + '|' + h.text;
+          if (!seen.has(key)) {
+            seen.add(key);
+            candidates.push(h);
+          }
+        }
+      }
     }
-    return results;
+
+    candidates.sort((a, b) => b._score - a._score);
+    // If we have strong substring matches anywhere, drop weak 1-point fuzzy noise
+    const hasStrong = candidates.some(c => c._score >= 2);
+    const finalList = (hasStrong ? candidates.filter(c => c._score >= 2) : candidates).slice(0, 20);
+    return finalList.map(({ text, section, tab, action, surahNum }) => {
+      const out = { text, section, tab };
+      if (action) out.action = action;
+      if (surahNum) out.surahNum = surahNum;
+      return out;
+    });
   }
 
   let _debounce = null;
@@ -94,13 +202,17 @@
     const clearBtn = input.parentElement ? input.parentElement.querySelector('.global-search-clear') : null;
 
     function updateClear() {
-      if (clearBtn) clearBtn.classList.toggle('visible', input.value.length > 0);
+      if (!clearBtn) return;
+      const hasVal = input.value.length > 0;
+      clearBtn.classList.toggle('visible', hasVal);
+      clearBtn.style.display = hasVal ? 'inline-flex' : 'none';
     }
+    updateClear();
 
     input.addEventListener('input', function() {
       updateClear();
       clearTimeout(_debounce);
-      _debounce = setTimeout(() => showResults(this.value, box), 200);
+      _debounce = setTimeout(() => showResults(this.value, box), 160);
     });
 
     if (clearBtn) {
@@ -114,43 +226,77 @@
     }
 
     input.addEventListener('keydown', function(e) {
-      const items = box.querySelectorAll('.gs-item');
+      const items = box.querySelectorAll('.gs-item.gs-result, .gs-item.gs-recent');
       const active = box.querySelector('.gs-item.active');
       let idx = active ? Array.from(items).indexOf(active) : -1;
-      if (e.key === 'ArrowDown') { e.preventDefault(); idx = Math.min(idx + 1, items.length - 1); setActive(items, idx); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); idx = Math.max(idx - 1, 0); setActive(items, idx); }
-      else if (e.key === 'Enter' && active) { e.preventDefault(); active.click(); }
-      else if (e.key === 'Escape') { box.classList.remove('show'); input.blur(); }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!items.length) return;
+        idx = idx < items.length - 1 ? idx + 1 : 0;
+        setActive(items, idx);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!items.length) return;
+        idx = idx > 0 ? idx - 1 : items.length - 1;
+        setActive(items, idx);
+      } else if (e.key === 'Enter') {
+        if (active) {
+          e.preventDefault();
+          active.click();
+        } else if (items.length) {
+          e.preventDefault();
+          items[0].click();
+        }
+      } else if (e.key === 'Escape') {
+        box.classList.remove('show');
+        input.blur();
+      }
     });
 
-    input.addEventListener('focus', function() { updateClear(); if (this.value.length >= 2) showResults(this.value, box); });
+    input.addEventListener('focus', function() { updateClear(); if (this.value.trim().length >= 2) showResults(this.value, box); });
 
     document.addEventListener('click', function(e) {
-      if (!input.contains(e.target) && !box.contains(e.target)) {
+      if (!input.contains(e.target) && !box.contains(e.target) && (!clearBtn || !clearBtn.contains(e.target))) {
         box.classList.remove('show');
       }
     });
   }
 
   function setActive(items, idx) {
-    items.forEach((el, i) => el.classList.toggle('active', i === idx));
+    items.forEach((el, i) => {
+      const isAct = i === idx;
+      el.classList.toggle('active', isAct);
+      if (isAct && typeof el.scrollIntoView === 'function') {
+        try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      }
+    });
   }
 
   let _searchPoolsLoaded = false;
   function showResults(term, box) {
+    term = String(term || '').trim();
     if (!term || term.length < 2) { box.classList.remove('show'); box.innerHTML = ''; return; }
     if (!_searchPoolsLoaded && typeof window.ensureAllSearchPoolsLoaded === 'function') {
       _searchPoolsLoaded = true;
       window.ensureAllSearchPoolsLoaded().then(function() {
         const inp = document.querySelector('.global-search');
         if (inp && inp.value.trim().length >= 2) showResults(inp.value, box);
-      }).catch(function() {});
+      }).catch(function() {
+        _searchPoolsLoaded = false;
+      });
     }
     const results = searchAll(term);
-    if (!results.length) { box.innerHTML = `<div class="gs-item gs-empty">No results for "${escapeSearchText(term)}"</div>`; box.classList.add('show'); return; }
+    if (!results.length) {
+      box.innerHTML = `<div class="gs-item gs-empty">No results for "${escapeSearchText(term)}"</div>`;
+      box.classList.add('show');
+      return;
+    }
 
     saveRecent(term);
-    const recentHtml = _recent.length ? `<div class="gs-section">Recent</div>${_recent.map((r, i) => `<button type="button" class="gs-item gs-recent" data-recent-index="${i}" aria-label="Search for ${escapeSearchText(r)}">${iqIcon('clock')} ${escapeSearchText(r)}</button>`).join('')}` : '';
+    const recentFiltered = _recent.filter(r => r !== term).slice(0, 3);
+    const recentHtml = recentFiltered.length
+      ? `<div class="gs-section">Recent</div>${recentFiltered.map((r, i) => `<button type="button" class="gs-item gs-recent" data-recent-index="${i}" aria-label="Search for ${escapeSearchText(r)}">${iqIcon('clock')} ${escapeSearchText(r)}</button>`).join('')}`
+      : '';
 
     let html = recentHtml;
     const grouped = {};
@@ -166,9 +312,9 @@
     box.querySelectorAll('.gs-recent').forEach(function(item) {
       item.addEventListener('click', function() {
         const input = document.querySelector('.global-search');
-        const term = _recent[Number(item.dataset.recentIndex)];
-        if (!input || typeof term !== 'string') return;
-        input.value = term;
+        const pickedTerm = recentFiltered[Number(item.dataset.recentIndex)];
+        if (!input || typeof pickedTerm !== 'string') return;
+        input.value = pickedTerm;
         input.dispatchEvent(new Event('input'));
       });
     });
@@ -176,8 +322,19 @@
       item.addEventListener('click', function() {
         const result = results[Number(item.dataset.resultIndex)];
         if (!result) return;
-        App.activateTab(result.tab);
         box.classList.remove('show');
+        if (result.action === 'qibla' && typeof window.openPrayerQiblaSheet === 'function') {
+          window.openPrayerQiblaSheet();
+        } else if (result.action === 'guide' && typeof window.openQuickGuide === 'function') {
+          window.openQuickGuide();
+        } else {
+          if (typeof App !== 'undefined' && App && typeof App.activateTab === 'function') {
+            App.activateTab(result.tab);
+          }
+          if (result.surahNum && typeof window.iqOpenSurah === 'function') {
+            setTimeout(function() { window.iqOpenSurah(result.surahNum); }, 80);
+          }
+        }
       });
     });
     box.classList.add('show');
@@ -191,9 +348,6 @@
 
   window.searchAll = searchAll;
   window.initSearch = init;
-  // core/actions.js is NOT deferred, so its boot-time initSearch() call runs
-  // before this deferred script defines us — self-initialize instead.
-  // (Guarded: node test sandboxes have no document.)
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { init(); });
     else init();

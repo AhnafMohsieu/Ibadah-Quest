@@ -14,6 +14,9 @@
     const wasDone = !!prev;
     const nextVal = targetMode === 'qada' ? (prev === 'qada' ? false : 'qada') : !wasDone;
     l.p[id] = nextVal;
+    if (typeof window !== 'undefined' && typeof window.iqSelectExtrasPrayer === 'function') {
+      window.iqSelectExtrasPrayer(nextVal ? id : null, true);
+    }
     let fullXp = (typeof getDailyPrayerXp === 'function')
       ? getDailyPrayerXp(id, isFri())
       : ((isFri() && id === 'dhuhr' && pr.fri) ? pr.fri.xp : pr.xp);
@@ -33,6 +36,7 @@
       if (!l.pXp) l.pXp = {};
       l.pXp[id] = fullXp;
       applyXpDelta(fullXp);
+      if (typeof window._spawnXpFloat === 'function') window._spawnXpFloat(fullXp);
       if (l.qadaPenalty && l.qadaPenalty[id]) delete l.qadaPenalty[id];
       if (isFri() && id === 'dhuhr') S.tj = (S.tj || 0) + 1;
       playSound('pop');
@@ -114,6 +118,7 @@
       if (!l.pSegXp[id]) l.pSegXp[id] = {};
       l.pSegXp[id][seg] = xp;
       applyXpDelta(xp);
+      if (typeof window._spawnXpFloat === 'function') window._spawnXpFloat(xp);
       playSound('pop');
       if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
     } else {
@@ -138,6 +143,7 @@
       if (!l.vXp) l.vXp = {};
       l.vXp[id] = xp;
       applyXpDelta(xp);
+      if (typeof window._spawnXpFloat === 'function') window._spawnXpFloat(xp);
       playSound('pop');
       if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
     } else {
@@ -160,6 +166,7 @@
     if (!w) {
       S.td[id] = (S.td[id] || 0) + 1;
       applyXpDelta(xp);
+      if (typeof window._spawnXpFloat === 'function') window._spawnXpFloat(xp);
       playSound('pop');
       if (typeof window.iqHaptic === 'function') window.iqHaptic(10);
     } else {

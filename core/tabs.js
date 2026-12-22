@@ -2,6 +2,38 @@
   var _navHistory = [];
   var _currentNav = { cat: 'ibadah', tab: 'today' };
   var _isNavigatingBack = false;
+  var _tabScrollMemory = {};
+
+  var NESTED_BREADCRUMBS = {
+    evening: { parentCat: 'worship', parentTab: 'morning', parentLabel: 'Dua & Adhkar', label: 'Evening Adhkar' },
+    duas: { parentCat: 'worship', parentTab: 'morning', parentLabel: 'Dua & Adhkar', label: 'Daily Duas' },
+    situational: { parentCat: 'worship', parentTab: 'morning', parentLabel: 'Dua & Adhkar', label: 'Situational Duas' },
+    fasting: { parentCat: 'worship', parentTab: 'dhikr', parentLabel: 'Practice', label: 'Fasting' },
+    charity: { parentCat: 'worship', parentTab: 'dhikr', parentLabel: 'Practice', label: 'Charity & Zakat' },
+    memorization: { parentCat: 'worship', parentTab: 'dhikr', parentLabel: 'Practice', label: 'Hifz & SRS' }
+  };
+
+  function _updateBreadcrumbBar(tabId) {
+    if (typeof document === 'undefined') return;
+    var bar = document.getElementById('iqBreadcrumbBar');
+    if (!bar) return;
+    var meta = NESTED_BREADCRUMBS[tabId];
+    if (!meta) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+    var tr = function(s) { return (typeof window !== 'undefined' && typeof window.t === 'function') ? window.t(s) : s; };
+    var esc = function(s) { return (typeof window !== 'undefined' && typeof window.escapeHTML === 'function') ? window.escapeHTML(s) : String(s); };
+    bar.hidden = false;
+    bar.innerHTML =
+      '<button type="button" class="iq-breadcrumb-back" onclick="App.activateTab(\'' + meta.parentTab + '\')">' +
+        '<span class="iq-mirror-icon" aria-hidden="true">&lsaquo;</span> ' +
+        '<span>' + esc(tr(meta.parentLabel)) + '</span>' +
+      '</button>' +
+      '<span class="iq-breadcrumb-sep" aria-hidden="true">/</span>' +
+      '<span class="iq-breadcrumb-cur">' + esc(tr(meta.label)) + '</span>';
+  }
 
   function _escAttr(s){ return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"'); }
   function _findByTabId(tabId){
@@ -215,21 +247,36 @@
       document.body.setAttribute('data-active-tab', tabId);
     }
     if (!_isNavigatingBack && _currentNav.tab && (_currentNav.tab !== tabId || _currentNav.cat !== currentCat)) {
+      if (typeof window !== 'undefined' && typeof window.scrollY === 'number') {
+        _tabScrollMemory[_currentNav.tab] = window.scrollY;
+      }
       _navHistory.push({ cat: _currentNav.cat, tab: _currentNav.tab });
       if (_navHistory.length > 30) _navHistory.shift();
     }
     _currentNav = { cat: currentCat, tab: tabId };
     _syncNavButtons(currentCat);
+    _updateBreadcrumbBar(tabId);
     if (!window._hashNavigating) {
       if (currentCat) _pushTabState(currentCat, tabId);
     }
-    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p) {
+      p.classList.remove('active');
+      p.classList.remove('iq-panel-enter');
+    });
     var panel = (ownerCat === 'knowledge')
       ? (document.getElementById('panel-knowledge') || document.getElementById('panel-' + tabId))
       : document.getElementById('panel-' + tabId);
-    if (panel) panel.classList.add('active');
-    if (!_isNavigatingBack && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    if (panel) {
+      panel.classList.add('active');
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function() { panel.classList.add('iq-panel-enter'); });
+      } else {
+        panel.classList.add('iq-panel-enter');
+      }
+    }
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      var targetY = _isNavigatingBack && typeof _tabScrollMemory[tabId] === 'number' ? _tabScrollMemory[tabId] : 0;
+      try { window.scrollTo({ top: targetY, behavior: 'auto' }); } catch (e) { window.scrollTo(0, targetY); }
     }
     if (ownerCat === 'knowledge') {
       window._knowledgeCat = tabId;
@@ -237,7 +284,7 @@
     }
     var _lazyRender = {
       today:'renderToday', quests:'renderQ', journeys:'renderJourneys',
-      overview:'renderOverview',
+      overview:'renderOverview', settings:'renderSettings',
       profile:'renderProfile', trophies:'renderAch', progress:'renderProg', gallery:'renderComponentGallery',
       duas:'renderDuas', quran:'renderQuran', hadith:'renderHadith', sunnahs:'renderSunnahs', dhikr:'renderDhikr',
       stories:'renderStories', allah_names:'renderNames', scholars_names:'renderScholars',

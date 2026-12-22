@@ -11,10 +11,6 @@
   }
 
   function iqBeginFromWelcome() {
-    if (window.CloudSync && typeof window.CloudSync.getCachedUser === 'function' && !window.CloudSync.getCachedUser()) {
-      iqRestoreFromIntro();
-      return;
-    }
     iqOpenIntroSetup();
   }
 
@@ -78,11 +74,17 @@
     }
     _markOnboardingDone();
     if (typeof window.startJourney === 'function') window.startJourney();
+    setTimeout(function () {
+      if (typeof window.maybeStartGuidedTour === 'function') window.maybeStartGuidedTour();
+    }, 480);
   }
 
   function iqSkipIntroSetup() {
     _markOnboardingDone();
     if (typeof window.startJourney === 'function') window.startJourney();
+    setTimeout(function () {
+      if (typeof window.maybeStartGuidedTour === 'function') window.maybeStartGuidedTour();
+    }, 480);
   }
 
   function iqRestoreFromIntro() {

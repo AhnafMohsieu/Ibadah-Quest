@@ -270,6 +270,39 @@
 <!-- Screen reader announcement region -->
 <div id="srAnnounce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <div class="iq-app-shell">
+<aside id="iqDesktopRail" class="iq-desktop-rail" aria-label="Primary navigation">
+  <div class="iq-rail-brand" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('ibadah')" role="button" tabindex="0" aria-label="Ibadah Quest Home">
+    <img class="iq-rail-brand-img" src="assets/stitch/emblem-lantern.jpg" alt="" width="38" height="38" decoding="async">
+    <div class="iq-rail-brand-text">
+      <strong data-i18n-text="Ibadah Quest">Ibadah Quest</strong>
+      <span data-i18n-text="Daily Sanctuary">Daily Sanctuary</span>
+    </div>
+  </div>
+  <div class="iq-rail-group-label" data-i18n-text="Sections">Sections</div>
+  <nav class="iq-rail-nav" aria-label="Main sections">
+    <button type="button" class="iq-rail-btn active" data-cat="ibadah" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('ibadah', this)" aria-current="page"><span class="iq-rail-icon"></span><span class="iq-rail-label" data-i18n-text="Today">Today</span></button>
+    <button type="button" class="iq-rail-btn" data-cat="quests" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('quests', this)"><span class="iq-rail-icon"></span><span class="iq-rail-label" data-i18n-text="Quests">Quests</span></button>
+    <button type="button" class="iq-rail-btn" data-cat="worship" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('worship', this)"><span class="iq-rail-icon"></span><span class="iq-rail-label" data-i18n-text="Practice">Practice</span></button>
+    <button type="button" class="iq-rail-btn" data-cat="knowledge" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('knowledge', this)"><span class="iq-rail-icon"></span><span class="iq-rail-label" data-i18n-text="Knowledge">Knowledge</span></button>
+    <button type="button" class="iq-rail-btn" data-cat="profile_main" onclick="window.closeActiveSheet && window.closeActiveSheet();App.switchCategory('profile_main', this)"><span class="iq-rail-icon"></span><span class="iq-rail-label" data-i18n-text="Profile">Profile</span></button>
+  </nav>
+  <div class="iq-rail-footer">
+    <div class="iq-rail-stats">
+      <button type="button" class="iq-rail-stat-card" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('overview')" aria-label="Level progress">
+        <span class="iq-rail-stat-lbl" data-i18n-text="Level">Level</span>
+        <strong class="iq-rail-stat-val iq-tabular" id="iqRailLevel">Lv 1</strong>
+      </button>
+      <button type="button" class="iq-rail-stat-card is-streak" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('journeys')" aria-label="Consistency streak">
+        <span class="iq-rail-stat-lbl" data-i18n-text="Streak">Streak</span>
+        <strong class="iq-rail-stat-val iq-tabular" id="iqRailStreak">0d</strong>
+      </button>
+    </div>
+    <button type="button" class="iq-rail-guide-btn" onclick="window.openQuickGuide && window.openQuickGuide()" aria-label="Quick Guide and Interactive Tour">
+      <span class="iq-rail-guide-badge" aria-hidden="true">?</span>
+      <span data-i18n-text="Quick Guide & Tour">Quick Guide &amp; Tour</span>
+    </button>
+  </div>
+</aside>
 <div class="app">
   <header class="top-bar iq-curved-header" id="topBar">
     <div class="geometric-bg" aria-hidden="true"></div>
@@ -297,6 +330,7 @@
     <div class="tb-right">
       <div class="tb-stats-cluster">
         <button type="button" class="tb-stat tb-stat-btn tb-stat-streak iq-tabular" id="tbStreak" onclick="window.closeActiveSheet && window.closeActiveSheet();App.activateTab('journeys')" title="Consistency streak" aria-label="Consistency streak">0d</button>
+        <button type="button" class="iq-guide-top-btn" id="iqGuideBtn" onclick="window.openQuickGuide && window.openQuickGuide()" title="Quick Guide &amp; Tour" aria-label="Quick Guide and Tour">?</button>
       </div>
     </div>
   </header>
@@ -313,6 +347,7 @@
     <div class="pull-refresh-spinner"></div>
     <div class="pull-refresh-text">Pull to refresh</div>
   </div>
+  <nav id="iqBreadcrumbBar" class="iq-breadcrumb-bar" aria-label="Section path" hidden></nav>
 
 <!-- ═══════════════ PAGE SECTIONS ═══════════════ -->
   <div class="page-sections-viewport" id="pageSectionsViewport">
@@ -330,8 +365,8 @@
           <div class="iq-bento-search-col">
             <div class="global-search-wrap">
               <span class="global-search-icon" aria-hidden="true"><img class="iq-icon iq-search-badge-icon" src="assets/icons/emoji_u1f50d.png" alt="" width="20" height="20" decoding="async"></span>
-              <input class="global-search" placeholder="Search Duas, Fiqh, Prophetic Ways..." autocomplete="off" aria-label="Search anything">
-              <button type="button" class="global-search-clear" aria-label="Clear search" style="display:none;">&times;</button>
+              <input class="global-search" placeholder="Search Duas, Surahs, Fiqh, Sunnah..." autocomplete="off" aria-label="Search anything">
+              <button type="button" class="global-search-clear" aria-label="Clear search">&times;</button>
               <div class="global-search-results" id="globalSearchResults"></div>
             </div>
           </div>
@@ -396,7 +431,6 @@
         <div id="gardenArea"></div>
         <div id="statArea"></div>
         <div id="calArea"></div>
-        <div id="overviewSettingsArea"></div>
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-trophies">
         <div id="trophiesSwitcherArea"></div>
@@ -405,6 +439,9 @@
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-stats">
         <div id="statsArea"></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-settings">
+        <div id="settingsArea"></div>
       </div>
     </section>
   </div>
@@ -526,8 +563,10 @@
 <script src="features/zakat-calc.js?v=2" defer></script>
 
 <div id="onboardingOverlay" style="display:none"></div>
+<div id="iqTourOverlay" class="iq-tour-overlay" style="display:none;" aria-hidden="true"></div>
 <script src="features/onboarding.js?v=2" defer></script>
-<script src="features/intro-setup.js?v=1" defer></script>
+<script src="features/intro-setup.js?v=2" defer></script>
+<script src="features/guided-tour.js?v=1" defer></script>
 <script src="features/masjid-checkins.js?v=3" defer></script>
 <script src="features/qada-consistency.js?v=1" defer></script>
 <script src="features/iq-shell.js?v=11"></script>
@@ -648,6 +687,15 @@
     <button type="button" class="iq-icon-btn" onclick="window.openNotifDrawer && window.openNotifDrawer()" aria-label="Notifications"><img class="iq-icon iq-notif-icon" src="assets/icons/emoji_u1f514.png" alt="🔔" width="22" height="22" decoding="async"></button>
   </div>
   <div id="iqMasjidBody" class="iq-sheet-body"></div>
+</div>
+
+<div id="iqQuickGuideSheet" class="iq-sheet-overlay" aria-hidden="true" inert role="dialog" aria-label="Quick Guide">
+  <div class="iq-sheet-header">
+    <button type="button" class="iq-icon-btn" onclick="window.closeQuickGuide && window.closeQuickGuide()" aria-label="Back">&lsaquo;</button>
+    <h2 class="iq-sheet-title" data-i18n-text="Quick Guide">Quick Guide</h2>
+    <span style="width:36px;" aria-hidden="true"></span>
+  </div>
+  <div id="iqQuickGuideBody" class="iq-sheet-body"></div>
 </div>
 
 <!-- 5-Tab Floating Pill Bottom Navigation -->

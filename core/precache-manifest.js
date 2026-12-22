@@ -119,6 +119,7 @@ self.__PRECACHE = [
   "features/zakat-calc.js",
   "features/onboarding.js",
   "features/intro-setup.js",
+  "features/guided-tour.js",
   "features/masjid-checkins.js",
   "features/qada-consistency.js",
   "features/iq-shell.js",

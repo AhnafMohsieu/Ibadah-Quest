@@ -1,8 +1,10 @@
 (function() {
   var _activeCat = 'tafsir';
   var _activeTopic = null;
+  var _activeSubCat = 'all';
   var _searchQuery = '';
   var _inflightLoads = {};
+  var _catPreloaded = {};
 
   function _esc(v) {
     if (typeof window !== 'undefined' && typeof window.escapeHTML === 'function') {
@@ -348,8 +350,9 @@
   function _renderTopicReader(topic) {
     var entries = _getTopicEntries(topic);
     var head = '<div class="iq-know-reader-head" style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">' +
-      '<button type="button" class="iq-btn-secondary" onclick="window.closeKnowledgeTopic()">← ' + _esc(_t('Back')) + '</button>' +
+      '<button type="button" class="iq-btn-secondary" onclick="window.closeKnowledgeTopic()">&larr; ' + _esc(_t('Back')) + '</button>' +
       '<h2 class="section-title" style="margin:0;">' + _icon(topic.icon || 'book-open') + ' ' + _esc(_t(topic.title)) + '</h2>' +
+      (entries.length ? '<span class="iq-know-emerald-pill iq-tabular" style="margin-inline-start:auto;">' + _n(entries.length) + '</span>' : '') +
       '</div>';
 
     if (!entries.length) {
@@ -373,18 +376,45 @@
         '</div>';
     }
 
-    return head + entries.map(function(o, idx) {
+    // Build category filter chips if entries declare .cat (e.g. Prophetic Ways / Sunnah)
+    var subCats = [];
+    var seenCats = {};
+    for (var ci = 0; ci < entries.length; ci++) {
+      var cVal = entries[ci] && typeof entries[ci] === 'object' ? entries[ci].cat : null;
+      if (cVal && !seenCats[cVal]) {
+        seenCats[cVal] = true;
+        subCats.push(cVal);
+      }
+    }
+    var filterBar = '';
+    var visibleEntries = entries;
+    if (subCats.length > 1) {
+      var activeSub = (seenCats[_activeSubCat] ? _activeSubCat : 'all');
+      filterBar = '<div class="iq-know-subcats" role="tablist" aria-label="' + _esc(_t('Filter category')) + '">' +
+        '<button type="button" role="tab" aria-selected="' + (activeSub === 'all' ? 'true' : 'false') + '" class="iq-know-subcat-chip' + (activeSub === 'all' ? ' is-active' : '') + '" onclick="window.setKnowledgeSubCat(\'all\')">' + _esc(_t('All')) + ' (' + _n(entries.length) + ')</button>' +
+        subCats.map(function(sc) {
+          var isAct = activeSub === sc;
+          return '<button type="button" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '" class="iq-know-subcat-chip' + (isAct ? ' is-active' : '') + '" onclick="window.setKnowledgeSubCat(\'' + _esc(sc).replace(/'/g, '\\\'') + '\')">' + _esc(_t(sc)) + '</button>';
+        }).join('') +
+        '</div>';
+      if (activeSub !== 'all') {
+        visibleEntries = entries.filter(function(item) { return item && item.cat === activeSub; });
+      }
+    }
+
+    return head + filterBar + visibleEntries.map(function(o, idx) {
       var xpAttr = ' onclick="if(typeof window.grantDailyXp===\'function\')window.grantDailyXp(2,\'read|' + _esc(topic.id) + '|' + idx + '\')"';
       if (typeof o === 'string') {
         return '<div class="content-card"' + xpAttr + '><div class="content-english">' + _esc(o) + '</div></div>';
       }
       var title = o.title || o.name || '';
+      var catBadge = o.cat ? '<span class="iq-know-cat-badge">' + _esc(_t(o.cat)) + '</span>' : '';
       var arabic = o.arabic || '';
       var translit = o.transliteration || o.roman || '';
       var body = o.desc || o.text || o.english || '';
       var source = o.source || '';
       return '<div class="content-card"' + xpAttr + '>' +
-        (title ? '<div class="iq-card-title">' + _esc(title) + '</div>' : '') +
+        (catBadge || title ? '<div class="iq-know-card-meta">' + catBadge + (title ? '<div class="iq-card-title">' + _esc(title) + '</div>' : '') + '</div>' : '') +
         (arabic ? '<div class="content-arabic">' + _esc(arabic) + '</div>' : '') +
         (translit ? '<div class="iq-card-translit">' + _esc(translit) + '</div>' : '') +
         (body ? '<div class="content-english">' + _esc(body) + '</div>' : '') +
@@ -458,6 +488,30 @@
     });
   }
 
+  function _ensureCategoryLoaded(catId) {
+    if (!catId || _catPreloaded[catId] || typeof window === 'undefined') return;
+    var ids = CATEGORY_TOPICS[catId] || [];
+    if (!ids.length) return;
+    _catPreloaded[catId] = true;
+    var reqs = [];
+    for (var i = 0; i < ids.length; i++) {
+      var tid = ids[i];
+      var topic = TOPICS[tid];
+      if (!topic || _getTopicEntries(topic).length > 0) continue;
+      if (tid === '40_hadith' && typeof window.ensureHadithLoaded === 'function') {
+        reqs.push(window.ensureHadithLoaded().catch(function() {}));
+      } else if (typeof window.ensurePoolsForTab === 'function') {
+        reqs.push(window.ensurePoolsForTab(topic.alias || tid).catch(function() {}));
+      }
+    }
+    if (!reqs.length) return;
+    Promise.all(reqs).then(function() {
+      if (_activeCat === catId && !_activeTopic && !(_searchQuery && _searchQuery.trim())) {
+        _renderBodyOnly();
+      }
+    }).catch(function() {});
+  }
+
   function renderKnowledgeLibrary(catId, rawTabId) {
     var validCats = { tafsir: true, fiqh: true, heart: true, seerah: true };
     if (catId && validCats[catId]) {
@@ -475,6 +529,7 @@
       _activeTopic = null;
     }
 
+    _activeSubCat = 'all';
     _searchQuery = '';
     if (typeof window !== 'undefined') {
       window._knowledgeCat = _activeCat;
@@ -485,12 +540,14 @@
     }
     _renderCurrentView();
     if (_activeTopic) _ensureTopicLoaded(_activeTopic);
+    else _ensureCategoryLoaded(_activeCat);
   }
 
   function openKnowledgeTopic(topicId) {
     var resolved = _resolveTopicId(topicId);
     if (!resolved) return;
     _activeTopic = resolved;
+    _activeSubCat = 'all';
     _activeCat = TOPICS[resolved].cat || _activeCat;
     _searchQuery = '';
     if (typeof window !== 'undefined') {
@@ -502,6 +559,11 @@
     }
     _renderCurrentView();
     _ensureTopicLoaded(resolved);
+  }
+
+  function setKnowledgeSubCat(subCat) {
+    _activeSubCat = subCat || 'all';
+    _renderBodyOnly();
   }
 
   function closeKnowledgeTopic() {
@@ -529,5 +591,6 @@
     window.openKnowledgeTopic = openKnowledgeTopic;
     window.closeKnowledgeTopic = closeKnowledgeTopic;
     window.searchKnowledgeLibrary = searchKnowledgeLibrary;
+    window.setKnowledgeSubCat = setKnowledgeSubCat;
   }
 })();

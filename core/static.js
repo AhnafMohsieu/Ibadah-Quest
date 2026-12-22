@@ -122,6 +122,9 @@
     if (typeof window !== 'undefined' && typeof window.renderOverview === 'function') {
       window.renderOverview();
     }
+    if (typeof window !== 'undefined' && typeof window.renderSettings === 'function') {
+      window.renderSettings();
+    }
   }
 
   function renderDuas() {

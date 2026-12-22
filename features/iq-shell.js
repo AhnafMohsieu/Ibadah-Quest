@@ -753,6 +753,7 @@
     closeChallengeDetail();
     closePrayerSheet();
     if (typeof window.closeMasjidCheckins === 'function') window.closeMasjidCheckins();
+    if (typeof window.closeQuickGuide === 'function') window.closeQuickGuide();
     closeNotifDrawer();
   }
 

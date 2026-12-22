@@ -45,7 +45,7 @@ test('index.html loads the feature scripts in order without retired features', (
   assert.ok(i1 > -1 && i2 > -1 && i3 > -1 && i4 > -1);
   assert.ok(i1 < i2 && i2 < i3 && i3 < i4);
   assert.ok(i4 < html.indexOf('core/actions.js'));
-  for (const retired of ['features/guided-tour.js', 'features/muhasabah.js', 'features/gallery.js', 'features/health.js', 'features/personal-goals.js']) {
+  for (const retired of ['features/muhasabah.js', 'features/gallery.js', 'features/health.js', 'features/personal-goals.js']) {
     assert.ok(!html.includes(retired), retired + ' script must be removed');
   }
 });
@@ -747,11 +747,13 @@ test('Sunlit Courtyard 5-tab shell removes legacy drawer/rail/subtabs and adds i
   assert.ok(css.includes('.iq-sheet-overlay'), 'slide-over sheet overlay CSS missing');
 });
 
-test('guided tour overlay and script are retired from index.html and disk', () => {
-  assert.ok(!html.includes('id="iqTourOverlay"'), 'tour overlay element must be removed');
-  assert.ok(!html.includes('features/guided-tour.js'), 'tour script must be removed');
-  assert.ok(!html.includes('id="iqTourHelpBtn"'), 'header help button must be removed');
-  assert.ok(!fs.existsSync(path.join(root, 'features', 'guided-tour.js')), 'features/guided-tour.js must be deleted');
+test('guided tour overlay, quick guide sheet, desktop rail, and script are wired cleanly', () => {
+  assert.ok(html.includes('id="iqTourOverlay"'), 'tour overlay element must exist');
+  assert.ok(html.includes('id="iqQuickGuideSheet"'), 'quick guide sheet must exist');
+  assert.ok(html.includes('id="iqGuideBtn"'), 'top bar quick guide button must exist');
+  assert.ok(html.includes('id="iqDesktopRail"'), 'desktop navigation rail must exist');
+  assert.ok(html.includes('features/guided-tour.js'), 'tour script must be loaded');
+  assert.ok(fs.existsSync(path.join(root, 'features', 'guided-tour.js')), 'features/guided-tour.js must exist on disk');
 });
 
 test('5-tab bottom nav covers all five destinations', () => {

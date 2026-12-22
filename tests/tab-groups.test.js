@@ -19,12 +19,12 @@ test('5-pillar navigation structure declares ibadah, quests, worship, knowledge,
   assert.ok(!g.names_main, 'names folded into knowledge');
 });
 
-test('profile_main group is declared in data with overview, trophies, stats in order', () => {
+test('profile_main group is declared in data with overview, trophies, stats, settings in order', () => {
   const g = loadGroups();
   assert.ok(Array.isArray(g.profile_main), 'profile_main must exist in data/tab-groups.js');
   assert.deepEqual(
     g.profile_main.map(t => t.id),
-    ['overview', 'trophies', 'stats']
+    ['overview', 'trophies', 'stats', 'settings']
   );
   g.profile_main.forEach(t => {
     assert.ok(t.label && t.icon, 'each entry needs icon+label: ' + JSON.stringify(t));

@@ -5,6 +5,6 @@
     quests: ['panel-journeys'],
     worship: ['panel-dhikr', 'panel-morning', 'panel-evening', 'panel-duas', 'panel-situational', 'panel-quran', 'panel-hadith', 'panel-fasting', 'panel-charity', 'panel-memorization'],
     knowledge: ['panel-knowledge'],
-    profile: ['panel-overview', 'panel-trophies', 'panel-stats']
+    profile: ['panel-overview', 'panel-trophies', 'panel-stats', 'panel-settings']
   };
 })();
