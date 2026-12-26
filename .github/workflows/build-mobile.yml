@@ -74,7 +74,7 @@ jobs:
 
   build-ios:
     name: Build iOS App (Unsigned IPA)
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
@@ -119,16 +119,18 @@ jobs:
   publish-release:
     name: Publish Public Mobile Release
     needs: [build-android, build-ios]
-    if: github.ref == 'refs/heads/main'
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.build-android.result == 'success' || needs.build-ios.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - name: Download Android APK
+        if: ${{ needs.build-android.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: ibadah-quest-android-apk
           path: release-assets
 
       - name: Download iOS Unsigned IPA
+        if: ${{ needs.build-ios.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: ibadah-quest-ios-unsigned-ipa
@@ -138,17 +140,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv release-assets/IbadahQuest-unsigned.ipa release-assets/Ibadah-Quest-iOS-unsigned.ipa
+          mkdir -p release-assets
+          assets=()
+          if [ -f release-assets/Ibadah-Quest-Android.apk ]; then
+            assets+=(release-assets/Ibadah-Quest-Android.apk)
+          fi
+          if [ -f release-assets/IbadahQuest-unsigned.ipa ]; then
+            mv release-assets/IbadahQuest-unsigned.ipa release-assets/Ibadah-Quest-iOS-unsigned.ipa
+            assets+=(release-assets/Ibadah-Quest-iOS-unsigned.ipa)
+          fi
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No built artifacts found to publish."
+            exit 1
+          fi
           if gh release view latest --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload latest \
-              release-assets/Ibadah-Quest-Android.apk \
-              release-assets/Ibadah-Quest-iOS-unsigned.ipa \
-              --clobber \
-              --repo "${{ github.repository }}"
+            gh release upload latest "${assets[@]}" --clobber --repo "${{ github.repository }}"
           else
-            gh release create latest \
-              release-assets/Ibadah-Quest-Android.apk \
-              release-assets/Ibadah-Quest-iOS-unsigned.ipa \
+            gh release create latest "${assets[@]}" \
               --title "Ibadah Quest Mobile Apps (Latest)" \
               --notes "Direct mobile builds (no App Store or Play Store needed): Android (.apk) installs directly; on iPhone/iPad open https://ahnafmohsieu.github.io/Ibadah-Quest/ in Safari -> Share -> Add to Home Screen, or sideload Ibadah-Quest-iOS-unsigned.ipa via AltStore/SideStore/Sideloadly." \
               --repo "${{ github.repository }}"
