@@ -6,7 +6,7 @@
   // any byte change to this file forces browsers to install the new worker.
   // (Replaces the old CACHE_NAME v51/v52 bump discipline.)
   // eslint-disable-next-line no-unused-vars
-  const MANIFEST_REV = 116;
+  const MANIFEST_REV = 117;
   const CDN_CACHE = 'iq-cdn-v1';
   const IS_LOCALHOST = !!(self.location && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname || ''));
   importScripts('./core/precache-manifest.js');
@@ -81,7 +81,7 @@
     const isJS = req.url.endsWith('.js') || req.url.includes('.js?');
     const isCSS = req.url.endsWith('.css') || req.url.includes('.css?');
     const isImage = /\.(png|jpg|jpeg|gif|svg|webp|ico)($|\?)/.test(req.url);
-    const isData = req.url.includes('/data/') || req.url.includes('cdn.jsdelivr.net');
+    const isData = req.url.includes('/data/');
 
     event.respondWith((async () => {
       const key = cacheKey(req.url);

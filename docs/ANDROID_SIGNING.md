@@ -32,7 +32,7 @@ Open **Settings -> Secrets and variables -> Actions** in GitHub and add these fo
 
 1. `ANDROID_KEYSTORE_BASE64`: Base64 string of `ibadah-quest-release.jks`
 2. `ANDROID_KEYSTORE_PASSWORD`: Store password you entered in `keytool`
-3. `ANDROID_KEY_ALIAS`: `ibadahquest` (or the alias you chose)
+3. `ANDROID_KEYSTORE_ALIAS`: `ibadahquest` (or the alias you chose)
 4. `ANDROID_KEY_PASSWORD`: Key password you entered in `keytool`
 
 Once these secrets are saved, the `Build Mobile Apps` workflow automatically signs `Ibadah-Quest-Android.apk` as a release build (`assembleRelease`).

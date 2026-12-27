@@ -57,7 +57,7 @@
       "description": "Track your daily prayer completion, XP, and streak.",
       "tag": "daily-progress",
       "ms_ac_template": "features/widgets/daily-progress.json",
-      "data": "/",
+      "data": "./",
       "screenshots": [],
       "icons": [
         {
@@ -77,7 +77,7 @@
       "description": "View your dhikr session counts for today.",
       "tag": "dhikr-counter",
       "ms_ac_template": "features/widgets/dhikr-counter.json",
-      "data": "/",
+      "data": "./",
       "screenshots": [],
       "icons": [
         {
@@ -97,7 +97,7 @@
       "description": "See your monthly prayer streak calendar.",
       "tag": "streak-calendar",
       "ms_ac_template": "features/widgets/streak-calendar.json",
-      "data": "/",
+      "data": "./",
       "screenshots": [],
       "icons": [
         {

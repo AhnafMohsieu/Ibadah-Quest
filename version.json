@@ -2,5 +2,5 @@
   "version": "2.2.0",
   "build": 56,
   "apkUrl": "https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk",
-  "notes": "Fixed Android status bar layout, hardware Back tab history, custom app icon, live Next-Prayer countdown, and floating +XP animations."
+  "notes": "v2.2.0 (Dec 2026): Navigation, guided tour, top bar, Sunnah, prayer extras, and search polish; offline adhan@4.4.6 prayer times & Qibla; EN/BN/AR RTL support; and updated mobile CI builds."
 }

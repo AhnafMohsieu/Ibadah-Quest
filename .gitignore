@@ -31,6 +31,8 @@ test-output.txt
 *.crt
 *.pfx
 *.p12
+*.jks
+*.keystore
 *.secret
 *.secrets
 secrets.*

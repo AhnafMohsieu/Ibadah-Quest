@@ -16,7 +16,7 @@ The app is organized around five main sections at the bottom of your screen:
 
 - **Today** lets you log Fajr, Dhuhr, Asr, Maghrib, and Isha as On Time, Qada, or Missed. Each prayer gives daily XP with a clear breakdown across Fard, Sunnah, Witr, and Nafl. Qada prayers include a recovery checklist (3 Qul, 100x Istighfar, and 10x Ayatul Kursi) with clickable Surah and verse previews so you know exactly what to recite. You also get live prayer times, a Qibla compass, Masjid check-ins, voluntary prayers, extra good deeds, and daily challenges.
 - **Quests** tracks your daily goals, streaks, and your rank journey across 999 levels (with 33 curved milestone titles), showing exactly how much XP you need for the next level and the next five ranks ahead.
-- **Practice** brings together **Dhikr** (with a focused Tasbih counter, presets, and haptics), **Dua** (combining Morning Adhkar, Evening Adhkar, Daily Duas, and Situational supplications with easy back buttons and swipe gestures), **Quran** (all 114 Surahs and 30 Juz in Uthmani or Indo-Pak script with English and Bangla translations, bookmarks, audio playback, and a Khatam Planner that rewards XP per page), and **Hadith** (authentic collections pre-loaded for fast access with Arabic audio).
+- **Practice** brings together **Dhikr** (with a focused Tasbih counter, presets, and haptics), **Dua** (combining Morning Adhkar, Evening Adhkar, Daily Duas, and Situational supplications with easy back buttons and swipe gestures), **Quran** (all 114 Surahs and 30 Juz in Uthmani or Indo-Pak script with English and Bangla translations, bookmarks, audio playback, and a Khatam Planner that rewards XP per page), and **Hadith** (starter subsets of Sahih al-Bukhari, Sahih Muslim, and 40 Hadith Nawawi bundled for fast access, with Arabic text fetched on demand, Arabic audio playback, and additional collections loaded on demand).
 - **Knowledge** gives you a searchable library split into **Tafsir** (Ibn Kathir commentary), **Fiqh** (everyday rulings, Aqeedah, 99 Names of Allah, and Wudu), **Sunnah** (Prophetic character, family, community, wellness, and Jumu'ah), and **Seerah** (lives of the Prophets, Companions, and Scholars).
 - **Profile** holds your Achievement Showcase, Trophy Cabinet, Spiritual Garden, weekly analytics, Zakat calculator, Cloud Sync (via Supabase), JSON/CSV backup and restore, and theme or language settings.
 
@@ -37,7 +37,7 @@ You do not need the Play Store or App Store to use Ibadah Quest on your phone:
 | Prayer Times and Qibla | `adhan@4.4.6` and Hijri calendar calculations |
 | Storage and Sync | IndexedDB, `localStorage`, and Supabase Auth + PostgreSQL RLS |
 | Mobile Packaging | Service Worker (`sw.js`) and Capacitor (`android/`, `ios/`) |
-| Fonts and Languages | `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (English, Bangla, Arabic RTL) |
+| Fonts and Languages | `Source Sans 3`, `Fredoka`, `Source Code Pro`, `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (English, Bangla, Arabic RTL) |
 | Charts and Testing | Canvas 2D API, Node.js test runner (`node --test`), and ESLint |
 
 ## Running Locally
@@ -54,10 +54,13 @@ Run checks and tests:
 
 ```bash
 npm test                 # Run unit and contract tests
+npm run test:browser     # Run Playwright browser smoke test
 npm run check-syntax     # Check syntax across all JS files
 npm run check-precache   # Verify sw.js and precache manifest coverage
 npm run lint             # Run ESLint
+npm run build:spa-check  # Run syntax, precache, and test checks together
 npm run prepare:native   # Build the www/ bundle for Capacitor
+npm run cap:sync         # Prepare www/ and sync native Capacitor projects
 ```
 
 ## Environment Variables
@@ -82,12 +85,12 @@ Ibadah-Quest/
 │   ├── state.js                 State schema, level math, and migrations
 │   ├── tabs.js                  Tab routing, history stack, and back gestures
 │   └── ...
-├── data/                        Translations, 999 level names, quests, and content pools
-│   ├── levels.js                999 unique level titles
+├── data/                        Translations, 33 milestone titles (levels 1–999), quests, and content pools
+│   ├── levels.js                33 curved milestone titles spanning levels 1–999
 │   ├── tab-groups.js            Navigation tab groups
 │   ├── panel-sections.js        Section to panel mappings
-│   ├── hadith-collections.js    Bundled Bukhari, Muslim, and 40 Hadith Nawawi
-│   └── pools/                   Quran, Bangla/Indo-Pak scripts, Tafsir, Fiqh, and Seerah
+│   ├── hadith-collections.js    Bundled starter subsets (Bukhari 307, Muslim 497, Nawawi 42)
+│   └── pools/                   Quran, Indo-Pak script, Bangla translation (Taisirul Quran), Tafsir, Fiqh, and Seerah
 ├── features/                    Feature modules, analytics, and widgets
 │   ├── analytics/               Charts, trend analysis, weekly comparisons, and insights
 │   └── widgets/                 Home-screen widget data providers and schemas

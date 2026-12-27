@@ -14,9 +14,9 @@
       --card-border: rgba(11,122,117,0.14);
       --text: #0b2528;
       --text2: #4b6b6e;
-      --accent: #0b8a82;
-      --accent-bg: rgba(11,138,130,0.10);
-      --font: 'Sora', system-ui, -apple-system, sans-serif;
+      --accent: #07635D;
+      --accent-bg: rgba(7,99,93,0.10);
+      --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -88,7 +88,7 @@
   <div class="container">
     <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/" class="back-link">&larr; Back to Ibadah Quest</a>
     <h1>Privacy Policy</h1>
-    <div class="meta">Last updated: December 11, 2026 · Effective immediately</div>
+    <div class="meta">Last updated: December 26, 2026 · Effective immediately</div>
 
     <div class="highlight-card">
       <strong>Core Principle:</strong> Ibadah Quest is built as an <strong>online, zero-telemetry</strong> application. Your worship records are stored securely in your private Supabase PostgreSQL account protected by Row-Level Security (RLS), with no ads and no analytics trackers.
@@ -98,14 +98,15 @@
     <p>All data generated while using Ibadah Quest—including prayer completion logs, dhikr counts, Quran reading positions, personal goals, streaks, and achievements—is saved to your private Supabase PostgreSQL row when signed in.</p>
     <ul>
       <li>You have 100% ownership over your data and can export or permanently delete it anytime.</li>
-      <li>Account authentication uses Email &amp; Password via Supabase Auth; your data is isolated by Row-Level Security (<code>auth.uid() = user_id</code>) so only your authenticated session can read or modify your records.</li>
+      <li>Account authentication uses Email &amp; Password or optional Google OAuth via Supabase Auth; your data is isolated by Row-Level Security (<code>auth.uid() = user_id</code>) so only your authenticated session can read or modify your records.</li>
       <li>Optional 4-digit PIN lock is hashed locally using client-side SHA-256.</li>
     </ul>
 
     <h2>2. Third-Party APIs &amp; Network Requests</h2>
     <p>Ibadah Quest requires an internet connection to sign in and save your progress. Network requests are strictly limited to:</p>
     <ul>
-      <li><strong>Backend, Auth &amp; Database:</strong> Supabase (<code>qiglgufwxevdzoenbvqu.supabase.co</code>) for user authentication and encrypted-in-transit (HTTPS/TLS) cloud storage.</li>
+      <li><strong>Backend, Auth &amp; Database:</strong> Supabase (<code>https://qiglgufwxevdzoenbvqu.supabase.co</code> and <code>wss://qiglgufwxevdzoenbvqu.supabase.co</code>) for user authentication, encrypted-in-transit (HTTPS/TLS) cloud storage, and realtime sync.</li>
+      <li><strong>App Update Checks:</strong> GitHub Pages (<code>https://ahnafmohsieu.github.io/Ibadah-Quest/version.json</code>) to check whether a newer mobile build is available.</li>
       <li><strong>Islamic Content &amp; Prayer Times:</strong> On-demand Hadith collections (<code>cdn.jsdelivr.net</code>), Tafsir (<code>api.quran.com</code>), Audio Quran recitations (<code>verses.quran.com</code>), and prayer time lookups (<code>api.aladhan.com</code>).</li>
     </ul>
 
@@ -113,7 +114,7 @@
     <p>We do not sell user data or use tracking cookies, ad SDKs, or analytics SDKs (such as Google Analytics). The Content Security Policy (CSP) actively restricts network connections to the listed services only.</p>
 
     <h2>4. Backup, Export &amp; Account/Data Deletion</h2>
-    <p>You can export your complete data as a JSON or CSV file at any time from the Profile tab. You can also permanently delete both your cloud database record and device session data using the <strong>"Delete All Data"</strong> button in the Profile tab's Danger Zone.</p>
+    <p>You can export your complete data as a JSON or CSV file at any time from the Profile tab. You can also use the <strong>"Delete All Data"</strong> button in the Profile tab's Danger Zone to remove your primary synced cloud record (<code>public.user_states</code> row) and clear local device/session data (<code>localStorage</code> and IndexedDB). Deleting the Supabase Auth account itself or normalized cloud tables (<code>profiles</code>, <code>daily_logs</code>, <code>dhikr_sessions</code>) currently requires contacting the maintainer via GitHub Issues.</p>
 
     <h2>5. Contact & Questions</h2>
     <p>If you have any questions or feedback regarding this Privacy Policy or the app, you can submit an issue on the project's public GitHub repository: <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/issues" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Ibadah Quest GitHub Issues</a>.</p>

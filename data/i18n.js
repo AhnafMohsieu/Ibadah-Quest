@@ -739,8 +739,9 @@
   function _syncStaticLabels() {
     if (typeof document === 'undefined') return;
     document.querySelectorAll('.bnav-btn, .iq-rail-btn').forEach(function(b) {
+      var key = b.getAttribute('data-i18n');
       var labelEl = b.querySelector('.bnav-label') || b.querySelector('.iq-rail-label');
-      if (labelEl) labelEl.textContent = t(b.getAttribute('data-i18n') || '');
+      if (labelEl && key) labelEl.textContent = t(key);
     });
     document.querySelectorAll('[data-i18n-text]').forEach(function(el) {
       el.textContent = t(el.getAttribute('data-i18n-text') || '');

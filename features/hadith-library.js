@@ -116,17 +116,5 @@
     return _preloadPromise;
   }
 
-  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-    const _schedulePreload = function() {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-      setTimeout(function() { preloadRemoteCollections(); }, 1500);
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', _schedulePreload, { once: true });
-    } else {
-      _schedulePreload();
-    }
-  }
-
   window.HadithLibrary = { REMOTE_COLLECTIONS, ensureHadithCollection, ensureBundledArabic, preloadRemoteCollections, sanitizePlainText };
 })();
