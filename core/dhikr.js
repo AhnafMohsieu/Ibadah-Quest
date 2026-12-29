@@ -101,6 +101,12 @@
     if (typeof _scheduleBatchedSave === 'function') _scheduleBatchedSave(completedCycle);
     else if (typeof saveState === 'function') saveState();
     if (typeof renderDhikrCounter === 'function') renderDhikrCounter();
+    if (typeof window !== 'undefined' && window.IQMotion && typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+      const tapBtn = document.querySelector('.iq-worship-tap-btn');
+      if (tapBtn) window.IQMotion.springTap(tapBtn);
+      const pill = document.querySelector('.iq-worship-cycle-pill');
+      if (pill) window.IQMotion.springPop(pill, { duration: 220 });
+    }
     if (typeof window !== 'undefined' && window.renderLv) window.renderLv();
     if (typeof window !== 'undefined' && window.renderTopBar) window.renderTopBar();
   }

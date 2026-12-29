@@ -178,7 +178,8 @@ function renderAll() {
     const prog = xp - cur, need = (nxt - cur) || 1;
     const rem = Math.max(0, nxt - xp);
     if (prefix) prefix.textContent = _tr('Level', 'Level');
-    lv.textContent = _fmtN(S.lv);
+    if (typeof window !== 'undefined' && window.IQMotion) window.IQMotion.rollNumber(lv, _fmtN(S.lv));
+    else lv.textContent = _fmtN(S.lv);
     title.textContent = _tr(lvTitle(S.lv), lvTitle(S.lv));
     bar.style.width = (S.lv >= maxLv ? 100 : Math.min(100, (prog / need) * 100)) + '%';
     label.textContent = (S.lv >= maxLv)
@@ -1000,37 +1001,46 @@ function renderAll() {
       const xpSummary = `${_tr('Level', 'Level')} ${_fmtN(curLv)} · ${_fmtN(curXp)} XP · ${_fmtN(remXp)} XP ${_tr('needed for', 'needed for')} ${_tr('Level', 'Lv')} ${_fmtN(curLv + 1)}`;
       xp.title = xpSummary;
       xp.setAttribute('aria-label', xpSummary);
-      xp.innerHTML = zapImg +
-        '<span class="tb-xp-meta">' +
-          '<span class="tb-xp-main"><bdi dir="ltr">' + escFn(xpRatioText) + '</bdi></span>' +
-          '<span class="tb-xp-next"><bdi dir="ltr">' + escFn(nextShort) + '</bdi></span>' +
-        '</span>' +
-        '<span class="tb-xp-bar" aria-hidden="true"><span class="tb-xp-fill" style="width:' + pct + '%"></span></span>';
+      const existingMain = xp.querySelector ? xp.querySelector('.tb-xp-main bdi') : null;
+      const existingNext = xp.querySelector ? xp.querySelector('.tb-xp-next bdi') : null;
+      const existingFill = xp.querySelector ? xp.querySelector('.tb-xp-fill') : null;
+      if (existingMain && existingNext && existingFill && typeof window !== 'undefined' && window.IQMotion) {
+        window.IQMotion.rollNumber(existingMain, xpRatioText);
+        window.IQMotion.rollNumber(existingNext, nextShort);
+        window.IQMotion.animateBar(existingFill, pct);
+      } else {
+        xp.innerHTML = zapImg +
+          '<span class="tb-xp-meta">' +
+            '<span class="tb-xp-main"><bdi dir="ltr">' + escFn(xpRatioText) + '</bdi></span>' +
+            '<span class="tb-xp-next"><bdi dir="ltr">' + escFn(nextShort) + '</bdi></span>' +
+          '</span>' +
+          '<span class="tb-xp-bar" aria-hidden="true"><span class="tb-xp-fill" style="width:' + pct + '%"></span></span>';
+      }
     }
     if (streak) {
       const flameSvg =
         '<span class="iq-streak-flame' + (curStreak > 0 ? ' is-lit' : ' is-idle') + '" aria-hidden="true">' +
           '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs>' +
-              '<linearGradient id="iqFlameOuter" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">' +
-                '<stop offset="0%" stop-color="#FFE066"/>' +
-                '<stop offset="48%" stop-color="#F59E0B"/>' +
-                '<stop offset="100%" stop-color="#EA580C"/>' +
-              '</linearGradient>' +
-              '<linearGradient id="iqFlameInner" x1="12" y1="9" x2="12" y2="20" gradientUnits="userSpaceOnUse">' +
-                '<stop offset="0%" stop-color="#FFFBEB"/>' +
-                '<stop offset="100%" stop-color="#FCD34D"/>' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<path d="M12.6 2.3c.3 2.5-1.1 4.1-2.5 5.4-1.5 1.4-3.1 3-3.1 5.8 0 3.4 2.5 6.2 5.9 6.2 3.6 0 6.1-2.7 6.1-6.2 0-2.6-1.3-4.9-3.1-6.7-.2 1.2-.8 2.1-1.6 2.6.2-2.4-.5-5-1.7-7.1z" fill="url(#iqFlameOuter)"/>' +
-            '<path d="M12.4 10.6c-.9 1.1-1.9 2.2-1.9 3.9 0 1.7 1.1 3 2.6 3 1.6 0 2.7-1.2 2.7-2.9 0-1.5-.8-2.8-1.9-3.9-.2.8-.6 1.3-1.1 1.6.1-.6 0-1.2-.4-1.7z" fill="url(#iqFlameInner)"/>' +
+            '<path d="M12.6 2.3c.3 2.5-1.1 4.1-2.5 5.4-1.5 1.4-3.1 3-3.1 5.8 0 3.4 2.5 6.2 5.9 6.2 3.6 0 6.1-2.7 6.1-6.2 0-2.6-1.3-4.9-3.1-6.7-.2 1.2-.8 2.1-1.6 2.6.2-2.4-.5-5-1.7-7.1z" fill="#EA580C"/>' +
+            '<path d="M12.4 10.6c-.9 1.1-1.9 2.2-1.9 3.9 0 1.7 1.1 3 2.6 3 1.6 0 2.7-1.2 2.7-2.9 0-1.5-.8-2.8-1.9-3.9-.2.8-.6 1.3-1.1 1.6.1-.6 0-1.2-.4-1.7z" fill="#F59E0B"/>' +
           '</svg>' +
         '</span>';
       if (streak.classList) streak.classList.toggle('is-zero', curStreak === 0);
       const streakSummary = `${_tr('Consistency streak', 'Consistency streak')}: ${_fmtN(curStreak)} ${_tr('days', 'days')}`;
       streak.title = streakSummary;
       streak.setAttribute('aria-label', streakSummary);
-      streak.innerHTML = flameSvg + '<span>' + _fmtN(curStreak) + 'd</span>';
+      const streakText = _fmtN(curStreak) + 'd';
+      const existingStreakSpan = streak.querySelector ? streak.querySelector('.iq-streak-val') : null;
+      if (existingStreakSpan && typeof window !== 'undefined' && window.IQMotion) {
+        const flameWrap = streak.querySelector('.iq-streak-flame');
+        if (flameWrap && flameWrap.classList) {
+          flameWrap.classList.toggle('is-lit', curStreak > 0);
+          flameWrap.classList.toggle('is-idle', curStreak === 0);
+        }
+        window.IQMotion.rollNumber(existingStreakSpan, streakText);
+      } else {
+        streak.innerHTML = flameSvg + '<span class="iq-streak-val">' + streakText + '</span>';
+      }
     }
     const railLv = document.getElementById('iqRailLevel');
     if (railLv) railLv.textContent = _tr('Lv', 'Lv') + ' ' + _fmtN(curLv);

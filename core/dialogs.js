@@ -72,6 +72,9 @@
       if (ov.classList) ov.classList.add('show');
       ov.style.pointerEvents = 'auto';
       ov.onclick = null;
+      if (win && win.IQMotion && ov.firstElementChild) {
+        win.IQMotion.animateSheet(ov.firstElementChild);
+      }
       return ov;
     }
 

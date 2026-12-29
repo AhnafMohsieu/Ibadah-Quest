@@ -155,13 +155,22 @@
 
   function _syncNavButtons(catId, clickedBtn, selector) {
     var sel = selector || '.bnav-btn, .iq-rail-btn';
+    var activeBnav = null;
     document.querySelectorAll(sel).forEach(function(el) {
       var isMatch = el.getAttribute('data-cat') === catId || (!!clickedBtn && el === clickedBtn);
       el.classList.toggle('active', isMatch);
       el.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-      if (isMatch) el.setAttribute('aria-current', 'page');
-      else el.removeAttribute('aria-current');
+      if (isMatch) {
+        el.setAttribute('aria-current', 'page');
+        if (el.classList && el.classList.contains('bnav-btn')) activeBnav = el;
+      } else {
+        el.removeAttribute('aria-current');
+      }
     });
+    if (activeBnav && typeof window !== 'undefined' && window.IQMotion && typeof window.IQMotion.syncNavIndicator === 'function') {
+      var bnav = document.getElementById('bnav');
+      if (bnav) window.IQMotion.syncNavIndicator(bnav, activeBnav);
+    }
   }
 
   function switchCategory(catId, btn) {

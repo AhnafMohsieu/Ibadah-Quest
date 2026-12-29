@@ -367,6 +367,17 @@
             '</div>' +
           '</div>' +
         '</div>';
+      if (typeof window !== 'undefined' && window.IQMotion && heroEl.querySelector) {
+        var ringFill = heroEl.querySelector('.iq-fr-fill');
+        var prevPct = heroEl._iqPrevPct;
+        var nextPct = Math.min(100, Math.max(0, Number(summary.overallPct) || 0));
+        heroEl._iqPrevPct = nextPct;
+        if (ringFill && prevPct !== undefined && prevPct !== nextPct) {
+          var cLen = 2 * Math.PI * 41;
+          ringFill.setAttribute('stroke-dashoffset', (cLen - (prevPct / 100) * cLen).toFixed(2));
+          window.IQMotion.animateRing(ringFill, nextPct, 41);
+        }
+      }
     }
 
     var quranLast = sObj.quranLastRead && sObj.quranLastRead.surah ? sObj.quranLastRead : null;
@@ -453,7 +464,13 @@
           var cdEl = document.getElementById('iqHeroNextCountdown');
           if (!cdEl) return;
           var np = _cachedNextPrayerSummary();
-          if (np && np.countdownText) cdEl.textContent = np.countdownText;
+          if (np && np.countdownText) {
+            if (window.IQMotion && typeof window.IQMotion.rollNumber === 'function') {
+              window.IQMotion.rollNumber(cdEl, np.countdownText, { direction: 'down', duration: 200 });
+            } else {
+              cdEl.textContent = np.countdownText;
+            }
+          }
         } catch (e) {}
       }, 1000);
     }
@@ -656,6 +673,9 @@
     if (el.classList) el.classList.toggle('open', !!open);
     if (typeof el.setAttribute === 'function') el.setAttribute('aria-hidden', open ? 'false' : 'true');
     el.inert = !open;
+    if (open && typeof window !== 'undefined' && window.IQMotion && typeof window.IQMotion.animateSheet === 'function') {
+      window.IQMotion.animateSheet(el);
+    }
   }
 
   function openChallengeDetail(focusId) {

@@ -58,6 +58,14 @@
       if (isFri() && id === 'dhuhr') S.tj = Math.max(0, (S.tj || 0) - 1);
     }
     recalc(); checkQ(); checkA(); saveAndRenderDirty();
+    if (nextVal && typeof window !== 'undefined' && window.IQMotion && typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+      const card = document.querySelector('[data-prayer-id="' + id + '"], .prayer-card.done');
+      if (card) {
+        window.IQMotion.springPop(card);
+        const chk = card.querySelector && card.querySelector('svg.iq-svg-icon');
+        if (chk) window.IQMotion.drawCheck(chk);
+      }
+    }
     if (nextVal) {
       if (!S.combos) S.combos = {};
       const dt = today();

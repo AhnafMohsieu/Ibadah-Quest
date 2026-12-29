@@ -529,3 +529,62 @@ html[data-theme="oled"] {
   border-bottom: 1px solid var(--border-subtle, #E2EEEA);
 }
 
+/* ── Motion Primitives (NumberFlow rolling digits, sliding nav pill, smooth rings/bars) ── */
+.iq-nf-track {
+  display: inline-flex;
+  align-items: baseline;
+  overflow: hidden;
+  vertical-align: bottom;
+  font-variant-numeric: tabular-nums;
+}
+.iq-nf-digit,
+.iq-nf-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.bnav {
+  position: fixed;
+}
+.bnav .bnav-btn {
+  position: relative;
+  z-index: 1;
+}
+.iq-bnav-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  border-radius: 9999px;
+  background: var(--sc-primary, #005F34);
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, width;
+}
+.bnav:has(.iq-bnav-indicator) .bnav-btn.active {
+  background: transparent;
+}
+.iq-fr-fill {
+  transition: stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xp-inner,
+.tb-xp-fill,
+.iq-tb-xp-fill,
+.iq-hq-fill,
+.iq-worship-progress > span,
+.iq-qc-progress > span {
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .iq-bnav-indicator,
+  .iq-fr-fill,
+  .xp-inner,
+  .tb-xp-fill,
+  .iq-tb-xp-fill,
+  .iq-hq-fill,
+  .iq-worship-progress > span,
+  .iq-qc-progress > span {
+    transition: none;
+  }
+}
+
+

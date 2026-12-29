@@ -7,6 +7,7 @@ self.__PRECACHE = [
   "styles/sections.css",
   "styles/tokens.css",
   "core/xp.js",
+  "core/motion.js",
   "core/dialogs.js",
   "core/settings.js",
   "core/data-transfer.js",
