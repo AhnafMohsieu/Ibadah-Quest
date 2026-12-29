@@ -5,7 +5,8 @@ const vm = require('vm');
 
 const PRELOAD_DEPS = {
   'state.js': ['state-schema.js', 'state-compaction.js'],
-  'cloud-sync.js': ['cloud-auth.js', 'sync-queue.js']
+  'cloud-sync.js': ['cloud-auth.js', 'sync-queue.js'],
+  'actions.js': ['dialogs.js', 'settings.js', 'data-transfer.js', 'info-modals.js']
 };
 
 function loadFile(filePath, overrides) {

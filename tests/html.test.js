@@ -113,9 +113,10 @@ test('hadith/dhikr audio, offline fonts, and adhan modules wired cleanly', () =>
 });
 
 test('modal queue advances via callback contract, not dom polling', () => {
-  assert.ok(actions.includes('fn(runNextModal)'), 'each queued modal receives its continuation');
-  assert.ok(actions.includes('window._iqModalDone = null; setTimeout(cb, 300)'), 'closeToastOverlay consumes the done-hook after the ~300ms gap');
-  assert.ok(actions.includes(', 10000)'), '10s watchdog force-advance retained');
+  const dialogsSrc = fs.readFileSync(path.join(root, 'core', 'dialogs.js'), 'utf8');
+  assert.ok(dialogsSrc.includes('fn(runNextModal)'), 'each queued modal receives its continuation');
+  assert.ok(dialogsSrc.includes('win._iqModalDone = null; setTimer(cb, 300)'), 'closeToastOverlay consumes the done-hook after the ~300ms gap');
+  assert.ok(actions.includes(', 10000)') && dialogsSrc.includes('10000'), '10s watchdog force-advance retained');
 });
 
 test('shell surfaces use clean borders and rounded corners', () => {
@@ -546,7 +547,8 @@ test('intro dismissal persists synchronously with a mirror flag', () => {
     'intro overlay must use dynamic viewport height');
   assert.ok(css.includes('.intro-btn{min-height:48px') || css.includes('min-height:48px'),
     'intro button must meet 48px target');
-  assert.ok(actions.includes("removeItem('iq_intro_seen')"),
+  const dataTransferSrc = fs.readFileSync(path.join(root, 'core', 'data-transfer.js'), 'utf8');
+  assert.ok(dataTransferSrc.includes("removeItem('iq_intro_seen')"),
     'wipe/import paths must clear the mirror flag');
 });
 

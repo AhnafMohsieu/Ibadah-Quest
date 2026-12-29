@@ -8,6 +8,12 @@ const vm = require('vm');
 // Mirrors the shared-sandbox loader pattern from tests/app-registry.test.js and the
 // hand-rolled element fakes from tests/daily-summary.test.js.
 function loadModule(sandbox, relPath) {
+  if (relPath === 'core/actions.js') {
+    for (const dep of ['core/dialogs.js', 'core/settings.js', 'core/data-transfer.js', 'core/info-modals.js']) {
+      const depCode = fs.readFileSync(path.join(__dirname, '..', dep), 'utf8');
+      vm.runInNewContext(depCode, sandbox, { filename: dep });
+    }
+  }
   const code = fs.readFileSync(path.join(__dirname, '..', relPath), 'utf8');
   vm.runInNewContext(code, sandbox, { filename: relPath });
 }

@@ -8,16 +8,13 @@ const { loadFile } = require('./helpers/load.js');
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-// Extract the REAL closeToastOverlay from core/actions.js so the callback
+// Load the REAL closeToastOverlay from core/dialogs.js so the callback
 // contract is tested against production code, not a test-local mirror.
 function loadRealCloseToastOverlay(sandbox) {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'core', 'actions.js'), 'utf8');
-  const start = src.indexOf('function closeToastOverlay()');
-  assert.ok(start > -1, 'closeToastOverlay found in actions.js');
-  const marker = '\n  }';
-  const end = src.indexOf(marker, start);
-  assert.ok(end > start, 'closeToastOverlay body extracted');
-  sandbox.window.closeToastOverlay = vm.runInNewContext('(' + src.slice(start, end + marker.length) + ')', sandbox);
+  const src = fs.readFileSync(path.join(__dirname, '..', 'core', 'dialogs.js'), 'utf8');
+  vm.runInNewContext(src, sandbox, { filename: 'core/dialogs.js' });
+  sandbox.window.closeToastOverlay = sandbox.window.Dialogs.closeToastOverlay;
+  assert.strictEqual(typeof sandbox.window.closeToastOverlay, 'function', 'closeToastOverlay exported by dialogs.js');
 }
 
 test('showDailySummary shows once per day', () => {
