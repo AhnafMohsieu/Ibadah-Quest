@@ -85,14 +85,8 @@ async function run() {
     await page.goBack();
     await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
 
-    // 2. Begin Your Quest opens Sign In first, then Quick Setup runs after Sign In
+    // 2. Begin Your Quest opens Quick Setup directly, then complete it
     await page.click('#introBtn');
-    await page.waitForSelector('#cloudAuthGoogleBtn', { timeout: 5000 });
-    await page.goBack();
-    await page.waitForSelector('#introOverlay.visible', { timeout: 5000 });
-
-    // Open Quick Setup (as triggered after Sign In) and complete it
-    await page.evaluate(() => { window.iqOpenIntroSetup(); });
     await page.waitForSelector('#introSetupView:not([hidden])', { timeout: 5000 });
     await page.click('#introSetupView [data-group="script"][data-value="indopak"]');
     await page.selectOption('#introCitySelect', '1');
@@ -105,10 +99,14 @@ async function run() {
     const introSeen = await page.evaluate(() => localStorage.getItem('iq_intro_seen'));
     assert.equal(introSeen, '1', 'iq_intro_seen must be persisted after Quick Setup');
 
+    // Dismiss guided tour if it opens after Quick Setup
+    await page.waitForSelector('#iqTourOverlay.is-open .iq-tour-skip', { timeout: 3000 }).then(() => page.click('#iqTourOverlay.is-open .iq-tour-skip')).catch(() => {});
+
     // Close auth modal if guest login prompt opens automatically
     await page.evaluate(() => {
       const auth = document.getElementById('authOverlay');
       if (auth) auth.style.display = 'none';
+      if (typeof window.closeGuidedTour === 'function') window.closeGuidedTour(true);
     });
 
     // 3. Check all 5 bottom navigation tabs for horizontal overflow and broken visible images
