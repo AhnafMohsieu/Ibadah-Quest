@@ -69,7 +69,7 @@ const files = [
   'data/journeys.js','data/achievements.js','data/tab-groups.js','data/icons.js',
   'data/tips-details.js','data/hadith-collections.js','data/streak-msgs.js',
   'data/pools/new-pools.js',
-  'core/state.js',
+  'core/state-schema.js','core/state-compaction.js','core/state.js',
   'core/calendar.js','core/render-prayers.js','core/static.js','core/dynamic.js','core/render-quran.js','core/render-hadith.js','core/tabs.js',
   'core/xp.js','core/prayers.js','core/quests.js','core/achievements.js','core/dhikr.js','core/content.js',
   'core/actions.js'

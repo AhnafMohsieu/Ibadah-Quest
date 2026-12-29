@@ -554,7 +554,6 @@
         <div class="iq-qc-body">
           <div class="iq-qc-top">
             <div style="min-width:0;">
-              <div class="iq-qc-eyebrow">${window.escapeHTML(_tr('In Progress', 'In Progress'))}</div>
               <div class="iq-qc-title">${window.escapeHTML(lastS.en)} <span class="iq-qc-ar">&middot; ${lastS.ar}</span></div>
             </div>
             <span class="iq-qc-ayah-pill iq-tabular">${ayahBadge}</span>
@@ -562,7 +561,7 @@
           <div class="iq-qc-progress" aria-hidden="true"><span style="width:${qPct}%"></span></div>
           <div class="iq-qc-footer">
             <span class="iq-qc-meta iq-tabular">${footText}</span>
-            <span class="iq-qc-resume-btn">${iqIcon('book-open')} <span>${window.escapeHTML(_tr('Resume', 'Resume'))}</span></span>
+            <span class="iq-qc-resume-btn">${iqIcon('book-open')} <span>${window.escapeHTML(_tr('Resume reading', 'Resume reading'))}</span></span>
           </div>
         </div>
       </article>`;

@@ -431,6 +431,8 @@ test('fresh first-time boot completes zero quests and keeps XP at zero', () => {
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data', 'levels.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'core', 'state-schema.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'core', 'state-compaction.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'core', 'state.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data', 'achievements.js'), 'utf8') + '; this.ACHS = ACHS;', ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data', 'quests.js'), 'utf8') + '; this.DQUESTS=DQUESTS; this.WQUESTS=WQUESTS; this.MQUESTS=MQUESTS; this.YQUESTS=YQUESTS; this.LQUESTS=LQUESTS;', ctx);

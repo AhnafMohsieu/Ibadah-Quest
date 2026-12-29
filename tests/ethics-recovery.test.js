@@ -140,7 +140,7 @@ test('Hadith renderer HTML-escapes untrusted Arabic and translation fields safel
 });
 
 test('normalizeState migrates legacy v1 user saves cleanly without overwriting progress', () => {
-  const sb = loadMods(['core/state.js'], { document: {} });
+  const sb = loadMods(['core/state-schema.js', 'core/state-compaction.js', 'core/state.js'], { document: {} });
   const legacySave = { xp: 450, cs: 9, tp: 45, lang: 'en', log: { '2026-01-01': { p: { fajr: true } } } };
   const migrated = sb.normalizeState(legacySave);
   assert.strictEqual(migrated.xp, 450);

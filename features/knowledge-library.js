@@ -257,7 +257,6 @@
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
-      '<div class="iq-know-hero-eyebrow">' + _esc(_t('Tafsir Ibn Kathir')) + '</div>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t('Quranic Commentary & Context')) + '</h2>' +
       '</div>' +
       '</div>' +
@@ -275,7 +274,6 @@
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
-      '<div class="iq-know-hero-eyebrow">' + _esc(_t('Fiqh & Creed')) + '</div>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t('Pillars of Salah & Wudu')) + '</h2>' +
       '</div>' +
       '</div>' +
@@ -292,7 +290,6 @@
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
-      '<div class="iq-know-hero-eyebrow">' + _esc(_t(isHeart ? 'Sunnah & Character' : 'Prophetic Legacy')) + '</div>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t(isHeart ? 'Hadith, Sunnah & Purification' : 'Seerah, Prophets & Companions')) + '</h2>' +
       '</div>' +
       '</div>' +

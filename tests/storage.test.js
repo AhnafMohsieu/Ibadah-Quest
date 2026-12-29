@@ -162,11 +162,13 @@ function makeCompactionSandbox() {
     }
   };
   sb.window.localStorage = sb.localStorage;
-  vm.runInNewContext(
-    fs.readFileSync(path.join(__dirname, '..', 'core', 'storage.js'), 'utf8'),
-    sb,
-    { filename: 'storage.js' }
-  );
+  for (const file of ['storage.js', 'state-compaction.js']) {
+    vm.runInNewContext(
+      fs.readFileSync(path.join(__dirname, '..', 'core', file), 'utf8'),
+      sb,
+      { filename: file }
+    );
+  }
   return sb;
 }
 

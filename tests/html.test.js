@@ -421,7 +421,8 @@ test('3-tier tab bars are removed from SPA canvas and remodeled into 3-dot drawe
 
 test('Mood feature is fully removed', () => {
   const achievements = fs.readFileSync(path.join(root, 'data', 'achievements.js'), 'utf8');
-  const stateSrc = fs.readFileSync(path.join(root, 'core', 'state.js'), 'utf8');
+  const stateSrc = fs.readFileSync(path.join(root, 'core', 'state.js'), 'utf8') +
+    fs.readFileSync(path.join(root, 'core', 'state-schema.js'), 'utf8');
   const iconsSrc = fs.readFileSync(path.join(root, 'data', 'icons.js'), 'utf8');
   assert.ok(!tabs.includes("label: 'Mood'"), 'tab-groups must not list a Mood tab');
   assert.ok(!html.includes('panel-mood'), 'index.html must not have panel-mood');
@@ -483,12 +484,12 @@ test('calm rendering: no fade replay, finite shimmers, no layout transitions', (
     'xp shimmer must be finite');
   assert.ok(css.includes('skeleton-shimmer 1.5s ease-in-out 3'),
     'skeleton shimmer must be finite');
-  assert.ok(css.includes('pulse 1.2s 3'),
-    'audio play pulse must be finite');
-  assert.ok(css.includes('muhPulse 2s ease-in-out 3'),
-    'pending-entry pulse must be finite');
-  assert.ok(css.includes('pulseGlow 1.6s ease-in-out 3'),
-    'dhikr play glow must be finite');
+  assert.ok(!css.includes('pulse 1.2s infinite') && !css.includes('pulse 1.2s 3'),
+    'audio play pulse animation must be disabled');
+  assert.ok(!css.includes('muhPulse 2s ease-in-out infinite') && !css.includes('muhPulse 2s ease-in-out 3'),
+    'pending-entry pulse animation must be disabled');
+  assert.ok(!css.includes('pulseGlow 1.6s ease-in-out infinite') && !css.includes('pulseGlow 1.6s ease-in-out 3'),
+    'dhikr play glow animation must be disabled');
   assert.ok(css.includes('.skeleton, .xp-inner::after { animation: none; }'),
     'reduced-motion must kill shimmers');
   assert.ok(css.includes('transition: background 120ms ease, color 120ms ease;'),
@@ -632,7 +633,7 @@ test('prayer cards stay on one 5-column row on phones and touch devices', () => 
 test('interpretation tab mounts the tafsir browser', () => {
   assert.ok(html.includes('<script src="features/tafsir-browser.js?v=3" defer></script>'),
     'browser script tag missing');
-  const st = fs.readFileSync(path.join(root, 'core', 'state.js'), 'utf8');
+  const st = fs.readFileSync(path.join(root, 'core', 'state-schema.js'), 'utf8');
   assert.ok(st.includes('tafsirLookup:{surah:1,ayah:1}'),
     'freshState must carry the lookup');
 });

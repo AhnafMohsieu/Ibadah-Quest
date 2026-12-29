@@ -41,7 +41,7 @@ test('quran reader carries no tafsir UI (lives in interpretation browser)', () =
   assert.ok(!dyn.includes('tafsir-hint'), 'edition hint must be gone');
   assert.ok(!dyn.includes('openTafsir'), 'open-panel state must be gone');
   assert.ok(dyn.includes('function setTafsirEdition'), 'edition writer stays for the browser');
-  const st = fs.readFileSync(path.join(__dirname, '..', 'core', 'state.js'), 'utf8');
+  const st = fs.readFileSync(path.join(__dirname, '..', 'core', 'state-schema.js'), 'utf8');
   assert.match(st, /tafsirEdition:'ibnkathir'/);
   assert.match(st, /tafsirLookup:\{surah:1,ayah:1\}/);
   const act = fs.readFileSync(path.join(__dirname, '..', 'core', 'actions.js'), 'utf8');

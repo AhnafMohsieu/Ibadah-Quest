@@ -157,6 +157,8 @@ test('loadLocalState treats literal "null" raw as corrupt junk (flagged, quarant
     setItem: (k, v) => writes.push([k, v])
   });
   loadModule(sb, 'core/recovery.js');
+  loadModule(sb, 'core/state-schema.js');
+  loadModule(sb, 'core/state-compaction.js');
   loadModule(sb, 'core/state.js');
   const st = sb.window.loadState();
   assert.ok(st && typeof st === 'object', 'normalized fallback state still returned');
@@ -172,6 +174,8 @@ test('healthy raw still loads and persists normally (non-regression)', () => {
     setItem: (k, v) => writes.push([k, v])
   });
   loadModule(sb, 'core/recovery.js');
+  loadModule(sb, 'core/state-schema.js');
+  loadModule(sb, 'core/state-compaction.js');
   loadModule(sb, 'core/state.js');
   sb.window.loadState();
   assert.strictEqual(sb.window.__iqCorruption, undefined, 'no corruption flag for valid JSON');

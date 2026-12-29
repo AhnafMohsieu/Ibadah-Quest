@@ -58,8 +58,8 @@
       '<div class="toast-box iq-modal-card" role="alertdialog" aria-modal="true" style="max-width:420px;width:92%;text-align:center;">' +
         (iconHtml ? '<div style="margin-bottom:8px;">' + iconHtml + '</div>' : '') +
         '<h3 style="margin-bottom:6px;">' + esc(title) + '</h3>' +
-        '<p style="color:var(--text2);font-size:0.9rem;line-height:1.5;margin-bottom:14px;">' + esc(msg || '') + '</p>' +
-        '<button type="button" class="iq-pill-btn" onclick="window.closeToastOverlay && window.closeToastOverlay()">' + esc(tFn('OK')) + '</button>' +
+        '<p style="color:var(--text2);font-size:var(--fs-sm);line-height:1.5;margin-bottom:14px;">' + esc(msg || '') + '</p>' +
+        '<button type="button" class="iq-pill-btn" onclick="window.closeToastOverlay && window.closeToastOverlay()">' + esc(tFn('Close')) + '</button>' +
       '</div>'
     );
   }
@@ -78,7 +78,7 @@
     openToastModal(
       '<div class="toast-box iq-modal-card" role="alertdialog" aria-modal="true" style="max-width:420px;width:92%;text-align:start;">' +
         '<h3 style="margin-bottom:6px;color:' + (isDanger ? 'var(--red)' : 'var(--text)') + ';">' + esc(title) + '</h3>' +
-        '<p style="color:var(--text2);font-size:0.88rem;line-height:1.55;margin-bottom:16px;">' + esc(msg || '') + '</p>' +
+        '<p style="color:var(--text2);font-size:var(--fs-sm);line-height:1.55;margin-bottom:16px;">' + esc(msg || '') + '</p>' +
         '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">' +
           '<button type="button" class="iq-btn-secondary" onclick="window._iqPendingConfirm=null;window.closeToastOverlay();">' + esc(tFn('Cancel')) + '</button>' +
           '<button type="button" class="' + (isDanger ? 'danger-btn' : 'iq-pill-btn') + '" style="margin:0;width:auto;" onclick="var fn=window._iqPendingConfirm;window._iqPendingConfirm=null;window.closeToastOverlay();if(fn)fn();">' + esc(confirmLabel || tFn('Confirm')) + '</button>' +
@@ -100,11 +100,11 @@
     openToastModal(
       '<div class="toast-box iq-modal-card" role="dialog" aria-modal="true" style="max-width:420px;width:92%;text-align:start;">' +
         '<h3 style="margin-bottom:6px;">' + esc(title) + '</h3>' +
-        '<p style="color:var(--text2);font-size:0.88rem;line-height:1.5;margin-bottom:10px;">' + esc(msg || '') + '</p>' +
+        '<p style="color:var(--text2);font-size:var(--fs-sm);line-height:1.5;margin-bottom:10px;">' + esc(msg || '') + '</p>' +
         '<input type="text" id="iqPromptModalInput" class="profile-input" placeholder="' + esc(placeholder || '') + '" style="margin-bottom:14px;">' +
         '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">' +
           '<button type="button" class="iq-btn-secondary" onclick="window._iqPendingPrompt=null;window.closeToastOverlay();">' + esc(tFn('Cancel')) + '</button>' +
-          '<button type="button" class="iq-pill-btn" onclick="var inp=document.getElementById(\'iqPromptModalInput\');var val=inp?inp.value:\'\';var fn=window._iqPendingPrompt;window._iqPendingPrompt=null;window.closeToastOverlay();if(fn)fn(val);">' + esc(tFn('Confirm')) + '</button>' +
+          '<button type="button" class="iq-pill-btn" onclick="var inp=document.getElementById(\'iqPromptModalInput\');var val=inp?inp.value:\'\';var fn=window._iqPendingPrompt;window._iqPendingPrompt=null;window.closeToastOverlay();if(fn)fn(val);">' + esc(tFn('Save')) + '</button>' +
         '</div>' +
       '</div>'
     );
@@ -1142,7 +1142,7 @@
           '</div>' +
           '<div class="iq-info-body">' + esc(bodyText) + '</div>' +
           breakdownHtml +
-          '<button type="button" class="iq-info-ok">' + esc(trFn('Done')) + '</button>' +
+          '<button type="button" class="iq-info-ok">' + esc(trFn('Close details')) + '</button>' +
         '</div>';
 
       function closeInfo() {
@@ -1300,7 +1300,7 @@
             '</div>' +
           '</div>' +
           bodyHtml +
-          '<button type="button" class="iq-info-ok">' + esc(trFn('Got it')) + '</button>' +
+          '<button type="button" class="iq-info-ok">' + esc(trFn('Close guide')) + '</button>' +
         '</div>';
 
       function closeInfo() {

@@ -50,3 +50,11 @@ test('iqSrc resolves ids through grammar maps', () => {
   assert.ok(/<\/?.+>/.test(resolved) === false); // iqSrc returns a path, not a tag
   assert.ok(/\.(png|jpg)$/i.test(resolved));
 });
+
+test('non-Stitch icons render as monochrome inline SVGs instead of emoji PNGs', () => {
+  const searchIcon = sandbox.iqIcon('search');
+  assert.ok(searchIcon.startsWith('<svg class="iq-icon iq-svg-icon"'), 'expected inline SVG for search');
+  assert.ok(!searchIcon.includes('emoji_u'), 'must not render emoji PNG for UI chrome icons');
+  const checkIcon = sandbox.iqIcon('check');
+  assert.ok(checkIcon.startsWith('<svg class="iq-icon iq-svg-icon"'), 'expected inline SVG for check');
+});

@@ -71,7 +71,7 @@
     let h = '<div class="amount-picker-box"><div class="amount-picker-title">Choose Amount</div><div class="amount-picker-grid">';
     AMOUNTS.forEach(a => { h += `<button class="amount-pick-btn" onclick="financeTracker.pickAmount(${a})">${a}</button>`; });
     h += '</div>';
-    h += '<div class="amount-custom-row"><label class="sr-only" for="customAmountInput">Custom amount</label><input id="customAmountInput" class="amount-custom-input" type="number" inputmode="decimal" placeholder="Enter amount" min="1"><button class="amount-custom-btn" onclick="financeTracker.pickCustomAmount()">OK</button></div>';
+    h += '<div class="amount-custom-row"><label class="sr-only" for="customAmountInput">Custom amount</label><input id="customAmountInput" class="amount-custom-input" type="number" inputmode="decimal" placeholder="Enter amount" min="1"><button class="amount-custom-btn" onclick="financeTracker.pickCustomAmount()">Apply amount</button></div>';
     h += '<button class="amount-pick-cancel" onclick="financeTracker.cancelPick()">Cancel</button></div>';
     ov.innerHTML = h;
     ov.style.display = 'flex';

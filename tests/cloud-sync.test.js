@@ -80,8 +80,10 @@ function createCloudEnv(opts = {}) {
   };
   ctx.window = ctx;
   ctx.window.addEventListener = (ev, fn) => { listeners[ev] = fn; };
-  const code = fs.readFileSync(path.join(__dirname, '..', 'core', 'cloud-sync.js'), 'utf8');
-  vm.runInNewContext(code, ctx);
+  for (const file of ['cloud-auth.js', 'sync-queue.js', 'cloud-sync.js']) {
+    const code = fs.readFileSync(path.join(__dirname, '..', 'core', file), 'utf8');
+    vm.runInNewContext(code, ctx, { filename: file });
+  }
   return {
     CloudSync: ctx.CloudSync,
     store,

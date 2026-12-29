@@ -313,8 +313,8 @@
         '<h4>' + _esc(_tr('Helpful Tips')) + '</h4>' +
         '<ul>' +
           '<li>' + _esc(_tr('Offline-first: all prayers, Quran, and Dhikr save privately on your device even without internet.')) + '</li>' +
-          '<li>' + _esc(_tr('Cloud Sync: sign in anytime from Profile → Settings to back up streaks and sync across devices.')) + '</li>' +
-          '<li>' + _esc(_tr('Grace Mode: toggle it in Profile → Overview to keep your streak safe on exempt or rest days.')) + '</li>' +
+          '<li>' + _esc(_tr('Cloud Sync: sign in anytime from Profile > Settings to back up streaks and sync across devices.')) + '</li>' +
+          '<li>' + _esc(_tr('Grace Mode: toggle it in Profile > Overview to keep your streak safe on exempt or rest days.')) + '</li>' +
         '</ul>' +
       '</div>';
 

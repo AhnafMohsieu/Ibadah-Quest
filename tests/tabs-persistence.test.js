@@ -22,10 +22,12 @@ function bootBrowserLike(extra) {
   };
   Object.assign(sb, extra || {});
   sb.window = sb;
-  vm.runInNewContext(
-    fs.readFileSync(path.join(__dirname, '..', 'core', 'state.js'), 'utf8'),
-    sb, { filename: 'state.js' }
-  );
+  for (const file of ['state-schema.js', 'state-compaction.js', 'state.js']) {
+    vm.runInNewContext(
+      fs.readFileSync(path.join(__dirname, '..', 'core', file), 'utf8'),
+      sb, { filename: file }
+    );
+  }
   return { sb, store };
 }
 

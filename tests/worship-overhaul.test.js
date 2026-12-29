@@ -36,7 +36,7 @@ test('Qibla compass rose dial SVG and cardinal markers replace thin bar without 
 
 test('Quran reader includes Ayah bookmarks, quranLastRead resume, and persistent audio player bar', () => {
   const quranSrc = fs.readFileSync(path.join(ROOT, 'core', 'render-quran.js'), 'utf8');
-  const stateSrc = fs.readFileSync(path.join(ROOT, 'core', 'state.js'), 'utf8');
+  const stateSrc = fs.readFileSync(path.join(ROOT, 'core', 'state-schema.js'), 'utf8');
   assert.ok(stateSrc.includes('quranLastRead:null'), 'freshState must track quranLastRead');
   assert.ok(quranSrc.includes('_toggleQuranVerseBookmark'), 'render-quran.js must wire verse bookmarking');
   assert.ok(quranSrc.includes('_syncQuranAudioBar') && quranSrc.includes('iqQuranAudioBar'), 'render-quran.js must render sticky audio bar');

@@ -137,10 +137,9 @@
         <div class="iq-worship-hero-body">
           <div class="iq-worship-hero-top">
             <div style="min-width:0;">
-              <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Hisn al-Muslim'))}</div>
               <h2 class="iq-worship-hero-title">${escapeHTML(_t('Daily Duas & Supplications'))}</h2>
             </div>
-            <button type="button" class="iq-worship-mini-btn" onclick="App.activateTab('situational')">${escapeHTML(_t('Situational'))} &rsaquo;</button>
+            <button type="button" class="iq-worship-mini-btn" onclick="App.activateTab('situational')">${escapeHTML(_t('Browse situational'))} &rsaquo;</button>
           </div>
         </div>
       </article>`;
@@ -150,7 +149,7 @@
   const EMPTY_STATES = {
     dhikr: { icon:'beads', title:'Start Your Dhikr', desc:'The Prophet ﷺ said: "Verily, in the remembrance of Allah do hearts find rest."', cta:'Begin Dhikr', tab:'dhikr' },
     dua: { icon:'hand-heart', title:'Daily Duas', desc:'Supplicate to Allah — He loves to be asked.', cta:'Learn Duas', tab:'duas' },
-    heart: { icon:'heart', title:'Purify Your Heart', desc:'Indeed, in the remembrance of Allah do hearts find rest.', cta:'Explore', tab:'heart' },
+    heart: { icon:'heart', title:'Purify Your Heart', desc:'Indeed, in the remembrance of Allah do hearts find rest.', cta:'Explore virtues', tab:'heart' },
     sins: { icon:'alert-triangle', title:'Stay Vigilant', desc:'Be mindful of Allah and He will protect you.', cta:'Review Sins', tab:'sins' },
     charity: { icon:'hand-heart', title:'Give Charity', desc:'Charity does not decrease wealth. (Muslim)', cta:'Log Charity', tab:'charity' },
     fasting: { icon:'moon', title:'Track Your Fast', desc:'Whoever fasts a day for Allah\'s sake, Allah will distance him from Hell.', cta:'Log Fast', tab:'fasting' },
@@ -237,7 +236,6 @@
           <div class="iq-know-hero-body">
             <div class="iq-know-hero-top">
               <div style="min-width:0;">
-                <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Tafsir Ibn Kathir'))}</div>
                 <h2 class="iq-know-hero-title">${escapeHTML(_t('Surah'))} ${escapeHTML(featured.en)} &middot; ${escapeHTML(featured.ar || '')}</h2>
               </div>
             </div>
@@ -355,7 +353,6 @@
         <article class="iq-hero-emerald-card">
           <div class="iq-know-hero-top">
             <div style="min-width:0;">
-              <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Fiqh & Creed'))}</div>
               <h2 class="iq-know-hero-title">${escapeHTML(_t('Pillars of Salah & Wudu'))}</h2>
             </div>
           </div>
@@ -562,7 +559,6 @@
         <div class="iq-worship-hero-body">
           <div class="iq-worship-hero-top">
             <div style="min-width:0;">
-              <div class="iq-know-hero-eyebrow">${escapeHTML(_t('Sawm & Sunnah'))}</div>
               <h2 class="iq-worship-hero-title">${escapeHTML(_t('Fasting Tracker'))}</h2>
             </div>
           </div>
@@ -778,13 +774,12 @@
     for (let i = 0; i < total; i++) { if (doneMap[i]) completed++; }
     const pct = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
 
-    const eyebrow = isDuas ? 'Hisn al-Muslim' : (isSit ? 'By Situation' : (isEve ? 'Evening Fortress' : 'Morning Fortress'));
     const title = isDuas ? 'Daily Duas & Supplications' : (isSit ? 'Situational Duas & Dhikr' : (isEve ? 'Evening Adhkar (After Asr)' : 'Morning Adhkar (After Fajr)'));
     const backBtnHtml = (isSit && _situationalView)
       ? ''
       : ((isDuas || isSit || isEve)
-        ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('morning',null,true)"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Morning'))}</button>`
-        : `<button type="button" class="quran-back-btn" onclick="App.activateTab('dhikr')"><span class="iq-mirror-icon">&#9664;</span> ${escapeHTML(_t('Back to Dhikr'))}</button>`);
+        ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('morning',null,true)"><span class="iq-mirror-icon">&lsaquo;</span> ${escapeHTML(_t('Back to Morning'))}</button>`
+        : `<button type="button" class="quran-back-btn" onclick="App.activateTab('dhikr')"><span class="iq-mirror-icon">&lsaquo;</span> ${escapeHTML(_t('Back to Dhikr'))}</button>`);
 
     let h = getWorshipSwitcherHtml('morning') + backBtnHtml + `
       <article class="iq-worship-hero">
@@ -792,7 +787,6 @@
         <div class="iq-worship-hero-body">
           <div class="iq-worship-hero-top">
             <div style="min-width:0;">
-              <div class="iq-know-hero-eyebrow">${escapeHTML(_t(eyebrow))}</div>
               <h2 class="iq-worship-hero-title">${escapeHTML(_t(title))}</h2>
             </div>
             ${(!isDuas && !isSit) ? `<span class="iq-know-xp-pill iq-tabular">${_n(completed)} / ${_n(total)}</span>` : ''}
