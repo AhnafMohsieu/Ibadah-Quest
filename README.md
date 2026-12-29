@@ -65,7 +65,7 @@ npm run cap:sync         # Prepare www/ and sync native Capacitor projects
 
 ## Environment Variables
 
-The web/PWA client runs directly as static files with no build-time `.env` required. Optional environment variables for signed Android release builds are documented in [`.env.example`](.env.example).
+The web/PWA client runs directly as static files with no build-time `.env` required. Optional environment variables for signed Android release builds are documented in [`docs/android.env.example`](docs/android.env.example).
 
 ## Project Layout
 
@@ -106,7 +106,7 @@ Ibadah-Quest/
 
 ## Contributing
 
-Code is written as plain script modules using IIFEs with explicit exports on `window` and `window.App`, with no bundler step. If you add or rename files loaded by `index.html`, update `core/precache-manifest.js` and bump `MANIFEST_REV` in `sw.js`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist.
+Code is written as plain script modules using IIFEs with explicit exports on `window` and `window.App`, with no bundler step. If you add or rename files loaded by `index.html`, update `core/precache-manifest.js` and bump `MANIFEST_REV` in `sw.js`. See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) for the full checklist.
 
 ## License
 
