@@ -49,7 +49,8 @@ jobs:
         run: |
           echo "--- Scanning for security issues ---"
           if grep -rn "eval(" --include="*.js" --exclude-dir=node_modules --exclude-dir=docs --exclude-dir=tests . | grep -v "test\|spec\|\.test\." | grep -v "no-eval\|eslint-disable"; then
-            echo "WARNING: eval() usage found — review for security"
+            echo "ERROR: eval() usage found — failing security check"
+            exit 1
           fi
           if grep -rn "innerHTML\s*=" --include="*.js" --exclude-dir=node_modules --exclude-dir=docs --exclude-dir=tests . | grep -v "escapeHTML\|textContent\|safe\|trusted\|pool\|Pool\|render" | head -20; then
             echo "NOTE: innerHTML assignments found — ensure user input is escaped"
