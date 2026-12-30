@@ -44,4 +44,8 @@ id_ed25519*
 token.json
 tokens.json
 
-
+# Mobile build outputs & signing/service configs
+google-services.json
+*.mobileprovision
+*.apk
+*.ipa

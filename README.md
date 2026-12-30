@@ -44,4 +44,4 @@ You do not need the Play Store or App Store to use Ibadah Quest on your phone:
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE). The code and content are published for viewing and evaluation only.
+All rights reserved. See [LICENSE](LICENSE) and [Privacy Policy](https://ahnafmohsieu.github.io/Ibadah-Quest/privacy.html). The code and content are published for viewing and evaluation only.
