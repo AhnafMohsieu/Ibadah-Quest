@@ -35,90 +35,12 @@ You do not need the Play Store or App Store to use Ibadah Quest on your phone:
 
 | Area | Built With |
 | --- | --- |
-| Interface and Motion | Vanilla JavaScript, custom CSS (`styles/tokens.css`, `styles/main.css`), and zero-dependency WAAPI motion engine (`core/motion.js`) |
+| Interface and Motion | Vanilla JavaScript, custom CSS, and zero-dependency WAAPI motion engine |
 | Prayer Times and Qibla | Offline `adhan@4.4.6` and Hijri calendar calculations |
 | Storage and Sync | Offline-first IndexedDB and `localStorage`, with optional Supabase Auth + PostgreSQL RLS cloud sync |
-| Mobile Packaging | Service Worker (`sw.js`) and Capacitor (`android/`, `ios/`) |
+| Mobile Packaging | Progressive Web App (Service Worker) and Capacitor (Android & iOS) |
 | Fonts and Languages | `Source Sans 3`, `Fredoka`, `Source Code Pro`, `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (English, Bangla, Arabic RTL) |
-| Charts and Testing | Canvas 2D API, Node.js test runner (`node --test`), Playwright smoke test, and ESLint |
-
-## Running Locally
-
-Serve the folder with any local static server so the service worker and scripts load properly:
-
-```bash
-npx serve .
-# or
-python -m http.server 8000
-```
-
-Run checks and tests:
-
-```bash
-npm test                 # Run unit and contract tests
-npm run test:browser     # Run Playwright browser smoke test
-npm run check-syntax     # Check syntax across all JS files
-npm run check-precache   # Verify sw.js and precache manifest coverage
-npm run lint             # Run ESLint
-npm run build:spa-check  # Run syntax, precache, and test checks together
-npm run prepare:native   # Build the www/ bundle for Capacitor
-npm run cap:sync         # Prepare www/ and sync native Capacitor projects
-```
-
-## Environment Variables
-
-The web/PWA client runs directly as static files with no build-time `.env` required. Optional environment variables for signed Android release builds are documented in [`docs/android.env.example`](docs/android.env.example).
-
-## Project Layout
-
-<details>
-<summary>View repository structure</summary>
-
-```text
-Ibadah-Quest/
-├── index.html                   App shell and 5-pillar viewports
-├── manifest.json                Web App Manifest and widget metadata
-├── sw.js                        Service worker and cache manifest
-├── capacitor.config.json        Capacitor Android and iOS configuration
-├── core/                        State, XP, prayers, renderers, storage, motion, and routing
-│   ├── actions.js               Boot orchestration, hash routing, delegation, and window.App facade
-│   ├── dialogs.js               Modal dialogs and confirmation flows
-│   ├── info-modals.js           Khatam, Qada recovery, and info popups
-│   ├── settings.js              Theme, language, numeral, and prayer preference settings
-│   ├── data-transfer.js         JSON/CSV backup export and restore
-│   ├── motion.js                Zero-dependency rolling digits, WAAPI springs, and SVG rings
-│   ├── dynamic.js               Render orchestration, Quests, Analytics, and Profile
-│   ├── render-quran.js          Quran reader, audio player, bookmarks, and preferences
-│   ├── render-hadith.js         Hadith collections browser and Arabic TTS
-│   ├── static.js                Practice switchers, Dhikr counter, and Dua views
-│   ├── render-prayers.js        Prayer cards, Qada penalties, and Qibla sheet
-│   ├── state.js                 State schema, level math, and migrations
-│   ├── tabs.js                  Tab routing, history stack, and back gestures
-│   └── ...
-├── data/                        Translations, 33 milestone titles (levels 1–999), quests, and content pools
-│   ├── levels.js                33 curved milestone titles spanning levels 1–999
-│   ├── tab-groups.js            Navigation tab groups
-│   ├── panel-sections.js        Section to panel mappings
-│   ├── hadith-collections.js    Bundled starter subsets (Bukhari 307, Muslim 497, Nawawi 42)
-│   └── pools/                   Quran, Indo-Pak script, Bangla translation (Taisirul Quran), Tafsir, Fiqh, and Seerah
-├── features/                    Feature modules, analytics, and widgets
-│   ├── analytics/               Charts, trend analysis, weekly comparisons, and insights
-│   └── widgets/                 Home-screen widget data providers and schemas
-├── styles/                      Design tokens (`tokens.css`), main layout (`main.css`), and sections (`sections.css`)
-├── assets/                      Icons, fonts, artwork, and vendor scripts
-├── scripts/                     Build, syntax, and precache verification scripts
-├── supabase/                    Database migrations and Row-Level Security policies
-├── tests/                       Unit, routing, schema, and UI contract tests
-├── docs/                        User guide, changelog, signing notes, screenshots, and archived reports
-├── android/ & ios/              Native Capacitor projects
-└── .github/workflows/           CI checks and direct APK / IPA release builds
-```
-
-</details>
-
-## Development Notes
-
-Code is written as plain script modules using IIFEs with explicit exports on `window` and `window.App`, with no bundler step. Whenever files loaded by `index.html` are added or renamed, update `core/precache-manifest.js` and bump `MANIFEST_REV` in `sw.js` (see [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) for the full internal checklist).
+| Charts and Testing | Canvas 2D API, Node.js test runner, Playwright smoke test, and ESLint |
 
 ## License
 
