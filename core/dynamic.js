@@ -210,17 +210,16 @@ function renderAll() {
 
   // ── Quests ──
   function _questIcon(desc) {
-    let icon = iqIcon('target');
     const t = String(desc || '').toLowerCase();
-    if (t.includes('pray') || t.includes('prayer')) icon = iqIcon('mosque');
-    if (t.includes('quran')) icon = iqIcon('book-open');
-    if (t.includes('charity')) icon = iqIcon('hand-heart');
-    if (t.includes('fast')) icon = iqIcon('moon');
-    if (t.includes('deed')) icon = iqIcon('star');
-    if (t.includes('streak') || t.includes('day')) icon = iqIcon('flame');
-    if (t.includes('dhikr') || t.includes('adhkar') || t.includes('istighfar')) icon = iqIcon('hand-heart');
-    if (t.includes('memorize')) icon = iqIcon('brain');
-    return icon;
+    if (t.includes('pray') || t.includes('prayer')) return iqIcon('mosque');
+    if (t.includes('quran') || t.includes('kahf')) return iqIcon('book-open');
+    if (t.includes('charity')) return iqIcon('hand-heart');
+    if (t.includes('fast')) return iqIcon('moon');
+    if (t.includes('deed')) return iqIcon('star');
+    if (t.includes('streak') || t.includes('day')) return iqIcon('flame');
+    if (t.includes('dhikr') || t.includes('adhkar') || t.includes('istighfar')) return iqIcon('beads');
+    if (t.includes('memorize')) return iqIcon('brain');
+    return iqIcon('target');
   }
 
   function renderHomeQuests() {
@@ -258,19 +257,6 @@ function renderAll() {
         <div class="iq-hq-bar" aria-hidden="true"><div class="iq-hq-fill" style="width:${pct}%"></div></div>
         <div class="iq-hq-list">${rows}</div>
       </div>`;
-  }
-
-  function _questIcon(desc) {
-    const t = String(desc || '').toLowerCase();
-    if (t.includes('pray') || t.includes('prayer')) return iqIcon('mosque');
-    if (t.includes('quran') || t.includes('kahf')) return iqIcon('book-open');
-    if (t.includes('charity')) return iqIcon('hand-heart');
-    if (t.includes('fast')) return iqIcon('moon');
-    if (t.includes('deed')) return iqIcon('star');
-    if (t.includes('streak') || t.includes('day')) return iqIcon('flame');
-    if (t.includes('dhikr') || t.includes('adhkar') || t.includes('istighfar')) return iqIcon('beads');
-    if (t.includes('memorize')) return iqIcon('brain');
-    return iqIcon('target');
   }
 
   function renderQ() {
