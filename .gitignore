@@ -8,8 +8,10 @@ www/
 node_modules/
 supabase/.temp/
 
-# Debug / test artifacts
+# Debug / test artifacts & local media
 screenshots/
+SS/
+brag-videos/
 test-*.png
 test-debug.mjs
 test-responsive.mjs
