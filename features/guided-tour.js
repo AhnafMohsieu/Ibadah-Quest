@@ -54,7 +54,7 @@
     {
       id: 'quests',
       title: 'Daily Quests & Streaks',
-      body: 'Small consistent goals keep your rhythm alive without guilt — Grace Mode protects your streak when needed.',
+      body: 'Small consistent goals keep your rhythm alive without guilt. Grace Mode protects your streak when needed.',
       desktop: '#homeQuestArea',
       mobile: '#homeQuestArea'
     },

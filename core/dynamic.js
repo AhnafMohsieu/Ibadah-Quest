@@ -260,48 +260,58 @@ function renderAll() {
       </div>`;
   }
 
+  function _questIcon(desc) {
+    const t = String(desc || '').toLowerCase();
+    if (t.includes('pray') || t.includes('prayer')) return iqIcon('mosque');
+    if (t.includes('quran') || t.includes('kahf')) return iqIcon('book-open');
+    if (t.includes('charity')) return iqIcon('hand-heart');
+    if (t.includes('fast')) return iqIcon('moon');
+    if (t.includes('deed')) return iqIcon('star');
+    if (t.includes('streak') || t.includes('day')) return iqIcon('flame');
+    if (t.includes('dhikr') || t.includes('adhkar') || t.includes('istighfar')) return iqIcon('beads');
+    if (t.includes('memorize')) return iqIcon('brain');
+    return iqIcon('target');
+  }
+
   function renderQ() {
     renderHomeQuests();
     const questArea = document.getElementById('questArea');
-    const openStates = questArea ? Array.from(questArea.querySelectorAll('details.cat-details')).map(d => d.open) : [true, false, false, false];
-    
-    const renderQuestGroup = (title, quests, type, isOpen) => {
-      if (!quests || quests.length===0) return '';
-      const total = quests.length;
-      const completed = quests.filter(q => q.done).length;
-      const openAttr = isOpen ? ' open' : '';
-      
-      let html = `<details class="cat-details"${openAttr}><summary><div style="display:flex;justify-content:space-between;align-items:center;flex:1;"><span>${title}</span><span class="iq-num-pill iq-tabular">${_fmtN(completed)} / ${_fmtN(total)}</span></div></summary><div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;margin-top:8px;">`;
-      html += quests.map(q => {
-        const d = q.done;
-        let icon = iqIcon('target');
-        const t = q.d.toLowerCase();
-        if (t.includes('pray') || t.includes('prayer')) icon = iqIcon('mosque');
-        if (t.includes('quran')) icon = iqIcon('book-open');
-        if (t.includes('charity')) icon = iqIcon('hand-heart');
-        if (t.includes('fast')) icon = iqIcon('moon');
-        if (t.includes('deed')) icon = iqIcon('star');
-        if (t.includes('streak') || t.includes('day')) icon = iqIcon('flame');
-        if (t.includes('dhikr') || t.includes('adhkar') || t.includes('istighfar')) icon = iqIcon('hand-heart');
-        if (t.includes('memorize')) icon = iqIcon('brain');
-        
-        return `<div class="vol-card${d?' done':''}" tabindex="0" role="button" onclick="App.toggleQuest('${q.id}','${type}',${q.xp})" style="cursor:pointer;width:100%;box-sizing:border-box;">
-          <div class="prayer-check">${d?iqIcon('check'):icon}</div>
-          <div class="prayer-info"><div class="prayer-name">${_escD(_tr(q.d, q.d))}</div></div>
-          <div class="prayer-xp iq-tabular">+${_fmtN(q.xp)} XP</div>
-        </div>`;
-      }).join('');
-      return html + '</div></details>';
+    if (!questArea) return;
+    const openStates = Array.from(questArea.querySelectorAll('details.cat-details')).map(d => d.open);
+
+    const renderQuestRow = (q, type) => {
+      const d = !!q.done;
+      const icon = _questIcon(q.d);
+      return `<button type="button" class="iq-quest-card-row${d ? ' is-done' : ''}" onclick="App.toggleQuest('${q.id}','${type}',${q.xp})">
+        <span class="iq-quest-card-icon">${d ? iqIcon('check') : icon}</span>
+        <span class="iq-quest-card-info">
+          <span class="iq-quest-card-title">${_escD(_tr(q.d, q.d))}</span>
+        </span>
+        <span class="iq-quest-xp-pill iq-tabular">+${_fmtN(q.xp)} XP</span>
+      </button>`;
     };
 
-    let h = '';
-    h += renderQuestGroup(iqIcon('calendar') + ' ' + _escD(_tr('Weekly Quests', 'Weekly Quests')), S.wq, 'weekly', openStates[0] !== false);
-    h += renderQuestGroup(iqIcon('calendar-days') + ' ' + _escD(_tr('Monthly Quests', 'Monthly Quests')), S.mq, 'monthly', !!openStates[1]);
-    h += renderQuestGroup(iqIcon('calendar-check') + ' ' + _escD(_tr('Yearly Quests', 'Yearly Quests')), S.yq, 'yearly', !!openStates[2]);
-    h += renderQuestGroup(iqIcon('star') + ' ' + _escD(_tr('Lifetime Quests', 'Lifetime Quests')), S.lq, 'lifetime', !!openStates[3]);
-    h += `<div style="text-align:center;margin-top:20px;color:var(--text2);">${_escD(_tr('Total quests completed', 'Total quests completed'))}: <strong class="iq-tabular" style="color:var(--accent-dark)">${_fmtN(S.tq||0)}</strong></div>`;
-    
-    if(questArea) questArea.innerHTML = h;
+    const renderQuestGroup = (title, quests, type, isOpen) => {
+      if (!quests || quests.length === 0) return '';
+      const total = quests.length;
+      const completed = quests.filter(q => q.done).length;
+      return `<details class="cat-details"${isOpen ? ' open' : ''}><summary><div style="display:flex;justify-content:space-between;align-items:center;flex:1;"><span>${title}</span><span class="iq-num-pill iq-tabular">${_fmtN(completed)} / ${_fmtN(total)}</span></div></summary><div class="iq-quest-card-list" style="padding:0 12px 12px;margin-top:8px;">${quests.map(q => renderQuestRow(q, type)).join('')}</div></details>`;
+    };
+
+    const wq = Array.isArray(S.wq) ? S.wq : [];
+    const wDone = wq.filter(q => q.done).length;
+    let h = `
+      <div class="iq-quest-section-head">
+        <h2 class="iq-worship-section-title">${_escD(_tr('Weekly Quests', 'Weekly Quests'))}</h2>
+        <span class="iq-num-pill iq-tabular">${_fmtN(wDone)} / ${_fmtN(wq.length)}</span>
+      </div>
+      <div class="iq-quest-card-list">${wq.map(q => renderQuestRow(q, 'weekly')).join('')}</div>`;
+    h += renderQuestGroup(iqIcon('calendar-days') + ' ' + _escD(_tr('Monthly Quests', 'Monthly Quests')), S.mq, 'monthly', !!openStates[0]);
+    h += renderQuestGroup(iqIcon('calendar-check') + ' ' + _escD(_tr('Yearly Quests', 'Yearly Quests')), S.yq, 'yearly', !!openStates[1]);
+    h += renderQuestGroup(iqIcon('star') + ' ' + _escD(_tr('Lifetime Quests', 'Lifetime Quests')), S.lq, 'lifetime', !!openStates[2]);
+    h += `<div style="text-align:center;margin-top:16px;color:var(--text2);">${_escD(_tr('Total quests completed', 'Total quests completed'))}: <strong class="iq-tabular" style="color:var(--sc-primary, #005F34)">${_fmtN(S.tq || 0)}</strong></div>`;
+
+    questArea.innerHTML = h;
   }
 
   // ── Achievements ──
@@ -350,11 +360,12 @@ function renderAll() {
       rhythmCells.push(`<div class="${cls}" title="${_escD(dk)}: ${pCount}/5"><span class="iq-rhythm-dot" aria-hidden="true">${marker}</span><span class="iq-rhythm-lbl">${dayLetters[dObj.getDay()]}</span></div>`);
     }
 
-    return `<div class="iq-badges-stitch-head">
+    return `<div class="iq-badges-stitch-head iq-practice-page-head">
       <div style="min-width:0;">
         <h1 class="iq-today-title">${_escD(_tr('Progress & Badges', 'Progress & Badges'))}</h1>
-        <p class="iq-today-meta iq-tabular">${iqIcon('trophy')} <span>${_escD(_tr('Level', 'Level'))} ${_fmtN(curLv)} &middot; ${_fmtN(cnt)} ${_escD(_tr('of', 'of'))} ${_fmtN(total)} ${_escD(_tr('medals', 'medals'))}</span></p>
+        <p class="iq-today-meta iq-tabular">${iqIcon('trophy')} <span>${_escD(_tr('Level', 'Level'))} ${_fmtN(curLv)} &middot; ${_fmtN(cnt)} ${_escD(_tr('of', 'of'))} ${_fmtN(total)} ${_escD(_tr('medals unlocked', 'medals unlocked'))}</span></p>
       </div>
+      ${graceOn ? `<span class="iq-practice-xp-pill">${_escD(_tr('Grace Active', 'Grace Active'))}</span>` : ''}
     </div>
     <section class="iq-badges-streak-card" aria-label="${_escD(_tr('Weekly Streak', 'Weekly Streak'))}">
       <div class="iq-badges-streak-top">
@@ -384,8 +395,9 @@ function renderAll() {
     h += swHtml;
   }
 
-  h += '<div class="ach-header">';
+  h += '<div class="ach-header ach-header--bleed">';
   h += '<img class="iq-hero-banner" src="assets/stitch/hero-badges-treasury.jpg" alt="" decoding="async">';
+  h += '<div class="iq-worship-hero-scrim" aria-hidden="true"></div>';
   h += '<div class="ach-header-body">';
   h += `<div class="section-title">${hasIcon ? window.renderAchievementIcon('achievements') : iqIcon('trophy')} ${_escD(_tr('Trophy Cabinet', 'Trophy Cabinet'))}</div>`;
   h += `<div class="ach-progress"><span class="ach-progress-bar" style="width:${pct}%"></span></div>`;
@@ -649,12 +661,15 @@ function renderAll() {
     }
     h += '</div>';
 
-    // 3. Prayer Calculation Settings
+    // 3. Prayer Calculation Settings & Grace Mode
+    const isPaused = !!(prayerCfg && prayerCfg.paused);
     h += '<div class="iq-setting-row">';
     h += `<div class="iq-setting-label"><span>${iqIcon('compass')} ${esc(_tr('Prayer Calculation Settings', 'Prayer Calculation Settings'))}</span></div>`;
     h += `<div class="iq-setting-sub">${esc(prayerSummary)}</div>`;
+    h += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">';
     h += `<button type="button" class="iq-btn-secondary" onclick="App.openPrayerQiblaSheet && App.openPrayerQiblaSheet()">${iqIcon('sliders')} ${esc(_tr('Configure Prayer & Qibla', 'Configure Prayer & Qibla'))}</button>`;
-    h += '</div>';
+    h += `<button type="button" class="iq-btn-secondary${isPaused ? ' active' : ''}" onclick="App.togglePrayerPause && App.togglePrayerPause()" aria-pressed="${isPaused ? 'true' : 'false'}" title="${esc(_tr('Rest or travel grace pause (nothing personal is stored)', 'Rest or travel grace pause (nothing personal is stored)'))}">${iqIcon('shield')} ${esc(isPaused ? _tr('Rest Mode Active', 'Rest Mode Active') : _tr('Grace Mode', 'Grace Mode'))}</button>`;
+    h += '</div></div>';
 
     // 4. Notifications & Quiet Hours
     h += '<div class="iq-setting-row">';
@@ -935,10 +950,10 @@ function renderAll() {
       title = _tr('Reconnecting to cloud…', 'Reconnecting to cloud…');
     } else if (rawState === 'offline') {
       label = _tr('Offline', 'Offline');
-      title = _tr('Connection lost — changes will sync automatically', 'Connection lost — changes will sync automatically');
+      title = _tr('Connection lost. Changes will sync automatically.', 'Connection lost. Changes will sync automatically.');
     } else if (rawState === 'error') {
       label = _tr('Retry sync', 'Retry sync');
-      title = (status && status.lastError) ? status.lastError : _tr('Sync failed — tap to retry', 'Sync failed — tap to retry');
+      title = (status && status.lastError) ? status.lastError : _tr('Sync failed. Tap to retry.', 'Sync failed. Tap to retry.');
     }
     el.setAttribute('data-sync', rawState);
     el.title = title;

@@ -132,8 +132,9 @@
     const el = document.getElementById('duaArea');
     if (!el) return;
     const hero = `
-      <article class="iq-worship-hero">
+      <article class="iq-worship-hero iq-worship-hero--bleed">
         <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-scrim" aria-hidden="true"></div>
         <div class="iq-worship-hero-body">
           <div class="iq-worship-hero-top">
             <div style="min-width:0;">
@@ -479,12 +480,21 @@
       const label = item.transliteration || item.english || ('Dhikr ' + (idx + 1));
       const itemCnt = S.dhikrCounters[idx] || 0;
       const itemTarget = item.target || 33;
-      return `<button type="button" class="iq-worship-preset${idx === activeIdx ? ' is-active' : ''}" onclick="App.selectDhikr(${idx})" aria-pressed="${idx === activeIdx ? 'true' : 'false'}"><span class="iq-worship-preset-name">${escapeHTML(label)}</span><span class="iq-worship-preset-cnt iq-tabular">${fmt(itemCnt)}/${fmt(itemTarget)}</span></button>`;
+      const cntLabel = itemCnt > 0 ? `${fmt(itemCnt)}/${fmt(itemTarget)}` : `${escapeHTML(_t('Target'))}: ${fmt(itemTarget)}x`;
+      return `<button type="button" class="iq-worship-preset${idx === activeIdx ? ' is-active' : ''}" onclick="App.selectDhikr(${idx})" aria-pressed="${idx === activeIdx ? 'true' : 'false'}"><span class="iq-worship-preset-name">${escapeHTML(label)}</span><span class="iq-worship-preset-cnt iq-tabular">${cntLabel}</span></button>`;
     }).join('');
 
-    el.innerHTML = getWorshipSwitcherHtml('dhikr') + `
-      <article class="iq-worship-hero">
+    el.innerHTML = `
+      <header class="iq-practice-page-head">
+        <div style="min-width:0;">
+          <h1 class="iq-today-title">${escapeHTML(_t('Practice'))}</h1>
+          <p class="iq-today-meta">${escapeHTML(_t('Dhikr, Dua, Quran & Hadith'))}</p>
+        </div>
+        <span class="iq-practice-xp-pill iq-tabular">${fmt(dailyTapXp)} / ${fmt(dailyCap)} ${escapeHTML(_t('Tap XP'))}</span>
+      </header>` + getWorshipSwitcherHtml('dhikr') + `
+      <article class="iq-worship-hero iq-worship-hero--bleed">
         <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-scrim" aria-hidden="true"></div>
         <div class="iq-worship-hero-body">
           <div class="iq-worship-meta-row">
             <span class="iq-worship-step-pill iq-tabular">${escapeHTML(_t('Dhikr'))} ${fmt(activeIdx + 1)} / ${fmt(pool.length)}</span>
@@ -493,10 +503,12 @@
               <button type="button" class="iq-worship-mini-btn" onclick="App.toggleDhikrHaptic()" aria-pressed="${!!(S.dhikrSettings && S.dhikrSettings.haptic)}">${iqIcon('zap')} ${escapeHTML(_t(S.dhikrSettings && S.dhikrSettings.haptic ? 'On' : 'Off'))}</button>
             </div>
           </div>
-          <div class="iq-worship-focus-box">
-            <div class="iq-worship-arabic" dir="rtl">${escapeHTML(d.arabic)}</div>
+          <div class="iq-worship-center-focus">
+            <div class="iq-worship-arabic" dir="rtl" lang="ar">${escapeHTML(d.arabic)}</div>
             <h2 class="iq-worship-hero-title">${escapeHTML(d.transliteration || d.english)}</h2>
             <div class="iq-worship-hero-sub">${escapeHTML(d.english)}</div>
+          </div>
+          <div class="iq-worship-progress-wrap">
             <div class="iq-worship-count-line">
               <span class="iq-worship-cycle-pill iq-tabular">${fmt(cnt)} / ${fmt(d.target)} ${cnt >= d.target ? iqIcon('check') : ''}</span>
               <span class="iq-worship-pct iq-tabular">${fmt(pct)}%</span>
@@ -513,12 +525,11 @@
               <span>${escapeHTML(_t('Reset'))}</span>
             </button>
           </div>
-          <div class="iq-worship-xp-foot iq-tabular">${escapeHTML(_t('Daily Tap XP'))}: ${fmt(dailyTapXp)} / ${fmt(dailyCap)}</div>
         </div>
       </article>
       <section class="iq-worship-presets-card" aria-label="${escapeHTML(_t('Choose Dhikr'))}">
         <div class="iq-worship-presets-head">
-          <span class="iq-worship-presets-title">${escapeHTML(_t('Choose Dhikr'))}</span>
+          <span class="iq-worship-presets-title">${iqIcon('beads')} ${escapeHTML(_t('Choose Dhikr'))}</span>
           <span class="iq-worship-presets-sub iq-tabular">${fmt(pool.length)} ${escapeHTML(_t('phrases'))}</span>
         </div>
         <div class="iq-worship-presets" role="group" aria-label="${escapeHTML(_t('Dhikr presets'))}">${presetsHtml}</div>
@@ -779,11 +790,12 @@
       ? ''
       : ((isDuas || isSit || isEve)
         ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('morning',null,true)"><span class="iq-mirror-icon">&lsaquo;</span> ${escapeHTML(_t('Back to Morning'))}</button>`
-        : `<button type="button" class="quran-back-btn" onclick="App.activateTab('dhikr')"><span class="iq-mirror-icon">&lsaquo;</span> ${escapeHTML(_t('Back to Dhikr'))}</button>`);
+        : '');
 
     let h = getWorshipSwitcherHtml('morning') + backBtnHtml + `
-      <article class="iq-worship-hero">
+      <article class="iq-worship-hero iq-worship-hero--bleed">
         <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-scrim" aria-hidden="true"></div>
         <div class="iq-worship-hero-body">
           <div class="iq-worship-hero-top">
             <div style="min-width:0;">

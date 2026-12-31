@@ -288,24 +288,7 @@
         targetPrayer = prayerList.find(function(pr) { return pr && !todayPrayersMap[pr.id]; }) || null;
       }
       var actionRowHtml = '';
-      if (targetPrayer && targetPrayer.id) {
-        var isFriday = (typeof window.isFri === 'function') ? window.isFri() : (new Date().getDay() === 5);
-        var tpName = tLabel((isFriday && targetPrayer.id === 'dhuhr' && targetPrayer.fri) ? targetPrayer.fri.name : (targetPrayer.name || targetPrayer.id));
-        var tpXp = (typeof window.getDailyPrayerXp === 'function')
-          ? window.getDailyPrayerXp(targetPrayer.id, isFriday)
-          : ((isFriday && targetPrayer.id === 'dhuhr' && targetPrayer.fri) ? Number(targetPrayer.fri.xp) : (Number(targetPrayer.xp) || 40));
-        if (sObj.ab && sObj.ab.exp >= dkToday) tpXp *= 2;
-        actionRowHtml =
-          '<div class="iq-hero-action-row">' +
-            '<button type="button" class="iq-hero-gold-btn" onclick="event.stopPropagation();App.toggleP(\'' + esc(targetPrayer.id) + '\')">' +
-              icon('check') +
-              '<span>' + esc(tLabel('Log')) + ' ' + esc(tpName) + ' (+' + fmtNum(tpXp) + ' ' + esc(tLabel('XP')) + ')</span>' +
-            '</button>' +
-            '<button type="button" class="iq-hero-qada-btn" onclick="event.stopPropagation();App.togglePrayerQada(\'' + esc(targetPrayer.id) + '\')">' +
-              esc(tLabel('Qada')) +
-            '</button>' +
-          '</div>';
-      } else if (summary && summary.prayersDone >= 5) {
+      if (summary && summary.prayersDone >= 5) {
         actionRowHtml =
           '<div class="iq-hero-action-row">' +
             '<button type="button" class="iq-hero-gold-btn" onclick="event.stopPropagation();window.openChallengeDetail(\'dhikr\')">' +
@@ -346,12 +329,8 @@
         '<div class="iq-hero-ch-card iq-hero-upgraded iq-sanctuary-card' + allDoneCls + '">' +
           '<img class="iq-hero-banner" src="assets/stitch/hero-courtyard.jpg" alt="" decoding="async">' +
           '<div class="iq-hero-inner">' +
-            '<div class="iq-hero-ch-top">' +
-              '<div>' +
-                '<span class="iq-hero-ch-title">' + esc(tLabel(greet)) + ' &middot; ' + safeFocusLbl + '</span>' +
-                (cueBadgeHtml ? '<div class="iq-hero-cues-row">' + cueBadgeHtml + '</div>' : '') +
-              '</div>' +
-              '<button type="button" class="iq-hero-ch-link" onclick="window.openChallengeDetail(\'dhikr\')"><span>' + esc(detailsLbl) + '</span><svg class="iq-mirror-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>' +
+            '<div class="iq-hero-ch-top iq-hero-ch-top--stacked">' +
+              '<div class="iq-hero-ch-title iq-hero-ch-title--nowrap">' + esc(tLabel(greet)) + ' &middot; ' + safeFocusLbl + '</div>' +
             '</div>' +
             nextPrayerHtml +
             '<div class="iq-hero-focus-body" role="button" tabindex="0" onclick="window.openChallengeDetail(\'dhikr\')" aria-label="' + esc(focusLbl) + ' ' + esc(detailsLbl) + '">' +

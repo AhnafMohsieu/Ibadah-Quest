@@ -235,7 +235,7 @@
       } else if (added > 0) {
         _toast(_icon('book-open'), '+' + added + ' Quran page' + (added === 1 ? '' : 's') + ' logged' + (granted ? ' (+' + xpEarned + ' XP)' : ''), false, 2000);
       } else {
-        _toast(_icon('book-open'), 'Khatam 604/604 already complete — Alhamdulillah!', false, 2000);
+        _toast(_icon('book-open'), 'Khatam 604/604 already complete, Alhamdulillah!', false, 2000);
       }
     }
 

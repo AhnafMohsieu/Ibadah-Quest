@@ -50,7 +50,7 @@
       return {
         icon: 'globe',
         title: _tr('Choose Your Language'),
-        body: '<p style="margin-bottom:12px;">' + _esc(_tr('Switch anytime in Profile. No account required — your worship data stays private on this device.')) + '</p>' +
+        body: '<p style="margin-bottom:12px;">' + _esc(_tr('Switch anytime in Profile. No account required; your worship data stays private on this device.')) + '</p>' +
           '<div class="iq-onb-choice-grid">' +
             '<button type="button" class="iq-onb-choice' + (curLang === 'bn' ? ' active' : '') + '" onclick="window._onbPickLang(\'bn\')"><strong>\u09AC\u09BE\u0982\u09B2\u09BE</strong><small>Bangla \u00B7 \u09E6\u09E7\u09E8\u09E9</small></button>' +
             '<button type="button" class="iq-onb-choice' + (curLang === 'en' ? ' active' : '') + '" onclick="window._onbPickLang(\'en\')"><strong>English</strong><small>LTR \u00B7 0123</small></button>' +
@@ -63,7 +63,7 @@
       return {
         icon: 'compass',
         title: _tr('Welcome to Ibadah Quest'),
-        body: '<p style="margin-bottom:10px;">' + _esc(_tr('Where would you like to start? Everything stays gentle — never guilt-based.')) + '</p>' +
+        body: '<p style="margin-bottom:10px;">' + _esc(_tr('Where would you like to start? Everything stays gentle and never guilt-based.')) + '</p>' +
           '<div class="iq-onb-choice-grid">' +
             '<button type="button" class="iq-onb-choice' + (lvl === 'beginner' ? ' active' : '') + '" onclick="window._onbSetLevel(\'beginner\')"><strong>' + _esc(_tr('Building Daily Rhythm')) + '</strong><small>' + _esc(_tr('Guided steps & beginner-friendly reminders')) + '</small></button>' +
             '<button type="button" class="iq-onb-choice' + (lvl === 'consistent' ? ' active' : '') + '" onclick="window._onbSetLevel(\'consistent\')"><strong>' + _esc(_tr('Deepening Consistency')) + '</strong><small>' + _esc(_tr('Prayer focus, Khatam plan & Dhikr presets')) + '</small></button>' +
@@ -111,7 +111,7 @@
     return {
       icon: 'sparkles',
       title: _tr('Your First Worship Moment'),
-      body: '<p style="margin-bottom:12px;">' + _esc(_tr('Begin right now in under 10 seconds — tap one small sincere step:')) + '</p>' +
+      body: '<p style="margin-bottom:12px;">' + _esc(_tr('Begin right now in under 10 seconds. Tap one small sincere step:')) + '</p>' +
         '<div style="display:flex;flex-direction:column;gap:8px;">' +
           '<button type="button" class="onboarding-btn" style="width:100%;" onclick="window._onbQuickFirst(\'dhikr\')">' + _esc(_tr('Tap 3x SubhanAllah & Begin')) + '</button>' +
           '<button type="button" class="iq-btn-secondary" style="width:100%;" onclick="window._onbQuickFirst(\'prayer\')">' + _esc(_tr("Log Today's Fajr & Begin")) + '</button>' +

@@ -111,22 +111,34 @@
     const rankName = (typeof lvTitle === 'function') ? lvTitle(curLv) : ('Level ' + curLv);
     const streak = Math.max(0, Number(sObj.cs) || 0);
     const subText = streak > 0
-      ? `${_jn(streak)} ${_jt('day streak')} · ${_jt('Alhamdulillah — steady consistency')}`
-      : _jt('Alhamdulillah — steady consistency');
+      ? `${_jn(streak)} ${_jt('day streak')} · ${_jt('Alhamdulillah, steady consistency')}`
+      : _jt('Alhamdulillah, steady consistency');
 
     const maxLv = (typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 999);
     const remXp = Math.max(0, nextTarget - curXp);
     const nextHint = curLv < maxLv
       ? `${_jn(remXp)} ${_mapEsc(_jt('XP to Lv'))} ${_jn(curLv + 1)}`
       : _mapEsc(_jt('Max Level'));
-    return `<article class="iq-map-hero-card">
-      <img class="iq-hero-banner" src="assets/stitch/hero-garden-map.jpg" alt="" decoding="async">
+    const isRanks = activeMapTab === 'ranks';
+    const bannerSrc = isRanks ? 'assets/stitch/hero-courtyard.jpg' : 'assets/stitch/hero-garden-map.jpg';
+    const nextTierObj = (typeof LEVELS !== 'undefined' && Array.isArray(LEVELS))
+      ? LEVELS.find(t => t.m > curLv)
+      : null;
+    const ranksSub = nextTierObj
+      ? `${_jt('Next Rank')}: ${_jt(nextTierObj.t)} (${_jt('Lv')} ${_jn(nextTierObj.m)})`
+      : _jt('Highest spiritual rank reached');
+    const eyebrowText = isRanks
+      ? `${_mapEsc(_jt('Spiritual Ranks'))} &middot; ${_mapEsc(_jt('Level'))} ${_jn(curLv)}`
+      : `${_mapEsc(_jt('Level'))} ${_jn(curLv)} &middot; ${nextHint}`;
+    const bodySub = isRanks ? ranksSub : subText;
+    return `<article class="iq-map-hero-card${isRanks ? ' is-ranks-hero' : ''}">
+      <img class="iq-hero-banner" src="${bannerSrc}" alt="" decoding="async">
       <div class="iq-map-hero-body">
         <div class="iq-map-hero-top">
           <div style="min-width:0;">
-            <div class="iq-map-hero-eyebrow iq-tabular">${_mapEsc(_jt('Level'))} ${_jn(curLv)} &middot; ${nextHint}</div>
+            <div class="iq-map-hero-eyebrow iq-tabular">${eyebrowText}</div>
             <h1 class="iq-map-hero-title">${_mapEsc(_jt(rankName))}</h1>
-            <p class="iq-map-hero-sub">${_mapEsc(subText)}</p>
+            <p class="iq-map-hero-sub">${_mapEsc(bodySub)}</p>
           </div>
           <span class="iq-map-xp-pill iq-tabular">${_jn(curXp)}/${_jn(nextTarget)}</span>
         </div>
@@ -183,7 +195,7 @@
     }).join('');
 
     const emptyMaxHtml = nextLevels.length === 0
-      ? `<div class="iq-empty-card">${_mapEsc(_jt('Maximum rank reached — Alhamdulillah!'))}</div>`
+      ? `<div class="iq-empty-card">${_mapEsc(_jt('Highest rank reached, Alhamdulillah!'))}</div>`
       : '';
 
     return `<section class="iq-map-panel" role="tabpanel">

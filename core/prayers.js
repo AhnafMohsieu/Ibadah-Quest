@@ -99,7 +99,7 @@
       if (remainingXp > 0) applyXpDelta(remainingXp);
       if (typeof toast === 'function') {
         const ico = typeof iqIcon === 'function' ? iqIcon('sparkles') : '✨';
-        toast(ico, 'Qada atonement complete — full prayer XP unlocked!', false, 3500);
+        toast(ico, 'Qada complete. Full prayer XP unlocked!', false, 3500);
       }
     }
     recalc(); checkQ(); checkA(); saveAndRenderDirty();

@@ -118,9 +118,25 @@
       return;
     }
 
-    let html = switcher + '<div class="quran-header"><h2>' + iqIcon('book') + ' ' + window.escapeHTML(_tr('The Hadith Collections', 'The Hadith Collections')) + '</h2><div class="quran-sub">' + window.escapeHTML(_tr('Authentic narrations of the Prophet Muhammad ﷺ', 'Authentic narrations of the Prophet Muhammad ﷺ')) + '</div></div>';
+    const cols = _allCollections();
+    const escH = window.escapeHTML || ((v) => String(v == null ? '' : v));
+    let html = switcher + `
+      <article class="iq-worship-hero iq-worship-hero--bleed">
+        <img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">
+        <div class="iq-worship-hero-scrim" aria-hidden="true"></div>
+        <div class="iq-worship-hero-body">
+          <div class="iq-worship-meta-row">
+            <span class="iq-worship-step-pill">${escH(_tr('Prophetic Traditions'))}</span>
+            <span class="iq-worship-step-pill iq-tabular">${_fmtN(cols.length)} ${escH(_tr('Collections'))}</span>
+          </div>
+          <div>
+            <h2 class="iq-worship-hero-title">${escH(_tr('The Hadith Collections'))}</h2>
+            <p class="iq-worship-hero-sub">${escH(_tr('Authentic narrations of the Prophet Muhammad ﷺ'))}</p>
+          </div>
+        </div>
+      </article>`;
     html += '<div class="surah-grid">';
-    _allCollections().forEach(c => {
+    cols.forEach(c => {
       const total = (c.books || []).reduce((s, b) => s + b.hadiths.length, 0);
       const pending = !!c.remotePending;
       /* Bundled cols (bukhari/muslim/nawawi) resolve via icon aliases; remote/pending

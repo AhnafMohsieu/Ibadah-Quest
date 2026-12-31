@@ -58,7 +58,7 @@
 
   function enableNotifications(granted) {
     if (!granted) {
-      toast(iqIcon('bell-off'), 'Permission declined \u2014 reminders remain off.');
+      toast(iqIcon('bell-off'), 'Permission declined. Reminders remain off.');
       return;
     }
     S.notificationsEnabled = true;
@@ -93,7 +93,7 @@
         list.push({
           id: idSeq++,
           prayer: key,
-          title: 'Ibadah Quest \u2014 ' + name,
+          title: 'Ibadah Quest: ' + name,
           body: name + ' time has entered. Step in calmly when ready.',
           at: fireAt
         });
@@ -147,7 +147,7 @@
         const l = (S.log && S.log[t]) || {};
         const prayers = Object.values(l.p || {}).filter(v => v).length;
         if (prayers === 0) {
-          notifyOnce('gentle_evening|' + t, 'Evening Moment', 'Take a calm breath \u2014 log any prayer or a short dhikr whenever ready.');
+          notifyOnce('gentle_evening|' + t, 'Evening Moment', 'Take a calm breath. Log any prayer or a short dhikr whenever ready.');
         }
       }
     }, 60000);
@@ -177,10 +177,10 @@
 
   function sendTestNotification() {
     if (typeof window !== 'undefined' && window.NativeBridge && typeof window.NativeBridge.sendTestNotification === 'function') {
-      return window.NativeBridge.sendTestNotification('Ibadah Quest Reminder', 'Assalamu Alaikum — your calm reminder alerts are working.');
+      return window.NativeBridge.sendTestNotification('Ibadah Quest Reminder', 'Assalamu Alaikum, your reminder alerts are working.');
     }
     try {
-      var ok = sendNotification('Ibadah Quest Reminder', 'Assalamu Alaikum — your calm reminder alerts are working.');
+      var ok = sendNotification('Ibadah Quest Reminder', 'Assalamu Alaikum, your reminder alerts are working.');
       if (typeof toast === 'function') toast(iqIcon(ok ? 'bell' : 'bell-off'), ok ? 'Test notification sent!' : 'Allow notifications first to test.');
       return Promise.resolve({ sent: ok });
     } catch (e) {

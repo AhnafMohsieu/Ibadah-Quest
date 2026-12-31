@@ -224,7 +224,7 @@
       };
     } else {
       nudge = {
-        title: _tr('Alhamdulillah — strong consistency across all 5 prayers'),
+        title: _tr('Alhamdulillah, strong consistency across all 5 prayers'),
         desc: _tr('Keep your streak steady and use Rest Mode anytime you need a grace pause.'),
         actionLabel: _tr('View Quests'),
         onclick: "App.activateTab('quests')"
@@ -346,7 +346,7 @@
               '<div class="iq-qc-sub iq-tabular">' +
                 (sum.totalRemaining > 0
                   ? _fn(sum.totalRemaining) + ' ' + _esc(_tr('remaining')) + ' · ' + _esc(_tr('Est.')) + ' ' + _esc(sum.estDateLabel) + ' (' + _fn(sum.dailyPace) + '/' + _esc(_tr('day')) + ')'
-                  : _esc(_tr('No backlog remaining — track or estimate anytime'))) +
+                  : _esc(_tr('No backlog remaining. Track or estimate anytime.'))) +
               '</div>' +
             '</div>' +
           '</div>' +

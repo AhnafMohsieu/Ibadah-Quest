@@ -398,27 +398,27 @@ html[lang="ar"] {
 
 /* ── Sunlit Courtyard Design System (WCAG 2.2 AA across Light, Dark, OLED) ── */
 :root {
-  --sc-primary: #005F34;
-  --sc-primary-container: #147A46;
-  --sc-primary-lip: #00391C;
-  --sc-emerald-tint: #D7F9E0;
-  --sc-emerald-ink: #004B25;
+  --sc-primary: #004945;
+  --sc-primary-container: #07635D;
+  --sc-primary-lip: #043935;
+  --sc-emerald-tint: #E4F5EC;
+  --sc-emerald-ink: #0A6A46;
   --sc-secondary: #006399;
   --sc-sky-tint: #E7F2FF;
   --sc-sky-ink: #004B74;
-  --sc-lantern-gold: #FFC800;
-  --sc-on-gold: #4A3000;
+  --sc-lantern-gold: #FFC73C;
+  --sc-on-gold: #151D1C;
   --sc-lantern-gold-tint: #FFF4CC;
-  --sc-lantern-gold-ink: #5C3D00;
+  --sc-lantern-gold-ink: #795900;
   --sc-gold-lip: #CC9600;
-  --sc-surface: #F6FBF3;
-  --sc-surface-low: #F0F5ED;
-  --sc-surface-container: #EBEFE8;
-  --sc-surface-container-high: #DCE2DA;
+  --sc-surface: #F2FBF8;
+  --sc-surface-low: #EDF6F3;
+  --sc-surface-container: #E7F0ED;
+  --sc-surface-container-high: #E1EAE7;
   --sc-surface-lowest: #FFFFFF;
-  --sc-outline-variant: #BECABE;
-  --sc-on-surface: #181D18;
-  --sc-on-surface-variant: #3F4940;
+  --sc-outline-variant: #C5DAD2;
+  --sc-on-surface: #151D1C;
+  --sc-on-surface-variant: #385752;
 }
 
 html[data-theme="dark"] {

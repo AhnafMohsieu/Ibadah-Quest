@@ -356,8 +356,9 @@
   function togglePrayerPause() {
     const cur = getPrayerSettings();
     const next = updatePrayerSettings({ paused: !cur.paused });
+    if (typeof window !== 'undefined' && typeof window.renderSettings === 'function') window.renderSettings();
     if (typeof toast === 'function') {
-      toast(iqIcon(next.paused ? 'moon' : 'check'), next.paused ? tr('Rest Mode Active') + ' \u2014 ' + tr('Streak Protected') : 'Daily tracking active.');
+      toast(iqIcon(next.paused ? 'moon' : 'check'), next.paused ? tr('Rest Mode Active') + ': ' + tr('Streak Protected') : 'Daily tracking active.');
     }
     return next.paused;
   }
@@ -501,6 +502,192 @@
     `</section>`;
   }
 
+  function _compactPrayerTime(str) {
+    return String(str || '').replace(/\s*AM$/i, 'a').replace(/\s*PM$/i, 'p');
+  }
+
+  let _activeTapPrayerId = null;
+
+  function _getPrayerTapMeta(p, f) {
+    const segMeta = {
+      fajr:    { fard: ['2 Fard', 'Obligatory prayer'], sunnah: ['2 Sunnah', "Before Fard · Mu'akkadah"] },
+      dhuhr:   { fard: [f ? '2 Fard (Jummah)' : '4 Fard', 'Obligatory prayer'], sunnah: [f ? '4 Sunnah' : '4+2 Sunnah', "Before/After Fard · Mu'akkadah"], nafl: ['2 Nafl', 'Voluntary prayer'] },
+      asr:     { fard: ['4 Fard', 'Obligatory prayer'], sunnah: ['4 Sunnah', "Before Fard · Ghair Mu'akkadah"] },
+      maghrib: { fard: ['3 Fard', 'Obligatory prayer'], sunnah: ['2 Sunnah', "After Fard · Mu'akkadah"], nafl: ['2 Nafl', 'Voluntary prayer'] },
+      isha:    { fard: ['4 Fard', 'Obligatory prayer'], sunnah: ['2 Sunnah', "After Fard · Mu'akkadah"], witr: ['3 Witr', 'Nightly prayer · Wajib'], nafl: ['2 Nafl', 'Voluntary prayer'] }
+    };
+    return segMeta[p.id] || { fard: ['Fard', 'Core obligatory prayer'] };
+  }
+
+  function _completePrayerAll(prayerId, asQada) {
+    if (asQada) {
+      if (typeof App !== 'undefined' && App.togglePrayerQada) App.togglePrayerQada(prayerId);
+    } else {
+      if (typeof App !== 'undefined' && App.toggleP) App.toggleP(prayerId);
+    }
+    const l = tlog();
+    const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && Array.isArray(PRAYER_SEGMENTS[prayerId])) ? PRAYER_SEGMENTS[prayerId] : [];
+    const segMap = (l.pSeg && l.pSeg[prayerId]) || {};
+    segs.filter(s => s === 'sunnah' || s === 'witr').forEach(s => {
+      if (!segMap[s] && typeof App !== 'undefined' && App.togglePrayerSegment) App.togglePrayerSegment(prayerId, s);
+    });
+  }
+
+  function _clearPrayerCore(prayerId, isQada) {
+    if (isQada) {
+      if (typeof App !== 'undefined' && App.togglePrayerQada) App.togglePrayerQada(prayerId);
+    } else {
+      if (typeof App !== 'undefined' && App.toggleP) App.toggleP(prayerId);
+    }
+    const l = tlog();
+    const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && Array.isArray(PRAYER_SEGMENTS[prayerId])) ? PRAYER_SEGMENTS[prayerId] : [];
+    const segMap = (l.pSeg && l.pSeg[prayerId]) || {};
+    segs.filter(s => s === 'sunnah' || s === 'witr').forEach(s => {
+      if (segMap[s] && typeof App !== 'undefined' && App.togglePrayerSegment) App.togglePrayerSegment(prayerId, s);
+    });
+  }
+
+  function _renderPrayerTapSheetBody() {
+    const sheet = document.getElementById('iqPrayerTapSheet');
+    if (!sheet || !_activeTapPrayerId) return;
+    const p = PRAYERS.find(x => x.id === _activeTapPrayerId);
+    if (!p) return;
+    const l = tlog(), f = isFri();
+    const cached = getPrayerTimesFromCache();
+    const fallbackTimes = !cached && typeof computeOfflinePrayerTimes === 'function'
+      ? (() => { const st = getPrayerSettings(); return computeOfflinePrayerTimes(st.lat, st.lng); })()
+      : null;
+    const refTimes = cached || fallbackTimes;
+    const nowDt = new Date(), nowMins = nowDt.getHours() * 60 + nowDt.getMinutes();
+    const _endKey = { fajr: 'Sunrise', dhuhr: 'Asr', asr: 'Maghrib', maghrib: 'Isha' };
+    const nextInfo = cached ? computeNextPrayer(cached) : null;
+    const raw = l.p && l.p[p.id];
+    const d = !!raw, isQada = raw === 'qada';
+    const endSlot = refTimes && _endKey[p.id] ? (refTimes[_endKey[p.id]] || (p.id === 'fajr' ? refTimes.Dhuhr : null)) : null;
+    const isMissed = !d && !!(endSlot && typeof endSlot.h === 'number' && nowMins >= (endSlot.h * 60 + endSlot.m));
+    const isNext = !!(nextInfo && !nextInfo.isTomorrow && nextInfo.name.toLowerCase() === p.id && !d);
+    const nm = tr((f && p.id === 'dhuhr') ? p.fri.name : p.name);
+    let xp = (typeof getDailyPrayerXp === 'function') ? getDailyPrayerXp(p.id, f) : ((f && p.id === 'dhuhr' && p.fri) ? p.fri.xp : p.xp);
+    if (S.ab && S.ab.exp >= today()) xp *= 2;
+    const qadaXp = Math.floor(xp / 4);
+    const capKey = p.id.charAt(0).toUpperCase() + p.id.slice(1);
+    const cachedSlot = cached && cached[capKey];
+    const liveTime = (cachedSlot && typeof cachedSlot.h === 'number') ? formatTime12(cachedSlot.h, cachedSlot.m) : p.time;
+
+    const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && Array.isArray(PRAYER_SEGMENTS[p.id])) ? PRAYER_SEGMENTS[p.id] : ['fard'];
+    const coreSegs = segs.filter(s => s !== 'nafl');
+    const bonusSegs = segs.filter(s => s === 'nafl');
+    const segDoneMap = (l.pSeg && l.pSeg[p.id]) || {};
+    const doneCore = coreSegs.filter(s => s === 'fard' ? d : !!segDoneMap[s]).length;
+    const pct = Math.round((doneCore / Math.max(1, coreSegs.length)) * 100);
+    const meta = _getPrayerTapMeta(p, f);
+
+    const allCoreDone = doneCore >= coreSegs.length && d;
+    const isPartial = !isQada && doneCore > 0 && !allCoreDone;
+    const stateKey = isQada ? 'qada' : (allCoreDone ? 'done' : (isPartial ? 'partial' : (isMissed ? 'missed' : (isNext ? 'now' : 'pending'))));
+    const badgeLabel = isQada ? tr('Qada') : (allCoreDone ? tr('Completed') : (isPartial ? tr('Partial') : (isMissed ? tr('Missed') : (isNext ? tr('Now') : tr('Upcoming')))));
+    const timeSub = isQada ? `${liveTime} · ${tr('Logged as Qada')}` : (allCoreDone ? `${liveTime} · ${tr('Completed on time')}` : (isPartial ? `${liveTime} · ${tr('Partial progress')}` : (isMissed ? `${liveTime} · ${tr('Time passed')}` : `${liveTime} · ${tr('Current prayer')}`)));
+    const xpText = isQada ? `+${nfmt(qadaXp)} ${tr('Qada XP')}` : (allCoreDone ? `+${nfmt(xp)} ${tr('XP earned')}` : (isMissed ? `+${nfmt(qadaXp)} ${tr('Qada XP')}` : `+${nfmt(xp)} ${tr('XP locked')}`));
+    const progHint = allCoreDone ? tr('Unlocked!') : (isQada ? tr('Qada unlocked') : (isMissed ? `${tr('Unlocks')} +${nfmt(qadaXp)} ${tr('Qada XP')}` : `${tr('Unlocks')} +${nfmt(xp)} XP`));
+    const ruleText = isQada ? tr('Logged as Qada') : (allCoreDone ? tr('All prayers done') : (isPartial ? tr('Partial: complete all for full badge') : tr('Tap each prayer above to log')));
+    const qadaBtnHtml = (!allCoreDone && !isQada)
+      ? `<button type="button" class="iq-ptap-qada-btn" onclick="App.togglePrayerQada('${p.id}')">${safePrayerText(tr('Mark Qada'))}</button>`
+      : '';
+    const ctaBtnHtml = isQada
+      ? `<button type="button" class="iq-ptap-cta is-qada" onclick="window.closePrayerTapSheet()">${safePrayerText(tr('Qada Logged'))}</button>`
+      : (allCoreDone
+        ? `<button type="button" class="iq-ptap-cta is-done" onclick="window.closePrayerTapSheet()">${safePrayerText(tr('Completed'))}</button>`
+        : '');
+
+    const coreRows = coreSegs.map(seg => {
+      const checked = seg === 'fard' ? d : !!segDoneMap[seg];
+      const info = meta[seg] || [seg, ''];
+      const tag = seg.toUpperCase();
+      return `<button type="button" class="iq-ptap-tile${checked ? ' is-checked' : ''} is-${stateKey}" onclick="App.togglePrayerSegment('${p.id}','${seg}')">
+        <span class="iq-ptap-tile-ico">${iqIcon(seg === 'witr' ? 'moon' : (seg === 'fard' ? 'mosque' : p.id))}</span>
+        <span class="iq-ptap-tile-main">
+          <span class="iq-ptap-tile-top"><strong>${safePrayerText(tr(info[0]))}</strong><span class="iq-ptap-tag">${safePrayerText(tag)}</span></span>
+          <span class="iq-ptap-tile-sub">${safePrayerText(tr(info[1]))}</span>
+        </span>
+        <span class="iq-ptap-check">${checked ? iqIcon('check') : ''}</span>
+      </button>`;
+    }).join('');
+
+    const bonusRows = bonusSegs.map(seg => {
+      const checked = !!segDoneMap[seg];
+      const info = meta[seg] || ['2 Nafl', 'Extra voluntary prayer'];
+      const bXp = (typeof getDailyPrayerSegmentXp === 'function') ? getDailyPrayerSegmentXp(p.id, seg, f) : 6;
+      return `<button type="button" class="iq-ptap-tile is-bonus${checked ? ' is-checked' : ''}" onclick="App.togglePrayerSegment('${p.id}','${seg}')">
+        <span class="iq-ptap-tile-ico">${iqIcon('star')}</span>
+        <span class="iq-ptap-tile-main">
+          <span class="iq-ptap-tile-top"><strong>${safePrayerText(tr(info[0]))}</strong><span class="iq-ptap-tag is-gold">${safePrayerText(tr('BONUS'))} +${nfmt(bXp)} XP</span></span>
+          <span class="iq-ptap-tile-sub">${safePrayerText(tr(info[1]))}</span>
+        </span>
+        <span class="iq-ptap-check">${checked ? iqIcon('star') : ''}</span>
+      </button>`;
+    }).join('');
+
+    sheet.innerHTML = `
+      <div class="iq-ptap-head">
+        <div class="iq-ptap-head-left">
+          <span class="iq-ptap-head-ico">${iqIcon(p.id)}</span>
+          <div class="iq-ptap-head-text">
+            <div class="iq-ptap-title-row">
+              <h3 class="iq-ptap-title">${safePrayerText(nm)}</h3>
+              <span class="iq-ptap-badge is-${stateKey}">${safePrayerText(badgeLabel)}</span>
+            </div>
+            <div class="iq-ptap-time iq-tabular">${safePrayerText(nfmt(timeSub))}</div>
+          </div>
+        </div>
+        <div class="iq-ptap-head-right">
+          <button type="button" class="card-info-btn iq-ptap-icon-btn" aria-label="Details: ${safePrayerText(nm)}" title="${safePrayerText(tr('Sunnah, Witr & Details'))}" onclick="window.closePrayerTapSheet();App.detail('${p.id}')"><span aria-hidden="true">i</span></button>
+          <button type="button" class="iq-ptap-close iq-ptap-icon-btn" aria-label="${safePrayerText(tr('Close'))}" onclick="window.closePrayerTapSheet()">&times;</button>
+        </div>
+      </div>
+      <div class="iq-ptap-prog-box">
+        <div class="iq-ptap-prog-row">
+          <span class="iq-tabular">${nfmt(doneCore)} ${safePrayerText(tr('of'))} ${nfmt(coreSegs.length)} ${safePrayerText(tr('core prayers done'))}</span>
+          <span class="iq-tabular">${safePrayerText(progHint)}</span>
+        </div>
+        <div class="iq-ptap-prog-track"><div class="iq-ptap-prog-fill is-${stateKey}" style="width:${pct}%"></div></div>
+      </div>
+      <div class="iq-ptap-list">${coreRows}${bonusRows}</div>
+      <div class="iq-ptap-foot">
+        <span class="iq-ptap-rule">${safePrayerText(ruleText)}</span>
+        <div class="iq-ptap-foot-actions">${qadaBtnHtml}${ctaBtnHtml}</div>
+      </div>`;
+  }
+
+  function openPrayerTapSheet(prayerId) {
+    _activeTapPrayerId = prayerId;
+    if (typeof document === 'undefined') return;
+    let bd = document.getElementById('iqPrayerTapBackdrop');
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'iqPrayerTapBackdrop';
+      bd.className = 'iq-ptap-backdrop';
+      bd.innerHTML = '<div id="iqPrayerTapSheet" class="iq-ptap-sheet" role="dialog" aria-modal="true" aria-label="Prayer details"></div>';
+      bd.addEventListener('click', (e) => { if (e.target === bd) closePrayerTapSheet(); });
+      document.body.appendChild(bd);
+    }
+    _renderPrayerTapSheetBody();
+    bd.classList.add('show');
+  }
+
+  function closePrayerTapSheet() {
+    _activeTapPrayerId = null;
+    if (typeof document === 'undefined') return;
+    const bd = document.getElementById('iqPrayerTapBackdrop');
+    if (bd) bd.classList.remove('show');
+  }
+
+  window._onPrayerTapCta = function(id, isMissed, isDone, isQada) {
+    if (isDone || isQada) { closePrayerTapSheet(); return; }
+    _completePrayerAll(id, isMissed);
+  };
+  window.openPrayerTapSheet = openPrayerTapSheet;
+  window.closePrayerTapSheet = closePrayerTapSheet;
+
   function renderPrayers() {
     if (typeof document === 'undefined') return;
     const area = document.getElementById('prayerArea');
@@ -532,31 +719,35 @@
       const shownXp = isQada ? (pen ? pen.grantedXp : Math.floor(xp / 4)) : xp;
       const capKey = p.id.charAt(0).toUpperCase() + p.id.slice(1);
       const cachedSlot = cached && cached[capKey];
-      const liveTime = (cachedSlot && typeof cachedSlot.h === 'number') ? formatTime12(cachedSlot.h, cachedSlot.m) : p.time;
+      const liveTime = _compactPrayerTime((cachedSlot && typeof cachedSlot.h === 'number') ? formatTime12(cachedSlot.h, cachedSlot.m) : p.time);
       const isNext = !!(nextInfo && !nextInfo.isTomorrow && nextInfo.name.toLowerCase() === p.id && !d);
-      const cls = `card-item${d ? ' done' : ''}${isQada ? ' qada' : ''}${isMissed ? ' missed' : ''}${isNext ? ' iq-next-prayer-card' : ''}`;
       const segs = (typeof PRAYER_SEGMENTS !== 'undefined' && Array.isArray(PRAYER_SEGMENTS[p.id]))
-        ? PRAYER_SEGMENTS[p.id].filter(s => s !== 'fard')
-        : [];
+        ? PRAYER_SEGMENTS[p.id].filter(s => s !== 'nafl')
+        : ['fard'];
       const segDoneMap = (l.pSeg && l.pSeg[p.id]) || {};
-      const segDotsHtml = segs.length
-        ? `<div class="iq-seg-dots" aria-hidden="true">${segs.map(s => `<span class="iq-seg-dot${segDoneMap[s] ? ' done' : ''}${s === 'witr' ? ' is-witr' : ''}"></span>`).join('')}</div>`
-        : '';
-      return `<div class="${cls}" tabindex="0" role="button" aria-pressed="${d ? 'true' : 'false'}" onclick="App.toggleP('${p.id}')">` +
-        (isNext ? `<span class="iq-next-badge">${safePrayerText(tr('UP NEXT'))}</span>` : (isMissed ? `<span class="iq-missed-badge">${safePrayerText(tr('MISSED'))}</span>` : '')) +
+      const doneCore = segs.filter(s => s === 'fard' ? d : !!segDoneMap[s]).length;
+      const allCoreDone = doneCore >= segs.length && d;
+      const isPartial = !isQada && doneCore > 0 && !allCoreDone;
+      const cls = `card-item iq-strip-card${allCoreDone && !isQada ? ' done' : ''}${isPartial ? ' is-partial' : ''}${isQada ? ' qada' : ''}${isMissed && !isPartial ? ' missed' : ''}${isNext && !isPartial ? ' iq-next-prayer-card' : ''}`;
+      const segDotsHtml = `<div class="iq-seg-dots" aria-hidden="true">${segs.map(s => `<span class="iq-seg-dot${(s === 'fard' ? d : !!segDoneMap[s]) ? ' done' : ''}${s === 'witr' ? ' is-witr' : ''}"></span>`).join('')}</div>`;
+      const topBadge = isQada ? `<span class="iq-strip-badge is-qada">${safePrayerText(tr('QADA'))}</span>`
+        : (allCoreDone ? `<span class="iq-strip-badge is-done">${safePrayerText(tr('DONE'))}</span>`
+        : (isPartial ? `<span class="iq-strip-badge is-partial">${safePrayerText(tr('PARTIAL'))}</span>`
+        : (isMissed ? `<span class="iq-strip-badge is-missed">${safePrayerText(tr('MISSED'))}</span>`
+        : (isNext ? `<span class="iq-strip-badge is-now">${safePrayerText(tr('NOW'))}</span>` : ''))));
+      return `<button type="button" class="${cls}" data-prayer="${p.id}" aria-pressed="${d ? 'true' : 'false'}" onclick="window.openPrayerTapSheet('${p.id}')">` +
+        topBadge +
         `<div class="card-icon">${iqIcon(p.id)}</div>` +
         `<div class="card-name">${safePrayerText(nm)}</div>` +
         `<div class="card-sub iq-tabular iq-no-mirror">${safePrayerText(nfmt(liveTime))}</div>` +
-        `<div class="card-xp">+${safePrayerText(nfmt(shownXp))} XP</div>` +
+        `<div class="card-xp iq-tabular">+${safePrayerText(nfmt(shownXp))} XP</div>` +
         segDotsHtml +
-        (d ? `<div class="card-check" title="${isQada ? 'Made up (Qada)' : 'Completed'}">${isQada ? 'Q' : iqIcon('check')}</div>` : '') +
-        `<button type="button" class="card-qada-btn${isQada ? ' active' : ''}" aria-label="Mark ${safePrayerText(nm)} made up (Qada)" title="${safePrayerText(tr('Qada'))}" onclick="event.stopPropagation();App.togglePrayerQada('${p.id}')">${safePrayerText(tr('Qada'))}</button>` +
-        `<button type="button" class="card-info-btn" aria-label="Details: ${safePrayerText(nm)}" title="${safePrayerText(tr('Sunnah, Witr & Details'))}" onclick="event.stopPropagation();App.detail('${p.id}')"><span aria-hidden="true">i</span></button>` +
-      `</div>`;
+      `</button>`;
     }).join('');
-    const extrasStripHtml = _renderPrayerExtrasStripHtml(l, f);
     const pendingQadaHtml = _renderQadaPenaltyHtml(l, f);
-    area.innerHTML = `<div class="prayer-header-row"><div class="section-title" style="margin:0;">${safePrayerText(tr('Daily Prayers'))}</div>${_renderNextPrayerPillHtml(cached)}</div><div class="card-grid">${cards}</div>${extrasStripHtml}${pendingQadaHtml}`;
+    const remindersBtn = `<button type="button" class="iq-reminders-pill" onclick="window.openNotifDrawer && window.openNotifDrawer()" aria-label="${safePrayerText(tr('Open Reminders'))}">${iqIcon('bell')} <span>${safePrayerText(tr('Reminders'))}</span></button>`;
+    area.innerHTML = `<div class="prayer-header-row"><div class="section-title" style="margin:0;">${safePrayerText(tr('Daily Prayers'))}</div>${remindersBtn}</div><div class="card-grid">${cards}</div>${pendingQadaHtml}`;
+    if (_activeTapPrayerId) _renderPrayerTapSheetBody();
     if (!cached) {
       fetchPrayerTimes().then(times => {
         if (!times) return;
@@ -584,7 +775,7 @@
         if (heading == null) return;
         var delta = target - heading;
         if (needle) needle.style.transform = 'rotate(' + delta.toFixed(1) + 'deg)';
-        if (status) status.textContent = 'Live sensor calibrated — figure-8 tilt improves accuracy.';
+        if (status) status.textContent = 'Live sensor calibrated. Move in a figure-8 to improve accuracy.';
       };
       window.addEventListener('deviceorientation', _compassListener, true);
       if (status) status.textContent = 'Listening to compass sensor...';
@@ -592,14 +783,14 @@
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       DeviceOrientationEvent.requestPermission().then(function(state) {
         if (state === 'granted') attach();
-        else if (status) status.textContent = 'Compass permission declined — use bearing angle (' + Math.round(target) + '° ' + cardinalDir(target) + ') with a map.';
+        else if (status) status.textContent = 'Compass permission declined. Use bearing angle (' + Math.round(target) + '° ' + cardinalDir(target) + ') with a map.';
       }).catch(function() {
         if (status) status.textContent = 'Use bearing ' + Math.round(target) + '° ' + cardinalDir(target) + ' clockwise from True North.';
       });
     } else if (typeof window !== 'undefined' && 'ondeviceorientation' in window) {
       attach();
     } else if (status) {
-      status.textContent = 'No hardware compass detected — face ' + Math.round(target) + '° ' + cardinalDir(target) + ' clockwise from True North.';
+      status.textContent = 'No hardware compass detected. Face ' + Math.round(target) + '° ' + cardinalDir(target) + ' clockwise from True North.';
     }
   }
 
@@ -708,7 +899,7 @@
 
   function useCurrentPrayerLocation() {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      if (typeof toast === 'function') toast(iqIcon('map-pin'), 'Location is unavailable — choose a city preset.');
+      if (typeof toast === 'function') toast(iqIcon('map-pin'), 'Location is unavailable. Choose a city preset.');
       return;
     }
     navigator.geolocation.getCurrentPosition(function(position) {
@@ -721,7 +912,7 @@
       });
       if (typeof toast === 'function') toast(iqIcon('map-pin'), 'Prayer times computed offline for your area.');
     }, function() {
-      if (typeof toast === 'function') toast(iqIcon('map-pin-off'), 'Location permission declined — select a city manually.');
+      if (typeof toast === 'function') toast(iqIcon('map-pin-off'), 'Location permission declined. Select a city manually.');
     }, { enableHighAccuracy: false, maximumAge: 86400000, timeout: 10000 });
   }
 

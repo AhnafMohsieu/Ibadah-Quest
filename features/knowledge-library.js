@@ -252,12 +252,15 @@
   }
 
   function _renderTafsirCategory() {
-    return '<article class="iq-know-hero">' +
+    return '<article class="iq-know-hero iq-know-hero--bleed">' +
       '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
+      '<div class="iq-worship-hero-scrim" aria-hidden="true"></div>' +
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
+      '<span class="iq-know-eyebrow">' + _esc(_t('Ibn Kathir · Classical Tafsir')) + '</span>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t('Quranic Commentary & Context')) + '</h2>' +
+      '<p class="iq-worship-hero-sub">' + _esc(_t('Explore verse-by-verse meaning, revelation context, and scholarly reflections.')) + '</p>' +
       '</div>' +
       '</div>' +
       '</div>' +
@@ -269,11 +272,13 @@
     var list = (CATEGORY_TOPICS.fiqh || []).map(function(id) {
       return _renderTopicCard(TOPICS[id]);
     }).join('');
-    return '<article class="iq-know-hero">' +
+    return '<article class="iq-know-hero iq-know-hero--bleed">' +
       '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
+      '<div class="iq-worship-hero-scrim" aria-hidden="true"></div>' +
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
+      '<span class="iq-know-eyebrow">' + _esc(_t('Fiqh & Rulings')) + '</span>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t('Pillars of Salah & Wudu')) + '</h2>' +
       '</div>' +
       '</div>' +
@@ -285,11 +290,13 @@
   function _renderModuleList(catId) {
     var ids = CATEGORY_TOPICS[catId] || [];
     var isHeart = catId === 'heart';
-    var banner = '<article class="iq-know-hero">' +
+    var banner = '<article class="iq-know-hero iq-know-hero--bleed">' +
       '<img class="iq-hero-banner" src="assets/stitch/hero-knowledge-library.jpg" alt="" decoding="async">' +
+      '<div class="iq-worship-hero-scrim" aria-hidden="true"></div>' +
       '<div class="iq-know-hero-body">' +
       '<div class="iq-know-hero-top">' +
       '<div style="min-width:0;">' +
+      '<span class="iq-know-eyebrow">' + _esc(_t(isHeart ? 'Sunnah & Character' : 'Prophetic Seerah')) + '</span>' +
       '<h2 class="iq-know-hero-title">' + _esc(_t(isHeart ? 'Hadith, Sunnah & Purification' : 'Seerah, Prophets & Companions')) + '</h2>' +
       '</div>' +
       '</div>' +
@@ -446,7 +453,17 @@
     var area = typeof document !== 'undefined' ? document.getElementById('knowledgeLibraryArea') : null;
     if (!area) return;
 
+    var topicCount = Object.keys(TOPICS).length;
+    var pageHead = '<header class="iq-practice-page-head">' +
+      '<div style="min-width:0;">' +
+      '<h1 class="iq-today-title">' + _esc(_t('Knowledge')) + '</h1>' +
+      '<p class="iq-today-meta">' + _esc(_t('Tafsir, Fiqh, Sunnah & Seerah')) + '</p>' +
+      '</div>' +
+      '<span class="iq-practice-xp-pill iq-tabular">' + _n(topicCount) + ' ' + _esc(_t('Topics')) + '</span>' +
+      '</header>';
+
     area.innerHTML = '<section class="iq-know-hub" aria-label="' + _esc(_t('Knowledge Library')) + '">' +
+      pageHead +
       _renderSearchBar() +
       _renderSwitcher(_activeCat) +
       '<div id="iqKnowBody">' + _buildBodyHtml() + '</div>' +

@@ -74,7 +74,7 @@
     const cycleCount = S.dhikrCounters[idx];
     const completedCycle = S.dhikrCounters[idx] >= d.target;
     if (completedCycle) {
-      if (typeof toast === 'function') toast(typeof iqIcon === 'function' ? iqIcon('sparkles') : '✨', 'SubhanAllah — Set complete!', false, 1800);
+      if (typeof toast === 'function') toast(typeof iqIcon === 'function' ? iqIcon('sparkles') : '✨', 'SubhanAllah, set complete!', false, 1800);
       if (typeof iqHaptic === 'function') { iqHaptic([30, 40, 30]); }
       else if (S.dhikrSettings && S.dhikrSettings.haptic && typeof navigator !== 'undefined' && navigator.vibrate) { navigator.vibrate([30, 40, 30]); }
       gain += 20;
@@ -192,7 +192,7 @@
     const dayKey = key + '|' + t;
     if (!S.situationalXp[dayKey]) S.situationalXp[dayKey] = 0;
     const count = S.situationalXp[dayKey];
-    if (count >= 10) { toast(iqIcon('info'), 'Daily XP limit reached for this dua (10/day — continue reciting freely!)'); return; }
+    if (count >= 10) { toast(iqIcon('info'), 'Daily XP limit reached for this dua (10/day, continue reciting freely!)'); return; }
     S.situationalXp[dayKey] = count + 1;
     applyXpDelta(5);
     playSound('pop');

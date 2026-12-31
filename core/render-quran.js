@@ -561,7 +561,7 @@
           <div class="iq-qc-progress" aria-hidden="true"><span style="width:${qPct}%"></span></div>
           <div class="iq-qc-footer">
             <span class="iq-qc-meta iq-tabular">${footText}</span>
-            <span class="iq-qc-resume-btn">${iqIcon('book-open')} <span>${window.escapeHTML(_tr('Resume reading', 'Resume reading'))}</span></span>
+            <span class="iq-qc-resume-btn"><span>${window.escapeHTML(_tr('Resume reading', 'Resume reading'))}</span></span>
           </div>
         </div>
       </article>`;
