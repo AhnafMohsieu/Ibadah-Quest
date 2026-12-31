@@ -786,13 +786,7 @@
     const pct = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
 
     const title = isDuas ? 'Daily Duas & Supplications' : (isSit ? 'Situational Duas & Dhikr' : (isEve ? 'Evening Adhkar (After Asr)' : 'Morning Adhkar (After Fajr)'));
-    const backBtnHtml = (isSit && _situationalView)
-      ? ''
-      : ((isDuas || isSit || isEve)
-        ? `<button type="button" class="quran-back-btn" onclick="window._setAdhkarSubTab('morning',null,true)"><span class="iq-mirror-icon">&lsaquo;</span> ${escapeHTML(_t('Back to Morning'))}</button>`
-        : '');
-
-    let h = getWorshipSwitcherHtml('morning') + backBtnHtml + `
+    let h = getWorshipSwitcherHtml('morning') + `
       <article class="iq-worship-hero iq-worship-hero--bleed">
         <img class="iq-hero-banner" src="assets/stitch/hero-worship-dhikr.jpg" alt="" decoding="async">
         <div class="iq-worship-hero-scrim" aria-hidden="true"></div>
