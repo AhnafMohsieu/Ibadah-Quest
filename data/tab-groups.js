@@ -9,7 +9,10 @@
     { id: 'dhikr', icon: 'beads', label: 'Dhikr' },
     { id: 'morning', icon: 'sunrise', label: 'Dua' },
     { id: 'quran', icon: 'book-open', label: 'Quran' },
-    { id: 'hadith', icon: 'bookmarks', label: 'Hadith' }
+    { id: 'hadith', icon: 'bookmarks', label: 'Hadith' },
+    { id: 'fasting', icon: 'moon', label: 'Fasting' },
+    { id: 'charity', icon: 'wallet', label: 'Zakat' },
+    { id: 'memorization', icon: 'sparkles', label: 'Hifz' }
   ],
   knowledge: [
     { id: 'tafsir', icon: 'book-open', label: "Qur'an" },

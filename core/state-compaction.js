@@ -56,8 +56,8 @@
       for (var i = 0; i < keys.length; i++) {
         var key = keys[i];
         if (key.charAt(0) === '_') continue;
-        var dateStr = key.split(':')[0];
-        var dateMs = new Date(dateStr).getTime();
+        var dateStr = key.indexOf('|') !== -1 ? key.split('|').pop() : key.split(':')[0];
+        var dateMs = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? new Date(dateStr + 'T00:00:00').getTime() : NaN;
         if (dateMs >= cutoff) {
           keep[key] = daily[key];
         } else {

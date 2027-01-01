@@ -454,6 +454,9 @@
                 </svg>
                 <span>${_at('Continue with Google')}</span>
               </button>
+              <button type="button" id="cloudAuthGuestBtn" class="auth-btn auth-btn-secondary" style="width:100%;margin-top:8px;" onclick="window.Auth.continueAsGuest()">
+                ${_at('Continue Offline as Guest')}
+              </button>
             </div>
 
             <div class="auth-stitch-footer">
@@ -665,7 +668,9 @@
 
     checkStartupAuth: function() {
       if (_isIntroVisible()) return true;
-      if (typeof window !== 'undefined' && window.CloudSync && !window.CloudSync.getCachedUser()) {
+      var isGuest = false;
+      try { isGuest = typeof localStorage !== 'undefined' && localStorage.getItem('iq_guest_mode') === '1'; } catch (e) {}
+      if (!isGuest && typeof window !== 'undefined' && window.CloudSync && !window.CloudSync.getCachedUser()) {
         if (typeof window.iqShowWelcomeOverlay === 'function') {
           window.iqShowWelcomeOverlay();
         } else {
@@ -679,6 +684,13 @@
         return false;
       }
       return true;
+    },
+
+    continueAsGuest: function() {
+      try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem('iq_guest_mode', '1');
+      } catch (e) {}
+      window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
     },
 
     setAuthLang: function(lang) {
@@ -803,6 +815,7 @@
       }
 
       // Authenticated: pull authoritative cloud state (or seed initial state)
+      try { if (typeof localStorage !== 'undefined') localStorage.removeItem('iq_guest_mode'); } catch (e) {}
       if (typeof window.S !== 'undefined' && window.S) {
         const pullFn = window.CloudSync.pullState || window.CloudSync.pullAndMerge;
         const syncRes = await pullFn(window.S);

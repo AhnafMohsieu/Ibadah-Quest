@@ -92,3 +92,20 @@ test('StateCompaction: explicit state argument does not mutate window.S', () => 
   assert.equal(other.xpDaily._archived, 25);
   assert.equal(win.S.xpDaily['2020-01-01:old'], 10);
 });
+
+test('HIGH-03: compactXpDaily preserves recent pipe-delimited keys and prunes old ones', () => {
+  const { createStateCompactor } = loadCompaction();
+  const fixedNow = Date.UTC(2027, 0, 1, 12, 0, 0);
+  const compactor = createStateCompactor({ now: () => fixedNow });
+  const state = {
+    xpDaily: {
+      'masjid_checkin|2027-01-01': true,
+      'qada_backlog|count|2026-12-30': 3,
+      'old_action|2026-11-01': true
+    }
+  };
+  compactor.compactXpDaily(state);
+  assert.equal(state.xpDaily['masjid_checkin|2027-01-01'], true);
+  assert.equal(state.xpDaily['qada_backlog|count|2026-12-30'], 3);
+  assert.equal(state.xpDaily['old_action|2026-11-01'], undefined);
+});

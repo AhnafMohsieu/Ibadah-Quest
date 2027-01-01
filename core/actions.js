@@ -96,7 +96,9 @@
     var mirrorSeen = false;
     try { mirrorSeen = localStorage.getItem('iq_intro_seen') === '1'; } catch (e) {}
     const introSeen = (S ? !!S.introSeen : true) || mirrorSeen;
-    const needsAuthLogin = !!(window.CloudSync && typeof window.CloudSync.getCachedUser === 'function' && !window.CloudSync.getCachedUser());
+    var isGuest = false;
+    try { isGuest = localStorage.getItem('iq_guest_mode') === '1'; } catch (e) {}
+    const needsAuthLogin = !isGuest && !!(window.CloudSync && typeof window.CloudSync.getCachedUser === 'function' && !window.CloudSync.getCachedUser());
     if (overlay) {
       if (!introSeen || needsAuthLogin) {
         if (typeof _transfer().showWelcomeOverlay === 'function') _transfer().showWelcomeOverlay();
@@ -427,7 +429,9 @@
         overlay.style.display = 'none';
         overlay.style.transition = '';
         S.introSeen = true; saveState();
-        if (window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function') {
+        var isGuest = false;
+        try { isGuest = localStorage.getItem('iq_guest_mode') === '1'; } catch (e) {}
+        if (!isGuest && window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function') {
           window.Auth.show('login');
           return;
         }

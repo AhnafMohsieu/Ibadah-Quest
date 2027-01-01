@@ -180,9 +180,21 @@ test('legacy tab aliases redirect gracefully to consolidated tabs across section
   const { sandbox, dom } = createTabSandbox();
 
   sandbox.window.activateTab('zakatcalc');
-  assert.strictEqual(sandbox.S.lastSub, 'dhikr');
+  assert.strictEqual(sandbox.S.lastSub, 'charity');
   assert.strictEqual(sandbox.S.lastCat, 'worship');
   assert.strictEqual(dom.attributes['data-active-segment'], 'worship');
+
+  sandbox.window.activateTab('finance');
+  assert.strictEqual(sandbox.S.lastSub, 'charity');
+  assert.strictEqual(sandbox.S.lastCat, 'worship');
+
+  sandbox.window.activateTab('memorization');
+  assert.strictEqual(sandbox.S.lastSub, 'memorization');
+  assert.strictEqual(sandbox.S.lastCat, 'worship');
+
+  sandbox.window.activateTab('fasting');
+  assert.strictEqual(sandbox.S.lastSub, 'fasting');
+  assert.strictEqual(sandbox.S.lastCat, 'worship');
 
   sandbox.window.activateTab('rewards');
   assert.strictEqual(sandbox.S.lastSub, 'trophies');
