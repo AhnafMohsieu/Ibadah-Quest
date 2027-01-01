@@ -200,6 +200,26 @@
       _initApp();
     }
 
+    function _clearUserSensitiveArtifacts() {
+      var ls = _getLs();
+      if (ls) {
+        var extraKeys = [];
+        for (var i = 0; i < ls.length; i++) {
+          var k = ls.key(i);
+          if (!k) continue;
+          if (k === 'iq_zakat_inputs' || k === 'iq9_preimport_1' || k === 'iq9_preimport_2' ||
+              k.indexOf('iq_sec_') === 0 || k.indexOf('iq_cloud_last_sync_') === 0) {
+            extraKeys.push(k);
+          }
+        }
+        extraKeys.forEach(function(k) { try { ls.removeItem(k); } catch (e) {} });
+      }
+      var cacheApi = (win && win.caches) || (typeof caches !== 'undefined' ? caches : null);
+      if (cacheApi && typeof cacheApi.delete === 'function') {
+        try { cacheApi.delete('iq-cdn-v1').catch(function() {}); } catch (e) {}
+      }
+    }
+
     async function logout() {
       try {
         var ss = _getSs();
@@ -214,7 +234,8 @@
           try { await cloudSync.flushPending(); } catch (e) {}
         }
         try { await cloudSync.signOut(); } catch (e) {}
-        showWelcomeOverlay();
+        _clearUserSensitiveArtifacts();
+        _performResetAll();
         if (win && typeof win.renderProfile === 'function') win.renderProfile();
         return;
       }
@@ -290,6 +311,7 @@
             keys.forEach(function(k) { try { ls.removeItem(k); } catch (e) {} });
             try { ls.removeItem('iq_intro_seen'); } catch (e) {}
           }
+          _clearUserSensitiveArtifacts();
           var storage = _getStorage();
           if (storage && storage.destroy) {
             try { storage.destroy(_getUser()).catch(function() {}); } catch (e) {}

@@ -77,7 +77,7 @@ test('main.css uses Noor & Rhythm AA teal-emerald tokens', () => {
 });
 
 test('index.html registers the service worker and update banner', () => {
-  assert.ok(html.includes("navigator.serviceWorker.register('sw.js?v=71')"));
+  assert.ok(html.includes("navigator.serviceWorker.register('sw.js?v=72')"));
   assert.ok(html.includes("'SKIP_WAITING'"));
   assert.ok(html.includes('swUpdateBanner'));
 });

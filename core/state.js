@@ -173,6 +173,9 @@
 
     function saveState(stateOverride) {
       var target = stateOverride !== undefined ? stateOverride : getState();
+      if (target && typeof target === 'object' && target._cloudUserId) {
+        target._localDirtyAt = Date.now();
+      }
       try {
         // Save to IndexedDB (primary)
         var storage = _getStorage();

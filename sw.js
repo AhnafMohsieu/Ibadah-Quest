@@ -6,8 +6,10 @@
   // any byte change to this file forces browsers to install the new worker.
   // (Replaces the old CACHE_NAME v51/v52 bump discipline.)
   // eslint-disable-next-line no-unused-vars
-  const MANIFEST_REV = 120;
-  const CDN_CACHE = 'iq-cdn-v1';
+  const MANIFEST_REV = 121;
+  const LEGACY_CDN_CACHE = 'iq-cdn-v1';
+  const CDN_CACHE = 'iq-cdn-v2';
+  const ALLOWED_CDN_HOSTS = new Set(['cdn.jsdelivr.net', 'api.quran.com']);
   const IS_LOCALHOST = !!(self.location && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname || ''));
   importScripts('./core/precache-manifest.js');
   self.addEventListener('install', (event) => {
@@ -44,18 +46,28 @@
     return true;
   }
 
+  function isCacheableCdnRequest(request) {
+    try {
+      const u = new URL(request.url, self.location.href);
+      if (u.hostname.endsWith('.supabase.co')) return false;
+      if (request.headers && typeof request.headers.get === 'function' && request.headers.get('authorization')) return false;
+      return ALLOWED_CDN_HOSTS.has(u.hostname);
+    } catch (e) {
+      return false;
+    }
+  }
+
   if (typeof self === 'undefined' || typeof self.addEventListener !== 'function') return;
 
-  self.swHelpers = { cacheKey, shouldCache, isSameOrigin, isCoreCache };
+  self.swHelpers = { cacheKey, shouldCache, isSameOrigin, isCoreCache, isCacheableCdnRequest };
 
   self.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
       const keys = await caches.keys();
-      // Keep CDN_CACHE persistent across activations: deleting it on every
-      // activate forces re-download of external CDN assets and breaks
-      // offline. Only old versioned core caches are purged.
+      // Keep CDN_CACHE persistent across activations; purge old core caches
+      // and legacy iq-cdn-v1 (which previously cached authenticated API GETs).
       await Promise.all(keys
-        .filter((k) => isCoreCache(k) && k !== CACHE_NAME)
+        .filter((k) => (isCoreCache(k) && k !== CACHE_NAME) || k === LEGACY_CDN_CACHE)
         .map((k) => caches.delete(k)));
       try {
         const curCache = await caches.open(CACHE_NAME);
@@ -87,8 +99,12 @@
       const key = cacheKey(req.url);
       const cache = await caches.open(CACHE_NAME);
 
-      // CDN assets: separate cache, stale-while-revalidate
+      // Cross-origin: only allowlisted public read-only CDN hosts enter CDN_CACHE.
+      // Private APIs (Supabase, Authorization header) always bypass cache.
       if (!isSameOrigin(req.url)) {
+        if (!isCacheableCdnRequest(req)) {
+          return fetch(req);
+        }
         const cdnCache = await caches.open(CDN_CACHE);
         const cached = await cdnCache.match(req.url);
         if (cached) {
@@ -104,6 +120,11 @@
         } catch (e) {
           return new Response('', { status: 503, statusText: 'Offline' });
         }
+      }
+
+      // Version manifest check must never be cached with ?t= cache-busters.
+      if (new URL(req.url, self.location.href).pathname.endsWith('/version.json')) {
+        return fetch(req);
       }
 
       // HTML / navigation: NETWORK FIRST with offline fallback

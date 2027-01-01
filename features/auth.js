@@ -806,12 +806,15 @@
       if (typeof window.S !== 'undefined' && window.S) {
         const pullFn = window.CloudSync.pullState || window.CloudSync.pullAndMerge;
         const syncRes = await pullFn(window.S);
-        if (syncRes && syncRes.state) {
+        if (syncRes && syncRes.crossUserBlocked && typeof window.freshState === 'function') {
+          window.S = window.freshState();
+          if (typeof window.saveState === 'function') window.saveState();
+        } else if (syncRes && syncRes.state) {
           window.S = syncRes.state;
           if (!syncRes.remote && typeof window.saveState === 'function') window.saveState();
-          if (typeof window.iqApplyTheme === 'function') window.iqApplyTheme();
-          if (typeof window.iqSyncLangDir === 'function') window.iqSyncLangDir();
         }
+        if (typeof window.iqApplyTheme === 'function') window.iqApplyTheme();
+        if (typeof window.iqSyncLangDir === 'function') window.iqSyncLangDir();
       }
       window.Auth.enterApp(typeof currentUser !== 'undefined' ? currentUser : 'default');
     },

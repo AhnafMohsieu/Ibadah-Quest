@@ -221,3 +221,48 @@ test('CloudSync: deleteCloudState removes user row and clears dirty flag', async
   assert.equal(res.ok, true);
   assert.equal(getDeletedForUser(), 'u-123');
 });
+
+test('BLK-01: pullState refuses to seed new account from state owned by another cloud user', async () => {
+  const { CloudSync, getLastUpsert } = createCloudEnv({
+    session: { user: { id: 'u-B', email: 'userb@example.com' } },
+    remoteRow: null
+  });
+  await CloudSync.init();
+  const userALocal = {
+    xp: 250,
+    tp: 5,
+    _cloudUserId: 'u-A',
+    log: { '2027-01-01': { p: { fajr: true } } },
+    schemaVersion: 2
+  };
+  const res = await CloudSync.pullState(userALocal);
+  assert.equal(res.ok, true);
+  assert.equal(res.crossUserBlocked, true);
+  assert.equal(res.seeded, false);
+  assert.equal(getLastUpsert(), null);
+});
+
+test('BLK-02: pullState preserves unsynced local prayers for same user on re-auth', async () => {
+  const { CloudSync, getLastUpsert } = createCloudEnv({
+    session: { user: { id: 'u-123', email: 'test@example.com' } },
+    remoteRow: {
+      state: { xp: 0, tp: 0, _cloudUserId: 'u-123', schemaVersion: 2 },
+      schema_version: 2,
+      updated_at: '2027-01-01T10:00:00.000Z'
+    }
+  });
+  await CloudSync.init();
+  const localWithUnsynced = {
+    xp: 90,
+    tp: 3,
+    _cloudUserId: 'u-123',
+    _localDirtyAt: Date.parse('2027-01-01T10:05:00.000Z'),
+    log: { '2027-01-01': { p: { fajr: true, dhuhr: true, asr: true } } },
+    schemaVersion: 2
+  };
+  const res = await CloudSync.pullState(localWithUnsynced);
+  assert.equal(res.ok, true);
+  assert.equal(res.preservedLocal, true);
+  assert.equal(res.state.tp, 3);
+  assert.equal(getLastUpsert().state.tp, 3);
+});

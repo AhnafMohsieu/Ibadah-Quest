@@ -107,3 +107,96 @@ test('sw: manifest revision present for cache invalidation', () => {
   const swSource = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
   assert.ok(swSource.includes('MANIFEST_REV'), 'sw.js must carry MANIFEST_REV (bump it whenever precache-manifest.js changes)');
 });
+
+test('BLK-04: fetch bypasses cache for Supabase API, Authorization headers, and version.json while purging legacy iq-cdn-v1 on activate', async () => {
+  const store = new Map();
+  const makeCache = (name) => {
+    if (!store.has(name)) store.set(name, new Map());
+    const m = store.get(name);
+    return {
+      match: async (k) => m.get(typeof k === 'string' ? k : k.url),
+      put: async (k, v) => { m.set(typeof k === 'string' ? k : k.url, v); },
+      keys: async () => [...m.keys()].map((url) => ({ url })),
+      delete: async (k) => m.delete(typeof k === 'string' ? k : k.url)
+    };
+  };
+  const ev = {};
+  const fakeSelf = {
+    location: { href: 'https://ahnafmohsieu.github.io/Ibadah-Quest/', origin: 'https://ahnafmohsieu.github.io', hostname: 'ahnafmohsieu.github.io' },
+    __PRECACHE: [],
+    clients: { claim: async () => {} },
+    addEventListener: (type, fn) => { ev[type] = fn; }
+  };
+  const fakeCaches = {
+    open: async (name) => makeCache(name),
+    keys: async () => [...store.keys()],
+    delete: async (name) => store.delete(name)
+  };
+  const makeResp = (body) => ({
+    ok: true,
+    status: 200,
+    headers: { get: (k) => (k.toLowerCase() === 'content-type' ? 'application/json' : null) },
+    clone() { return makeResp(body); },
+    body
+  });
+  vm.runInNewContext(src, {
+    self: fakeSelf,
+    URL,
+    caches: fakeCaches,
+    importScripts: () => {},
+    fetch: async () => makeResp('{"state":{"xp":99}}')
+  }, { filename: 'sw.js' });
+
+  // Seed legacy iq-cdn-v1 before activate
+  await (await fakeCaches.open('iq-cdn-v1')).put('https://x.supabase.co/rest/v1/user_states', makeResp('old'));
+  let actWait;
+  ev.activate({ waitUntil: (p) => { actWait = p; } });
+  await actWait;
+  assert.strictEqual(store.has('iq-cdn-v1'), false, 'activate must delete legacy iq-cdn-v1');
+
+  // Supabase private GET must bypass cache completely
+  let supaPromise;
+  ev.fetch({
+    request: { url: 'https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?user_id=eq.u1', method: 'GET', mode: 'cors', headers: { get: () => null } },
+    respondWith: (p) => { supaPromise = p; }
+  });
+  await supaPromise;
+  for (const [, m] of store) {
+    for (const k of m.keys()) {
+      assert.ok(!k.includes('supabase.co'), 'Supabase response must never enter CacheStorage: ' + k);
+    }
+  }
+
+  // Authorized third-party GET must bypass cache
+  let authPromise;
+  ev.fetch({
+    request: { url: 'https://cdn.jsdelivr.net/gh/test.json', method: 'GET', mode: 'cors', headers: { get: (h) => (h.toLowerCase() === 'authorization' ? 'Bearer secret' : null) } },
+    respondWith: (p) => { authPromise = p; }
+  });
+  await authPromise;
+  for (const [, m] of store) {
+    assert.strictEqual(m.size, 0, 'Authenticated request must never be cached');
+  }
+
+  // Public cdn.jsdelivr.net GET should still be cached
+  let cdnPromise;
+  ev.fetch({
+    request: { url: 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-qudsi.min.json', method: 'GET', mode: 'cors', headers: { get: () => null } },
+    respondWith: (p) => { cdnPromise = p; }
+  });
+  await cdnPromise;
+  assert.strictEqual((store.get('iq-cdn-v2') || new Map()).size, 1, 'Public jsDelivr GET should cache in iq-cdn-v2');
+
+  // Same-origin version.json?t=... must bypass cache
+  let verPromise;
+  ev.fetch({
+    request: { url: 'https://ahnafmohsieu.github.io/Ibadah-Quest/version.json?t=12345', method: 'GET', mode: 'cors', headers: { get: () => null } },
+    respondWith: (p) => { verPromise = p; }
+  });
+  await verPromise;
+  for (const [cacheName, m] of store) {
+    for (const k of m.keys()) {
+      assert.ok(!k.includes('version.json'), 'version.json must not pollute ' + cacheName);
+    }
+  }
+});

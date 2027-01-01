@@ -266,6 +266,15 @@
         }
 
         if (!res.data || !res.data.state) {
+          if (fallbackState && fallbackState._cloudUserId && fallbackState._cloudUserId !== user.id) {
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('[CloudSync] Blocked cross-user seed attempt from prior local owner');
+            }
+            queue.setSyncState('synced');
+            queue.setLastError(null);
+            queue.emitStatus();
+            return { ok: true, state: null, seeded: false, crossUserBlocked: true };
+          }
           if (hasMeaningfulLocalData(fallbackState)) {
             await pushState(fallbackState);
           } else {
@@ -275,8 +284,24 @@
           return { ok: true, state: fallbackState, seeded: true };
         }
 
+        var sameOwner = !!(fallbackState && fallbackState._cloudUserId === user.id);
+        var remoteTs = res.data.updated_at ? Date.parse(res.data.updated_at) : 0;
+        var localDirtyTs = (fallbackState && Number(fallbackState._localDirtyAt)) || 0;
+        if (sameOwner && (queue.isRetryPending() || (localDirtyTs > 0 && localDirtyTs > remoteTs))) {
+          if (typeof console !== 'undefined' && console.warn) {
+            console.warn('[CloudSync] Preserving unsynced local state during re-authentication');
+          }
+          var syncUp = await pushState(fallbackState);
+          if (syncUp && syncUp.ok) {
+            return { ok: true, state: fallbackState, preservedLocal: true };
+          }
+          return { ok: false, state: fallbackState, preservedLocal: true, error: syncUp && syncUp.error };
+        }
+
         var remoteState = _clone(res.data.state);
         if (res.data.updated_at) remoteState._cloudUpdatedAt = res.data.updated_at;
+        remoteState._cloudUserId = user.id;
+        remoteState._localDirtyAt = 0;
         var normalizer = typeof d.normalizeState === 'function'
           ? d.normalizeState
           : (win && typeof win.normalizeState === 'function' ? win.normalizeState : null);
@@ -315,11 +340,14 @@
       queue.setSyncState('syncing');
       queue.emitStatus();
       try {
-        var nowIso = new Date(now()).toISOString();
+        var pushStartedAt = now();
+        var nowIso = new Date(pushStartedAt).toISOString();
         var nextRev = Math.max(1, (Number(state._cloudRevision) || 0) + 1);
         var payload = _clone(state);
         payload._cloudUpdatedAt = nowIso;
         payload._cloudRevision = nextRev;
+        payload._cloudUserId = user.id;
+        payload._localDirtyAt = 0;
         var upsertRow = {
           user_id: user.id,
           state: payload,
@@ -342,6 +370,10 @@
 
         state._cloudUpdatedAt = nowIso;
         state._cloudRevision = nextRev;
+        state._cloudUserId = user.id;
+        if ((Number(state._localDirtyAt) || 0) <= pushStartedAt) {
+          state._localDirtyAt = 0;
+        }
         _lsSet(lastSyncPrefix + user.id, nowIso);
         queue.markSuccess();
         await _syncNormalizedTables(client, user, payload, nowIso);
