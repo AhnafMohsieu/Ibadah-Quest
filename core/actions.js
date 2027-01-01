@@ -79,7 +79,12 @@
   }
 
   function _initHashRouting() {
+    window._parseHashAndNavigate = _parseHashAndNavigate;
     if (typeof window.addEventListener !== 'function') return;
+    window.addEventListener('hashchange', function() {
+      if (window._hashNavigating) return;
+      _parseHashAndNavigate();
+    });
     window.addEventListener('popstate', function(e) {
       if (window._iqBackHandledInPopstate) return;
       if (e.state && e.state.cat && e.state.tab) {
@@ -267,7 +272,7 @@
       iqSetNumerals: settings.iqSetNumerals, iqSetBnTermMode: settings.iqSetBnTermMode, iqSetHijriOffset: settings.iqSetHijriOffset, iqSetLanguage: settings.iqSetLanguage,
       iqSetQuranScript: settings.iqSetQuranScript, iqSetQuranTranslation: settings.iqSetQuranTranslation, iqSetKhatamGoal: settings.iqSetKhatamGoal, iqLogKhatamPages: settings.iqLogKhatamPages,
       openContentErrorModal: dialogs.openContentErrorModal, submitContentErrorReport: dialogs.submitContentErrorReport,
-      openChangelogModal: dialogs.openChangelogModal, openGallery: dialogs.openGallery,
+      openChangelogModal: dialogs.openChangelogModal,
       testNotification: appAction('sendTestNotification'),
       updateNotifSetting: appAction('updateNotificationSettings'),
       openMuhasabah: appAction('openMuhasabah'),

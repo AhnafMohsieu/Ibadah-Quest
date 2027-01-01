@@ -308,12 +308,6 @@
       );
     }
 
-    function openGallery() {
-      if (win && typeof win.switchCategory === 'function') win.switchCategory('profile_main', null);
-      if (win && typeof win.activateTab === 'function') win.activateTab('gallery', null);
-      if (win && typeof win.renderComponentGallery === 'function') win.renderComponentGallery();
-    }
-
     return {
       isRealBrowser: isRealBrowser,
       trapFocus: trapFocus,
@@ -327,8 +321,7 @@
       iqPromptDialog: iqPromptDialog,
       openContentErrorModal: openContentErrorModal,
       submitContentErrorReport: submitContentErrorReport,
-      openChangelogModal: openChangelogModal,
-      openGallery: openGallery
+      openChangelogModal: openChangelogModal
     };
   }
 
@@ -349,6 +342,5 @@
     window.openContentErrorModal = defaultDialogs.openContentErrorModal;
     window.submitContentErrorReport = defaultDialogs.submitContentErrorReport;
     window.openChangelogModal = defaultDialogs.openChangelogModal;
-    window.openGallery = defaultDialogs.openGallery;
   }
 })();

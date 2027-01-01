@@ -860,9 +860,16 @@
       }
 
       if (res.needsConfirmation) {
-        if (okEl) { okEl.textContent = res.message || _at('Account created! Please confirm your email, then sign in.'); okEl.style.display = 'block'; }
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at('Sign In & Sync'); }
-        _cloudAuthMode = 'signin';
+        const confirmMsg = res.message || _at('Account created! Please confirm your email, then sign in.');
+        if (window.Auth && typeof window.Auth.setCloudAuthTab === 'function') {
+          window.Auth.setCloudAuthTab('signin');
+        } else {
+          _cloudAuthMode = 'signin';
+        }
+        const nextEmailEl = document.getElementById('cloudAuthEmail');
+        if (nextEmailEl) nextEmailEl.value = email;
+        const nextOkEl = document.getElementById('cloudAuthSuccess');
+        if (nextOkEl) { nextOkEl.textContent = confirmMsg; nextOkEl.style.display = 'block'; }
         return;
       }
 

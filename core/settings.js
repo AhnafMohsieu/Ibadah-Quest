@@ -116,7 +116,6 @@
       if (st) { st.theme = valid; _save(); }
       iqApplyTheme();
       _call('renderProfile');
-      _call('renderComponentGallery');
     }
 
     function iqSetSeasonalAccent(on) {

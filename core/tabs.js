@@ -194,7 +194,6 @@
   }
 
   function findCategoryForTab(tabId) {
-    if (tabId === 'gallery') return 'profile_main';
     if (typeof window !== 'undefined' && window.TAB_GROUPS) {
       var cats = Object.keys(window.TAB_GROUPS);
       for (var i = 0; i < cats.length; i++) {
@@ -294,7 +293,7 @@
     var _lazyRender = {
       today:'renderToday', quests:'renderQ', journeys:'renderJourneys',
       overview:'renderOverview', settings:'renderSettings',
-      profile:'renderProfile', trophies:'renderAch', progress:'renderProg', gallery:'renderComponentGallery',
+      profile:'renderProfile', trophies:'renderAch', progress:'renderProg',
       duas:'renderDuas', quran:'renderQuran', hadith:'renderHadith', sunnahs:'renderSunnahs', dhikr:'renderDhikr',
       stories:'renderStories', allah_names:'renderNames', scholars_names:'renderScholars',
       fasting:'renderFasting', charity:'renderCharity', memorization:'renderMemorization', healthlog:'renderHealthLog',
@@ -569,6 +568,8 @@
           _isNavigatingBack = false;
           window._hashNavigating = false;
         }
+      } else if (typeof location !== 'undefined' && location.hash && location.hash.indexOf('#/') === 0 && typeof window._parseHashAndNavigate === 'function' && window._parseHashAndNavigate()) {
+        return;
       } else {
         goBackTab();
       }

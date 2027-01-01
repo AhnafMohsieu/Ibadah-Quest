@@ -732,7 +732,6 @@ function renderAll() {
     h += '</div>';
     h += '<p style="font-size:0.8rem;margin-bottom:10px;">Quran Uthmani (Tanzil/KFGQPC), Indo-Pak &amp; Bangla <em>Taisirul Quran</em> (Quran.com API), English <em>Saheeh International</em>, Prayer math (<code dir="ltr">adhan</code> MIT), UI fonts (SIL OFL 1.1). <em>Scholarly accuracy review recommended prior to store binary submission.</em></p>';
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px;">';
-    h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openGallery && App.openGallery()">' + iqIcon('sparkles') + ' ' + esc(_tr('Component Gallery', 'Component Gallery')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openContentErrorModal && App.openContentErrorModal(\'General\')">' + iqIcon('alert-triangle') + ' ' + esc(_tr('Report Content Error', 'Report Content Error')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openChangelogModal && App.openChangelogModal()">' + iqIcon('book-open') + ' ' + esc(_tr("What's New", "What's New")) + '</button>';
     h += '<a href="privacy.html" target="_blank" rel="noopener noreferrer" class="iq-btn-secondary" style="border-radius:var(--radius-sm);text-decoration:none;">' + iqIcon('shield') + ' ' + esc(_tr('Privacy Policy', 'Privacy Policy')) + '</a>';
