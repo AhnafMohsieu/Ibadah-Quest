@@ -6,6 +6,25 @@
   var DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpZ2xndWZ3eGV2ZHpvZW5idnF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzYzNzcsImV4cCI6MjExMjU1MjM3N30.wvOWq7ImoXWgSysG1fFZFmPUFFV72236NJc_i1Of9UU';
   var DEFAULT_CACHED_USER_KEY = 'iq_cloud_user';
   var DEFAULT_REDIRECT_URL = 'https://ahnafmohsieu.github.io/Ibadah-Quest/';
+  var MIN_PASSWORD_LEN = 8;
+
+  function _formatAuthError(err, action, fallback) {
+    var status = err && Number(err.status);
+    var raw = String((err && err.message) || fallback || 'Authentication error.');
+    if (status === 429 || /rate limit|too many requests|over_email_send_rate_limit/i.test(raw)) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[CloudAuth] Rate limited (429) on ' + action + ':', raw);
+      }
+      return { ok: false, rateLimited: true, error: 'Too many attempts right now. Please wait a few minutes and try again.' };
+    }
+    if (/captcha/i.test(raw)) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[CloudAuth] CAPTCHA check rejected on ' + action + ':', raw);
+      }
+      return { ok: false, captchaFailed: true, error: 'Please complete the human verification challenge and try again.' };
+    }
+    return { ok: false, error: raw };
+  }
 
   function createCloudAuth(deps) {
     var d = deps || {};
@@ -87,6 +106,7 @@
       if (lib && typeof lib.createClient === 'function') {
         _client = lib.createClient(supabaseUrl, supabaseAnonKey, {
           auth: {
+            flowType: 'pkce',
             persistSession: true,
             autoRefreshToken: true,
             detectSessionInUrl: true,
@@ -140,20 +160,22 @@
       return { configured: true, user: _user, session: _session };
     }
 
-    async function signUp(email, password) {
+    async function signUp(email, password, captchaToken) {
       var client = ensureClient();
       if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
       var cleanEmail = String(email || '').trim().toLowerCase();
-      if (!cleanEmail || !password || String(password).length < 6) {
-        return { ok: false, error: 'Enter a valid email and password (at least 6 characters).' };
+      if (!cleanEmail || !password || String(password).length < MIN_PASSWORD_LEN) {
+        return { ok: false, error: 'Enter a valid email and password (at least ' + MIN_PASSWORD_LEN + ' characters).' };
       }
       try {
+        var opts = { emailRedirectTo: defaultRedirectUrl };
+        if (typeof captchaToken === 'string' && captchaToken.trim()) opts.captchaToken = captchaToken.trim();
         var res = await client.auth.signUp({
           email: cleanEmail,
           password: String(password),
-          options: { emailRedirectTo: defaultRedirectUrl }
+          options: opts
         });
-        if (res.error) return { ok: false, error: res.error.message || 'Sign-up failed.' };
+        if (res.error) return _formatAuthError(res.error, 'signUp', 'Sign-up failed.');
         var user = res.data && res.data.user;
         var session = res.data && res.data.session;
         if (session && user) {
@@ -197,7 +219,7 @@
       }
     }
 
-    async function signIn(email, password) {
+    async function signIn(email, password, captchaToken) {
       var client = ensureClient();
       if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
       var cleanEmail = String(email || '').trim().toLowerCase();
@@ -205,8 +227,10 @@
         return { ok: false, error: 'Please enter both email and password.' };
       }
       try {
-        var res = await client.auth.signInWithPassword({ email: cleanEmail, password: String(password) });
-        if (res.error) return { ok: false, error: res.error.message || 'Sign-in failed.' };
+        var payload = { email: cleanEmail, password: String(password) };
+        if (typeof captchaToken === 'string' && captchaToken.trim()) payload.options = { captchaToken: captchaToken.trim() };
+        var res = await client.auth.signInWithPassword(payload);
+        if (res.error) return _formatAuthError(res.error, 'signIn', 'Sign-in failed.');
         _session = res.data && res.data.session;
         setCachedUser(res.data && res.data.user);
         return { ok: true, user: _user, session: _session };
@@ -215,7 +239,7 @@
       }
     }
 
-    async function resetPassword(email) {
+    async function resetPassword(email, captchaToken) {
       var client = ensureClient();
       if (!client) return { ok: false, error: 'Cloud client not loaded. Check your connection and reload.' };
       var cleanEmail = String(email || '').trim().toLowerCase();
@@ -224,10 +248,10 @@
         return { ok: false, error: 'Password reset is not supported by this client.' };
       }
       try {
-        var res = await client.auth.resetPasswordForEmail(cleanEmail, {
-          redirectTo: defaultRedirectUrl
-        });
-        if (res && res.error) return { ok: false, error: res.error.message || 'Could not send reset email.' };
+        var opts = { redirectTo: defaultRedirectUrl };
+        if (typeof captchaToken === 'string' && captchaToken.trim()) opts.captchaToken = captchaToken.trim();
+        var res = await client.auth.resetPasswordForEmail(cleanEmail, opts);
+        if (res && res.error) return _formatAuthError(res.error, 'resetPassword', 'Could not send reset email.');
         return { ok: true, message: 'Password reset link sent! Check your email inbox.' };
       } catch (e) {
         return { ok: false, error: (e && e.message) || 'Network error during password reset.' };
@@ -237,15 +261,15 @@
     async function updatePassword(newPassword) {
       var client = ensureClient();
       if (!client) return { ok: false, error: 'Cloud client not loaded.' };
-      if (!newPassword || String(newPassword).length < 6) {
-        return { ok: false, error: 'Password must be at least 6 characters.' };
+      if (!newPassword || String(newPassword).length < MIN_PASSWORD_LEN) {
+        return { ok: false, error: 'Password must be at least ' + MIN_PASSWORD_LEN + ' characters.' };
       }
       if (typeof client.auth.updateUser !== 'function') {
         return { ok: false, error: 'Password update is not supported by this client.' };
       }
       try {
         var res = await client.auth.updateUser({ password: String(newPassword) });
-        if (res && res.error) return { ok: false, error: res.error.message || 'Could not update password.' };
+        if (res && res.error) return _formatAuthError(res.error, 'updatePassword', 'Could not update password.');
         return { ok: true, message: 'Password updated successfully.' };
       } catch (e) {
         return { ok: false, error: (e && e.message) || 'Network error while updating password.' };

@@ -150,8 +150,8 @@
       return { configured: true, user: res.user, session: res.session };
     }
 
-    async function signUp(email, password) {
-      var res = await auth.signUp(email, password);
+    async function signUp(email, password, captchaToken) {
+      var res = await auth.signUp(email, password, captchaToken);
       if (res.ok && !res.needsConfirmation && res.session && res.user) {
         queue.setSyncState('synced');
         queue.emitStatus();
@@ -159,8 +159,8 @@
       return res;
     }
 
-    async function signIn(email, password) {
-      var res = await auth.signIn(email, password);
+    async function signIn(email, password, captchaToken) {
+      var res = await auth.signIn(email, password, captchaToken);
       if (res.ok) {
         queue.setSyncState('synced');
         queue.emitStatus();
@@ -172,8 +172,8 @@
       return auth.signInWithGoogle();
     }
 
-    async function resetPassword(email) {
-      return auth.resetPassword(email);
+    async function resetPassword(email, captchaToken) {
+      return auth.resetPassword(email, captchaToken);
     }
 
     async function updatePassword(newPassword) {

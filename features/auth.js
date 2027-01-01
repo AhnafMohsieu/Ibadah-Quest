@@ -271,6 +271,42 @@
     } catch (e) { return false; }
   }
 
+  function _getTurnstileSiteKey() {
+    try {
+      return (typeof window !== 'undefined' && typeof window.IQ_TURNSTILE_SITE_KEY === 'string')
+        ? window.IQ_TURNSTILE_SITE_KEY.trim()
+        : '';
+    } catch (e) { return ''; }
+  }
+
+  function _turnstileContainerHtml() {
+    const key = _getTurnstileSiteKey();
+    if (!key) return '';
+    const esc = (typeof window !== 'undefined' && typeof window.escapeHTML === 'function')
+      ? window.escapeHTML
+      : function(s) { return String(s == null ? '' : s).replace(/["'<>&]/g, ''); };
+    return `<div id="cloudAuthTurnstile" class="cf-turnstile" data-sitekey="${esc(key)}" style="margin:6px 0;"></div>`;
+  }
+
+  function _getTurnstileToken() {
+    try {
+      const inp = typeof document !== 'undefined' ? document.querySelector('input[name="cf-turnstile-response"]') : null;
+      if (inp && inp.value) return String(inp.value).trim();
+      if (typeof window !== 'undefined' && window.turnstile && typeof window.turnstile.getResponse === 'function') {
+        return String(window.turnstile.getResponse() || '').trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function _resetTurnstile() {
+    try {
+      if (typeof window !== 'undefined' && window.turnstile && typeof window.turnstile.reset === 'function') {
+        window.turnstile.reset();
+      }
+    } catch (e) {}
+  }
+
   let _cloudAuthMode = 'signin';
 
   function renderLoginGatewayView(container, user, cred, lockoutSec) {
@@ -302,13 +338,13 @@
             </div>
             <h2 id="authLoginTitle" class="auth-title">${_at('Set New Password')}</h2>
             <p class="auth-sub" style="margin:6px 0 12px;font-size:0.86rem;line-height:1.45;color:var(--text2);">
-              ${_at('Enter a new password (at least 6 characters) for your account.')}
+              ${_at('Enter a new password (at least 8 characters) for your account.')}
             </p>
           </div>
           <form onsubmit="event.preventDefault(); window.Auth.submitNewPassword();" class="auth-security-form" style="text-align:start;">
             <div class="auth-field" style="margin-bottom:12px;">
               <label for="cloudNewPassword" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('New Password')}</label>
-              <input type="password" id="cloudNewPassword" class="auth-text-input" placeholder="${_at('At least 6 characters')}" autocomplete="new-password" minlength="6" aria-describedby="cloudAuthError" required style="width:100%;" />
+              <input type="password" id="cloudNewPassword" class="auth-text-input" placeholder="${_at('At least 8 characters')}" autocomplete="new-password" minlength="8" aria-describedby="cloudAuthError" required style="width:100%;" />
             </div>
             <div id="cloudAuthError" class="auth-error-msg" role="alert" aria-live="assertive" style="display:none;margin-bottom:10px;"></div>
             <div id="cloudAuthSuccess" class="auth-success-msg" role="status" aria-live="polite" style="display:none;margin-bottom:10px;"></div>
@@ -352,6 +388,7 @@
                 </div>
                 <div id="cloudAuthError" class="auth-error-msg" role="alert" aria-live="assertive" style="display:none;"></div>
                 <div id="cloudAuthSuccess" class="auth-success-msg" role="status" aria-live="polite" style="display:none;"></div>
+                ${_turnstileContainerHtml()}
                 <button type="submit" id="cloudAuthSubmitBtn" class="auth-stitch-gold-btn">${_at('Send Reset Link')} &rarr;</button>
                 <button type="button" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Back to Sign In')}</button>
               </form>
@@ -414,7 +451,7 @@
                   ${!isSignup ? `<button type="button" class="auth-stitch-forgot" onclick="window.Auth.setCloudAuthTab('forgot')">${_at('Forgot password?')}</button>` : ''}
                 </div>
                 <div class="auth-stitch-pw-wrap">
-                  <input type="password" id="cloudAuthPassword" class="auth-stitch-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" aria-describedby="cloudAuthError" required />
+                  <input type="password" id="cloudAuthPassword" class="auth-stitch-input" placeholder="${_at(isSignup ? 'At least 8 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="8" aria-describedby="cloudAuthError" required />
                   <button type="button" id="cloudAuthTogglePw" class="auth-stitch-eye" aria-label="Show password" onclick="window.Auth.toggleCloudPassword()">${_eyeSvg(false)}</button>
                 </div>
               </div>
@@ -422,7 +459,7 @@
               ${isSignup ? `
               <div class="auth-stitch-field">
                 <label for="cloudAuthConfirm">${_at('Confirm Password')}</label>
-                <input type="password" id="cloudAuthConfirm" class="auth-stitch-input" placeholder="${_at('Re-enter password')}" autocomplete="new-password" minlength="6" aria-describedby="cloudAuthError" required />
+                <input type="password" id="cloudAuthConfirm" class="auth-stitch-input" placeholder="${_at('Re-enter password')}" autocomplete="new-password" minlength="8" aria-describedby="cloudAuthError" required />
               </div>` : ''}
 
               <label class="auth-stitch-remember">
@@ -430,6 +467,7 @@
                 <span>${_at('Keep me signed in on this device')}</span>
               </label>
 
+              ${_turnstileContainerHtml()}
               <div id="cloudAuthError" class="auth-error-msg" role="alert" aria-live="assertive" style="display:none;"></div>
               <div id="cloudAuthSuccess" class="auth-success-msg" role="status" aria-live="polite" style="display:none;"></div>
 
@@ -727,9 +765,16 @@
       if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
       if (okEl) { okEl.style.display = 'none'; okEl.textContent = ''; }
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at('Sending…'); }
-      const res = await window.CloudSync.resetPassword(emailEl.value.trim());
+      const captchaToken = _getTurnstileToken();
+      if (_getTurnstileSiteKey() && !captchaToken) {
+        if (errEl) { errEl.textContent = _at('Please complete the human verification challenge and try again.'); errEl.style.display = 'block'; }
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at('Send Reset Link'); }
+        return;
+      }
+      const res = await window.CloudSync.resetPassword(emailEl.value.trim(), captchaToken || undefined);
       if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at('Send Reset Link'); }
       if (!res || !res.ok) {
+        _resetTurnstile();
         if (errEl) { errEl.textContent = (res && res.error) || _at('Could not send reset email.'); errEl.style.display = 'block'; }
         return;
       }
@@ -796,12 +841,19 @@
         if (typeof window.saveState === 'function') window.saveState();
       }
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at(mode === 'signup' ? 'Creating account…' : 'Signing in…'); }
+      const captchaToken = _getTurnstileToken();
+      if (_getTurnstileSiteKey() && !captchaToken) {
+        if (errEl) { errEl.textContent = _at('Please complete the human verification challenge and try again.'); errEl.style.display = 'block'; }
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at(mode === 'signup' ? 'Create Account & Start' : 'Sign In & Sync'); }
+        return;
+      }
 
       const res = mode === 'signup'
-        ? await window.CloudSync.signUp(email, password)
-        : await window.CloudSync.signIn(email, password);
+        ? await window.CloudSync.signUp(email, password, captchaToken || undefined)
+        : await window.CloudSync.signIn(email, password, captchaToken || undefined);
 
       if (!res || !res.ok) {
+        _resetTurnstile();
         if (errEl) { errEl.textContent = (res && res.error) || _at('Authentication failed.'); errEl.style.display = 'block'; }
         if (btnEl) { btnEl.disabled = false; btnEl.textContent = _at(mode === 'signup' ? 'Create Account & Start' : 'Sign In & Sync'); }
         return;
