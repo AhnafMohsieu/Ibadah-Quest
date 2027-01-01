@@ -308,10 +308,10 @@
           <form onsubmit="event.preventDefault(); window.Auth.submitNewPassword();" class="auth-security-form" style="text-align:start;">
             <div class="auth-field" style="margin-bottom:12px;">
               <label for="cloudNewPassword" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;color:var(--text);">${_at('New Password')}</label>
-              <input type="password" id="cloudNewPassword" class="auth-text-input" placeholder="${_at('At least 6 characters')}" autocomplete="new-password" minlength="6" required style="width:100%;" />
+              <input type="password" id="cloudNewPassword" class="auth-text-input" placeholder="${_at('At least 6 characters')}" autocomplete="new-password" minlength="6" aria-describedby="cloudAuthError" required style="width:100%;" />
             </div>
-            <div id="cloudAuthError" class="auth-error-msg" style="display:none;margin-bottom:10px;"></div>
-            <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;margin-bottom:10px;"></div>
+            <div id="cloudAuthError" class="auth-error-msg" role="alert" aria-live="assertive" style="display:none;margin-bottom:10px;"></div>
+            <div id="cloudAuthSuccess" class="auth-success-msg" role="status" aria-live="polite" style="display:none;margin-bottom:10px;"></div>
             <div class="auth-actions">
               <button type="submit" id="cloudAuthSubmitBtn" class="auth-btn auth-btn-primary" style="width:100%;">${_at('Update Password')}</button>
             </div>
@@ -327,7 +327,7 @@
     if (isForgot) {
       container.innerHTML = `
         <div class="auth-stitch-frame">
-          <header class="auth-stitch-crest">
+          <div class="auth-stitch-crest">
             <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
             <div class="intro-crest-gradient" aria-hidden="true"></div>
             <div class="auth-stitch-crest-inner">
@@ -338,8 +338,8 @@
                 <p class="auth-stitch-bismillah" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
               </div>
             </div>
-          </header>
-          <main class="auth-stitch-main">
+          </div>
+          <div class="auth-stitch-main">
             <section class="auth-stitch-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
               <div class="auth-stitch-heading">
                 <h2 id="authLoginTitle">${_at('Reset Password')}</h2>
@@ -348,15 +348,15 @@
               <form onsubmit="event.preventDefault(); window.Auth.submitPasswordReset();" class="auth-stitch-form">
                 <div class="auth-stitch-field">
                   <label for="cloudAuthEmail">${_at('Email')}</label>
-                  <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" required />
+                  <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" aria-describedby="cloudAuthError" required />
                 </div>
-                <div id="cloudAuthError" class="auth-error-msg" style="display:none;"></div>
-                <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;"></div>
+                <div id="cloudAuthError" class="auth-error-msg" role="alert" aria-live="assertive" style="display:none;"></div>
+                <div id="cloudAuthSuccess" class="auth-success-msg" role="status" aria-live="polite" style="display:none;"></div>
                 <button type="submit" id="cloudAuthSubmitBtn" class="auth-stitch-gold-btn">${_at('Send Reset Link')} &rarr;</button>
                 <button type="button" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.setCloudAuthTab('signin')">${_at('Back to Sign In')}</button>
               </form>
             </section>
-          </main>
+          </div>
         </div>
       `;
       return;
@@ -364,7 +364,7 @@
 
     let h = `
       <div class="auth-stitch-frame">
-        <header class="auth-stitch-crest">
+        <div class="auth-stitch-crest">
           <img src="assets/stitch/hero-courtyard.jpg" alt="" class="intro-crest-bg" aria-hidden="true" decoding="async">
           <div class="intro-crest-gradient" aria-hidden="true"></div>
           <div class="auth-stitch-crest-inner">
@@ -382,9 +382,9 @@
               <p class="auth-stitch-bismillah" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
             </div>
           </div>
-        </header>
+        </div>
 
-        <main class="auth-stitch-main">
+        <div class="auth-stitch-main">
           <section class="auth-stitch-card" role="dialog" aria-modal="true" aria-labelledby="authLoginTitle">
             <div class="auth-stitch-heading">
               <h2 id="authLoginTitle">${_at(isSignup ? 'Create your account' : 'Welcome to the Sanctuary')}</h2>
@@ -405,7 +405,7 @@
 
               <div class="auth-stitch-field">
                 <label for="cloudAuthEmail">${_at('Email')}</label>
-                <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" required />
+                <input type="email" id="cloudAuthEmail" class="auth-stitch-input" placeholder="you@example.com" autocomplete="email" aria-describedby="cloudAuthError" required />
               </div>
 
               <div class="auth-stitch-field">
@@ -414,7 +414,7 @@
                   ${!isSignup ? `<button type="button" class="auth-stitch-forgot" onclick="window.Auth.setCloudAuthTab('forgot')">${_at('Forgot password?')}</button>` : ''}
                 </div>
                 <div class="auth-stitch-pw-wrap">
-                  <input type="password" id="cloudAuthPassword" class="auth-stitch-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" required />
+                  <input type="password" id="cloudAuthPassword" class="auth-stitch-input" placeholder="${_at(isSignup ? 'At least 6 characters' : 'Your password')}" autocomplete="${isSignup ? 'new-password' : 'current-password'}" minlength="6" aria-describedby="cloudAuthError" required />
                   <button type="button" id="cloudAuthTogglePw" class="auth-stitch-eye" aria-label="Show password" onclick="window.Auth.toggleCloudPassword()">${_eyeSvg(false)}</button>
                 </div>
               </div>
@@ -422,7 +422,7 @@
               ${isSignup ? `
               <div class="auth-stitch-field">
                 <label for="cloudAuthConfirm">${_at('Confirm Password')}</label>
-                <input type="password" id="cloudAuthConfirm" class="auth-stitch-input" placeholder="${_at('Re-enter password')}" autocomplete="new-password" minlength="6" required />
+                <input type="password" id="cloudAuthConfirm" class="auth-stitch-input" placeholder="${_at('Re-enter password')}" autocomplete="new-password" minlength="6" aria-describedby="cloudAuthError" required />
               </div>` : ''}
 
               <label class="auth-stitch-remember">
@@ -430,8 +430,8 @@
                 <span>${_at('Keep me signed in on this device')}</span>
               </label>
 
-              <div id="cloudAuthError" class="auth-error-msg" style="display:none;"></div>
-              <div id="cloudAuthSuccess" class="auth-success-msg" style="display:none;"></div>
+              <div id="cloudAuthError" class="auth-error-msg" role="alert" aria-live="assertive" style="display:none;"></div>
+              <div id="cloudAuthSuccess" class="auth-success-msg" role="status" aria-live="polite" style="display:none;"></div>
 
               <button type="submit" id="cloudAuthSubmitBtn" class="auth-stitch-gold-btn">
                 <span>${_at(isSignup ? 'Create Account & Begin' : 'Sign In & Begin Quest')}</span>
@@ -464,7 +464,7 @@
               <span>${_at('Encrypted cloud backup powered by Supabase.')}</span>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     `;
 

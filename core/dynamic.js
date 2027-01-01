@@ -250,7 +250,7 @@ function renderAll() {
         <div class="iq-hq-head">
           <div class="iq-hq-title-wrap">
             <span class="iq-hq-ico" aria-hidden="true">${iqIcon('scroll')}</span>
-            <h3 class="iq-hq-title">${_escD(_tr('Daily Quests', 'Daily Quests'))}</h3>
+            <h2 class="iq-hq-title">${_escD(_tr('Daily Quests', 'Daily Quests'))}</h2>
             <span class="iq-num-pill iq-tabular">${_fmtN(doneCount)} / ${_fmtN(daily.length)}</span>
           </div>
         </div>

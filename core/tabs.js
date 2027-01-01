@@ -157,7 +157,9 @@
     document.querySelectorAll(sel).forEach(function(el) {
       var isMatch = el.getAttribute('data-cat') === catId || (!!clickedBtn && el === clickedBtn);
       el.classList.toggle('active', isMatch);
-      el.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      if (el.getAttribute('role') === 'tab') {
+        el.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      }
       if (isMatch) {
         el.setAttribute('aria-current', 'page');
         if (el.classList && el.classList.contains('bnav-btn')) activeBnav = el;

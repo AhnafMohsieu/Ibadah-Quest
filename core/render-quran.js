@@ -549,7 +549,7 @@
       const footText = minsLeft > 0
         ? (_fmtN(minsLeft) + ' ' + window.escapeHTML(_tr('min left for +40 XP', 'min left for +40 XP')))
         : window.escapeHTML(_tr('Daily Quran goal complete!', 'Daily Quran goal complete!'));
-      html += `<article class="iq-quran-continue-card" role="button" tabindex="0" onclick="App.openQuranSurah(${lastS.n})">
+      html += `<div class="iq-quran-continue-card" role="button" tabindex="0" onclick="App.openQuranSurah(${lastS.n})">
         <img class="iq-hero-banner" src="assets/stitch/hero-quran-arch.jpg" alt="" decoding="async">
         <div class="iq-qc-body">
           <div class="iq-qc-top">
@@ -564,7 +564,7 @@
             <span class="iq-qc-resume-btn"><span>${window.escapeHTML(_tr('Resume reading', 'Resume reading'))}</span></span>
           </div>
         </div>
-      </article>`;
+      </div>`;
     }
 
     const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];

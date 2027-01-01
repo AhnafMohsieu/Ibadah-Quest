@@ -423,7 +423,8 @@ html[lang="ar"] {
 
 html[data-theme="dark"] {
   --sc-primary: #127442;
-  --sc-primary-container: #1B8F54;
+  --sc-primary-text: #7EE8AC;
+  --sc-primary-container: #146C3E;
   --sc-primary-lip: #0A4728;
   --sc-emerald-tint: #102D20;
   --sc-emerald-ink: #7EE8AC;
@@ -448,7 +449,8 @@ html[data-theme="dark"] {
 html[data-theme="night"],
 html[data-theme="oled"] {
   --sc-primary: #127442;
-  --sc-primary-container: #1B8F54;
+  --sc-primary-text: #7EE8AC;
+  --sc-primary-container: #146C3E;
   --sc-primary-lip: #083B20;
   --sc-emerald-tint: #0C261C;
   --sc-emerald-ink: #7EE8AC;

@@ -130,7 +130,7 @@
 .iq-ci-track { height: 8px; border-radius: 9999px; background: var(--sc-surface-container, #EBEFE8); overflow: hidden; display: flex; }
 .iq-ci-seg.ontime { background: var(--sc-primary, #005F34); height: 100%; }
 .iq-ci-seg.qada { background: #D97706; height: 100%; }
-.iq-ci-val { font-size: var(--fs-xs); font-weight: 700; text-align: end; color: var(--sc-primary, #005F34); }
+.iq-ci-val { font-size: var(--fs-xs); font-weight: 700; text-align: end; color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 .iq-ci-nudge {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   padding: 10px 12px; border-radius: 14px; background: var(--sc-surface-low, #F0F5ED);
@@ -164,7 +164,7 @@
   padding: 6px 4px; border-radius: 10px; text-align: center; font-size: var(--fs-xs); font-weight: 700;
   background: var(--sc-surface-low, #F0F5ED); color: var(--sc-on-surface-variant, #3F4940);
 }
-.iq-mc-day.visited { background: var(--sc-emerald-tint, #D7F9E0); color: var(--sc-primary, #005F34); }
+.iq-mc-day.visited { background: var(--sc-emerald-tint, #D7F9E0); color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 .iq-mc-form-title { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-sm); font-weight: 800; margin-bottom: 10px; }
 .iq-xp-chip, .iq-ch-pill {
   font-size: var(--fs-xs); font-weight: 700; padding: 3px 9px; border-radius: 9999px;
@@ -196,7 +196,7 @@
 .iq-audio-btn {
   width: 34px; height: 34px; border-radius: 9999px;
   border: 1.5px solid var(--sc-outline-variant, #BECABE);
-  background: var(--sc-surface-low, #F0F5ED); color: var(--sc-primary, #005F34);
+  background: var(--sc-surface-low, #F0F5ED); color: var(--sc-primary-text, var(--sc-primary, #005F34));
   font-size: var(--fs-sm); font-weight: 800; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
@@ -261,7 +261,7 @@
   background: #FFF8E6; border: 1.5px solid #E5C878; color: #5C3D00; font-size: var(--fs-sm); font-weight: 700;
 }
 .seasonal-multiplier { background: #D97706; color: #FFFFFF; padding: 2px 8px; border-radius: 9999px; font-size: var(--fs-xs); }
-.iq-timer-display { font-weight: 800; color: var(--sc-primary, #005F34); text-align: center; }
+.iq-timer-display { font-weight: 800; color: var(--sc-primary-text, var(--sc-primary, #005F34)); text-align: center; }
 .iq-timer-sublabel { font-size: var(--fs-sm); color: var(--sc-on-surface-variant, #3F4940); text-align: center; margin-bottom: 10px; }
 .iq-names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .iq-khatam-bar-wrap {
@@ -280,13 +280,13 @@
 .btn-danger { padding: 10px 14px; border-radius: 12px; border: 1.5px solid #FCA5A5; background: #FEE2E2; color: #991B1B; font-weight: 700; cursor: pointer; }
 .iq-setting-sub { font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); margin-top: 2px; }
 .iq-privacy-card { padding: 12px; border-radius: 14px; background: var(--sc-surface-low, #F0F5ED); font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); }
-.iq-rhythm-count { font-size: var(--fs-xs); font-weight: 700; color: var(--sc-primary, #005F34); }
+.iq-rhythm-count { font-size: var(--fs-xs); font-weight: 700; color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 .pt-icon { display: inline-flex; align-items: center; }
 .pt-name { font-weight: 700; color: var(--sc-on-surface, #181D18); }
 .pt-sub { font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); }
-.pt-time { font-weight: 700; color: var(--sc-primary, #005F34); }
+.pt-time { font-weight: 700; color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 .iq-qibla-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.iq-qibla-bearing { font-weight: 800; color: var(--sc-primary, #005F34); }
+.iq-qibla-bearing { font-weight: 800; color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 
 /* Active controls, Journeys rings/insights, Showcase, Smart Insights, Daily Summary, Level-Up & Zakat */
 .iq-pt-select {
@@ -344,7 +344,7 @@
   width: 100%;
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--sc-primary, #005F34);
+  color: var(--sc-primary-text, var(--sc-primary, #005F34));
   margin-bottom: 8px;
 }
 .journey-insights { margin-top: 12px; }
@@ -363,7 +363,7 @@
 .journey-insight-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .journey-insight-name { font-size: var(--fs-sm); font-weight: 700; color: var(--sc-on-surface, #181D18); }
 .journey-insight-progress { font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); }
-.journey-insight-pace { font-size: var(--fs-xs); font-weight: 700; color: var(--sc-primary, #005F34); }
+.journey-insight-pace { font-size: var(--fs-xs); font-weight: 700; color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 
 .showcase-remove {
   position: absolute;
@@ -393,7 +393,7 @@
 }
 .showcase-name { font-weight: 700; font-size: var(--fs-sm); color: var(--sc-on-surface, #181D18); }
 .showcase-desc { font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); line-height: 1.35; }
-.showcase-empty-icon { color: var(--sc-primary, #005F34); width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.showcase-empty-icon { color: var(--sc-primary-text, var(--sc-primary, #005F34)); width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .showcase-empty-icon img, .showcase-empty-icon svg { width: 32px; height: 32px; object-fit: contain; display: block; }
 .showcase-unlocked h4 { font-size: var(--fs-sm); font-weight: 700; margin: 12px 0 8px; color: var(--sc-on-surface, #181D18); }
 .showcase-unlocked-list { display: flex; flex-direction: column; gap: 8px; }
@@ -438,7 +438,7 @@
 }
 .insight-item.insight-suggestion { background: #FFF8E6; border-color: #E5C878; }
 .insight-item.insight-prediction { background: #ECFDF3; border-color: #A7F3D0; }
-.insight-icon { color: var(--sc-primary, #005F34); flex-shrink: 0; display: inline-flex; margin-top: 1px; }
+.insight-icon { color: var(--sc-primary-text, var(--sc-primary, #005F34)); flex-shrink: 0; display: inline-flex; margin-top: 1px; }
 .insight-text { font-size: var(--fs-sm); line-height: 1.45; color: var(--sc-on-surface, #181D18); font-weight: 600; }
 
 .daily-summary {
@@ -457,7 +457,7 @@
 .ds-title { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--iq-font-display, 'Fredoka', sans-serif); font-size: var(--fs-lg); font-weight: 700; color: var(--sc-on-surface, #181D18); }
 .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .ds-stat { background: var(--sc-surface-low, #F0F5ED); border-radius: 14px; padding: 10px 8px; }
-.ds-val { font-family: var(--iq-font-display, 'Fredoka', sans-serif); font-size: var(--fs-lg); font-weight: 700; color: var(--sc-primary, #005F34); }
+.ds-val { font-family: var(--iq-font-display, 'Fredoka', sans-serif); font-size: var(--fs-lg); font-weight: 700; color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 .ds-label { font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase; color: var(--sc-on-surface-variant, #3F4940); margin-top: 2px; }
 .ds-quote { font-size: var(--fs-xs); line-height: 1.45; color: var(--sc-on-surface-variant, #3F4940); font-style: italic; background: var(--sc-surface-container, #EBEFE8); border-radius: 12px; padding: 10px 12px; }
 .ds-close {
@@ -485,7 +485,7 @@
   border-radius: 9999px;
   border: 1.5px solid var(--sc-outline-variant, #BECABE);
   background: var(--sc-surface-lowest, #FFFFFF);
-  color: var(--sc-primary, #005F34);
+  color: var(--sc-primary-text, var(--sc-primary, #005F34));
   font-size: var(--fs-xs);
   font-weight: 800;
   font-family: Georgia, serif;
@@ -527,11 +527,11 @@
   overflow-y: auto;
   text-align: start;
 }
-.iq-qada-surah-head { font-size: var(--fs-sm); font-weight: 800; color: var(--sc-primary, #005F34); margin-bottom: 8px; }
+.iq-qada-surah-head { font-size: var(--fs-sm); font-weight: 800; color: var(--sc-primary-text, var(--sc-primary, #005F34)); margin-bottom: 8px; }
 .iq-qada-verse-item { padding: 8px 0; border-top: 1px solid var(--sc-outline-variant, #BECABE); }
 .iq-qada-verse-item:first-of-type { border-top: none; padding-top: 0; }
 .iq-qada-verse-ar { font-family: var(--iq-font-quran, 'Amiri Quran', serif); font-size: var(--fs-xl); line-height: 1.8; color: var(--sc-on-surface, #181D18); text-align: right; }
-.iq-qada-verse-num { font-size: var(--fs-sm); color: var(--sc-primary, #005F34); }
+.iq-qada-verse-num { font-size: var(--fs-sm); color: var(--sc-primary-text, var(--sc-primary, #005F34)); }
 .iq-qada-verse-roman { font-size: var(--fs-xs); font-style: italic; color: var(--sc-on-surface-variant, #3F4940); margin-top: 4px; }
 .iq-qada-verse-en { font-size: var(--fs-xs); color: var(--sc-on-surface, #181D18); margin-top: 4px; line-height: 1.45; }
 .iq-qada-surah-empty { font-size: var(--fs-xs); color: var(--sc-on-surface-variant, #3F4940); }
