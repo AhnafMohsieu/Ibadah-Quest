@@ -288,6 +288,17 @@
       _confirmDialog('Reset All Progress?', 'This permanently deletes your logs, streaks, XP, and settings on this device.', 'Reset All', _performResetAll, true);
     }
 
+    function _clearContentCaches() {
+      var cacheApi = (win && win.caches) || (typeof caches !== 'undefined' ? caches : null);
+      if (cacheApi && typeof cacheApi.delete === 'function') {
+        try { cacheApi.delete('iq-cdn-v2').catch(function() {}); } catch (e) {}
+      }
+      var idb = (win && win.indexedDB) || (typeof indexedDB !== 'undefined' ? indexedDB : null);
+      if (idb && typeof idb.deleteDatabase === 'function') {
+        try { idb.deleteDatabase('iq-content-cache'); } catch (e) {}
+      }
+    }
+
     function deleteAllUserData() {
       _confirmDialog(
         'Delete All On-Device & Cloud Data?',
@@ -295,10 +306,26 @@
         'Delete Everything',
         async function() {
           var cloudSync = _getCloudSync();
-          if (cloudSync && typeof cloudSync.deleteCloudState === 'function') {
-            try { await cloudSync.deleteCloudState(); } catch (e) {}
+          var hasCloudUser = !!(cloudSync && (typeof cloudSync.getCachedUser !== 'function' || cloudSync.getCachedUser()));
+          var cloudAuthRetained = false;
+          if (hasCloudUser && typeof cloudSync.deleteCloudState === 'function') {
+            var delRes;
+            try {
+              delRes = await cloudSync.deleteCloudState();
+            } catch (e) {
+              delRes = { ok: false, error: (e && e.message) || 'Cloud deletion failed' };
+            }
+            if (!delRes || !delRes.ok) {
+              var errText = (delRes && delRes.error) || 'network error';
+              if (typeof console !== 'undefined' && console.warn) {
+                console.warn('[DataTransfer] Aborted local wipe because cloud deletion failed:', errText);
+              }
+              _toast(_icon('alert-triangle'), 'Could not delete cloud data (' + errText + '). Local data was kept — please try again.', false, 4500);
+              return { ok: false, cloudError: errText };
+            }
+            cloudAuthRetained = !!delRes.authRetained;
           }
-          if (cloudSync && typeof cloudSync.signOut === 'function') {
+          if (hasCloudUser && typeof cloudSync.signOut === 'function') {
             try { await cloudSync.signOut(); } catch (e) {}
           }
           var ls = _getLs();
@@ -312,6 +339,7 @@
             try { ls.removeItem('iq_intro_seen'); } catch (e) {}
           }
           _clearUserSensitiveArtifacts();
+          _clearContentCaches();
           var storage = _getStorage();
           if (storage && storage.destroy) {
             try { storage.destroy(_getUser()).catch(function() {}); } catch (e) {}
@@ -323,7 +351,12 @@
           _applyTheme();
           _renderAll();
           showWelcomeOverlay();
-          _toast(_icon('check'), 'All personal worship data cleared', false, 2600);
+          if (cloudAuthRetained) {
+            _toast(_icon('info'), 'Cloud records & local data cleared. Your login account is still active — delete it via support if needed.', false, 4500);
+          } else {
+            _toast(_icon('check'), 'All personal worship data cleared', false, 2600);
+          }
+          return { ok: true, authRetained: cloudAuthRetained };
         },
         true
       );
@@ -378,6 +411,10 @@
       try {
         var zi = JSON.parse(ls.getItem('iq_zakat_inputs') || 'null');
         if (zi && typeof zi === 'object' && !Array.isArray(zi)) data.iq_zakat_inputs = zi;
+      } catch (e) {}
+      try {
+        var cer = JSON.parse(ls.getItem('iq_content_error_reports') || 'null');
+        if (Array.isArray(cer) && cer.length) data.iq_content_error_reports = cer;
       } catch (e) {}
       return data;
     }

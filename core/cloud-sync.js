@@ -5,6 +5,13 @@
   var TABLE_NAME = 'user_states';
   var LAST_SYNC_PREFIX = 'iq_cloud_last_sync_';
   var ONLINE_ONLY = true;
+  var ALLOWED_THEMES = { light: true, dark: true, night: true, system: true };
+
+  function _isMissingFunctionError(err) {
+    if (!err) return false;
+    var msg = String(err.message || err.code || '');
+    return msg.indexOf('PGRST202') !== -1 || msg.indexOf('42883') !== -1 || msg.indexOf('Could not find the function') !== -1 || msg.indexOf('does not exist') !== -1;
+  }
 
   function hasMeaningfulLocalData(state) {
     if (!state || typeof state !== 'object') return false;
@@ -186,15 +193,15 @@
       try {
         var pRes = await client.from('profiles').upsert({
           user_id: user.id,
-          display_name: String(state.name || ''),
-          avatar: String(state.avatar || ''),
+          display_name: String(state.name || '').slice(0, 120),
+          avatar: String(state.avatar || '').slice(0, 128),
           xp: Math.max(0, Number(state.xp) || 0),
           level: Math.max(1, Number(state.lv) || 1),
           current_streak: Math.max(0, Number(state.cs) || 0),
           best_streak: Math.max(0, Number(state.bs) || 0),
           perfect_days: Math.max(0, Number(state.pd) || 0),
           total_prayers: Math.max(0, Number(state.tp) || 0),
-          theme: String(state.theme || 'light'),
+          theme: ALLOWED_THEMES[state.theme] ? state.theme : 'light',
           updated_at: nowIso
         }, { onConflict: 'user_id' });
         if (pRes && pRes.error) {
@@ -231,19 +238,19 @@
           var byId = Object.create(null);
           state.dhikrSessions.slice(-10).forEach(function(s, idx) {
             var preset = (catalog && s && s.dhikrId != null && catalog[Number(s.dhikrId) % catalog.length]) || null;
-            var rowId = String((s && s.id) || ((s && s.ts) ? ('ts_' + s.ts + '_' + idx) : ('sess_' + idx)));
+            var rowId = String((s && s.id) || ((s && s.ts) ? ('ts_' + s.ts + '_' + idx) : ('sess_' + idx))).slice(0, 128) || ('sess_' + idx);
             var phraseVal = String(
               (s && (s.phrase || s.name || s.transliteration)) ||
               (preset && (preset.transliteration || preset.arabic || preset.english)) ||
               (s && s.dhikrId != null ? ('dhikr_' + s.dhikrId) : '') ||
               rowId
-            );
+            ).slice(0, 200);
             byId[rowId] = {
               user_id: user.id,
               id: rowId,
               phrase: phraseVal,
-              count: Math.max(0, Number(s && s.count) || 0),
-              target: Math.max(1, Number(s && s.target) || 33),
+              count: Math.min(1000000, Math.max(0, Math.floor(Number(s && s.count) || 0))),
+              target: Math.min(1000000, Math.max(1, Math.floor(Number(s && s.target) || 33))),
               completed_at: (s && s.ts) ? new Date(s.ts).toISOString() : nowIso
             };
           });
@@ -471,14 +478,46 @@
     async function deleteCloudState() {
       var client = auth.ensureClient();
       var user = auth.getCachedUser();
-      if (!client || !user || !user.id) return { ok: false };
+      if (!client || !user || !user.id) return { ok: false, error: 'Not signed in or cloud client unavailable.' };
       try {
-        var res = await client.from(tableName).delete().eq('user_id', user.id);
+        if (typeof client.rpc === 'function') {
+          var rpcRes = await client.rpc('delete_my_account');
+          if (!rpcRes || !rpcRes.error) {
+            _lsDel(lastSyncPrefix + user.id);
+            return { ok: true, mode: 'account_rpc' };
+          }
+          if (!_isMissingFunctionError(rpcRes.error)) {
+            var rpcErr = rpcRes.error.message || 'Account deletion failed';
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('[CloudSync] Account delete RPC failed:', rpcErr);
+            }
+            return { ok: false, error: rpcErr };
+          }
+        }
+        var tables = [tableName, 'profiles', 'daily_logs', 'dhikr_sessions'];
+        for (var i = 0; i < tables.length; i++) {
+          var t = tables[i];
+          var res = await client.from(t).delete().eq('user_id', user.id);
+          if (res && res.error) {
+            if (t !== tableName && _isMissingRelationError(res.error)) continue;
+            var tErr = res.error.message || ('Failed deleting ' + t);
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('[CloudSync] Cloud delete failed on ' + t + ':', tErr);
+            }
+            return { ok: false, error: tErr };
+          }
+        }
         _lsDel(lastSyncPrefix + user.id);
-        if (res.error) return { ok: false, error: res.error.message };
-        return { ok: true };
+        if (typeof console !== 'undefined' && console.warn) {
+          console.warn('[CloudSync] delete_my_account RPC unavailable; deleted tables only, auth.users retained');
+        }
+        return { ok: true, mode: 'tables_only', authRetained: true };
       } catch (e) {
-        return { ok: false, error: e && e.message };
+        var msg = (e && e.message) || 'Account deletion failed';
+        if (typeof console !== 'undefined' && console.warn) {
+          console.warn('[CloudSync] Account delete exception:', msg);
+        }
+        return { ok: false, error: msg };
       }
     }
 
