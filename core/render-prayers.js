@@ -147,6 +147,24 @@
         Isha: toSlot(pt.isha),
         _source: 'offline-adhan'
       };
+      var orderKeys = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+      var prevM = -1;
+      for (var oi = 0; oi < orderKeys.length; oi++) {
+        var slot = res[orderKeys[oi]];
+        if (!slot) {
+          if (Math.abs(st.lat) > 60) res._polarOrderWarning = true;
+          continue;
+        }
+        var curM = slot.h * 60 + slot.m;
+        if (prevM !== -1 && curM <= prevM) {
+          res._polarOrderWarning = true;
+          break;
+        }
+        prevM = curM;
+      }
+      if (res._polarOrderWarning && typeof console !== 'undefined' && console.warn) {
+        console.warn('[Prayers] Non-monotonic polar prayer times detected for lat=' + st.lat);
+      }
       // Optional manual mosque congregation overrides if set in valid HH:MM
       if (st.mosqueTimes) {
         ['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(function(name) {
@@ -547,6 +565,13 @@
     });
   }
 
+  function _isDayZeroUser() {
+    if (typeof S === 'undefined' || !S) return false;
+    var tk = (typeof today === 'function') ? today() : '';
+    if (S.joinDate && tk && S.joinDate === tk) return true;
+    return !S.joinDate && (Number(S.tp) || 0) === 0;
+  }
+
   function _renderPrayerTapSheetBody() {
     const sheet = document.getElementById('iqPrayerTapSheet');
     if (!sheet || !_activeTapPrayerId) return;
@@ -565,6 +590,8 @@
     const d = !!raw, isQada = raw === 'qada';
     const endSlot = refTimes && _endKey[p.id] ? (refTimes[_endKey[p.id]] || (p.id === 'fajr' ? refTimes.Dhuhr : null)) : null;
     const isMissed = !d && !!(endSlot && typeof endSlot.h === 'number' && nowMins >= (endSlot.h * 60 + endSlot.m));
+    const isDayZero = _isDayZeroUser();
+    const showMissed = isMissed && !isDayZero;
     const isNext = !!(nextInfo && !nextInfo.isTomorrow && nextInfo.name.toLowerCase() === p.id && !d);
     const nm = tr((f && p.id === 'dhuhr') ? p.fri.name : p.name);
     let xp = (typeof getDailyPrayerXp === 'function') ? getDailyPrayerXp(p.id, f) : ((f && p.id === 'dhuhr' && p.fri) ? p.fri.xp : p.xp);
@@ -584,8 +611,8 @@
 
     const allCoreDone = doneCore >= coreSegs.length && d;
     const isPartial = !isQada && doneCore > 0 && !allCoreDone;
-    const stateKey = isQada ? 'qada' : (allCoreDone ? 'done' : (isPartial ? 'partial' : (isMissed ? 'missed' : (isNext ? 'now' : 'pending'))));
-    const badgeLabel = isQada ? tr('Qada') : (allCoreDone ? tr('Completed') : (isPartial ? tr('Partial') : (isMissed ? tr('Missed') : (isNext ? tr('Now') : tr('Upcoming')))));
+    const stateKey = isQada ? 'qada' : (allCoreDone ? 'done' : (isPartial ? 'partial' : (showMissed ? 'missed' : (isNext ? 'now' : 'pending'))));
+    const badgeLabel = isQada ? tr('Qada') : (allCoreDone ? tr('Completed') : (isPartial ? tr('Partial') : (showMissed ? tr('Missed') : (isMissed ? tr('Earlier') : (isNext ? tr('Now') : tr('Upcoming'))))));
     const timeSub = isQada ? `${liveTime} · ${tr('Logged as Qada')}` : (allCoreDone ? `${liveTime} · ${tr('Completed on time')}` : (isPartial ? `${liveTime} · ${tr('Partial progress')}` : (isMissed ? `${liveTime} · ${tr('Time passed')}` : `${liveTime} · ${tr('Current prayer')}`)));
     const xpText = isQada ? `+${nfmt(qadaXp)} ${tr('Qada XP')}` : (allCoreDone ? `+${nfmt(xp)} ${tr('XP earned')}` : (isMissed ? `+${nfmt(qadaXp)} ${tr('Qada XP')}` : `+${nfmt(xp)} ${tr('XP locked')}`));
     const progHint = allCoreDone ? tr('Unlocked!') : (isQada ? tr('Qada unlocked') : (isMissed ? `${tr('Unlocks')} +${nfmt(qadaXp)} ${tr('Qada XP')}` : `${tr('Unlocks')} +${nfmt(xp)} XP`));
@@ -700,6 +727,7 @@
     const refTimes = cached || fallbackTimes;
     const nowDt = new Date();
     const nowMins = nowDt.getHours() * 60 + nowDt.getMinutes();
+    const isDayZero = _isDayZeroUser();
     const _endKey = { fajr: 'Sunrise', dhuhr: 'Asr', asr: 'Maghrib', maghrib: 'Isha' };
     const nextInfo = cached ? computeNextPrayer(cached) : null;
     const cards = PRAYERS.map(p => {
@@ -708,6 +736,7 @@
       const isQada = raw === 'qada';
       const endSlot = refTimes && _endKey[p.id] ? (refTimes[_endKey[p.id]] || (p.id === 'fajr' ? refTimes.Dhuhr : null)) : null;
       const isMissed = !d && !!(endSlot && typeof endSlot.h === 'number' && nowMins >= (endSlot.h * 60 + endSlot.m));
+      const showMissed = isMissed && !isDayZero;
       let baseNm = p.name;
       if (f && p.id === 'dhuhr') baseNm = p.fri.name;
       let xp = (typeof getDailyPrayerXp === 'function')
@@ -728,13 +757,14 @@
       const doneCore = segs.filter(s => s === 'fard' ? d : !!segDoneMap[s]).length;
       const allCoreDone = doneCore >= segs.length && d;
       const isPartial = !isQada && doneCore > 0 && !allCoreDone;
-      const cls = `card-item iq-strip-card${allCoreDone && !isQada ? ' done' : ''}${isPartial ? ' is-partial' : ''}${isQada ? ' qada' : ''}${isMissed && !isPartial ? ' missed' : ''}${isNext && !isPartial ? ' iq-next-prayer-card' : ''}`;
+      const cls = `card-item iq-strip-card${allCoreDone && !isQada ? ' done' : ''}${isPartial ? ' is-partial' : ''}${isQada ? ' qada' : ''}${showMissed && !isPartial ? ' missed' : ''}${isNext && !isPartial ? ' iq-next-prayer-card' : ''}`;
       const segDotsHtml = `<div class="iq-seg-dots" aria-hidden="true">${segs.map(s => `<span class="iq-seg-dot${(s === 'fard' ? d : !!segDoneMap[s]) ? ' done' : ''}${s === 'witr' ? ' is-witr' : ''}"></span>`).join('')}</div>`;
       const topBadge = isQada ? `<span class="iq-strip-badge is-qada">${safePrayerText(tr('QADA'))}</span>`
         : (allCoreDone ? `<span class="iq-strip-badge is-done">${safePrayerText(tr('DONE'))}</span>`
         : (isPartial ? `<span class="iq-strip-badge is-partial">${safePrayerText(tr('PARTIAL'))}</span>`
-        : (isMissed ? `<span class="iq-strip-badge is-missed">${safePrayerText(tr('MISSED'))}</span>`
-        : (isNext ? `<span class="iq-strip-badge is-now">${safePrayerText(tr('NOW'))}</span>` : ''))));
+        : (showMissed ? `<span class="iq-strip-badge is-missed">${safePrayerText(tr('MISSED'))}</span>`
+        : (isMissed ? `<span class="iq-strip-badge is-earlier" style="background:var(--surface-container-high,#e1eae7);color:var(--text2,#385752);">${safePrayerText(tr('EARLIER'))}</span>`
+        : (isNext ? `<span class="iq-strip-badge is-now">${safePrayerText(tr('NOW'))}</span>` : '')))));
       return `<button type="button" class="${cls}" data-prayer="${p.id}" aria-pressed="${d ? 'true' : 'false'}" onclick="window.openPrayerTapSheet('${p.id}')">` +
         topBadge +
         `<div class="card-icon">${iqIcon(p.id)}</div>` +
@@ -893,7 +923,10 @@
         <button type="button" class="iq-pill-btn" onclick="window.toggleQiblaCompass()">${safePrayerText(tr('Enable Live Compass'))}</button>
       </div>`;
 
-      el.innerHTML = controlsHtml + gridHtml + qiblaHtml;
+      const polarWarningHtml = times._polarOrderWarning
+        ? `<div role="alert" class="iq-polar-warning" style="margin:10px 0;padding:10px 12px;border-radius:var(--radius-sm);background:var(--warn-bg,#fff7e6);border:1px solid var(--warn,#c98a1c);color:var(--text,#151d1c);font-size:0.82rem;line-height:1.45;">${safePrayerText(tr('High-latitude polar times may be approximate or out of order on this date. Please follow your local masjid schedule or consult a scholar for nearest-city guidance.'))}</div>`
+        : '';
+      el.innerHTML = controlsHtml + polarWarningHtml + gridHtml + qiblaHtml;
     });
   }
 

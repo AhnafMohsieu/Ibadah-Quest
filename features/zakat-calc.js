@@ -83,15 +83,54 @@
     var curCode = (document.getElementById('zkCurrency') || {}).value || 'USD';
     var cur = CURRENCIES[curCode] || CURRENCIES.USD;
     var standard = (document.getElementById('zkStandard') || {}).value === 'gold' ? 'gold' : 'silver';
-    var gold = parseFloat((document.getElementById('zkGold') || {}).value) || 0;
-    var silver = parseFloat((document.getElementById('zkSilver') || {}).value) || 0;
-    var cash = parseFloat((document.getElementById('zkCash') || {}).value) || 0;
-    var invest = parseFloat((document.getElementById('zkInvest') || {}).value) || 0;
-    var business = parseFloat((document.getElementById('zkBusiness') || {}).value) || 0;
-    var debts = parseFloat((document.getElementById('zkDebts') || {}).value) || 0;
-    var liabilities = parseFloat((document.getElementById('zkLiabilities') || {}).value) || 0;
-    var goldPrice = parseFloat((document.getElementById('zkGoldPrice') || {}).value) || cur.defaultGold;
-    var silverPrice = parseFloat((document.getElementById('zkSilverPrice') || {}).value) || cur.defaultSilver;
+    var result = document.getElementById('zkResult');
+    var _showErr = function(msg) {
+      if (result) {
+        result.innerHTML = '<div role="alert" style="margin-top:12px;padding:12px;border-radius:var(--radius);background:var(--red-bg,#fdf2f2);border:1px solid var(--red,#c0392b);color:var(--red,#b91c1c);font-size:0.86rem;font-weight:600;">' + _esc(_zt(msg)) + '</div>';
+      }
+    };
+    var _readNum = function(id) {
+      var raw = (document.getElementById(id) || {}).value;
+      if (raw === undefined || raw === null || String(raw).trim() === '') return { empty: true, val: 0 };
+      var n = parseFloat(raw);
+      return { empty: false, val: n, invalid: !isFinite(n) };
+    };
+    var fields = {
+      zkGold: _readNum('zkGold'),
+      zkSilver: _readNum('zkSilver'),
+      zkCash: _readNum('zkCash'),
+      zkInvest: _readNum('zkInvest'),
+      zkBusiness: _readNum('zkBusiness'),
+      zkDebts: _readNum('zkDebts'),
+      zkLiabilities: _readNum('zkLiabilities'),
+      zkGoldPrice: _readNum('zkGoldPrice'),
+      zkSilverPrice: _readNum('zkSilverPrice')
+    };
+    var keys = Object.keys(fields);
+    for (var i = 0; i < keys.length; i++) {
+      var f = fields[keys[i]];
+      if (f.invalid || f.val < 0) {
+        _showErr('Please enter non-negative numbers only (no negative values).');
+        return;
+      }
+    }
+    var gold = Math.max(0, fields.zkGold.val);
+    var silver = Math.max(0, fields.zkSilver.val);
+    var cash = Math.max(0, fields.zkCash.val);
+    var invest = Math.max(0, fields.zkInvest.val);
+    var business = Math.max(0, fields.zkBusiness.val);
+    var debts = Math.max(0, fields.zkDebts.val);
+    var liabilities = Math.max(0, fields.zkLiabilities.val);
+    var goldPrice = fields.zkGoldPrice.val;
+    var silverPrice = fields.zkSilverPrice.val;
+    if ((standard === 'gold' || gold > 0) && (fields.zkGoldPrice.empty || goldPrice <= 0)) {
+      _showErr('Please enter a positive current gold price (greater than 0) per gram.');
+      return;
+    }
+    if ((standard === 'silver' || silver > 0) && (fields.zkSilverPrice.empty || silverPrice <= 0)) {
+      _showErr('Please enter a positive current silver price (greater than 0) per gram.');
+      return;
+    }
 
     var totalAssets = (gold * goldPrice) + (silver * silverPrice) + cash + invest + business + debts;
     var netWealth = Math.max(0, totalAssets - liabilities);
@@ -101,13 +140,12 @@
     var zakatDue = netWealth >= nisab ? netWealth * 0.025 : 0;
 
     var inputs = { zkCurrency: curCode, zkStandard: standard };
-    ['zkGold','zkSilver','zkCash','zkInvest','zkBusiness','zkDebts','zkLiabilities','zkGoldPrice','zkSilverPrice'].forEach(function(k) {
+    keys.forEach(function(k) {
       var inp = document.getElementById(k);
       if (inp) inputs[k] = inp.value;
     });
     try { localStorage.setItem('iq_zakat_inputs', JSON.stringify(inputs)); } catch (e) {}
 
-    var result = document.getElementById('zkResult');
     if (!result) return;
     var sym = _esc(cur.symbol);
     result.innerHTML = '<div style="margin-top:12px;padding:14px;border-radius:var(--radius);background:var(--bg-accent);border:1px solid var(--border);">' +
