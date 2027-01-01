@@ -841,6 +841,10 @@
         if (typeof window.saveState === 'function') window.saveState();
       }
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = _at(mode === 'signup' ? 'Creating account…' : 'Signing in…'); }
+      const remEl = document.getElementById('cloudAuthRemember');
+      if (typeof window.CloudSync.setPersistSession === 'function') {
+        window.CloudSync.setPersistSession(remEl ? !!remEl.checked : true);
+      }
       const captchaToken = _getTurnstileToken();
       if (_getTurnstileSiteKey() && !captchaToken) {
         if (errEl) { errEl.textContent = _at('Please complete the human verification challenge and try again.'); errEl.style.display = 'block'; }

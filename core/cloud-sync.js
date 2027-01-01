@@ -585,6 +585,7 @@
       deleteCloudState: deleteCloudState,
       healthCheck: healthCheck,
       hasMeaningfulLocalData: hasMeaningfulLocalData,
+      setPersistSession: function(remember) { return typeof auth.setPersistSession === 'function' ? auth.setPersistSession(remember) : undefined; },
       getCachedUser: auth.getCachedUser,
       getStatus: getStatus
     };

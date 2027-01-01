@@ -142,11 +142,11 @@
     const cur = S.dhikrCounters[idx] || 0;
     if (cur === 0) return;
     if (cur >= 5 && typeof window !== 'undefined' && typeof window.iqConfirmDialog === 'function') {
-      window.iqConfirmDialog('Reset current tasbih count (' + cur + ')?', function() {
+      window.iqConfirmDialog('Reset Tasbih?', 'Reset current tasbih count (' + cur + ')?', 'Reset', function() {
         S.dhikrCounters[idx] = 0;
         _flushSave();
         renderDhikrCounter();
-      });
+      }, true);
       return;
     }
     S.dhikrCounters[idx] = 0;

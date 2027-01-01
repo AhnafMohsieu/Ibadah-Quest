@@ -504,9 +504,17 @@
         if (typeof window.iqBackToIntroMain === 'function') window.iqBackToIntroMain();
         return true;
       }
+      var tourOv = document.getElementById('iqTourOverlay');
+      if (tourOv && tourOv.classList && tourOv.classList.contains('is-open')) {
+        if (typeof window.closeGuidedTour === 'function') window.closeGuidedTour(false);
+        else { tourOv.classList.remove('is-open'); tourOv.style.display = 'none'; }
+        return true;
+      }
       for (var mi = 0; mi < ['confirmOverlay', 'iqPromptOverlay', 'iqAlertOverlay', 'amountModal', 'toastOverlay'].length; mi++) {
-        var mod = document.getElementById(['confirmOverlay', 'iqPromptOverlay', 'iqAlertOverlay', 'amountModal', 'toastOverlay'][mi]);
+        var modId = ['confirmOverlay', 'iqPromptOverlay', 'iqAlertOverlay', 'amountModal', 'toastOverlay'][mi];
+        var mod = document.getElementById(modId);
         if (mod && mod.style.display && mod.style.display !== 'none') {
+          if (modId === 'toastOverlay' && (!mod.classList || !mod.classList.contains('iq-modal-open'))) continue;
           mod.style.display = 'none';
           return true;
         }
@@ -521,6 +529,18 @@
       var notif = document.getElementById('iqNotifDrawer');
       if (notif && notif.classList.contains('open') && typeof window.closeNotifDrawer === 'function') {
         window.closeNotifDrawer();
+        return true;
+      }
+      var ptapBd = document.getElementById('iqPrayerTapBackdrop');
+      if (ptapBd && ptapBd.classList && ptapBd.classList.contains('show')) {
+        if (typeof window.closePrayerTapSheet === 'function') window.closePrayerTapSheet();
+        else ptapBd.classList.remove('show');
+        return true;
+      }
+      var guideSh = document.getElementById('iqQuickGuideSheet');
+      if (guideSh && guideSh.classList && guideSh.classList.contains('open')) {
+        if (typeof window.closeQuickGuide === 'function') window.closeQuickGuide();
+        else guideSh.classList.remove('open');
         return true;
       }
       for (var i = 0; i < ['iqPrayerSheet', 'iqChallengeSheet', 'iqMasjidSheet'].length; i++) {

@@ -38,31 +38,82 @@
     var _user = null;
     var _session = null;
     var _authListenerBound = false;
+    var _persistSession = true;
 
     function _getLs() {
       if (d.localStorage !== undefined) return d.localStorage;
       try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch (e) { return null; }
     }
 
-    function _lsGet(k) {
+    function _getSs() {
+      if (d.sessionStorage !== undefined) return d.sessionStorage;
+      try { return typeof sessionStorage !== 'undefined' ? sessionStorage : null; } catch (e) { return null; }
+    }
+
+    function _getActiveStore() {
+      if (!_persistSession) {
+        var ss = _getSs();
+        if (ss) return ss;
+      }
+      return _getLs();
+    }
+
+    function setPersistSession(remember) {
+      _persistSession = !!remember;
       try {
-        var ls = _getLs();
-        return ls ? ls.getItem(k) : null;
-      } catch (e) { return null; }
+        var ss = _getSs();
+        if (ss) {
+          if (_persistSession) ss.removeItem('iq_cloud_ephemeral');
+          else ss.setItem('iq_cloud_ephemeral', '1');
+        }
+      } catch (e) {}
+    }
+
+    var _authStorageAdapter = {
+      getItem: function(k) {
+        try {
+          var active = _getActiveStore();
+          if (active) {
+            var v = active.getItem(k);
+            if (v !== null && v !== undefined) return v;
+          }
+          var other = _persistSession ? _getSs() : _getLs();
+          return other ? other.getItem(k) : null;
+        } catch (e) { return null; }
+      },
+      setItem: function(k, v) {
+        try {
+          var active = _getActiveStore();
+          if (active) active.setItem(k, v);
+          var other = _persistSession ? _getSs() : _getLs();
+          if (other && other !== active) other.removeItem(k);
+        } catch (e) {}
+      },
+      removeItem: function(k) {
+        try {
+          var ls = _getLs();
+          var ss = _getSs();
+          if (ls) ls.removeItem(k);
+          if (ss && ss !== ls) ss.removeItem(k);
+        } catch (e) {}
+      }
+    };
+
+    try {
+      var initSs = _getSs();
+      if (initSs && initSs.getItem('iq_cloud_ephemeral') === '1') _persistSession = false;
+    } catch (e) {}
+
+    function _lsGet(k) {
+      return _authStorageAdapter.getItem(k);
     }
 
     function _lsSet(k, v) {
-      try {
-        var ls = _getLs();
-        if (ls) ls.setItem(k, v);
-      } catch (e) {}
+      _authStorageAdapter.setItem(k, v);
     }
 
     function _lsDel(k) {
-      try {
-        var ls = _getLs();
-        if (ls) ls.removeItem(k);
-      } catch (e) {}
+      _authStorageAdapter.removeItem(k);
     }
 
     function _getSupabaseLib() {
@@ -110,7 +161,8 @@
             persistSession: true,
             autoRefreshToken: true,
             detectSessionInUrl: true,
-            storageKey: 'iq_supabase_auth'
+            storageKey: 'iq_supabase_auth',
+            storage: _authStorageAdapter
           }
         });
       }
@@ -289,6 +341,7 @@
     return {
       SUPABASE_URL: supabaseUrl,
       ensureClient: ensureClient,
+      setPersistSession: setPersistSession,
       getCachedUser: getCachedUser,
       setCachedUser: setCachedUser,
       getSession: getSession,
