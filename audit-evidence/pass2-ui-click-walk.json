@@ -1,0 +1,162 @@
+{
+  "panels": {
+    "today": {
+      "prayerCount": 101,
+      "tapSheetHtmlLen": 2918,
+      "infoVisible": false,
+      "pSheetHasTimes": false,
+      "toastModalShown": true,
+      "xp": 64,
+      "tp": 2
+    },
+    "quests/journeys": {
+      "hadUiTabButton": false,
+      "hash": "#/quests/journeys",
+      "activePanelId": "panel-journeys",
+      "activeTextLen": 357
+    },
+    "worship/dhikr": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/dhikr",
+      "activePanelId": "panel-dhikr",
+      "activeTextLen": 508
+    },
+    "worship/morning": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/morning",
+      "activePanelId": "panel-morning",
+      "activeTextLen": 1775
+    },
+    "worship/evening": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/evening",
+      "activePanelId": "panel-evening",
+      "activeTextLen": 1047
+    },
+    "worship/duas": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/duas",
+      "activePanelId": "panel-duas",
+      "activeTextLen": 1145
+    },
+    "worship/situational": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/situational",
+      "activePanelId": "panel-situational",
+      "activeTextLen": 292
+    },
+    "worship/quran": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/quran",
+      "activePanelId": "panel-quran",
+      "activeTextLen": 4794
+    },
+    "worship/hadith": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/hadith",
+      "activePanelId": "panel-hadith",
+      "activeTextLen": 1058
+    },
+    "worship/fasting": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/fasting",
+      "activePanelId": "panel-fasting",
+      "activeTextLen": 184
+    },
+    "worship/charity": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/dhikr",
+      "activePanelId": "panel-dhikr",
+      "activeTextLen": 508
+    },
+    "worship/memorization": {
+      "hadUiTabButton": false,
+      "hash": "#/worship/dhikr",
+      "activePanelId": "panel-dhikr",
+      "activeTextLen": 508
+    },
+    "knowledge/tafsir": {
+      "hadUiTabButton": false,
+      "hash": "#/knowledge/tafsir",
+      "activePanelId": "panel-knowledge",
+      "activeTextLen": 1782
+    },
+    "knowledge/fiqh": {
+      "hadUiTabButton": false,
+      "hash": "#/knowledge/fiqh",
+      "activePanelId": "panel-knowledge",
+      "activeTextLen": 704
+    },
+    "knowledge/heart": {
+      "hadUiTabButton": false,
+      "hash": "#/knowledge/heart",
+      "activePanelId": "panel-knowledge",
+      "activeTextLen": 609
+    },
+    "knowledge/seerah": {
+      "hadUiTabButton": false,
+      "hash": "#/knowledge/seerah",
+      "activePanelId": "panel-knowledge",
+      "activeTextLen": 637
+    },
+    "profile_main/overview": {
+      "hadUiTabButton": false,
+      "hash": "#/profile_main/overview",
+      "activePanelId": "panel-overview",
+      "activeTextLen": 569
+    },
+    "profile_main/trophies": {
+      "hadUiTabButton": false,
+      "hash": "#/profile_main/trophies",
+      "activePanelId": "panel-trophies",
+      "activeTextLen": 15408
+    },
+    "profile_main/stats": {
+      "hadUiTabButton": false,
+      "hash": "#/profile_main/stats",
+      "activePanelId": "panel-stats",
+      "activeTextLen": 549
+    },
+    "profile_main/settings": {
+      "hadUiTabButton": false,
+      "hash": "#/profile_main/settings",
+      "activePanelId": "panel-settings",
+      "activeTextLen": 1983
+    },
+    "quranDeep": {
+      "openedFatihah": true,
+      "len": 4794
+    },
+    "hadithDeep": {
+      "len": 1735
+    },
+    "tafsirDeep": {
+      "panelLen": 1782,
+      "fetchedStub": false
+    },
+    "pinDeep": {
+      "hasPinAfterSet": true,
+      "lockedVisible": true,
+      "wrongPinErr": "Incorrect PIN. 4 attempts remaining.",
+      "unlocked": true
+    },
+    "deepLinkReloadQuran": {
+      "hash": "#/worship/quran",
+      "activePanelId": "panel-quran"
+    },
+    "deepLinkReloadCharity": {
+      "hash": "#/worship/charity",
+      "activePanelId": "panel-dhikr"
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 406 (Not Acceptable)"
+  ],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "blockingToastCapture": {
+    "className": "toast-overlay show",
+    "pointerEvents": "auto",
+    "text": "Achievement Unlocked\nFirst Step\nComplete 1 prayer\nbronze"
+  }
+}

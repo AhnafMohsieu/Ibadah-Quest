@@ -1,0 +1,57 @@
+{
+  "pinBruteForce": {
+    "combos4Digit": 10000,
+    "foundPin": "7391",
+    "msToFind7391": 126.25,
+    "msExhaustAll10000NodeCrypto": 126.85,
+    "bypassNote": "Deleting localStorage.iq_sec_default removes PIN lock instantly without cracking the hash; UI says \"Enable PIN Protection\" (features/auth.js:587)."
+  },
+  "streak400DayCap": {
+    "daysLogged": 450,
+    "calculatedBestStreak": 450,
+    "calculatedCurrentStreak": 400,
+    "cappedAt400": true
+  },
+  "androidManifest": {
+    "allowBackup": false,
+    "permissions": [
+      "INTERNET",
+      "POST_NOTIFICATIONS"
+    ],
+    "missingPermissionsForGps": [
+      "ACCESS_COARSE_LOCATION",
+      "ACCESS_FINE_LOCATION"
+    ],
+    "deepLinks": false
+  },
+  "iosInfoPlist": {
+    "hasLocationUsage": true,
+    "hasMotionUsage": true,
+    "deepLinksOrAssociatedDomains": false
+  },
+  "browsersAvailable": {
+    "chromium": true,
+    "firefox": false,
+    "webkit": false
+  },
+  "capacity": {
+    "day0StateKB": 6.4,
+    "estYear1StateKB": 77.5,
+    "users100": {
+      "dbJsonMB": 7.6,
+      "dbWithOverheadMB": 20,
+      "freePlanFits": true
+    },
+    "users1000": {
+      "dbJsonMB": 75.7,
+      "dbWithOverheadMB": 200,
+      "freePlanFits": "tight (500 MB cap)"
+    },
+    "users10000": {
+      "dbJsonMB": 756.6,
+      "dbWithOverheadMB": 1800,
+      "freePlanFits": false,
+      "recommendedPlan": "Supabase Pro ($25/mo, 8 GB DB, 250 GB egress) + Custom SMTP"
+    }
+  }
+}

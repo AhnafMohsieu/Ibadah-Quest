@@ -1,0 +1,41 @@
+{
+  "urlParamXss": false,
+  "hashParamXss": false,
+  "tafsirSanitizer": {
+    "nestedTag": "<script>window.__t1=1</script>",
+    "slashSepAttr": "<img/src=x/onerror=\"window.__t2=1\">",
+    "entityHref": "<a href=\"java&#x09;script:window.__t3=1\">click</a>",
+    "detailsOntoggle": "<details open>x</details>",
+    "imgNoSpace": "<img src=\"x\"onerror=\"window.__t5=1\">",
+    "upperOrNewlineOn": "<img src=x>",
+    "formTagCase": "<scr\u0000ipt>alert(1)</scr\u0000ipt>",
+    "backtickAttr": "<img src=x>",
+    "anchorDataUrl": "<a href=\"data:text/html,\">click</a>",
+    "scriptWithSpace": "<script >window.__t8=1</script >",
+    "scriptWithAttr": "<img src=\"x\" />",
+    "nestedOnAttr": "<img src=x oonnerror=\"a\"onerror=\"window.__t10=1\">"
+  },
+  "tafsirXssExecuted": [
+    "noSpace"
+  ],
+  "tafsirSanitizerRawHtmlInserted": "<img src=\"x/onerror=&quot;window.__tafsirXssHit.push('slashSep')&quot;\"><img src=\"x\" onerror=\"window.__tafsirXssHit.push('noSpace')\"><details open=\"\">x</details>",
+  "masjidToastXssExecuted": true,
+  "masjidToastInnerHtml": "<div class=\"toast-box\" role=\"status\" aria-live=\"polite\"><span class=\"toast-ico\" aria-hidden=\"true\"><img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_mosque.jpg\" alt=\"🕌\" role=\"img\" aria-label=\"mosque\" width=\"24\" height=\"24\" loading=\"lazy\" decoding=\"async\"></span><h3><bdi>Checked in at <img src=\"x\" onerror=\"window.__masjidToastXss=true\">!</bdi></h3></div>",
+  "importArbitraryKeyCheck": {
+    "hasExportedMethod": "function",
+    "iqSecBefore": null
+  },
+  "hasCheckForUpdate": "function",
+  "cspViolations": [],
+  "localStorageKeysPresent": [
+    "__injected_arbitrary_key__",
+    "iq9_prayer_times_23.810_90.412_1_hanafi_middle_18_18",
+    "iq9_prayer_times_23.810_90.412_3_hanafi_middle_18_18",
+    "iq9_user_default",
+    "iqTheme",
+    "iq_cloud_user",
+    "iq_sec_default",
+    "iq_supabase_auth",
+    "iq_tour_done"
+  ]
+}

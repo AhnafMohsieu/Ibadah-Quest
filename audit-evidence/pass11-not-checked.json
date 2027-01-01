@@ -1,0 +1,260 @@
+[
+  {
+    "id": "DB-05",
+    "pass": "7",
+    "item": "Database Views in exposed schemas (`0` defined in repo migrations; verify live schema inspection query)",
+    "reason": "0 SQL views in repo migrations (`001..003.sql`); live schema unverified — owner SQL in `AUDIT.md`"
+  },
+  {
+    "id": "ST-01",
+    "pass": "7",
+    "item": "Supabase Storage Buckets (`0` defined or referenced in repo; verify live project has no public/exposed buckets)",
+    "reason": "0 buckets/references in repo (`.storage` hits only local `window.Storage`); live Supabase Storage unverified — owner SQL in `AUDIT.md`"
+  },
+  {
+    "id": "FN-01",
+    "pass": "7",
+    "item": "Supabase SQL/RPC Functions, Triggers & Edge Functions (`0` defined in repo; verify live exposed routines)",
+    "reason": "0 RPC/triggers/Edge Functions in repo (`.rpc`/`.functions` empty); live exposed routines unverified — owner SQL in `AUDIT.md`"
+  },
+  {
+    "id": "EP-12",
+    "pass": "7",
+    "item": "Endpoint `wss://.../realtime/v1/websocket` (`index.html:6` CSP) — unused CSP allowance & live Realtime channel exposure check",
+    "reason": "CSP allowlists `wss://.../realtime/v1/websocket` (`index.html:6`) but unused in JS; live Realtime replication/channel settings unverified"
+  },
+  {
+    "id": "C04-07",
+    "pass": "5",
+    "item": "IDOR checks (swapping user/row IDs in URLs, query params, and API/PostgREST calls)",
+    "reason": "Live PostgREST `user_id` swapping against `qiglgufwxevdzoenbvqu` prohibited by ground rules; local RLS isolation proof + owner SQL steps scheduled for Pass 7"
+  },
+  {
+    "id": "C04-10",
+    "pass": "5",
+    "item": "Server/DB-side input validation and schema constraints",
+    "reason": "Live Supabase schema not inspected (read-only repo phase); repo migration constraints (`CHECK`, `NOT NULL`, FK, JSONB limits) audited in Pass 7"
+  },
+  {
+    "id": "C04-18",
+    "pass": "5",
+    "item": "CORS configuration across endpoints, Supabase, and Capacitor WebView origins",
+    "reason": "Server CORS headers on live Supabase (`qiglgufwxevdzoenbvqu`) and third-party APIs cannot be verified from repo; note Capacitor/Pages origin allowed-URL check in Pass 7 & 10"
+  },
+  {
+    "id": "C05-07",
+    "pass": "6",
+    "item": "Weaponisation: abusing app domain / OAuth flows in phishing links",
+    "reason": "Web OAuth `redirectTo` locked to `location.origin + location.pathname` (`core/cloud-auth.js:181`), **but** live Supabase Allowed Redirect URLs list cannot be verified from repo (Pass 7)"
+  },
+  {
+    "id": "C05-09",
+    "pass": "6",
+    "item": "Cost exposure: per-user/per-IP quotas, hard spend caps, and circuit breakers",
+    "reason": "Zero per-user DB/quota triggers in repo (`HIGH-09`); Supabase Spend Cap & plan tier (`Q4`) live dashboard settings unverified"
+  },
+  {
+    "id": "C05-13",
+    "pass": "6",
+    "item": "Credential attacks: password-reset / magic-link token leakage, expiry, reuse, and post-use invalidation",
+    "reason": "Handled by Supabase Auth (`detectSessionInUrl: true`, `core/cloud-auth.js:95`); live OTP/reset expiry & reuse settings require Supabase Dashboard check (Pass 7)"
+  },
+  {
+    "id": "C05-14",
+    "pass": "6",
+    "item": "Credential attacks: user enumeration across login, signup, and password reset (text/status/timing)",
+    "reason": "App forwards Supabase `res.error.message` verbatim (`core/cloud-auth.js:155,208,229`); live GoTrue enumeration config unverified without probing live API"
+  },
+  {
+    "id": "C05-18",
+    "pass": "6",
+    "item": "Credential attacks: OAuth `state`, PKCE vs implicit flow, and `redirect_uri` handling",
+    "reason": "Uses `@supabase/supabase-js` `signInWithOAuth` default (implicit flow unless `flowType: 'pkce'` configured — note `core/cloud-auth.js:91-97` omits `flowType: 'pkce'`!); live Google provider config unverified"
+  },
+  {
+    "id": "C05-19",
+    "pass": "6",
+    "item": "Credential attacks: admin / owner account protection and MFA",
+    "reason": "Zero in-app admin account; Supabase & GitHub owner account MFA cannot be inspected from repo (owner action)"
+  },
+  {
+    "id": "C05-23",
+    "pass": "6",
+    "item": "Credential attacks: direct API/URL IDOR across all resources",
+    "reason": "Live PostgREST IDOR probing barred by ground rules; local RLS isolation test plan & owner SQL verification queued in Pass 7"
+  },
+  {
+    "id": "C05-26",
+    "pass": "6",
+    "item": "Bot defences: server-side rate limits (per IP/account/session) on auth, search, and all write endpoints",
+    "reason": "Zero custom API server; relies on Supabase Auth/PostgREST platform rate limits (unverified live; owner dashboard check in Pass 7)"
+  },
+  {
+    "id": "C05-28",
+    "pass": "6",
+    "item": "Bot defences: email verification enforcement before cloud write/sync access",
+    "reason": "Client handles `needsConfirmation` (`core/cloud-auth.js:158-168`), **but** whether Supabase \"Confirm email\" is turned ON live cannot be confirmed from repo (Pass 7)"
+  },
+  {
+    "id": "C05-33",
+    "pass": "6",
+    "item": "Bot defences: edge protection (CDN/WAF/DDoS on GitHub Pages & Supabase) and whether enabled",
+    "reason": "GitHub Pages Fastly CDN & Supabase Cloudflare edge protections are hosting-managed and cannot be inspected or tuned from repo"
+  },
+  {
+    "id": "C05-39",
+    "pass": "6",
+    "item": "Exposed surfaces: public storage buckets and database table access rules",
+    "reason": "Zero buckets/views/functions in repo; live Supabase Storage & table RLS rules require owner check (Pass 7)"
+  },
+  {
+    "id": "C05-41",
+    "pass": "6",
+    "item": "Exposed surfaces: GraphQL / PostgREST OpenAPI schema introspection exposure",
+    "reason": "Live Supabase `/rest/v1/` OpenAPI introspection & GraphQL extension status unverified from repo (owner check in Pass 7)"
+  },
+  {
+    "id": "C05-45",
+    "pass": "6",
+    "item": "Exposed surfaces: wildcard CORS with credentials",
+    "reason": "Live Supabase CORS headers cannot be inspected from repo (Pass 5 `C04-18` / Pass 7)"
+  },
+  {
+    "id": "C05-49",
+    "pass": "6",
+    "item": "Compromise recovery: force-logout all active user sessions",
+    "reason": "Requires Supabase Auth Admin/Dashboard JWT secret rotation or `auth.sessions` purge (live dashboard action — documented in Pass 10 incident plan)"
+  },
+  {
+    "id": "C05-50",
+    "pass": "6",
+    "item": "Compromise recovery: backup existence and tested restore procedure",
+    "reason": "Zero automated backup/restore test in repo; live Supabase backup/PITR depends on Free vs Pro plan (`Q4`, Pass 7)"
+  },
+  {
+    "id": "C05-52",
+    "pass": "6",
+    "item": "Compromise recovery: audit & access logs (where stored, retention, access control)",
+    "reason": "Relies solely on Supabase platform logs (retention depends on Free 1d vs Pro 7d — `Q4`, unverified live)"
+  },
+  {
+    "id": "C05-54",
+    "pass": "6",
+    "item": "Compromise recovery: alert delivery to owner phone/email",
+    "reason": "No alerting configured in repo; owner dashboard configuration required"
+  },
+  {
+    "id": "C09-01",
+    "pass": "7",
+    "item": "Verify against official Supabase Production Security Checklist + Security/Performance Advisor (or provide read-only SQL & dashboard steps if live access unapproved)",
+    "reason": "Live Supabase Security/Performance Advisors & Dashboard inaccessible (read-only repo rules); owner SQL + checklist added to `AUDIT.md`"
+  },
+  {
+    "id": "C09-13",
+    "pass": "7",
+    "item": "Isolation proof: repeatable test — logged-out (`anon`) direct API attempts to `SELECT`/`INSERT`/`UPDATE`/`DELETE` User B's rows across tables, RPCs, Storage, Realtime, Edge Functions",
+    "reason": "Docker/`supabase` CLI absent locally; probing live `qiglgufwxevdzoenbvqu` prohibited — repeatable `anon` isolation script provided in `AUDIT.md`"
+  },
+  {
+    "id": "C09-14",
+    "pass": "7",
+    "item": "Isolation proof: repeatable test — logged-in User A direct API attempts to `SELECT`/`INSERT`/`UPDATE`/`DELETE` User B's rows across tables, RPCs, Storage, Realtime, Edge Functions",
+    "reason": "Docker/`supabase` CLI absent locally; probing live `qiglgufwxevdzoenbvqu` prohibited — repeatable 2-user A vs B test script provided in `AUDIT.md`"
+  },
+  {
+    "id": "C09-15",
+    "pass": "7",
+    "item": "Storage: bucket visibility and `storage.objects` RLS policies",
+    "reason": "0 buckets in repo; live `storage.objects` RLS unverified — owner SQL in `AUDIT.md`"
+  },
+  {
+    "id": "C09-18",
+    "pass": "7",
+    "item": "Realtime: channel visibility, private channel enforcement, and Postgres Changes RLS behaviour",
+    "reason": "0 Realtime JS subscriptions; `wss://` CSP allowance unused (`index.html:6`); live Realtime exposure unverified"
+  },
+  {
+    "id": "C09-20",
+    "pass": "7",
+    "item": "Auth settings: email confirmation on signup",
+    "reason": "Live Supabase \"Confirm email\" setting unverified (Dashboard checklist in `AUDIT.md`)"
+  },
+  {
+    "id": "C09-23",
+    "pass": "7",
+    "item": "Auth settings: leaked-password (HIBP) protection",
+    "reason": "Live leaked-password (HIBP) toggle unverified (Dashboard checklist in `AUDIT.md`)"
+  },
+  {
+    "id": "C09-24",
+    "pass": "7",
+    "item": "Auth settings: OTP / magic-link / recovery token expiry",
+    "reason": "Live OTP / password-recovery expiry unverified (Dashboard checklist in `AUDIT.md`)"
+  },
+  {
+    "id": "C09-25",
+    "pass": "7",
+    "item": "Auth settings: rate limits across signup, login, reset, and token refresh",
+    "reason": "Live Supabase Auth rate limits unverified (Dashboard checklist in `AUDIT.md`)"
+  },
+  {
+    "id": "C09-27",
+    "pass": "7",
+    "item": "Auth settings: custom SMTP setup vs default Supabase email cap",
+    "reason": "Custom SMTP vs built-in Supabase emailer unverified live (critical before launch — see capacity section)"
+  },
+  {
+    "id": "C09-28",
+    "pass": "7",
+    "item": "Auth settings: MFA on Supabase project owner account (and any admins)",
+    "reason": "Supabase owner account MFA cannot be verified from repo (owner action)"
+  },
+  {
+    "id": "C09-36",
+    "pass": "7",
+    "item": "Integrity: repo migrations vs live schema drift check (plus read-only SQL queries for owner verification)",
+    "reason": "Live DB schema vs repo migrations cannot be compared without read-only DB approval; owner SQL in `AUDIT.md`"
+  },
+  {
+    "id": "C09-37",
+    "pass": "7",
+    "item": "Recovery: Supabase plan backup coverage (PITR/daily/Free-tier pause risk) and restore testing verification",
+    "reason": "Supabase Free vs Pro backup/PITR coverage & restore test unverified (`Q4`)"
+  },
+  {
+    "id": "C07-15",
+    "pass": "8",
+    "item": "Lighthouse performance run against local production build",
+    "reason": "Lighthouse CLI not installed locally (`Get-Command lighthouse` empty); used Playwright `PerformanceObserver` instead (`FCP 214ms`, `LCP 1410ms`, `CLS 0.2738`)"
+  },
+  {
+    "id": "C08-16",
+    "pass": "8",
+    "item": "Auth email sender domain, branding, and callback URL configuration",
+    "reason": "Supabase Auth email sender domain, custom SMTP, and redirect allowlist live settings unverified from repo"
+  },
+  {
+    "id": "C10-08",
+    "pass": "9",
+    "item": "Offline astronomical prayer calculation vs online Aladhan API parity comparison",
+    "reason": "Offline `adhan` runs before `aladhan` fallback (`core/render-prayers.js:221-225`); live `api.aladhan.com` parity comparison prohibited by ground rules"
+  },
+  {
+    "id": "C10-19",
+    "pass": "9",
+    "item": "EN/BN translation alignment with exact Arabic source ayah/hadith/dhikr",
+    "reason": "Full 6,236-ayah EN/BN scholarly translation alignment requires qualified Islamic scholar/reviewer (counts `6236===6236===6236` verified programmatically)"
+  },
+  {
+    "id": "C12-07",
+    "pass": "10",
+    "item": "Browser testing in Firefox",
+    "reason": "Firefox Playwright binary not installed locally (`%LOCALAPPDATA%/ms-playwright` has Chromium only)"
+  },
+  {
+    "id": "C12-08",
+    "pass": "10",
+    "item": "Browser testing in WebKit",
+    "reason": "WebKit Playwright binary not installed locally (`%LOCALAPPDATA%/ms-playwright` has Chromium only)"
+  }
+]

@@ -1,0 +1,1854 @@
+{
+  "servedFrom": "C:\\Users\\Mahin\\Desktop\\IQ\\www",
+  "baseUrl": "http://127.0.0.1:51238",
+  "startedAt": "2027-01-01T14:08:00.968Z",
+  "consoleErrors": [
+    {
+      "url": "http://127.0.0.1:51238/unknown-route-404-check",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "url": "http://127.0.0.1:51238/#/ibadah/today",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    }
+  ],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "httpErrors": [
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:51238/unknown-route-404-check"
+    }
+  ],
+  "interceptedExternal": [
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/auth/v1/token?grant_type=password"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/auth/v1/recover?redirect_to=https%3A%2F%2Fahnafmohsieu.github.io%2FIbadah-Quest%2F"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/auth/v1/signup?redirect_to=https%3A%2F%2Fahnafmohsieu.github.io%2FIbadah-Quest%2F"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/auth/v1/token?grant_type=password"
+    },
+    {
+      "method": "GET",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?select=state%2Cschema_version%2Cupdated_at&user_id=eq.00000000-0000-4000-8000-000000000001"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/dhikr_sessions?on_conflict=user_id%2Cid&columns=%22user_id%22%2C%22id%22%2C%22phrase%22%2C%22count%22%2C%22target%22%2C%22completed_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/dhikr_sessions?on_conflict=user_id%2Cid&columns=%22user_id%22%2C%22id%22%2C%22phrase%22%2C%22count%22%2C%22target%22%2C%22completed_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/dhikr_sessions?on_conflict=user_id%2Cid&columns=%22user_id%22%2C%22id%22%2C%22phrase%22%2C%22count%22%2C%22target%22%2C%22completed_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/auth/v1/logout?scope=global"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/auth/v1/token?grant_type=password"
+    },
+    {
+      "method": "GET",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?select=state%2Cschema_version%2Cupdated_at&user_id=eq.00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/dhikr_sessions?on_conflict=user_id%2Cid&columns=%22user_id%22%2C%22id%22%2C%22phrase%22%2C%22count%22%2C%22target%22%2C%22completed_at%22"
+    },
+    {
+      "method": "DELETE",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?user_id=eq.00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/profiles?on_conflict=user_id"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/daily_logs?on_conflict=user_id%2Clog_date&columns=%22user_id%22%2C%22log_date%22%2C%22prayers%22%2C%22deeds%22%2C%22voluntary%22%2C%22updated_at%22"
+    },
+    {
+      "method": "POST",
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/dhikr_sessions?on_conflict=user_id%2Cid&columns=%22user_id%22%2C%22id%22%2C%22phrase%22%2C%22count%22%2C%22target%22%2C%22completed_at%22"
+    }
+  ],
+  "routesChecked": {
+    "RT-02": {
+      "status": "run",
+      "title": "Privacy Policy — Ibadah Quest",
+      "h1": "Privacy Policy"
+    },
+    "RT-03": {
+      "status": "run",
+      "httpStatus": 404,
+      "title": "Page Not Found — Ibadah Quest"
+    },
+    "RT-04": {
+      "status": "run",
+      "title": "Ibadah Quest — Connection Required",
+      "bodyText": "📡\nConnection Required\n\nIbadah Quest requires an internet connection. Please reconnect and reload to continue."
+    },
+    "RT-01": {
+      "status": "run",
+      "title": "Ibadah Quest — Islamic Worship, Prayer & Dhikr Tracker"
+    },
+    "RT-26": {
+      "status": "run",
+      "rtlDir": "rtl",
+      "bnLang": "bn"
+    },
+    "RT-29": {
+      "status": "run",
+      "reachableInNormalFlow": false
+    },
+    "RT-27": {
+      "status": "run",
+      "enteredApp": true,
+      "signInErrorMsg": "Invalid login credentials",
+      "forgotMsg": "Password reset link sent! Check your email inbox.",
+      "signUpMsg": "Account created! Please confirm your email, then sign in.",
+      "buttonLabelAfterConfirmNeeded": "Sign In & Sync",
+      "formOnsubmitAttr": "event.preventDefault(); window.Auth.submitCloudAuth('signup');"
+    },
+    "RT-05": {
+      "status": "run",
+      "active": true
+    },
+    "RT-33": {
+      "status": "run",
+      "tapSheetOpen": false,
+      "infoModalTested": false
+    },
+    "RT-32": {
+      "status": "run",
+      "isOpen": true,
+      "hasQiblaOrTimes": false
+    },
+    "RT-34": {
+      "status": "run",
+      "isOpen": true
+    },
+    "RT-35": {
+      "status": "run",
+      "isOpen": true
+    },
+    "RT-30": {
+      "status": "run",
+      "tourOpen": true
+    },
+    "RT-31": {
+      "status": "run",
+      "quickGuideOpen": true
+    },
+    "RT-06": {
+      "status": "run",
+      "activePanel": "panel-journeys"
+    },
+    "RT-07": {
+      "status": "run",
+      "activeId": "panel-dhikr",
+      "before": 0,
+      "after": 0
+    },
+    "RT-08": {
+      "status": "run",
+      "activePanel": "panel-dhikr"
+    },
+    "RT-09": {
+      "status": "run",
+      "activePanel": "panel-journeys"
+    },
+    "RT-10": {
+      "status": "run",
+      "activePanel": "panel-today"
+    },
+    "RT-11": {
+      "status": "run",
+      "activePanel": "panel-today"
+    },
+    "RT-12": {
+      "status": "run",
+      "activeId": "panel-today",
+      "hasContent": false
+    },
+    "RT-13": {
+      "status": "run",
+      "activeId": "panel-today",
+      "hasContent": false
+    },
+    "RT-14": {
+      "status": "run",
+      "activeId": "panel-today",
+      "hasFastingTabBtn": false,
+      "navButtons": []
+    },
+    "RT-15": {
+      "status": "run",
+      "hash": "#/worship/charity",
+      "activeId": "panel-today",
+      "charityPanelActive": false
+    },
+    "RT-16": {
+      "status": "run",
+      "hash": "#/worship/memorization",
+      "activeId": "panel-today",
+      "memPanelActive": false
+    },
+    "RT-17": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 0
+    },
+    "RT-18": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 0
+    },
+    "RT-19": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 0
+    },
+    "RT-20": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 0
+    },
+    "RT-21": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 796
+    },
+    "RT-22": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 31841
+    },
+    "RT-23": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 1355
+    },
+    "RT-24": {
+      "status": "run",
+      "activePanel": "panel-today",
+      "textLen": 2253
+    },
+    "RT-28": {
+      "status": "run",
+      "notifOpen": true,
+      "avatarOpened": true,
+      "securityOpened": true
+    },
+    "RT-25": {
+      "status": "run",
+      "buttonPresent": true,
+      "activePanelsAfterClick": [],
+      "galleryPanelExists": false
+    },
+    "RT-36": {
+      "status": "run",
+      "notifOpen": true,
+      "recoveryModalVisible": true
+    }
+  },
+  "flowsChecked": {
+    "FL-01": {
+      "status": "run",
+      "high01Confirmed": true
+    },
+    "FL-02": {
+      "status": "run",
+      "enteredApp": true
+    },
+    "FL-03": {
+      "status": "run",
+      "xpBefore": 0,
+      "xpAfterFajr": 0,
+      "xpAfterQada": 0,
+      "infoOpen": false
+    },
+    "FL-04": {
+      "status": "run",
+      "isOpen": true,
+      "hasQiblaOrTimes": false
+    },
+    "FL-05": {
+      "status": "run",
+      "chOpen": true,
+      "mOpen": true
+    },
+    "FL-12": {
+      "status": "run",
+      "qgOpen": true,
+      "tourOpen": true,
+      "searchZakatLandedTab": null
+    },
+    "FL-07": {
+      "status": "run",
+      "dhikrTap": {
+        "activeId": "panel-dhikr",
+        "before": 0,
+        "after": 0
+      }
+    },
+    "FL-08": {
+      "status": "run",
+      "activeId": "panel-today",
+      "hasContent": false
+    },
+    "FL-09": {
+      "status": "run",
+      "activeId": "panel-today",
+      "hasContent": false
+    },
+    "FL-10": {
+      "status": "run",
+      "fastingCheck": {
+        "activeId": "panel-today",
+        "hasFastingTabBtn": false,
+        "navButtons": []
+      },
+      "charityRemapCheck": {
+        "hash": "#/worship/charity",
+        "activeId": "panel-today",
+        "charityPanelActive": false
+      },
+      "memRemapCheck": {
+        "hash": "#/worship/memorization",
+        "activeId": "panel-today",
+        "memPanelActive": false
+      }
+    },
+    "FL-11": {
+      "status": "run"
+    },
+    "FL-06": {
+      "status": "run",
+      "questsAndBadgesChecked": true
+    },
+    "FL-13": {
+      "status": "run",
+      "overviewAndStatsChecked": true
+    },
+    "FL-14": {
+      "status": "run",
+      "notifOpen": true,
+      "avatarOpened": true,
+      "securityOpened": true
+    },
+    "FL-15": {
+      "status": "run",
+      "dbAfterUserAPush": {
+        "hasUserAState": true,
+        "hasUserAProfile": true,
+        "hasUserALogs": true
+      },
+      "afterLogoutResidual": {
+        "localUserDefaultStillExists": true,
+        "residualXp": 26,
+        "residualTp": 0
+      },
+      "crossUserLeakToUserB": {
+        "userBSeededWithUserAData": true,
+        "userBCloudXp": 26
+      }
+    },
+    "FL-16": {
+      "status": "run",
+      "exportedOk": false,
+      "afterDeleteCloudTables": {
+        "userBUserStatesRemaining": false,
+        "userBProfilesOrphaned": true,
+        "userBDailyLogsOrphaned": true
+      },
+      "recoveryModalVisible": true
+    }
+  },
+  "mockSupabaseDb": {
+    "user_states": {
+      "00000000-0000-4000-8000-000000000001": {
+        "user_id": "00000000-0000-4000-8000-000000000001",
+        "state": {
+          "log": {
+            "2027-01-01": {
+              "p": {},
+              "d": {},
+              "v": {}
+            }
+          },
+          "tp": 0,
+          "td": {},
+          "vc": {},
+          "tj": 0,
+          "pd": 0,
+          "pdArchived": 0,
+          "cs": 0,
+          "bs": 0,
+          "lad": "2027-01-01",
+          "xp": 26,
+          "lv": 1,
+          "ua": {},
+          "ur": {},
+          "sd": false,
+          "ab": null,
+          "tq": 0,
+          "dq": [
+            {
+              "id": "dq13",
+              "d": "Help parents/family",
+              "xp": 28,
+              "done": false
+            },
+            {
+              "id": "dq7",
+              "d": "Pray Dhuhr & Asr",
+              "xp": 52,
+              "done": false
+            },
+            {
+              "id": "dq8",
+              "d": "Morning & Evening Adhkar",
+              "xp": 64,
+              "done": false
+            },
+            {
+              "id": "dq14",
+              "d": "Avoid useless talk",
+              "xp": 60,
+              "done": false
+            }
+          ],
+          "qd": "2027-01-01",
+          "sfu": false,
+          "lbd": null,
+          "tdismiss": false,
+          "wq": [
+            {
+              "id": "w9",
+              "d": "Tap 30 situational dhikr",
+              "xp": 285,
+              "done": false
+            },
+            {
+              "id": "w1",
+              "d": "Perfect prayers 5 days",
+              "xp": 445,
+              "done": false
+            },
+            {
+              "id": "w6",
+              "d": "Fasting 1 day (Mon/Thu)",
+              "xp": 340,
+              "done": false
+            },
+            {
+              "id": "w2",
+              "d": "Tahajjud 3x this week",
+              "xp": 375,
+              "done": false
+            },
+            {
+              "id": "w3",
+              "d": "Give charity 2x this week",
+              "xp": 235,
+              "done": false
+            }
+          ],
+          "mq": [
+            {
+              "id": "m4",
+              "d": "Read Quran 15 times",
+              "xp": 940,
+              "done": false
+            },
+            {
+              "id": "m3",
+              "d": "Fast 3 days this month",
+              "xp": 780,
+              "done": false
+            },
+            {
+              "id": "m2",
+              "d": "100 prayers this month",
+              "xp": 1050,
+              "done": false
+            },
+            {
+              "id": "m7",
+              "d": "Memorize 1 new surah/ayah",
+              "xp": 1140,
+              "done": false
+            },
+            {
+              "id": "m8",
+              "d": "Read all Friday Kahfs",
+              "xp": 1260,
+              "done": false
+            },
+            {
+              "id": "m5",
+              "d": "Give 5% monthly charity",
+              "xp": 860,
+              "done": false
+            },
+            {
+              "id": "m1",
+              "d": "20 perfect days this month",
+              "xp": 1380,
+              "done": false
+            }
+          ],
+          "yq": [
+            {
+              "id": "y4",
+              "d": "Read Quran 300 times",
+              "xp": 9800,
+              "done": false
+            },
+            {
+              "id": "y5",
+              "d": "Memorize 5 new surahs",
+              "xp": 11500,
+              "done": false
+            },
+            {
+              "id": "y6",
+              "d": "Pray Tahajjud 100 times",
+              "xp": 14500,
+              "done": false
+            },
+            {
+              "id": "y7",
+              "d": "Give consistent yearly charity",
+              "xp": 7200,
+              "done": false
+            },
+            {
+              "id": "y3",
+              "d": "Fast 30 days this year",
+              "xp": 5500,
+              "done": false
+            },
+            {
+              "id": "y2",
+              "d": "1500 prayers this year",
+              "xp": 6400,
+              "done": false
+            },
+            {
+              "id": "y1",
+              "d": "300 perfect days this year",
+              "xp": 8500,
+              "done": false
+            }
+          ],
+          "lq": [
+            {
+              "id": "l1",
+              "d": "Complete 50 prayers",
+              "xp": 1800,
+              "done": false
+            },
+            {
+              "id": "l2",
+              "d": "Read Quran 30 times",
+              "xp": 2900,
+              "done": false
+            },
+            {
+              "id": "l3",
+              "d": "100 voluntary prayers",
+              "xp": 5200,
+              "done": false
+            },
+            {
+              "id": "l4",
+              "d": "Memorize 10 surahs",
+              "xp": 4100,
+              "done": false
+            },
+            {
+              "id": "l5",
+              "d": "Complete 500 prayers",
+              "xp": 14200,
+              "done": false
+            },
+            {
+              "id": "l6",
+              "d": "Read Quran 100 times",
+              "xp": 11800,
+              "done": false
+            },
+            {
+              "id": "l7",
+              "d": "Do 500 extra deeds",
+              "xp": 17500,
+              "done": false
+            },
+            {
+              "id": "l8",
+              "d": "Achieve a 30-day streak",
+              "xp": 21000,
+              "done": false
+            },
+            {
+              "id": "l9",
+              "d": "Memorize 30 surahs",
+              "xp": 24500,
+              "done": false
+            },
+            {
+              "id": "l10",
+              "d": "Complete 5,000 prayers",
+              "xp": 38000,
+              "done": false
+            },
+            {
+              "id": "l11",
+              "d": "Achieve a 365-day streak",
+              "xp": 58000,
+              "done": false
+            },
+            {
+              "id": "l12",
+              "d": "Read Quran 1,000 times",
+              "xp": 46000,
+              "done": false
+            },
+            {
+              "id": "l13",
+              "d": "Do 10,000 extra deeds",
+              "xp": 76000,
+              "done": false
+            },
+            {
+              "id": "l14",
+              "d": "Memorize the entire Quran",
+              "xp": 100000,
+              "done": false
+            },
+            {
+              "id": "l15",
+              "d": "Complete a full Quran Khatam (604 pages)",
+              "xp": 29000,
+              "done": false
+            }
+          ],
+          "wqd": "2026-12-28",
+          "mqd": "2027-01-01",
+          "yqd": "2027-01-01",
+          "lqd": "set",
+          "contentDate": "2027-01-01",
+          "duaIdx": [
+            7,
+            3,
+            0,
+            4,
+            5
+          ],
+          "quranIdx": [],
+          "sunnahIdx": [
+            23,
+            17,
+            68,
+            71,
+            14
+          ],
+          "dhikrIdx": [
+            3,
+            1,
+            9,
+            7,
+            8
+          ],
+          "dhikrCustom": [],
+          "dhikrFavorites": [],
+          "sitFavs": [],
+          "situationalXp": {},
+          "storiesIdx": [],
+          "hadithIdx": [],
+          "namesIdx": [
+            21,
+            83,
+            95,
+            57,
+            70
+          ],
+          "sinsIdx": [],
+          "punishmentsIdx": [],
+          "repentanceIdx": [],
+          "seerahIdx": [],
+          "tafsirIdx": [],
+          "mannersIdx": [],
+          "aqeedahIdx": [],
+          "familyIdx": [],
+          "healthIdx": [
+            7,
+            4,
+            2,
+            11,
+            5
+          ],
+          "financeIdx": [
+            8,
+            7,
+            1,
+            6,
+            3
+          ],
+          "ummahIdx": [],
+          "hajjIdx": [],
+          "sahabaIdx": [],
+          "questXP": {
+            "daily": 0,
+            "weekly": 0,
+            "monthly": 0,
+            "yearly": 0,
+            "lifetime": 0
+          },
+          "akhirahIdx": [],
+          "prophetsIdx": [],
+          "womenIdx": [],
+          "knowledgeIdx": [],
+          "heartIdx": [],
+          "jumuahIdx": [],
+          "marriageIdx": [],
+          "scienceIdx": [],
+          "wuduIdx": [],
+          "scholarsIdx": [],
+          "patienceIdx": [],
+          "workIdx": [],
+          "communityIdx": [],
+          "environmentIdx": [],
+          "travelIdx": [],
+          "fiqhIdx": [],
+          "arabicIdx": [],
+          "tawakkulIdx": [],
+          "ikhlasIdx": [],
+          "zuhdIdx": [],
+          "dawahIdx": [],
+          "civilisationIdx": [],
+          "battlesIdx": [],
+          "jannahIdx": [],
+          "jahannamIdx": [],
+          "graveIdx": [],
+          "signsIdx": [],
+          "dreamsIdx": [],
+          "parentingIdx": [],
+          "foodIdx": [],
+          "tibbIdx": [],
+          "youthIdx": [],
+          "techIdx": [],
+          "neighborsIdx": [],
+          "inspireIdx": [],
+          "dhikrCounters": {
+            "0": 1
+          },
+          "dhikrSessions": [
+            {
+              "date": "2027-01-01",
+              "dhikrId": 0,
+              "type": 0,
+              "count": 1,
+              "timestamp": 1798812494130,
+              "ts": 1798812494130
+            }
+          ],
+          "dhikrStats": {
+            "total": {
+              "0": 1
+            },
+            "daily": {
+              "2027-01-01": {
+                "0": 1
+              }
+            },
+            "streak": 1,
+            "bestStreak": 1,
+            "lastSessionDate": "2027-01-01",
+            "badges": [
+              "first_dhikr"
+            ],
+            "achievements": []
+          },
+          "muhWeek": "",
+          "journeys": {},
+          "journeyStats": {
+            "completed": [],
+            "currentStreaks": {},
+            "bestStreaks": {},
+            "totalCompleted": 0,
+            "unlockedTiers": [
+              "7day"
+            ],
+            "history": []
+          },
+          "gratitudeLog": {},
+          "fastingDays": {},
+          "memorized": 0,
+          "memorizationList": [],
+          "morningDone": {},
+          "eveningDone": {},
+          "charity": {
+            "daily": 0,
+            "monthly": 0,
+            "given": 0,
+            "monthStart": ""
+          },
+          "quranAudioReciter": 7,
+          "hadithTTSLang": "ar",
+          "tafsirEdition": "ibnkathir",
+          "tafsirLookup": {
+            "surah": 1,
+            "ayah": 1
+          },
+          "avatar": "",
+          "joinDate": null,
+          "healthLog": {},
+          "financeLog": {},
+          "growthSettings": {
+            "visible": [
+              "garden"
+            ]
+          },
+          "theme": "light",
+          "seasonalAccent": true,
+          "numerals": "auto",
+          "bnTermMode": "namaz",
+          "scriptScale": 1,
+          "soundEnabled": false,
+          "adhanAudio": "off",
+          "hijriOffset": 0,
+          "quranScript": "uthmani",
+          "quranTranslation": "both",
+          "khatamGoal": {
+            "targetDays": 30,
+            "pagesRead": 0
+          },
+          "quranLastRead": null,
+          "hifzSrs": [],
+          "lastTab": "overview",
+          "lastCat": "profile_main",
+          "lastSub": "overview",
+          "introSeen": true,
+          "onboarding": {
+            "complete": true,
+            "step": 0
+          },
+          "tour": {
+            "complete": true
+          },
+          "notificationsEnabled": false,
+          "notificationLog": {},
+          "notificationSettings": {
+            "quietStart": "22:30",
+            "quietEnd": "04:30",
+            "prayers": {
+              "fajr": true,
+              "dhuhr": true,
+              "asr": true,
+              "maghrib": true,
+              "isha": true
+            },
+            "offsets": {
+              "fajr": 0,
+              "dhuhr": 0,
+              "asr": 0,
+              "maghrib": 0,
+              "isha": 0
+            },
+            "dailyCap": 6
+          },
+          "prayerSettings": {
+            "lat": 23.8103,
+            "lng": 90.4125,
+            "label": "Dhaka",
+            "method": 3,
+            "paused": false,
+            "asrSchool": "hanafi",
+            "highLat": "middle",
+            "fajrAngle": 18,
+            "ishaAngle": 18,
+            "offsets": {
+              "fajr": 0,
+              "sunrise": 0,
+              "dhuhr": 0,
+              "asr": 0,
+              "maghrib": 0,
+              "isha": 0
+            },
+            "mosqueTimes": {}
+          },
+          "dhikrTapXpDay": {
+            "date": "2027-01-01",
+            "xp": 1,
+            "cycles": 0
+          },
+          "personalGoals": [],
+          "seasonal": {
+            "active": null,
+            "ramadanQuests": [],
+            "hajjDays": 0,
+            "eidRewards": [],
+            "arafahDone": false
+          },
+          "xpDaily": {},
+          "combos": {},
+          "milestones": [],
+          "achievementShowcase": {
+            "featured": [],
+            "unlockedAt": {}
+          },
+          "dailyRatings": {},
+          "dailyReflections": {},
+          "lastDailyRitual": null,
+          "lastDailySummary": null,
+          "lastWeeklySummary": null,
+          "lastWeeklyConsistency": null,
+          "healthXpClaimed": {},
+          "ownedTitles": [],
+          "activeTitle": null,
+          "ownedFrames": [],
+          "activeFrame": null,
+          "lastAllPrayersSurprise": null,
+          "dhikrSettings": {
+            "haptic": true
+          },
+          "masjidCheckIns": [],
+          "dailyChallengeGoals": {
+            "dhikr": 500,
+            "quranMinutes": 20,
+            "prayers": 5
+          },
+          "qadaBacklog": {
+            "counts": {
+              "fajr": 0,
+              "dhuhr": 0,
+              "asr": 0,
+              "maghrib": 0,
+              "isha": 0,
+              "witr": 0
+            },
+            "includeWitr": false,
+            "dailyPace": 5,
+            "totalLogged": 0,
+            "todayLogged": {}
+          },
+          "schemaVersion": 2,
+          "bookmarks": [],
+          "_dbVersion": 1,
+          "lang": "en",
+          "name": "Audit User A",
+          "_cloudUpdatedAt": "2027-01-01T14:08:21.942Z",
+          "_cloudRevision": 7
+        },
+        "schema_version": 2,
+        "updated_at": "2027-01-01T14:08:21.942Z",
+        "revision": 7
+      },
+      "00000000-0000-4000-8000-000000000002": {
+        "user_id": "00000000-0000-4000-8000-000000000002",
+        "state": {
+          "log": {
+            "2027-01-01": {
+              "p": {},
+              "d": {},
+              "v": {}
+            }
+          },
+          "tp": 0,
+          "td": {},
+          "vc": {},
+          "tj": 0,
+          "pd": 0,
+          "pdArchived": 0,
+          "cs": 0,
+          "bs": 0,
+          "lad": "2027-01-01",
+          "xp": 26,
+          "lv": 1,
+          "ua": {},
+          "ur": {},
+          "sd": false,
+          "ab": null,
+          "tq": 0,
+          "dq": [
+            {
+              "id": "dq13",
+              "d": "Help parents/family",
+              "xp": 28,
+              "done": false
+            },
+            {
+              "id": "dq7",
+              "d": "Pray Dhuhr & Asr",
+              "xp": 52,
+              "done": false
+            },
+            {
+              "id": "dq8",
+              "d": "Morning & Evening Adhkar",
+              "xp": 64,
+              "done": false
+            },
+            {
+              "id": "dq14",
+              "d": "Avoid useless talk",
+              "xp": 60,
+              "done": false
+            }
+          ],
+          "qd": "2027-01-01",
+          "sfu": false,
+          "lbd": null,
+          "tdismiss": false,
+          "wq": [
+            {
+              "id": "w9",
+              "d": "Tap 30 situational dhikr",
+              "xp": 285,
+              "done": false
+            },
+            {
+              "id": "w1",
+              "d": "Perfect prayers 5 days",
+              "xp": 445,
+              "done": false
+            },
+            {
+              "id": "w6",
+              "d": "Fasting 1 day (Mon/Thu)",
+              "xp": 340,
+              "done": false
+            },
+            {
+              "id": "w2",
+              "d": "Tahajjud 3x this week",
+              "xp": 375,
+              "done": false
+            },
+            {
+              "id": "w3",
+              "d": "Give charity 2x this week",
+              "xp": 235,
+              "done": false
+            }
+          ],
+          "mq": [
+            {
+              "id": "m4",
+              "d": "Read Quran 15 times",
+              "xp": 940,
+              "done": false
+            },
+            {
+              "id": "m3",
+              "d": "Fast 3 days this month",
+              "xp": 780,
+              "done": false
+            },
+            {
+              "id": "m2",
+              "d": "100 prayers this month",
+              "xp": 1050,
+              "done": false
+            },
+            {
+              "id": "m7",
+              "d": "Memorize 1 new surah/ayah",
+              "xp": 1140,
+              "done": false
+            },
+            {
+              "id": "m8",
+              "d": "Read all Friday Kahfs",
+              "xp": 1260,
+              "done": false
+            },
+            {
+              "id": "m5",
+              "d": "Give 5% monthly charity",
+              "xp": 860,
+              "done": false
+            },
+            {
+              "id": "m1",
+              "d": "20 perfect days this month",
+              "xp": 1380,
+              "done": false
+            }
+          ],
+          "yq": [
+            {
+              "id": "y4",
+              "d": "Read Quran 300 times",
+              "xp": 9800,
+              "done": false
+            },
+            {
+              "id": "y5",
+              "d": "Memorize 5 new surahs",
+              "xp": 11500,
+              "done": false
+            },
+            {
+              "id": "y6",
+              "d": "Pray Tahajjud 100 times",
+              "xp": 14500,
+              "done": false
+            },
+            {
+              "id": "y7",
+              "d": "Give consistent yearly charity",
+              "xp": 7200,
+              "done": false
+            },
+            {
+              "id": "y3",
+              "d": "Fast 30 days this year",
+              "xp": 5500,
+              "done": false
+            },
+            {
+              "id": "y2",
+              "d": "1500 prayers this year",
+              "xp": 6400,
+              "done": false
+            },
+            {
+              "id": "y1",
+              "d": "300 perfect days this year",
+              "xp": 8500,
+              "done": false
+            }
+          ],
+          "lq": [
+            {
+              "id": "l1",
+              "d": "Complete 50 prayers",
+              "xp": 1800,
+              "done": false
+            },
+            {
+              "id": "l2",
+              "d": "Read Quran 30 times",
+              "xp": 2900,
+              "done": false
+            },
+            {
+              "id": "l3",
+              "d": "100 voluntary prayers",
+              "xp": 5200,
+              "done": false
+            },
+            {
+              "id": "l4",
+              "d": "Memorize 10 surahs",
+              "xp": 4100,
+              "done": false
+            },
+            {
+              "id": "l5",
+              "d": "Complete 500 prayers",
+              "xp": 14200,
+              "done": false
+            },
+            {
+              "id": "l6",
+              "d": "Read Quran 100 times",
+              "xp": 11800,
+              "done": false
+            },
+            {
+              "id": "l7",
+              "d": "Do 500 extra deeds",
+              "xp": 17500,
+              "done": false
+            },
+            {
+              "id": "l8",
+              "d": "Achieve a 30-day streak",
+              "xp": 21000,
+              "done": false
+            },
+            {
+              "id": "l9",
+              "d": "Memorize 30 surahs",
+              "xp": 24500,
+              "done": false
+            },
+            {
+              "id": "l10",
+              "d": "Complete 5,000 prayers",
+              "xp": 38000,
+              "done": false
+            },
+            {
+              "id": "l11",
+              "d": "Achieve a 365-day streak",
+              "xp": 58000,
+              "done": false
+            },
+            {
+              "id": "l12",
+              "d": "Read Quran 1,000 times",
+              "xp": 46000,
+              "done": false
+            },
+            {
+              "id": "l13",
+              "d": "Do 10,000 extra deeds",
+              "xp": 76000,
+              "done": false
+            },
+            {
+              "id": "l14",
+              "d": "Memorize the entire Quran",
+              "xp": 100000,
+              "done": false
+            },
+            {
+              "id": "l15",
+              "d": "Complete a full Quran Khatam (604 pages)",
+              "xp": 29000,
+              "done": false
+            }
+          ],
+          "wqd": "2026-12-28",
+          "mqd": "2027-01-01",
+          "yqd": "2027-01-01",
+          "lqd": "set",
+          "contentDate": "2027-01-01",
+          "duaIdx": [
+            7,
+            3,
+            0,
+            4,
+            5
+          ],
+          "quranIdx": [],
+          "sunnahIdx": [
+            23,
+            17,
+            68,
+            71,
+            14
+          ],
+          "dhikrIdx": [
+            3,
+            1,
+            9,
+            7,
+            8
+          ],
+          "dhikrCustom": [],
+          "dhikrFavorites": [],
+          "sitFavs": [],
+          "situationalXp": {},
+          "storiesIdx": [],
+          "hadithIdx": [],
+          "namesIdx": [
+            21,
+            83,
+            95,
+            57,
+            70
+          ],
+          "sinsIdx": [],
+          "punishmentsIdx": [],
+          "repentanceIdx": [],
+          "seerahIdx": [],
+          "tafsirIdx": [],
+          "mannersIdx": [],
+          "aqeedahIdx": [],
+          "familyIdx": [],
+          "healthIdx": [
+            7,
+            4,
+            2,
+            11,
+            5
+          ],
+          "financeIdx": [
+            8,
+            7,
+            1,
+            6,
+            3
+          ],
+          "ummahIdx": [],
+          "hajjIdx": [],
+          "sahabaIdx": [],
+          "questXP": {
+            "daily": 0,
+            "weekly": 0,
+            "monthly": 0,
+            "yearly": 0,
+            "lifetime": 0
+          },
+          "akhirahIdx": [],
+          "prophetsIdx": [],
+          "womenIdx": [],
+          "knowledgeIdx": [],
+          "heartIdx": [],
+          "jumuahIdx": [],
+          "marriageIdx": [],
+          "scienceIdx": [],
+          "wuduIdx": [],
+          "scholarsIdx": [],
+          "patienceIdx": [],
+          "workIdx": [],
+          "communityIdx": [],
+          "environmentIdx": [],
+          "travelIdx": [],
+          "fiqhIdx": [],
+          "arabicIdx": [],
+          "tawakkulIdx": [],
+          "ikhlasIdx": [],
+          "zuhdIdx": [],
+          "dawahIdx": [],
+          "civilisationIdx": [],
+          "battlesIdx": [],
+          "jannahIdx": [],
+          "jahannamIdx": [],
+          "graveIdx": [],
+          "signsIdx": [],
+          "dreamsIdx": [],
+          "parentingIdx": [],
+          "foodIdx": [],
+          "tibbIdx": [],
+          "youthIdx": [],
+          "techIdx": [],
+          "neighborsIdx": [],
+          "inspireIdx": [],
+          "dhikrCounters": {
+            "0": 1
+          },
+          "dhikrSessions": [
+            {
+              "date": "2027-01-01",
+              "dhikrId": 0,
+              "type": 0,
+              "count": 1,
+              "timestamp": 1798812494130,
+              "ts": 1798812494130
+            }
+          ],
+          "dhikrStats": {
+            "total": {
+              "0": 1
+            },
+            "daily": {
+              "2027-01-01": {
+                "0": 1
+              }
+            },
+            "streak": 1,
+            "bestStreak": 1,
+            "lastSessionDate": "2027-01-01",
+            "badges": [
+              "first_dhikr"
+            ],
+            "achievements": []
+          },
+          "muhWeek": "",
+          "journeys": {},
+          "journeyStats": {
+            "completed": [],
+            "currentStreaks": {},
+            "bestStreaks": {},
+            "totalCompleted": 0,
+            "unlockedTiers": [
+              "7day"
+            ],
+            "history": []
+          },
+          "gratitudeLog": {},
+          "fastingDays": {},
+          "memorized": 0,
+          "memorizationList": [],
+          "morningDone": {},
+          "eveningDone": {},
+          "charity": {
+            "daily": 0,
+            "monthly": 0,
+            "given": 0,
+            "monthStart": ""
+          },
+          "quranAudioReciter": 7,
+          "hadithTTSLang": "ar",
+          "tafsirEdition": "ibnkathir",
+          "tafsirLookup": {
+            "surah": 1,
+            "ayah": 1
+          },
+          "avatar": "",
+          "joinDate": null,
+          "healthLog": {},
+          "financeLog": {},
+          "growthSettings": {
+            "visible": [
+              "garden"
+            ]
+          },
+          "theme": "light",
+          "seasonalAccent": true,
+          "numerals": "auto",
+          "bnTermMode": "namaz",
+          "scriptScale": 1,
+          "soundEnabled": false,
+          "adhanAudio": "off",
+          "hijriOffset": 0,
+          "quranScript": "uthmani",
+          "quranTranslation": "both",
+          "khatamGoal": {
+            "targetDays": 30,
+            "pagesRead": 0
+          },
+          "quranLastRead": null,
+          "hifzSrs": [],
+          "lastTab": "overview",
+          "lastCat": "profile_main",
+          "lastSub": "overview",
+          "introSeen": true,
+          "onboarding": {
+            "complete": true,
+            "step": 0
+          },
+          "tour": {
+            "complete": true
+          },
+          "notificationsEnabled": false,
+          "notificationLog": {},
+          "notificationSettings": {
+            "quietStart": "22:30",
+            "quietEnd": "04:30",
+            "prayers": {
+              "fajr": true,
+              "dhuhr": true,
+              "asr": true,
+              "maghrib": true,
+              "isha": true
+            },
+            "offsets": {
+              "fajr": 0,
+              "dhuhr": 0,
+              "asr": 0,
+              "maghrib": 0,
+              "isha": 0
+            },
+            "dailyCap": 6
+          },
+          "prayerSettings": {
+            "lat": 23.8103,
+            "lng": 90.4125,
+            "label": "Dhaka",
+            "method": 3,
+            "paused": false,
+            "asrSchool": "hanafi",
+            "highLat": "middle",
+            "fajrAngle": 18,
+            "ishaAngle": 18,
+            "offsets": {
+              "fajr": 0,
+              "sunrise": 0,
+              "dhuhr": 0,
+              "asr": 0,
+              "maghrib": 0,
+              "isha": 0
+            },
+            "mosqueTimes": {}
+          },
+          "dhikrTapXpDay": {
+            "date": "2027-01-01",
+            "xp": 1,
+            "cycles": 0
+          },
+          "personalGoals": [],
+          "seasonal": {
+            "active": null,
+            "ramadanQuests": [],
+            "hajjDays": 0,
+            "eidRewards": [],
+            "arafahDone": false
+          },
+          "xpDaily": {},
+          "combos": {},
+          "milestones": [],
+          "achievementShowcase": {
+            "featured": [],
+            "unlockedAt": {}
+          },
+          "dailyRatings": {},
+          "dailyReflections": {},
+          "lastDailyRitual": null,
+          "lastDailySummary": null,
+          "lastWeeklySummary": null,
+          "lastWeeklyConsistency": null,
+          "healthXpClaimed": {},
+          "ownedTitles": [],
+          "activeTitle": null,
+          "ownedFrames": [],
+          "activeFrame": null,
+          "lastAllPrayersSurprise": null,
+          "dhikrSettings": {
+            "haptic": true
+          },
+          "masjidCheckIns": [],
+          "dailyChallengeGoals": {
+            "dhikr": 500,
+            "quranMinutes": 20,
+            "prayers": 5
+          },
+          "qadaBacklog": {
+            "counts": {
+              "fajr": 0,
+              "dhuhr": 0,
+              "asr": 0,
+              "maghrib": 0,
+              "isha": 0,
+              "witr": 0
+            },
+            "includeWitr": false,
+            "dailyPace": 5,
+            "totalLogged": 0,
+            "todayLogged": {}
+          },
+          "schemaVersion": 2,
+          "bookmarks": [],
+          "_dbVersion": 1,
+          "lang": "en",
+          "name": "Audit User A",
+          "_cloudUpdatedAt": "2027-01-01T14:08:23.641Z",
+          "_cloudRevision": 9
+        },
+        "schema_version": 2,
+        "updated_at": "2027-01-01T14:08:23.641Z",
+        "revision": 9
+      }
+    },
+    "profiles": {
+      "00000000-0000-4000-8000-000000000001": {
+        "user_id": "00000000-0000-4000-8000-000000000001",
+        "avatar": "",
+        "xp": 26,
+        "level": 1,
+        "current_streak": 0,
+        "best_streak": 0,
+        "perfect_days": 0,
+        "total_prayers": 0,
+        "theme": "light",
+        "updated_at": "2027-01-01T14:08:21.942Z"
+      },
+      "00000000-0000-4000-8000-000000000002": {
+        "user_id": "00000000-0000-4000-8000-000000000002",
+        "avatar": "",
+        "xp": 26,
+        "level": 1,
+        "current_streak": 0,
+        "best_streak": 0,
+        "perfect_days": 0,
+        "total_prayers": 0,
+        "theme": "light",
+        "updated_at": "2027-01-01T14:08:23.641Z"
+      }
+    },
+    "daily_logs": {
+      "00000000-0000-4000-8000-000000000001": [
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:11.550Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:11.999Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:12.551Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:13.403Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:14.274Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:15.091Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:21.942Z"
+        }
+      ],
+      "00000000-0000-4000-8000-000000000002": [
+        {
+          "user_id": "00000000-0000-4000-8000-000000000002",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:23.079Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000002",
+          "log_date": "2027-01-01",
+          "prayers": {},
+          "deeds": {},
+          "voluntary": {},
+          "updated_at": "2027-01-01T14:08:23.641Z"
+        }
+      ]
+    },
+    "dhikr_sessions": {
+      "00000000-0000-4000-8000-000000000001": [
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "id": "ts_1798812494130",
+          "phrase": "",
+          "count": 1,
+          "target": 33,
+          "completed_at": "2027-01-01T14:08:14.130Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "id": "ts_1798812494130",
+          "phrase": "",
+          "count": 1,
+          "target": 33,
+          "completed_at": "2027-01-01T14:08:14.130Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000001",
+          "id": "ts_1798812494130",
+          "phrase": "",
+          "count": 1,
+          "target": 33,
+          "completed_at": "2027-01-01T14:08:14.130Z"
+        }
+      ],
+      "00000000-0000-4000-8000-000000000002": [
+        {
+          "user_id": "00000000-0000-4000-8000-000000000002",
+          "id": "ts_1798812494130",
+          "phrase": "",
+          "count": 1,
+          "target": 33,
+          "completed_at": "2027-01-01T14:08:14.130Z"
+        },
+        {
+          "user_id": "00000000-0000-4000-8000-000000000002",
+          "id": "ts_1798812494130",
+          "phrase": "",
+          "count": 1,
+          "target": 33,
+          "completed_at": "2027-01-01T14:08:14.130Z"
+        }
+      ]
+    }
+  },
+  "observations": {
+    "HIGH_01": {
+      "visible": true,
+      "buttons": [
+        "EN",
+        "বাংলা",
+        "العربية",
+        "Sign In",
+        "Create Account",
+        "Forgot password?",
+        "",
+        "Sign In & Begin Quest\n                →",
+        "Continue with Google"
+      ],
+      "hasGuestOrClose": false,
+      "legacyOnboardingVisible": false
+    },
+    "SIGNUP_STALE_FORM_BUG": {
+      "signUpMsg": "Account created! Please confirm your email, then sign in.",
+      "buttonLabelAfterConfirmNeeded": "Sign In & Sync",
+      "formOnsubmitAttr": "event.preventDefault(); window.Auth.submitCloudAuth('signup');"
+    },
+    "HIGH_02": {
+      "charityRemapCheck": {
+        "hash": "#/worship/charity",
+        "activeId": "panel-today",
+        "charityPanelActive": false
+      },
+      "memRemapCheck": {
+        "hash": "#/worship/memorization",
+        "activeId": "panel-today",
+        "memPanelActive": false
+      },
+      "searchZakatLandedTab": null
+    },
+    "MED_02": {
+      "buttonPresent": true,
+      "activePanelsAfterClick": [],
+      "galleryPanelExists": false
+    },
+    "SHARED_DEVICE_LEAK": {
+      "afterLogoutResidual": {
+        "localUserDefaultStillExists": true,
+        "residualXp": 26,
+        "residualTp": 0
+      },
+      "crossUserLeakToUserB": {
+        "userBSeededWithUserAData": true,
+        "userBCloudXp": 26
+      }
+    },
+    "DELETE_ALL_DATA_ORPHANS": {
+      "userBUserStatesRemaining": false,
+      "userBProfilesOrphaned": true,
+      "userBDailyLogsOrphaned": true
+    }
+  },
+  "finishedAt": "2027-01-01T14:08:26.376Z"
+}

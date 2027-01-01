@@ -1,0 +1,107 @@
+{
+  "hijriDiffs": [
+    {
+      "date": "2026-01-15",
+      "tabular": "1447-7-28",
+      "umalqura": "1447-7-26",
+      "approxDayDelta": 2
+    },
+    {
+      "date": "2026-02-15",
+      "tabular": "1447-8-27",
+      "umalqura": "1447-8-27",
+      "approxDayDelta": 0
+    },
+    {
+      "date": "2026-03-15",
+      "tabular": "1447-9-28",
+      "umalqura": "1447-9-26",
+      "approxDayDelta": 2
+    },
+    {
+      "date": "2026-04-15",
+      "tabular": "1447-10-29",
+      "umalqura": "1447-10-27",
+      "approxDayDelta": 2
+    },
+    {
+      "date": "2026-05-15",
+      "tabular": "1447-11-30",
+      "umalqura": "1447-11-28",
+      "approxDayDelta": 2
+    },
+    {
+      "date": "2026-06-15",
+      "tabular": "1448-1-1",
+      "umalqura": "1447-12-29",
+      "approxDayDelta": 2
+    },
+    {
+      "date": "2026-07-15",
+      "tabular": "1448-2-1",
+      "umalqura": "1448-2-1",
+      "approxDayDelta": 0
+    },
+    {
+      "date": "2026-08-15",
+      "tabular": "1448-3-3",
+      "umalqura": "1448-3-2",
+      "approxDayDelta": 1
+    },
+    {
+      "date": "2026-09-15",
+      "tabular": "1448-4-4",
+      "umalqura": "1448-4-4",
+      "approxDayDelta": 0
+    },
+    {
+      "date": "2026-10-15",
+      "tabular": "1448-5-5",
+      "umalqura": "1448-5-4",
+      "approxDayDelta": 1
+    },
+    {
+      "date": "2026-11-15",
+      "tabular": "1448-6-6",
+      "umalqura": "1448-6-5",
+      "approxDayDelta": 1
+    },
+    {
+      "date": "2026-12-15",
+      "tabular": "1448-7-7",
+      "umalqura": "1448-7-6",
+      "approxDayDelta": 1
+    }
+  ],
+  "quran": {
+    "versesLen": 0,
+    "surahCount": 0,
+    "qvEmpty": 0,
+    "qvNoAr": 0,
+    "qvNoEn": 0,
+    "qvShort": 0,
+    "indopakLen": 6236,
+    "qipEmpty": 0,
+    "qipMeta": {
+      "script": "indopak",
+      "source": "https://api.quran.com/api/v4/quran/verses/indopak",
+      "licenseNote": "Verify Indo-Pak script redistribution rights with Quran Foundation before store binary release."
+    },
+    "bnLen": 6236,
+    "qbnEmpty": 0,
+    "qbnMeta": {
+      "id": 161,
+      "name": "Taisirul Quran",
+      "author": "Tawheed Publication",
+      "source": "https://api.quran.com/api/v4/quran/translations/161",
+      "licenseNote": "Credit Tawheed Publication / Quran.com API; verify redistribution permission with publisher prior to commercial store submission."
+    }
+  },
+  "hadiths": {
+    "len": 6357,
+    "hMissingSrc": 0,
+    "hEmptyAr": 0,
+    "hEmptyEn": 0,
+    "hTrunc": 0
+  }
+}

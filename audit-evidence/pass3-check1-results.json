@@ -1,0 +1,171 @@
+{
+  "crashesAndErrors": {
+    "pageErrors": [],
+    "unhandledRejections": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 406 (Not Acceptable)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "consoleWarnings": []
+  },
+  "checks": {
+    "C01_06_404Favicon": [
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:51564/some/missing/page"
+      }
+    ],
+    "C01_07_RememberMeIgnored": {
+      "rememberChecked": false,
+      "rememberWasUnchecked": true,
+      "localStorageHasAuthToken": true,
+      "localStorageHasCloudUser": true
+    },
+    "C01_05_DhikrResetBroken": {
+      "modalText": "Reset current tasbih count (6)?\n\nfunction() { S.dhikrCounters[idx] = 0; _flushSave(); renderDhikrCounter(); }\n\nCancel\nConfirm",
+      "confirmBtnLabel": "Confirm",
+      "countAfterConfirm": 6
+    },
+    "C01_06_HadithVerifyLinks": {
+      "sampleNawawiVerifyLinks": [
+        "https://sunnah.com/nawawi/1#1",
+        "https://sunnah.com/nawawi/1#2",
+        "https://sunnah.com/nawawi/1#3"
+      ]
+    },
+    "C01_11_XpDailyCapWipedOnReload": {
+      "xp0": 31,
+      "firstGrant": true,
+      "secondBeforeReload": false,
+      "keysBeforeCompact": [
+        "masjid_checkin|2027-01-01"
+      ],
+      "keysAfterCompact": [],
+      "thirdAfterCompact": true,
+      "xpGainedTotal": 30
+    },
+    "C01_11_ComboNeverRollsBack": {
+      "fajrDone": false,
+      "afterCheck": {
+        "count": 1,
+        "lastDate": "2027-01-01",
+        "best": 1
+      },
+      "afterUncheck": {
+        "count": 1,
+        "lastDate": "2027-01-01",
+        "best": 1
+      }
+    },
+    "C01_13_UtcDhikrCompaction": {
+      "tzOffsetMinutes": -360,
+      "localDate": "2026-05-10",
+      "utcSliceDate": "2026-05-09",
+      "compactedDateUsed": "2026-05-09",
+      "mismatchInPositiveUtcTz": true
+    },
+    "C01_17_BackButtonMissingOverlays": {
+      "qgOpenBefore": true,
+      "handledQuickGuide": true,
+      "qgOpenAfter": true,
+      "tapOpenBefore": true,
+      "handledPrayerTap": false,
+      "tourOpenBefore": true,
+      "handledTour": false
+    },
+    "C01_09_InFlightPushDropsSecondEdit": {
+      "secondPushReturn": {
+        "ok": false,
+        "busy": true
+      },
+      "cloudSavedMarker": "EDIT_1",
+      "localMarker": "EDIT_2",
+      "syncStateReported": "synced",
+      "retryPending": false
+    },
+    "C01_14_Locales": {
+      "en": {
+        "htmlLang": "en",
+        "htmlDir": "ltr",
+        "sampleNum": "12345"
+      },
+      "bn": {
+        "htmlLang": "bn",
+        "htmlDir": "ltr",
+        "sampleNum": "১২৩৪৫"
+      },
+      "ar": {
+        "htmlLang": "ar",
+        "htmlDir": "rtl",
+        "sampleNum": "١٢٣٤٥"
+      }
+    },
+    "C01_21_PinLockBypassAttempts": {
+      "stillLockedAfterEsc": true,
+      "stillLockedAfterBack": true
+    },
+    "C01_22_to_33_EdgeCases": {
+      "masjid": {
+        "rejectedWhitespace": true,
+        "storedLenFrom10k": null,
+        "xssExecuted": false,
+        "duplicateSameDayAllowedCount": 0
+      },
+      "zakatZeroAndNegative": {
+        "resultText": "Total Assets: $10000.00Net Zakatable Wealth: $15000.00Active Nisab (Gold 87.48g): $7435.80Estimated Zakat (2.5%): $375.00",
+        "negativeLiabilityInflatedWealthTo15000": true,
+        "zeroGoldPriceReplacedWithDefault": true
+      },
+      "globalSearchEdgeCases": {
+        "searchThrew": false
+      },
+      "prayerAngleBounds": {
+        "fajrAngle": 10,
+        "ishaAngle": 18
+      },
+      "rapidToggle30x": {
+        "finalState": false,
+        "xpDrift": 0,
+        "tpDrift": 0
+      }
+    },
+    "C01_34_TwoTabsClobber": {
+      "tabAAfter5Prayers": {
+        "tp": 5,
+        "prayersLogged": 5
+      },
+      "afterTabBSave": {
+        "persistedTp": 0,
+        "persistedPrayersRemaining": 0
+      },
+      "cloudTp": 0
+    },
+    "C01_35_SessionExpiryDataLossOnReauth": {
+      "midExpiryLocalLog": {
+        "localTpWhileExpired": 3,
+        "pushRes": {
+          "ok": false,
+          "error": "JWT expired"
+        },
+        "syncStatus": {
+          "configured": true,
+          "online": true,
+          "onlineOnly": true,
+          "user": {
+            "id": "00000000-0000-4000-8000-000000000033",
+            "email": "check1@local.invalid"
+          },
+          "syncState": "error",
+          "retryPending": true,
+          "lastSyncedAt": "2027-01-01T14:26:45.230Z",
+          "lastError": "JWT expired"
+        }
+      },
+      "afterReauth": {
+        "tpAfterReauth": 0,
+        "prayersRemainingAfterReauth": 0
+      }
+    }
+  }
+}

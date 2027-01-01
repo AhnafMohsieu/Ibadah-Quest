@@ -1,0 +1,52 @@
+{
+  "perf": {
+    "domContentLoadedMs": 1417,
+    "loadEventMs": 1571,
+    "paints": {
+      "first-paint": 214,
+      "first-contentful-paint": 214
+    },
+    "cls": 0.2738,
+    "lcpMs": 1410,
+    "domNodes": 7876,
+    "imgsTotal": 787,
+    "imgsNoDim": 616,
+    "initialRequests": 133,
+    "uniqueRequests": 133,
+    "duplicateRequests": []
+  },
+  "slow3g": {
+    "dclMs": 53569,
+    "introVisible": true
+  },
+  "swCacheProof": {
+    "hasSwReg": false,
+    "hasController": false,
+    "cacheNames": [],
+    "cdnKeys": [],
+    "supabaseCachedInCdn": false
+  },
+  "errors5xx": {
+    "pushRes": {
+      "ok": false,
+      "error": "Server exploded"
+    },
+    "syncState": "error",
+    "retryPending": true,
+    "lastError": "Server exploded",
+    "tafsirErr": "Unknown edition"
+  },
+  "storageQuota": {
+    "saveStateHandledQuotaError": true,
+    "quotaFailedFlag": true
+  },
+  "offlineSync": {
+    "offlinePush": {
+      "ok": false,
+      "offline": true,
+      "queued": true,
+      "error": "Signal lost — changes will auto-save when back online."
+    },
+    "status": "offline"
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "bench": [
+    {
+      "city": "Makkah",
+      "fajr": "05:41",
+      "sunrise": "07:01",
+      "dhuhr": "12:30",
+      "asr": "15:38",
+      "maghrib": "17:59",
+      "isha": "19:29",
+      "qiblaDeg": 324.89,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "Dhaka",
+      "fajr": "05:23",
+      "sunrise": "06:43",
+      "dhuhr": "12:09",
+      "asr": "15:57",
+      "maghrib": "17:33",
+      "isha": "18:52",
+      "qiblaDeg": 277.57,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "London (Winter)",
+      "fajr": "06:20",
+      "sunrise": "07:59",
+      "dhuhr": "12:15",
+      "asr": "14:02",
+      "maghrib": "16:24",
+      "isha": "17:54",
+      "qiblaDeg": 118.99,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "London (Summer)",
+      "fajr": "02:43",
+      "sunrise": "04:43",
+      "dhuhr": "13:07",
+      "asr": "17:25",
+      "maghrib": "21:25",
+      "isha": "22:42",
+      "qiblaDeg": 118.99,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "London (DST Spring 2026-03-29)",
+      "fajr": "05:08",
+      "sunrise": "06:43",
+      "dhuhr": "13:10",
+      "asr": "16:35",
+      "maghrib": "19:32",
+      "isha": "20:44",
+      "qiblaDeg": 118.99,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "London (DST Fall 2026-10-25)",
+      "fajr": "05:05",
+      "sunrise": "06:42",
+      "dhuhr": "11:50",
+      "asr": "14:15",
+      "maghrib": "16:50",
+      "isha": "18:12",
+      "qiblaDeg": 118.99,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "New York (DST Spring 2026-03-08)",
+      "fajr": "06:04",
+      "sunrise": "07:19",
+      "dhuhr": "13:08",
+      "asr": "16:23",
+      "maghrib": "18:55",
+      "isha": "20:10",
+      "qiblaDeg": 58.48,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "New York (DST Fall 2026-11-01)",
+      "fajr": "05:10",
+      "sunrise": "06:26",
+      "dhuhr": "11:41",
+      "asr": "14:28",
+      "maghrib": "16:52",
+      "isha": "18:09",
+      "qiblaDeg": 58.48,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "Tromso (Summer 69.6N + AqrabYaum)",
+      "fajr": "00:52",
+      "sunrise": "01:05",
+      "dhuhr": "12:52",
+      "asr": "17:37",
+      "maghrib": "23:58",
+      "isha": "00:11",
+      "qiblaDeg": 154.28,
+      "allValid": true,
+      "ordered": true
+    },
+    {
+      "city": "Tromso (Winter 69.6N + AqrabYaum)",
+      "fajr": "07:38",
+      "sunrise": "10:57",
+      "dhuhr": "11:32",
+      "asr": "10:52",
+      "maghrib": "12:06",
+      "isha": "15:24",
+      "qiblaDeg": 154.28,
+      "allValid": true,
+      "ordered": false
+    },
+    {
+      "city": "Tromso (Summer NO polar fix)",
+      "fajr": "INVALID",
+      "sunrise": "INVALID",
+      "dhuhr": "12:47",
+      "asr": "17:58",
+      "maghrib": "INVALID",
+      "isha": "INVALID",
+      "qiblaDeg": 154.28,
+      "allValid": false,
+      "ordered": false
+    },
+    {
+      "city": "Makkah (Kaaba edge 21.4225, 39.8262)",
+      "fajr": "05:41",
+      "sunrise": "07:01",
+      "dhuhr": "12:30",
+      "asr": "15:38",
+      "maghrib": "17:59",
+      "isha": "19:29",
+      "qiblaDeg": 324.89,
+      "allValid": true,
+      "ordered": true
+    }
+  ],
+  "hijriTests": [
+    {
+      "lbl": "2026-01-01",
+      "res": {
+        "year": 1447,
+        "month": 7,
+        "day": 14
+      }
+    },
+    {
+      "lbl": "2026-02-18 (approx Ramadan 1447)",
+      "res": {
+        "year": 1447,
+        "month": 9,
+        "day": 1
+      }
+    },
+    {
+      "lbl": "2026-03-20 (approx Shawwal 1447)",
+      "res": {
+        "year": 1447,
+        "month": 10,
+        "day": 3
+      }
+    },
+    {
+      "lbl": "2026-05-27 (approx Eid al-Adha 1447)",
+      "res": {
+        "year": 1447,
+        "month": 12,
+        "day": 12
+      }
+    },
+    {
+      "lbl": "2026-01-01 offset -2",
+      "res": {
+        "year": 1447,
+        "month": 7,
+        "day": 12
+      }
+    },
+    {
+      "lbl": "2026-01-01 offset +2",
+      "res": {
+        "year": 1447,
+        "month": 7,
+        "day": 16
+      }
+    },
+    {
+      "lbl": "2026-01-01 clamped -9 -> -2",
+      "res": {
+        "year": 1447,
+        "month": 7,
+        "day": 12
+      }
+    }
+  ],
+  "qStats": {
+    "quran-bn.js": {
+      "QURAN_BN_META": {
+        "type": "object",
+        "keys": 5
+      },
+      "QURAN_BN_POOL": {
+        "type": "array",
+        "len": 6236,
+        "sample": "(আরম্ভ করছি) পরম করুণাময় অসীম দয়াময় আল্ল"
+      }
+    },
+    "quran-indopak.js": {
+      "QURAN_INDOPAK_META": {
+        "type": "object",
+        "keys": 3
+      },
+      "QURAN_INDOPAK_POOL": {
+        "type": "array",
+        "len": 6236,
+        "sample": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ"
+      }
+    },
+    "quran-meta.js": {},
+    "quran-verses.js": {}
+  },
+  "otherStats": {
+    "akhirah.js": {
+      "bytes": 1598,
+      "keys": []
+    },
+    "aqeedah.js": {
+      "bytes": 2124,
+      "keys": []
+    },
+    "community.js": {
+      "bytes": 962,
+      "keys": []
+    },
+    "dhikr.js": {
+      "bytes": 4350,
+      "keys": []
+    },
+    "dua.js": {
+      "bytes": 4871,
+      "keys": []
+    },
+    "expose.js": {
+      "bytes": 3571,
+      "keys": [
+        "exposePoolGlobals(function)"
+      ]
+    },
+    "family.js": {
+      "bytes": 1752,
+      "keys": []
+    },
+    "finance.js": {
+      "bytes": 3617,
+      "keys": []
+    },
+    "fiqh.js": {
+      "bytes": 1233,
+      "keys": []
+    },
+    "grave.js": {
+      "bytes": 993,
+      "keys": []
+    },
+    "hadiths.js": {
+      "bytes": 2487246,
+      "keys": []
+    },
+    "hajj.js": {
+      "bytes": 1618,
+      "keys": []
+    },
+    "health.js": {
+      "bytes": 2683,
+      "keys": []
+    },
+    "heart.js": {
+      "bytes": 1984,
+      "keys": []
+    },
+    "ikhlas.js": {
+      "bytes": 1905,
+      "keys": []
+    },
+    "inspirations.js": {
+      "bytes": 1125,
+      "keys": []
+    },
+    "jahannam.js": {
+      "bytes": 1031,
+      "keys": []
+    },
+    "jannah.js": {
+      "bytes": 1082,
+      "keys": []
+    },
+    "jumuah.js": {
+      "bytes": 1464,
+      "keys": []
+    },
+    "knowledge.js": {
+      "bytes": 1465,
+      "keys": []
+    },
+    "manners.js": {
+      "bytes": 2094,
+      "keys": []
+    },
+    "marriage.js": {
+      "bytes": 1502,
+      "keys": []
+    },
+    "names.js": {
+      "bytes": 7091,
+      "keys": []
+    },
+    "neighbors.js": {
+      "bytes": 2591,
+      "keys": []
+    },
+    "new-pools.js": {
+      "bytes": 24732,
+      "keys": [
+        "NEW_POOLS(object)"
+      ]
+    },
+    "parenting.js": {
+      "bytes": 1021,
+      "keys": []
+    },
+    "patience.js": {
+      "bytes": 1227,
+      "keys": []
+    },
+    "prophets.js": {
+      "bytes": 2869,
+      "keys": []
+    },
+    "repentance.js": {
+      "bytes": 1493,
+      "keys": []
+    },
+    "sahaba.js": {
+      "bytes": 2851,
+      "keys": []
+    },
+    "scholars.js": {
+      "bytes": 5072,
+      "keys": []
+    },
+    "seerah.js": {
+      "bytes": 5316,
+      "keys": []
+    },
+    "signs.js": {
+      "bytes": 1184,
+      "keys": []
+    },
+    "sins.js": {
+      "bytes": 2201,
+      "keys": []
+    },
+    "stories.js": {
+      "bytes": 1472,
+      "keys": []
+    },
+    "sunnah.js": {
+      "bytes": 16315,
+      "keys": []
+    },
+    "tafsir.js": {
+      "bytes": 25,
+      "keys": []
+    },
+    "tawakkul.js": {
+      "bytes": 1698,
+      "keys": []
+    },
+    "tibb.js": {
+      "bytes": 1104,
+      "keys": []
+    },
+    "ummah.js": {
+      "bytes": 1458,
+      "keys": []
+    },
+    "women.js": {
+      "bytes": 2958,
+      "keys": []
+    },
+    "wudu.js": {
+      "bytes": 1287,
+      "keys": []
+    },
+    "zuhd.js": {
+      "bytes": 1636,
+      "keys": []
+    }
+  }
+}

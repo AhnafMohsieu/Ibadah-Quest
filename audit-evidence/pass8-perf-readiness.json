@@ -1,0 +1,778 @@
+{
+  "indexScriptsCount": 90,
+  "blockingScriptsCount": 63,
+  "blockingScripts": [
+    "core/error-tap.js?v=1",
+    "data/prayers.js?v=3",
+    "data/icons.js?v=6",
+    "data/voluntary.js?v=4",
+    "data/deeds.js?v=4",
+    "data/tips-details.js?v=4",
+    "data/levels.js?v=3",
+    "data/streak-msgs.js?v=3",
+    "data/quests.js?v=6",
+    "data/achievements.js?v=4",
+    "data/achievement-art.js?v=1",
+    "data/morning-evening.js?v=3",
+    "data/hadith-normalize.js?v=1",
+    "data/relatable-dhikr.js?v=1",
+    "data/extra-deeds.js?v=1",
+    "data/vol-prayers.js?v=1",
+    "data/tab-groups.js?v=12",
+    "data/panel-sections.js?v=4",
+    "data/pools/quran-meta.js?v=3",
+    "data/pools/dua.js?v=3",
+    "data/pools/names.js?v=3",
+    "data/pools/sunnah.js?v=3",
+    "data/pools/dhikr.js?v=3",
+    "data/pools/health.js?v=4",
+    "data/pools/finance.js?v=4",
+    "data/pools/expose.js?v=2",
+    "assets/vendor/supabase.umd.min.js",
+    "core/cloud-auth.js?v=1",
+    "core/sync-queue.js?v=1",
+    "core/cloud-sync.js?v=2",
+    "core/storage.js?v=2",
+    "core/content-cache.js?v=1",
+    "core/audio.js?v=4",
+    "core/recovery.js?v=1",
+    "core/state-schema.js?v=1",
+    "core/state-compaction.js?v=1",
+    "core/state.js?v=11",
+    "core/calendar.js?v=1",
+    "assets/vendor/adhan.umd.min.js",
+    "core/render-prayers.js?v=11",
+    "core/static.js?v=13",
+    "core/dynamic.js?v=27",
+    "core/render-quran.js?v=2",
+    "core/render-hadith.js?v=2",
+    "core/tabs.js?v=20",
+    "data/journeys.js?v=3",
+    "features/iq-shell.js?v=11",
+    "features/auth.js?v=2",
+    "core/xp.js?v=4",
+    "core/prayers.js?v=7",
+    "core/quests.js?v=7",
+    "core/achievements.js?v=2",
+    "core/random.js?v=1",
+    "core/dhikr.js?v=6",
+    "core/content.js?v=3",
+    "core/backup.js?v=1",
+    "data/i18n.js?v=6",
+    "core/motion.js?v=1",
+    "core/dialogs.js?v=1",
+    "core/settings.js?v=1",
+    "core/data-transfer.js?v=1",
+    "core/info-modals.js?v=1",
+    "core/actions.js?v=32"
+  ],
+  "totalInitialJsRawKB": 1362.4,
+  "totalInitialJsGzKB": 359.9,
+  "top15InitialJs": [
+    {
+      "file": "assets/vendor/supabase.umd.min.js",
+      "rawKB": 217.6,
+      "gzKB": 55.9,
+      "defer": false
+    },
+    {
+      "file": "data/i18n.js",
+      "rawKB": 72.5,
+      "gzKB": 19.6,
+      "defer": false
+    },
+    {
+      "file": "core/dynamic.js",
+      "rawKB": 70.9,
+      "gzKB": 17.6,
+      "defer": false
+    },
+    {
+      "file": "core/static.js",
+      "rawKB": 80,
+      "gzKB": 16.9,
+      "defer": false
+    },
+    {
+      "file": "core/render-prayers.js",
+      "rawKB": 62,
+      "gzKB": 15.2,
+      "defer": false
+    },
+    {
+      "file": "core/render-quran.js",
+      "rawKB": 47.9,
+      "gzKB": 10.5,
+      "defer": false
+    },
+    {
+      "file": "features/auth.js",
+      "rawKB": 46.5,
+      "gzKB": 9.8,
+      "defer": false
+    },
+    {
+      "file": "features/iq-shell.js",
+      "rawKB": 41.2,
+      "gzKB": 9.4,
+      "defer": false
+    },
+    {
+      "file": "features/knowledge-library.js",
+      "rawKB": 30.5,
+      "gzKB": 7.4,
+      "defer": true
+    },
+    {
+      "file": "core/actions.js",
+      "rawKB": 26.2,
+      "gzKB": 6.8,
+      "defer": false
+    },
+    {
+      "file": "data/icons.js",
+      "rawKB": 19.7,
+      "gzKB": 6.6,
+      "defer": false
+    },
+    {
+      "file": "data/pools/sunnah.js",
+      "rawKB": 18,
+      "gzKB": 6.6,
+      "defer": false
+    },
+    {
+      "file": "data/achievements.js",
+      "rawKB": 39.5,
+      "gzKB": 6.3,
+      "defer": false
+    },
+    {
+      "file": "core/tabs.js",
+      "rawKB": 25.3,
+      "gzKB": 6.1,
+      "defer": false
+    },
+    {
+      "file": "core/data-transfer.js",
+      "rawKB": 25.8,
+      "gzKB": 6.1,
+      "defer": false
+    }
+  ],
+  "stylesCount": 3,
+  "totalCssRawKB": 261.8,
+  "totalCssGzKB": 41.3,
+  "styles": [
+    {
+      "file": "styles/tokens.css",
+      "rawKB": 16,
+      "gzKB": 4.2
+    },
+    {
+      "file": "styles/main.css",
+      "rawKB": 209.1,
+      "gzKB": 31
+    },
+    {
+      "file": "styles/sections.css",
+      "rawKB": 36.7,
+      "gzKB": 6.1
+    }
+  ],
+  "fonts": [
+    {
+      "file": "assets/fonts/amiri-quran-arabic.woff2",
+      "rawKB": 44.6,
+      "gzKB": 44.6
+    },
+    {
+      "file": "assets/fonts/fredoka-latin-500.woff2",
+      "rawKB": 15.4,
+      "gzKB": 15.5
+    },
+    {
+      "file": "assets/fonts/fredoka-latin-600.woff2",
+      "rawKB": 15.6,
+      "gzKB": 15.6
+    },
+    {
+      "file": "assets/fonts/fredoka-latin-700.woff2",
+      "rawKB": 15.1,
+      "gzKB": 15.1
+    },
+    {
+      "file": "assets/fonts/hind-siliguri-400-bn.woff2",
+      "rawKB": 69.4,
+      "gzKB": 69.5
+    },
+    {
+      "file": "assets/fonts/hind-siliguri-400-lat.woff2",
+      "rawKB": 14.1,
+      "gzKB": 14.2
+    },
+    {
+      "file": "assets/fonts/hind-siliguri-600-bn.woff2",
+      "rawKB": 73,
+      "gzKB": 73.1
+    },
+    {
+      "file": "assets/fonts/hind-siliguri-600-lat.woff2",
+      "rawKB": 14.4,
+      "gzKB": 14.4
+    },
+    {
+      "file": "assets/fonts/hind-siliguri-700-bn.woff2",
+      "rawKB": 71.2,
+      "gzKB": 71.3
+    },
+    {
+      "file": "assets/fonts/hind-siliguri-700-lat.woff2",
+      "rawKB": 14.1,
+      "gzKB": 14.2
+    },
+    {
+      "file": "assets/fonts/noto-sans-arabic-var.woff2",
+      "rawKB": 162.1,
+      "gzKB": 162
+    },
+    {
+      "file": "assets/fonts/source-code-pro-latin-500.woff2",
+      "rawKB": 10.8,
+      "gzKB": 10.8
+    },
+    {
+      "file": "assets/fonts/source-code-pro-latin-600.woff2",
+      "rawKB": 10.8,
+      "gzKB": 10.8
+    },
+    {
+      "file": "assets/fonts/source-sans-3-latin-400.woff2",
+      "rawKB": 15.3,
+      "gzKB": 15.3
+    },
+    {
+      "file": "assets/fonts/source-sans-3-latin-600.woff2",
+      "rawKB": 15.3,
+      "gzKB": 15.3
+    },
+    {
+      "file": "assets/fonts/source-sans-3-latin-700.woff2",
+      "rawKB": 15.2,
+      "gzKB": 15.2
+    }
+  ],
+  "fontsTotalRawKB": 576.4,
+  "imagesCount": 213,
+  "imagesTotalRawKB": 6242.4,
+  "bigImages": [
+    {
+      "file": "assets/stitch/hero-worship-dhikr.jpg",
+      "rawKB": 151.3
+    },
+    {
+      "file": "assets/icons/app-icon-512.png",
+      "rawKB": 146.1
+    },
+    {
+      "file": "assets/stitch/icons/ibadah_quest_app_icon.png",
+      "rawKB": 146.1
+    },
+    {
+      "file": "assets/stitch/hero-garden-map.jpg",
+      "rawKB": 139.6
+    },
+    {
+      "file": "assets/stitch/hero-badges-treasury.jpg",
+      "rawKB": 137
+    },
+    {
+      "file": "assets/stitch/hero-knowledge-library.jpg",
+      "rawKB": 128
+    },
+    {
+      "file": "assets/stitch/hero-courtyard.jpg",
+      "rawKB": 102.2
+    },
+    {
+      "file": "assets/stitch/hero-quran-arch.jpg",
+      "rawKB": 93.7
+    },
+    {
+      "file": "assets/icons/emoji_u1f310.png",
+      "rawKB": 55.4
+    },
+    {
+      "file": "assets/icons/emoji_u1f319.png",
+      "rawKB": 55
+    },
+    {
+      "file": "assets/icons/emoji_u26a1.png",
+      "rawKB": 54.8
+    },
+    {
+      "file": "assets/icons/emoji_u1f31b.png",
+      "rawKB": 54.6
+    },
+    {
+      "file": "assets/icons/emoji_u1f4ff.png",
+      "rawKB": 54.5
+    },
+    {
+      "file": "assets/icons/emoji_u2693.png",
+      "rawKB": 53.6
+    },
+    {
+      "file": "assets/icons/emoji_u1f331.png",
+      "rawKB": 53.4
+    },
+    {
+      "file": "assets/icons/emoji_u2708.png",
+      "rawKB": 53.4
+    },
+    {
+      "file": "assets/icons/emoji_u1f680.png",
+      "rawKB": 53.3
+    },
+    {
+      "file": "assets/icons/emoji_u1f9ec.png",
+      "rawKB": 53.2
+    },
+    {
+      "file": "assets/icons/emoji_u1f3a7.png",
+      "rawKB": 52.9
+    },
+    {
+      "file": "assets/icons/emoji_u1f504.png",
+      "rawKB": 52.8
+    },
+    {
+      "file": "assets/icons/emoji_u2744.png",
+      "rawKB": 52.6
+    },
+    {
+      "file": "assets/icons/emoji_u1f514.png",
+      "rawKB": 52.2
+    },
+    {
+      "file": "assets/icons/emoji_u1f46a.png",
+      "rawKB": 51.5
+    },
+    {
+      "file": "assets/icons/emoji_u1f465.png",
+      "rawKB": 51.3
+    },
+    {
+      "file": "assets/icons/emoji_u1f3ee.png",
+      "rawKB": 51
+    },
+    {
+      "file": "assets/icons/emoji_u26f2.png",
+      "rawKB": 50.9
+    },
+    {
+      "file": "assets/icons/emoji_u2b50.png",
+      "rawKB": 50.9
+    },
+    {
+      "file": "assets/icons/emoji_u26c8.png",
+      "rawKB": 50.1
+    }
+  ],
+  "pools": [
+    {
+      "file": "data/pools/quran-verses.js",
+      "rawKB": 3146.8,
+      "gzKB": 919.1
+    },
+    {
+      "file": "data/pools/hadiths.js",
+      "rawKB": 2445.6,
+      "gzKB": 648.6
+    },
+    {
+      "file": "data/pools/quran-bn.js",
+      "rawKB": 2206,
+      "gzKB": 388.8
+    },
+    {
+      "file": "data/pools/quran-indopak.js",
+      "rawKB": 1397.1,
+      "gzKB": 282
+    },
+    {
+      "file": "data/pools/new-pools.js",
+      "rawKB": 24.2,
+      "gzKB": 8.1
+    },
+    {
+      "file": "data/pools/sunnah.js",
+      "rawKB": 18,
+      "gzKB": 6.6
+    },
+    {
+      "file": "data/pools/quran-meta.js",
+      "rawKB": 8.2,
+      "gzKB": 2.5
+    },
+    {
+      "file": "data/pools/names.js",
+      "rawKB": 7.8,
+      "gzKB": 2.1
+    },
+    {
+      "file": "data/pools/dua.js",
+      "rawKB": 5.8,
+      "gzKB": 2.3
+    },
+    {
+      "file": "data/pools/seerah.js",
+      "rawKB": 5.2,
+      "gzKB": 2.4
+    },
+    {
+      "file": "data/pools/scholars.js",
+      "rawKB": 5,
+      "gzKB": 2.1
+    },
+    {
+      "file": "data/pools/dhikr.js",
+      "rawKB": 4.9,
+      "gzKB": 1.6
+    },
+    {
+      "file": "data/pools/finance.js",
+      "rawKB": 3.5,
+      "gzKB": 1.5
+    },
+    {
+      "file": "data/pools/expose.js",
+      "rawKB": 3.5,
+      "gzKB": 0.7
+    },
+    {
+      "file": "data/pools/prophets.js",
+      "rawKB": 3,
+      "gzKB": 1.3
+    },
+    {
+      "file": "data/pools/women.js",
+      "rawKB": 2.9,
+      "gzKB": 1.4
+    },
+    {
+      "file": "data/pools/sahaba.js",
+      "rawKB": 2.8,
+      "gzKB": 1.3
+    },
+    {
+      "file": "data/pools/health.js",
+      "rawKB": 2.6,
+      "gzKB": 1.2
+    },
+    {
+      "file": "data/pools/neighbors.js",
+      "rawKB": 2.5,
+      "gzKB": 1.1
+    },
+    {
+      "file": "data/pools/sins.js",
+      "rawKB": 2.2,
+      "gzKB": 1
+    },
+    {
+      "file": "data/pools/aqeedah.js",
+      "rawKB": 2.1,
+      "gzKB": 1
+    },
+    {
+      "file": "data/pools/manners.js",
+      "rawKB": 2.1,
+      "gzKB": 1
+    },
+    {
+      "file": "data/pools/heart.js",
+      "rawKB": 1.9,
+      "gzKB": 1
+    },
+    {
+      "file": "data/pools/ikhlas.js",
+      "rawKB": 1.9,
+      "gzKB": 0.9
+    },
+    {
+      "file": "data/pools/family.js",
+      "rawKB": 1.7,
+      "gzKB": 0.9
+    },
+    {
+      "file": "data/pools/tawakkul.js",
+      "rawKB": 1.7,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/zuhd.js",
+      "rawKB": 1.6,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/hajj.js",
+      "rawKB": 1.6,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/akhirah.js",
+      "rawKB": 1.6,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/marriage.js",
+      "rawKB": 1.5,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/stories.js",
+      "rawKB": 1.5,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/repentance.js",
+      "rawKB": 1.5,
+      "gzKB": 0.7
+    },
+    {
+      "file": "data/pools/jumuah.js",
+      "rawKB": 1.4,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/ummah.js",
+      "rawKB": 1.4,
+      "gzKB": 0.8
+    },
+    {
+      "file": "data/pools/knowledge.js",
+      "rawKB": 1.4,
+      "gzKB": 0.7
+    },
+    {
+      "file": "data/pools/wudu.js",
+      "rawKB": 1.3,
+      "gzKB": 0.7
+    },
+    {
+      "file": "data/pools/patience.js",
+      "rawKB": 1.2,
+      "gzKB": 0.7
+    },
+    {
+      "file": "data/pools/fiqh.js",
+      "rawKB": 1.2,
+      "gzKB": 0.7
+    },
+    {
+      "file": "data/pools/signs.js",
+      "rawKB": 1.2,
+      "gzKB": 0.6
+    },
+    {
+      "file": "data/pools/inspirations.js",
+      "rawKB": 1.1,
+      "gzKB": 0.6
+    },
+    {
+      "file": "data/pools/tibb.js",
+      "rawKB": 1.1,
+      "gzKB": 0.6
+    },
+    {
+      "file": "data/pools/jannah.js",
+      "rawKB": 1.1,
+      "gzKB": 0.6
+    },
+    {
+      "file": "data/pools/jahannam.js",
+      "rawKB": 1,
+      "gzKB": 0.6
+    },
+    {
+      "file": "data/pools/parenting.js",
+      "rawKB": 1,
+      "gzKB": 0.6
+    },
+    {
+      "file": "data/pools/grave.js",
+      "rawKB": 1,
+      "gzKB": 0.5
+    },
+    {
+      "file": "data/pools/community.js",
+      "rawKB": 1,
+      "gzKB": 0.5
+    },
+    {
+      "file": "data/pools/tafsir.js",
+      "rawKB": 0,
+      "gzKB": 0
+    }
+  ],
+  "poolsTotalRawKB": 9334.7,
+  "poolsTotalGzKB": 2294.9,
+  "notInIndex": [
+    "core/helpers.js",
+    "core/precache-manifest.js",
+    "features/analytics/analytics.js",
+    "features/analytics/charts.js",
+    "features/analytics/dashboard.js",
+    "features/analytics/smart-insights.js",
+    "features/analytics/trend-charts.js",
+    "features/analytics/weekly-compare.js",
+    "data/hadith-collections.js"
+  ],
+  "notReferenced": [],
+  "unusedAssets": [
+    "assets/icons/emoji_u1f303.png",
+    "assets/icons/emoji_u1f305.png",
+    "assets/icons/emoji_u1f306.png",
+    "assets/icons/emoji_u1f307.png",
+    "assets/icons/emoji_u1f308.png",
+    "assets/icons/emoji_u1f30a.png",
+    "assets/icons/emoji_u1f30d.png",
+    "assets/icons/emoji_u1f319.png",
+    "assets/icons/emoji_u1f31b.png",
+    "assets/icons/emoji_u1f331.png",
+    "assets/icons/emoji_u1f333.png",
+    "assets/icons/emoji_u1f338.png",
+    "assets/icons/emoji_u1f343.png",
+    "assets/icons/emoji_u1f374.png",
+    "assets/icons/emoji_u1f381.png",
+    "assets/icons/emoji_u1f3a7.png",
+    "assets/icons/emoji_u1f3a8.png",
+    "assets/icons/emoji_u1f3af.png",
+    "assets/icons/emoji_u1f3c5.png",
+    "assets/icons/emoji_u1f3c6.png",
+    "assets/icons/emoji_u1f3db.png",
+    "assets/icons/emoji_u1f3e0.png",
+    "assets/icons/emoji_u1f3e2.png",
+    "assets/icons/emoji_u1f3eb.png",
+    "assets/icons/emoji_u1f3ee.png",
+    "assets/icons/emoji_u1f3ef.png",
+    "assets/icons/emoji_u1f441.png",
+    "assets/icons/emoji_u1f44b.png",
+    "assets/icons/emoji_u1f451.png",
+    "assets/icons/emoji_u1f465.png",
+    "assets/icons/emoji_u1f46a.png",
+    "assets/icons/emoji_u1f476.png",
+    "assets/icons/emoji_u1f48a.png",
+    "assets/icons/emoji_u1f48e.png",
+    "assets/icons/emoji_u1f493.png",
+    "assets/icons/emoji_u1f4a0.png",
+    "assets/icons/emoji_u1f4a1.png",
+    "assets/icons/emoji_u1f4a7.png",
+    "assets/icons/emoji_u1f4ac.png",
+    "assets/icons/emoji_u1f4b0.png",
+    "assets/icons/emoji_u1f4b3.png",
+    "assets/icons/emoji_u1f4b5.png",
+    "assets/icons/emoji_u1f4bc.png",
+    "assets/icons/emoji_u1f4be.png",
+    "assets/icons/emoji_u1f4c5.png",
+    "assets/icons/emoji_u1f4c6.png",
+    "assets/icons/emoji_u1f4c8.png",
+    "assets/icons/emoji_u1f4ca.png",
+    "assets/icons/emoji_u1f4cb.png",
+    "assets/icons/emoji_u1f4d1.png",
+    "assets/icons/emoji_u1f4d5.png",
+    "assets/icons/emoji_u1f4d6.png",
+    "assets/icons/emoji_u1f4dc.png",
+    "assets/icons/emoji_u1f4e3.png",
+    "assets/icons/emoji_u1f4ff.png",
+    "assets/icons/emoji_u1f504.png",
+    "assets/icons/emoji_u1f511.png",
+    "assets/icons/emoji_u1f512.png",
+    "assets/icons/emoji_u1f525.png",
+    "assets/icons/emoji_u1f52c.png",
+    "assets/icons/emoji_u1f54b.png",
+    "assets/icons/emoji_u1f54c.png",
+    "assets/icons/emoji_u1f570.png",
+    "assets/icons/emoji_u1f58b.png",
+    "assets/icons/emoji_u1f5a5.png",
+    "assets/icons/emoji_u1f5d1.png",
+    "assets/icons/emoji_u1f5d3.png",
+    "assets/icons/emoji_u1f5fa.png",
+    "assets/icons/emoji_u1f604.png",
+    "assets/icons/emoji_u1f64f.png",
+    "assets/icons/emoji_u1f680.png",
+    "assets/icons/emoji_u1f6aa.png",
+    "assets/icons/emoji_u1f6cf.png",
+    "assets/icons/emoji_u1f6e1.png",
+    "assets/icons/emoji_u1f91d.png",
+    "assets/icons/emoji_u1f951.png",
+    "assets/icons/emoji_u1f95b.png",
+    "assets/icons/emoji_u1f96c.png",
+    "assets/icons/emoji_u1f9d1.png",
+    "assets/icons/emoji_u1f9e0.png",
+    "assets/icons/emoji_u1f9ec.png",
+    "assets/icons/emoji_u1fa7a.png",
+    "assets/icons/emoji_u1fa99.png",
+    "assets/icons/emoji_u2139.png",
+    "assets/icons/emoji_u231b.png",
+    "assets/icons/emoji_u23f0.png",
+    "assets/icons/emoji_u2600.png",
+    "assets/icons/emoji_u2693.png",
+    "assets/icons/emoji_u2694.png",
+    "assets/icons/emoji_u2696.png",
+    "assets/icons/emoji_u2699.png",
+    "assets/icons/emoji_u26a1.png",
+    "assets/icons/emoji_u26b0.png",
+    "assets/icons/emoji_u26c5.png",
+    "assets/icons/emoji_u26c8.png",
+    "assets/icons/emoji_u26f2.png",
+    "assets/icons/emoji_u2705.png",
+    "assets/icons/emoji_u2708.png",
+    "assets/icons/emoji_u270f.png",
+    "assets/icons/emoji_u2744.png",
+    "assets/icons/emoji_u274c.png",
+    "assets/icons/emoji_u2764.png",
+    "assets/icons/emoji_u2795.png",
+    "assets/icons/emoji_u2b50.png",
+    "assets/icons/emoji_u2b55.png"
+  ],
+  "hygiene": {
+    "consoleLog": [
+      "core/actions.js:351: console.log('Ibadah Quest initialized. window.App is set.');"
+    ],
+    "todos": [],
+    "placeholders": [
+      "features/auth.js:351: <input type=\"email\" id=\"cloudAuthEmail\" class=\"auth-stitch-input\" placeholder=\"you@example.com\" autocomplete=\"email\" req",
+      "features/auth.js:408: <input type=\"email\" id=\"cloudAuthEmail\" class=\"auth-stitch-input\" placeholder=\"you@example.com\" autocomplete=\"email\" req"
+    ],
+    "windowHooks": [
+      "core/actions.js:196: try { window.__iqQuotaFailed = false; } catch (err) {} // re-arm",
+      "core/error-tap.js:76: window.__iqErrorTapInstalled = true;",
+      "core/error-tap.js:83: window.__iqErrorTap = {",
+      "index.html:64: window.__iqBootT0 = Date.now();",
+      "index.html:65: window.__iqReload = function() { location.reload(); };",
+      "index.html:66: window.__iqFreshStart = function() {"
+    ]
+  },
+  "headChecks": {
+    "hasTitle": true,
+    "hasDesc": true,
+    "hasOgTitle": true,
+    "hasOgDesc": true,
+    "hasOgImage": true,
+    "hasTwitterCard": true,
+    "hasThemeColor": true,
+    "hasCanonical": true,
+    "hasRobots": true,
+    "hasSitemap": true,
+    "hasTerms": false,
+    "hasManifest": true,
+    "inlineScriptTotalBytes": 6553,
+    "inlineScriptCount": 7,
+    "externalLinksInHead": [
+      "https://ahnafmohsieu.github.io/Ibadah-Quest/"
+    ]
+  },
+  "wwwSourceMaps": []
+}

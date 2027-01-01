@@ -1,0 +1,4468 @@
+{
+  "axeAudits": [
+    {
+      "label": "privacy.html",
+      "violationCount": 2,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\">",
+              "summary": "Fix all of the following:\n  Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".container",
+              "html": "<div class=\"container\">",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "404.html",
+      "violationCount": 2,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\">",
+              "summary": "Fix all of the following:\n  Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".box",
+              "html": "<div class=\"box\">",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "welcome-intro-360",
+      "violationCount": 9,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">Daily Quests</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][role=\"img\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][role=\"img\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".intro-crest",
+              "html": "<header class=\"intro-crest\">",
+              "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-main",
+          "impact": "moderate",
+          "help": "Document should not have more than one main landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": "#introMainView",
+              "html": "<main id=\"introMainView\" class=\"intro-body\">",
+              "summary": "Fix any of the following:\n  Document has more than one main landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".intro-crest",
+              "html": "<header class=\"intro-crest\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": "#introMainView",
+              "html": "<main id=\"introMainView\" class=\"intro-body\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "quick-setup-360",
+      "violationCount": 8,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">Daily Quests</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][role=\"img\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][role=\"img\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".intro-crest",
+              "html": "<header class=\"intro-crest\">",
+              "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".intro-crest",
+              "html": "<header class=\"intro-crest\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "auth-login-360",
+      "violationCount": 9,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">Daily Quests</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".auth-stitch-crest",
+              "html": "<header class=\"auth-stitch-crest\">",
+              "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-main",
+          "impact": "moderate",
+          "help": "Document should not have more than one main landmark",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".auth-stitch-main",
+              "html": "<main class=\"auth-stitch-main\">",
+              "summary": "Fix any of the following:\n  Document has more than one main landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".auth-stitch-crest",
+              "html": "<header class=\"auth-stitch-crest\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            },
+            {
+              "target": ".auth-stitch-main",
+              "html": "<main class=\"auth-stitch-main\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "today-360-light",
+      "violationCount": 6,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">Daily Quests</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "journeys-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();A",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dhikr-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet(",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "dua-morning-360-light",
+      "violationCount": 6,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet(",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\" dir=\"ltr\" data-season-accent=\"true\" style=\"--iq-script-scale: 1;\">",
+              "summary": "Fix all of the following:\n  Page must have a level-one heading"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "quran-360-light",
+      "violationCount": 6,
+      "violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-quran-continue-card",
+              "html": "<article class=\"iq-quran-continue-card\" role=\"button\" tabindex=\"0\" onclick=\"App.openQuranSurah(18)\">",
+              "summary": "Fix any of the following:\n  ARIA role button is not allowed for given element"
+            }
+          ]
+        },
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet(",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "hadith-360-light",
+      "violationCount": 6,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet(",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\" dir=\"ltr\" data-season-accent=\"true\" style=\"--iq-script-scale: 1;\">",
+              "summary": "Fix all of the following:\n  Page must have a level-one heading"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tafsir-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "overview-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "badges-360-light",
+      "violationCount": 6,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\" dir=\"ltr\" data-season-accent=\"true\" style=\"--iq-script-scale: 1;\">",
+              "summary": "Fix all of the following:\n  Page must have a level-one heading"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "analytics-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "settings-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prayer-sheet-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "masjid-sheet-360-light",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "quick-guide-sheet-360-light",
+      "violationCount": 6,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.switc",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-guide-hero > div > h3",
+              "html": "<h3>Your Map to Ibadah Quest</h3>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.41 (foreground color: #151d1c, background color: #07635d, font size: 13.5pt (18px), font weight: bold). Exp"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".hero-strip",
+              "html": "<div class=\"hero-strip\">\n    <div id=\"dateLine\" class=\"date-line\" aria-live=\"off\">1 Jan 2027 · 24 Rajab 1448</div>\n  </div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "today-360-dark",
+      "violationCount": 7,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 9,
+          "samples": [
+            {
+              "target": "#tbLevel",
+              "html": "<span class=\"tb-level iq-tabular\" id=\"tbLevel\">Lv 1</span>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #127442, background color: #0e201d, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": "bdi[data-iq-nf=\"0/282 XP\"]",
+              "html": "<bdi dir=\"ltr\" data-iq-nf=\"0/282 XP\">0/282 XP</bdi>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.02 (foreground color: #127442, background color: #101b18, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": ".iq-hero-next-lbl > span",
+              "html": "<span>Next Prayer: <strong>Fajr</strong> · <bdi dir=\"ltr\">5:20 AM</bdi></span>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #ffffff, background color: #1b8f54, font size: 9.0pt (12px), font weight: normal). Ex"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">Daily Quests</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "today-360-night",
+      "violationCount": 7,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 9,
+          "samples": [
+            {
+              "target": "#tbLevel",
+              "html": "<span class=\"tb-level iq-tabular\" id=\"tbLevel\">Lv 1</span>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.31 (foreground color: #127442, background color: #05100f, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": "bdi[data-iq-nf=\"0/282 XP\"]",
+              "html": "<bdi dir=\"ltr\" data-iq-nf=\"0/282 XP\">0/282 XP</bdi>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.41 (foreground color: #127442, background color: #060a09, font size: 9.0pt (12px), font weight: bold). Expe"
+            },
+            {
+              "target": ".iq-hero-next-lbl > span",
+              "html": "<span>Next Prayer: <strong>Fajr</strong> · <bdi dir=\"ltr\">5:20 AM</bdi></span>",
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #ffffff, background color: #1b8f54, font size: 9.0pt (12px), font weight: normal). Ex"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">Daily Quests</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-redundant-alt",
+          "impact": "minor",
+          "help": "Alternative text of images should not be repeated as text",
+          "nodes": 2,
+          "samples": [
+            {
+              "target": ".bnav-icon > img[aria-label=\"quests\"][alt=\"📜\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_quests.jpg\" alt=\"📜\" role=\"img\" aria-label=\"quests\" width=\"24\" height=\"24\" loading=\"la",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            },
+            {
+              "target": ".bnav-icon > img[aria-label=\"knowledge\"][alt=\"📖\"][width=\"24\"]",
+              "html": "<img class=\"iq-icon\" src=\"assets/stitch/icons/iq_icon_knowledge.jpg\" alt=\"📖\" role=\"img\" aria-label=\"knowledge\" width=\"24\" height=\"24\" loadi",
+              "summary": "Fix all of the following:\n  Element contains <img> element with alt text that duplicates existing text"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 3,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 202.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 2\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "today-360-ar-rtl",
+      "violationCount": 5,
+      "violations": [
+        {
+          "id": "aria-required-parent",
+          "impact": "critical",
+          "help": "Certain ARIA roles must be contained by particular parents",
+          "nodes": 5,
+          "samples": [
+            {
+              "target": "button[data-i18n=\"Today\"]",
+              "html": "<button class=\"bnav-btn active\" data-cat=\"ibadah\" data-i18n=\"Today\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();Ap",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Quests\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"quests\" data-i18n=\"Quests\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.swit",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            },
+            {
+              "target": "button[data-i18n=\"Practice\"]",
+              "html": "<button class=\"bnav-btn\" data-cat=\"worship\" data-i18n=\"Practice\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.s",
+              "summary": "Fix any of the following:\n  Required ARIA parent role not present: tablist"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-hq-title",
+              "html": "<h3 class=\"iq-hq-title\">المهام اليومية</h3>",
+              "summary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "nested-interactive",
+          "impact": "serious",
+          "help": "Interactive controls must not be nested",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Element has focusable descendants"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 1,
+          "samples": [
+            {
+              "target": ".copyright-footer",
+              "html": "<div class=\"copyright-footer\">Copyright © 2026 Md. Mahin Ahmed. All rights reserved.</div>",
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 4,
+          "samples": [
+            {
+              "target": ".iq-tb-crest-wrap",
+              "html": "<div class=\"iq-tb-crest-wrap\" onclick=\"window.closeActiveSheet &amp;&amp; window.closeActiveSheet();App.activateTab('overview')\" role=\"butto",
+              "summary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 200.8px by 15px, should be at least 24px by 24px)\n  Target has insuffic"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(0)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot active\" onclick=\"window._carouselShow(0)\" aria-label=\"Slide 1 of 3\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (16px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spa"
+            },
+            {
+              "target": "button[onclick=\"window._carouselShow(1)\"]",
+              "html": "<button type=\"button\" class=\"carousel-dot\" onclick=\"window._carouselShow(1)\" aria-label=\"Slide 2 of 3\"></button>",
+              "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable spac"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "responsiveMatrix": {
+    "360_today": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 2,
+      "under24Samples": [
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        },
+        {
+          "desc": "button.iq-text-btn",
+          "w": 70,
+          "h": 34,
+          "text": "Show All"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_journeys": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 3,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 156,
+          "h": 34,
+          "text": "Quests"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 156,
+          "h": 34,
+          "text": "Ranks"
+        }
+      ],
+      "brokenImgs": [
+        "assets/stitch/icons/iq_icon_streak.jpg",
+        "assets/icons/emoji_u1f9e0.png",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/icons/emoji_u1f319.png",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/icons/emoji_u1f3a8.png",
+        "assets/stitch/icons/iq_icon_streak.jpg",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/icons/emoji_u1f319.png",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/icons/emoji_u1f9e0.png",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/icons/emoji_u1f3a8.png",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/icons/emoji_u1f9e0.png",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/icons/emoji_u2b50.png",
+        "assets/stitch/icons/iq_icon_streak.jpg",
+        "assets/icons/emoji_u1f9e0.png",
+        "assets/stitch/icons/iq_icon_mosque.jpg",
+        "assets/stitch/icons/iq_icon_streak.jpg",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/icons/emoji_u2b50.png",
+        "assets/stitch/icons/icon_sample_quran.jpg",
+        "assets/stitch/icons/icon_sample_quran.jpg"
+      ],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "New Seeker"
+        },
+        {
+          "level": 2,
+          "text": "Weekly Quests"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_dhikr": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 7,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Dhikr"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Dua"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Quran"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Hadith"
+        },
+        {
+          "desc": "button.iq-worship-mini-btn",
+          "w": 64,
+          "h": 34,
+          "text": "Next"
+        },
+        {
+          "desc": "button.iq-worship-mini-btn",
+          "w": 65,
+          "h": 34,
+          "text": "On"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Practice"
+        },
+        {
+          "level": 2,
+          "text": "SubhanAllah"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_dua-morning": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 5,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Dhikr"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Dua"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Quran"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Hadith"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Morning Adhkar (After Fajr)"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_quran": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 8,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Dhikr"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Dua"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Quran"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Hadith"
+        },
+        {
+          "desc": "button.active",
+          "w": 67,
+          "h": 36,
+          "text": "Surahs"
+        },
+        {
+          "desc": "button.",
+          "w": 46,
+          "h": 36,
+          "text": "Juz"
+        },
+        {
+          "desc": "button.",
+          "w": 121,
+          "h": 36,
+          "text": "Bookmarks"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Quran & Streaks"
+        },
+        {
+          "level": 2,
+          "text": "This Week"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_hadith": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 5,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Dhikr"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Dua"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Quran"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Hadith"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 2,
+          "text": "The Hadith Collections"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_tafsir": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 5,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Tafsir"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Fiqh"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Sunnah"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Seerah"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Knowledge"
+        },
+        {
+          "level": 2,
+          "text": "Quranic Commentary & Context"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_overview": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 7,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Overview"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Badges"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Analytics"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Settings"
+        },
+        {
+          "desc": "button.",
+          "w": 36,
+          "h": 36,
+          "text": "◀"
+        },
+        {
+          "desc": "button.",
+          "w": 36,
+          "h": 36,
+          "text": "▶"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Progress & Badges"
+        },
+        {
+          "level": 2,
+          "text": "Spiritual Garden & Monthly Calendar"
+        },
+        {
+          "level": 3,
+          "text": "January 2027"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_badges": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 8,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Overview"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Badges"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Analytics"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Settings"
+        },
+        {
+          "desc": "button.ach-filter-btn.active",
+          "w": 68,
+          "h": 34,
+          "text": "All (304)"
+        },
+        {
+          "desc": "button.ach-filter-btn",
+          "w": 91,
+          "h": 34,
+          "text": "Unlocked (0)"
+        },
+        {
+          "desc": "button.ach-filter-btn",
+          "w": 91,
+          "h": 34,
+          "text": "Locked (304)"
+        }
+      ],
+      "brokenImgs": [
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/health/health-vitality.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/health/water-champion.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/health/sleep-tracker.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/health/exercise-starter.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/finance/finance-scales.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/charity-treasure.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/journeys/journey-compass.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/journeys/journey-summit.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/fajr-dawn.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/isha-night.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-flame.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/witr-constellation.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-flame.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/witr-constellation.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/health/health-vitality.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/finance/finance-scales.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/journeys/journey-compass.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/journeys/journey-summit.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-flame.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/witr-constellation.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/witr-constellation.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/health/health-vitality.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/charity-treasure.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/journeys/journey-summit.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/devout-salah.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/full-hafiz.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/witr-constellation.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/hafiz-path.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/jummah-mosque.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/eternal-servant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/tahajjud-vigil.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/duha-morning.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/gratitude/gratitude-bloom.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/fasting/fasting-crescent.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/memorization/full-hafiz.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/eternal-servant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quran/quran-reader.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/dhikr/dhikr-tasbih.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/charity/generous-heart.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/prayer/perfect-day.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/streak-unbreakable.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/special/level-ascendant.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/quest-scroll.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/deed-gem.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/quests/versatile-star.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/voluntary-prayers/nawafil-master.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/ramadan-lantern.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/ramadan-lantern.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/ramadan-lantern.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/eid-celebration.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/hajj-pilgrimage.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/hajj-pilgrimage.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/ramadan-lantern.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/year-of-faith.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/eid-celebration.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/seasonal/year-of-faith.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/combo-streak.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/combo-streak.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/combo-streak.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/combo-streak.svg",
+        "assets/achievement-icons/lock.svg",
+        "assets/badges/streaks/combo-streak.svg",
+        "assets/achievement-icons/lock.svg"
+      ],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [],
+      "footerPad": 62.546875
+    },
+    "360_analytics": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 5,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Overview"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Badges"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Analytics"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Settings"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Analytics"
+        },
+        {
+          "level": 2,
+          "text": "Weekly Breakdown"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "360_settings": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 44,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Overview"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Badges"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab",
+          "w": 76,
+          "h": 34,
+          "text": "Analytics"
+        },
+        {
+          "desc": "button.iq-single-switcher-tab.is-active",
+          "w": 76,
+          "h": 34,
+          "text": "Settings"
+        },
+        {
+          "desc": "button.iq-worship-mini-btn",
+          "w": 83,
+          "h": 34,
+          "text": "Open Guide"
+        },
+        {
+          "desc": "button.iq-worship-mini-btn.is-gold",
+          "w": 85,
+          "h": 34,
+          "text": "Replay Tour"
+        },
+        {
+          "desc": "button.iq-seg-btn.active",
+          "w": 65,
+          "h": 34,
+          "text": "English"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Settings & Account"
+        },
+        {
+          "level": 2,
+          "text": "Customize Worship Modules"
+        },
+        {
+          "level": 2,
+          "text": "a11y@local.invalid"
+        },
+        {
+          "level": 3,
+          "text": "Danger Zone"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "420_today": {
+      "vw": 420,
+      "overflowX": false,
+      "scrollWidth": 420,
+      "under24Count": 2,
+      "under24Samples": [
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        },
+        {
+          "desc": "button.iq-text-btn",
+          "w": 70,
+          "h": 34,
+          "text": "Show All"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "600_today": {
+      "vw": 600,
+      "overflowX": false,
+      "scrollWidth": 600,
+      "under24Count": 2,
+      "under24Samples": [
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        },
+        {
+          "desc": "button.iq-text-btn",
+          "w": 70,
+          "h": 34,
+          "text": "Show All"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 64.1875
+    },
+    "640_today": {
+      "vw": 640,
+      "overflowX": false,
+      "scrollWidth": 640,
+      "under24Count": 5,
+      "under24Samples": [
+        {
+          "desc": "button.tb-user-meta",
+          "w": 113,
+          "h": 20,
+          "text": "Lv 1\nNew Seeker"
+        },
+        {
+          "desc": "button#tbXP.tb-stat.tb-stat-btn",
+          "w": 46,
+          "h": 12,
+          "text": "0/282 XP"
+        },
+        {
+          "desc": "button.iq-qibla-chip",
+          "w": 52,
+          "h": 18,
+          "text": "Qibla 278°"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 10,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-top-brand",
+          "w": 36,
+          "h": 36,
+          "text": "Go to Today"
+        },
+        {
+          "desc": "div.iq-tb-crest-wrap",
+          "w": 281,
+          "h": 37,
+          "text": "Lv 1\nNew Seeker\n0/282 XP"
+        },
+        {
+          "desc": "button#tbStreak.tb-stat.tb-stat-btn",
+          "w": 59,
+          "h": 34,
+          "text": "0d"
+        },
+        {
+          "desc": "button.iq-hero-next-bar.iq-hero-sanctuary-prayer",
+          "w": 362,
+          "h": 43,
+          "text": "Next Prayer: Fajr · 5:20 AM\n08"
+        },
+        {
+          "desc": "button.iq-reminders-pill",
+          "w": 102,
+          "h": 29,
+          "text": "Reminders"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 64.1875
+    },
+    "768_today": {
+      "vw": 768,
+      "overflowX": false,
+      "scrollWidth": 768,
+      "under24Count": 5,
+      "under24Samples": [
+        {
+          "desc": "button.tb-user-meta",
+          "w": 113,
+          "h": 20,
+          "text": "Lv 1\nNew Seeker"
+        },
+        {
+          "desc": "button#tbXP.tb-stat.tb-stat-btn",
+          "w": 46,
+          "h": 12,
+          "text": "0/282 XP"
+        },
+        {
+          "desc": "button.iq-qibla-chip",
+          "w": 52,
+          "h": 18,
+          "text": "Qibla 278°"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 10,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-top-brand",
+          "w": 36,
+          "h": 36,
+          "text": "Go to Today"
+        },
+        {
+          "desc": "div.iq-tb-crest-wrap",
+          "w": 281,
+          "h": 37,
+          "text": "Lv 1\nNew Seeker\n0/282 XP"
+        },
+        {
+          "desc": "button#tbStreak.tb-stat.tb-stat-btn",
+          "w": 59,
+          "h": 34,
+          "text": "0d"
+        },
+        {
+          "desc": "button.iq-hero-next-bar.iq-hero-sanctuary-prayer",
+          "w": 362,
+          "h": 43,
+          "text": "Next Prayer: Fajr · 5:20 AM\n08"
+        },
+        {
+          "desc": "button.iq-reminders-pill",
+          "w": 102,
+          "h": 29,
+          "text": "Reminders"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 64.1875
+    },
+    "1024_today": {
+      "vw": 1024,
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "under24Count": 5,
+      "under24Samples": [
+        {
+          "desc": "button.tb-user-meta",
+          "w": 113,
+          "h": 20,
+          "text": "Lv 1\nNew Seeker"
+        },
+        {
+          "desc": "button#tbXP.tb-stat.tb-stat-btn",
+          "w": 46,
+          "h": 12,
+          "text": "0/282 XP"
+        },
+        {
+          "desc": "button.iq-qibla-chip",
+          "w": 52,
+          "h": 18,
+          "text": "Qibla 278°"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 11,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-rail-guide-btn",
+          "w": 218,
+          "h": 42,
+          "text": "?\nQuick Guide & Tour"
+        },
+        {
+          "desc": "button.iq-top-brand",
+          "w": 36,
+          "h": 36,
+          "text": "Go to Today"
+        },
+        {
+          "desc": "div.iq-tb-crest-wrap",
+          "w": 545,
+          "h": 37,
+          "text": "Lv 1\nNew Seeker\n0/282 XP"
+        },
+        {
+          "desc": "button#tbStreak.tb-stat.tb-stat-btn",
+          "w": 59,
+          "h": 34,
+          "text": "0d"
+        },
+        {
+          "desc": "button.iq-hero-next-bar.iq-hero-sanctuary-prayer",
+          "w": 660,
+          "h": 43,
+          "text": "Next Prayer: Fajr · 5:20 AM\n08"
+        },
+        {
+          "desc": "button.iq-reminders-pill",
+          "w": 102,
+          "h": 29,
+          "text": "Reminders"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 0
+    },
+    "1440_today": {
+      "vw": 1440,
+      "overflowX": false,
+      "scrollWidth": 1440,
+      "under24Count": 5,
+      "under24Samples": [
+        {
+          "desc": "button.tb-user-meta",
+          "w": 113,
+          "h": 20,
+          "text": "Lv 1\nNew Seeker"
+        },
+        {
+          "desc": "button#tbXP.tb-stat.tb-stat-btn",
+          "w": 46,
+          "h": 12,
+          "text": "0/282 XP"
+        },
+        {
+          "desc": "button.iq-qibla-chip",
+          "w": 52,
+          "h": 18,
+          "text": "Qibla 278°"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 1 of 2"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 2 of 2"
+        }
+      ],
+      "under44Count": 11,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-rail-guide-btn",
+          "w": 218,
+          "h": 42,
+          "text": "?\nQuick Guide & Tour"
+        },
+        {
+          "desc": "button.iq-top-brand",
+          "w": 36,
+          "h": 36,
+          "text": "Go to Today"
+        },
+        {
+          "desc": "div.iq-tb-crest-wrap",
+          "w": 841,
+          "h": 37,
+          "text": "Lv 1\nNew Seeker\n0/282 XP"
+        },
+        {
+          "desc": "button#tbStreak.tb-stat.tb-stat-btn",
+          "w": 59,
+          "h": 34,
+          "text": "0d"
+        },
+        {
+          "desc": "button.iq-hero-next-bar.iq-hero-sanctuary-prayer",
+          "w": 956,
+          "h": 43,
+          "text": "Next Prayer: Fajr · 5:20 AM\n08"
+        },
+        {
+          "desc": "button.iq-reminders-pill",
+          "w": 102,
+          "h": 29,
+          "text": "Reminders"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 0
+    }
+  },
+  "themeChecks": {
+    "dark": {
+      "dataTheme": "dark",
+      "bodyBg": "rgb(14, 23, 21)",
+      "bodyColor": "rgb(234, 243, 239)"
+    },
+    "night": {
+      "dataTheme": "night",
+      "bodyBg": "rgb(3, 6, 5)",
+      "bodyColor": "rgb(220, 232, 227)"
+    }
+  },
+  "rtlChecks": {
+    "today": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 3,
+      "under24Samples": [
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 1 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 2 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 3 of 3"
+        }
+      ],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 138,
+          "h": 40,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        },
+        {
+          "desc": "button.iq-text-btn",
+          "w": 82,
+          "h": 34,
+          "text": "عرض الكل"
+        }
+      ],
+      "brokenImgs": [
+        "assets/icons/emoji_u1f305.png",
+        "assets/icons/emoji_u2600.png",
+        "assets/icons/emoji_u26c5.png",
+        "assets/icons/emoji_u1f307.png",
+        "assets/icons/emoji_u1f319.png"
+      ],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "المهام اليومية"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "quran": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 0,
+      "under24Samples": [],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 138,
+          "h": 40,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.active",
+          "w": 61,
+          "h": 36,
+          "text": "السور"
+        },
+        {
+          "desc": "button.",
+          "w": 64,
+          "h": 36,
+          "text": "الأجزاء"
+        },
+        {
+          "desc": "button.",
+          "w": 168,
+          "h": 36,
+          "text": "الإشارات المرجعية"
+        }
+      ],
+      "brokenImgs": [
+        "assets/icons/emoji_u1f305.png",
+        "assets/icons/emoji_u2600.png",
+        "assets/icons/emoji_u26c5.png",
+        "assets/icons/emoji_u1f307.png",
+        "assets/icons/emoji_u1f319.png"
+      ],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Quran & Streaks"
+        },
+        {
+          "level": 2,
+          "text": "هذا الأسبوع"
+        }
+      ],
+      "footerPad": 62.546875
+    }
+  },
+  "bnChecks": {
+    "today": {
+      "vw": 360,
+      "overflowX": false,
+      "scrollWidth": 360,
+      "under24Count": 3,
+      "under24Samples": [
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 1 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 2 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 3 of 3"
+        }
+      ],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 129,
+          "h": 39,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        },
+        {
+          "desc": "button.iq-text-btn",
+          "w": 66,
+          "h": 34,
+          "text": "সব দেখুন"
+        }
+      ],
+      "brokenImgs": [
+        "assets/icons/emoji_u26c5.png",
+        "assets/icons/emoji_u1f307.png",
+        "assets/icons/emoji_u1f319.png"
+      ],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "দৈনিক কুয়েস্ট"
+        }
+      ],
+      "footerPad": 62.546875
+    }
+  },
+  "zoom200": {
+    "reflow320Today": {
+      "vw": 320,
+      "overflowX": false,
+      "scrollWidth": 320,
+      "under24Count": 3,
+      "under24Samples": [
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 1 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 2 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 3 of 3"
+        }
+      ],
+      "under44Count": 4,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        },
+        {
+          "desc": "button.iq-text-btn",
+          "w": 70,
+          "h": 34,
+          "text": "Show All"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 62.546875
+    },
+    "desktop200PctToday": {
+      "vw": 640,
+      "overflowX": false,
+      "scrollWidth": 640,
+      "under24Count": 6,
+      "under24Samples": [
+        {
+          "desc": "button.tb-user-meta",
+          "w": 113,
+          "h": 20,
+          "text": "Lv 1\nNew Seeker"
+        },
+        {
+          "desc": "button#tbXP.tb-stat.tb-stat-btn",
+          "w": 43,
+          "h": 12,
+          "text": "0\n/\n2\n8\n2\nX\nP"
+        },
+        {
+          "desc": "button.iq-qibla-chip",
+          "w": 52,
+          "h": 18,
+          "text": "Qibla 278°"
+        },
+        {
+          "desc": "button.carousel-dot.active",
+          "w": 16,
+          "h": 6,
+          "text": "Slide 1 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 2 of 3"
+        },
+        {
+          "desc": "button.carousel-dot",
+          "w": 6,
+          "h": 6,
+          "text": "Slide 3 of 3"
+        }
+      ],
+      "under44Count": 10,
+      "under44Samples": [
+        {
+          "desc": "a.skip-link",
+          "w": 126,
+          "h": 37,
+          "text": "Skip to content"
+        },
+        {
+          "desc": "button.iq-top-brand",
+          "w": 36,
+          "h": 36,
+          "text": "Go to Today"
+        },
+        {
+          "desc": "div.iq-tb-crest-wrap",
+          "w": 281,
+          "h": 37,
+          "text": "Lv 1\nNew Seeker\n0\n/\n2\n8\n2\nX\nP"
+        },
+        {
+          "desc": "button#tbStreak.tb-stat.tb-stat-btn",
+          "w": 59,
+          "h": 34,
+          "text": "0\nd"
+        },
+        {
+          "desc": "button.iq-hero-next-bar.iq-hero-sanctuary-prayer",
+          "w": 362,
+          "h": 43,
+          "text": "Next Prayer: Fajr · 5:20 AM\n08"
+        },
+        {
+          "desc": "button.iq-reminders-pill",
+          "w": 102,
+          "h": 29,
+          "text": "Reminders"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Previous highlight"
+        },
+        {
+          "desc": "button.carousel-nav-btn.iq-mirror-icon",
+          "w": 30,
+          "h": 30,
+          "text": "Next highlight"
+        }
+      ],
+      "brokenImgs": [],
+      "clippedCount": 0,
+      "clippedSamples": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Today's Quests"
+        },
+        {
+          "level": 3,
+          "text": "Daily Quests"
+        }
+      ],
+      "footerPad": 64.1875
+    }
+  },
+  "reducedMotion": {
+    "mediaMatches": true,
+    "indicatorTransition": "0.26s, 0.26s",
+    "cardAnimDuration": "0s"
+  },
+  "keyboardAndFocus": {
+    "skipLink": {
+      "exists": true,
+      "href": "#mainContent",
+      "targetExists": true,
+      "targetTag": "MAIN"
+    },
+    "sheetEscapeTests": {
+      "prayerSheet": {
+        "openEls": [],
+        "focusedAfterOpen": "BUTTON",
+        "stillOpen": [],
+        "focusedAfterEsc": "bnav-btn active",
+        "escapedCleanly": false
+      },
+      "challengeSheet": {
+        "openEls": [],
+        "focusedAfterOpen": "BUTTON",
+        "stillOpen": [],
+        "focusedAfterEsc": "bnav-btn active",
+        "escapedCleanly": false
+      },
+      "masjidSheet": {
+        "openEls": [
+          "iqMasjidSheet"
+        ],
+        "focusedAfterOpen": "BUTTON",
+        "stillOpen": [],
+        "focusedAfterEsc": "bnav-btn active",
+        "escapedCleanly": true
+      },
+      "quickGuideSheet": {
+        "openEls": [
+          "iqQuickGuideSheet"
+        ],
+        "focusedAfterOpen": "BUTTON",
+        "stillOpen": [],
+        "focusedAfterEsc": "bnav-btn active",
+        "escapedCleanly": true
+      },
+      "notifDrawer": {
+        "openEls": [],
+        "focusedAfterOpen": "BUTTON",
+        "stillOpen": [],
+        "focusedAfterEsc": "bnav-btn active",
+        "escapedCleanly": false
+      }
+    },
+    "focusVisibleSample": {
+      "tag": "BUTTON",
+      "cls": "bnav-btn",
+      "outline": "rgb(0, 73, 69) solid 2px",
+      "outlineStyle": "solid",
+      "boxShadow": "none"
+    },
+    "confirmModalTrap": {
+      "btnCount": 2,
+      "activeBeforeTab": "OK",
+      "activeInsideToast": true,
+      "activeText": "Cancel",
+      "closedOnEscape": true
+    }
+  },
+  "uiStates": {
+    "authErrorA11y": {
+      "errRole": null,
+      "errAriaLive": null,
+      "okRole": null,
+      "emailAriaDescribedBy": null
+    }
+  },
+  "zIndexProbe": {},
+  "fontsLoaded": [
+    "Source Sans 3",
+    "Amiri Quran",
+    "Hind Siliguri"
+  ]
+}

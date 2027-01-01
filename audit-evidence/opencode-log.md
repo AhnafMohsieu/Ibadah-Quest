@@ -1,0 +1,10 @@
+# OpenCode Delegation Log
+
+All OpenCode invocations during this audit follow the ground rules in `pre-launch-audit-prompt.md`:
+- Clean `git archive` export in `%TEMP%\iq-audit-clean` with committed JWTs (`DEFAULT_SUPABASE_ANON_KEY` in `core/cloud-auth.js`) redacted to `[REDACTED_JWT]` and `.env*` excluded.
+- Isolated `OPENCODE_CONFIG_DIR` (`%TEMP%\iq-opencode-cfg`) pinning `model` and `small_model` (plus all sub-agent roles `plan`, `build`, `general`, `explore`, `title`, `summary`, `compaction`) to the explicitly approved model ID, disabling all MCP servers (including `supabase`), and setting `permission: { edit: "deny", bash: "deny", webfetch: "deny" }`. No `--auto` flag used.
+
+| # | Timestamp (Local) | Pass | Checklist IDs | Model | Task Summary | Outcome | Verified By Main Agent? |
+|---|---|---|---|---|---|---|---|
+| 1 | 2027-01-01 19:46 | Pass 1 | `P01-03`, `P01-05`, `P01-06`, `APP-01`, `APP-06` | `opencode/deepseek-v4.1-flash-free` | Read-only scan of `core/*.js`, `features/*.js`, `index.html`, `sw.js`, `supabase/migrations/*.sql` for external URLs, Supabase calls, client storage keys, env vars, and panel reachability (`file:line`). Timeout: 90s. | **Failed** — OpenCode Zen returned `Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.` | Yes — no output produced; fell back to second approved model below. |
+| 2 | 2027-01-01 19:47 | Pass 1 | `P01-03`, `P01-05`, `P01-06`, `APP-01`, `APP-06` | `opencode/hy4-flash-free` | Same narrow Phase 1 read-only inventory task on clean `git archive` export. Timeout: 90s. | **Failed** — OpenCode Zen returned `Error: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.` | Yes — per prompt rule (*"If neither allowed model works, do the work yourself and tell me. Never substitute another model"*), no substitute model was called; full codebase read and deterministic AST/line scan performed directly and verified line-by-line. |

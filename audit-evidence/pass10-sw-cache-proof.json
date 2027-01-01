@@ -1,0 +1,16 @@
+{
+  "supabaseGetStatus": 200,
+  "cachedInIqCdnV1": [
+    {
+      "url": "https://qiglgufwxevdzoenbvqu.supabase.co/rest/v1/user_states?select=state&user_id=eq.user-a-uuid",
+      "cachedBody": "{\"state\":{\"xp\":999,\"user\":\"UserA_private\"}}"
+    }
+  ],
+  "supabasePrivateStatePersistedInCdnCache": true,
+  "secondFetchServesStale": true,
+  "note": "sw.js:88-105 caches every cross-origin GET 200 non-HTML response in iq-cdn-v1 with no origin allowlist, no Authorization check, and no cache-control check; activate never deletes iq-cdn-v1 and logout/deleteAllUserData never clear it.",
+  "coreCacheKeysAfterVersionCheck": [
+    "/Ibadah-Quest/version.json?t=1001",
+    "/Ibadah-Quest/version.json?t=1002"
+  ]
+}

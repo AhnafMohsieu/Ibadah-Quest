@@ -1,0 +1,55 @@
+{
+  "pass": 7,
+  "category": "Check 9 — Supabase Database and User Data Safety",
+  "liveProbed": false,
+  "reasonNoLiveIsolationProof": "docker and supabase CLI are not installed locally; probing live project qiglgufwxevdzoenbvqu is prohibited by audit ground rules",
+  "repoMigrations": [
+    "supabase/migrations/001_user_states.sql",
+    "supabase/migrations/002_normalized_schema.sql",
+    "supabase/migrations/003_grant_table_privileges.sql"
+  ],
+  "tables": [
+    {
+      "name": "public.user_states",
+      "rlsEnabledInRepo": true,
+      "fkCascade": true,
+      "grants": "authenticated: SELECT, INSERT, UPDATE, DELETE; service_role: ALL (no explicit REVOKE from anon/public in 003)",
+      "policies": "select/insert/update/delete to authenticated using/with check (auth.uid() = user_id)",
+      "issues": ["HIGH-09 (no pg_column_size(state) cap)", "BLK-01", "BLK-02", "BLK-03", "LOW-10 (no schema_version/revision CHECK)"]
+    },
+    {
+      "name": "public.profiles",
+      "rlsEnabledInRepo": true,
+      "fkCascade": true,
+      "grants": "authenticated: SELECT, INSERT, UPDATE, DELETE; service_role: ALL",
+      "policies": "select/insert/update/delete to authenticated using/with check (auth.uid() = user_id)",
+      "issues": ["HIGH-10 (orphaned by deleteCloudState)", "MED-18 (display_name never populated from #cloudAuthName)", "LOW-10 (no CHECK constraints)"]
+    },
+    {
+      "name": "public.daily_logs",
+      "rlsEnabledInRepo": true,
+      "fkCascade": true,
+      "grants": "authenticated: SELECT, INSERT, UPDATE, DELETE; service_role: ALL",
+      "policies": "select/insert/update/delete to authenticated using/with check (auth.uid() = user_id)",
+      "issues": ["HIGH-10 (orphaned by deleteCloudState)", "HIGH-09 (no JSONB size or row-count cap)"]
+    },
+    {
+      "name": "public.dhikr_sessions",
+      "rlsEnabledInRepo": true,
+      "fkCascade": true,
+      "grants": "authenticated: SELECT, INSERT, UPDATE, DELETE; service_role: ALL",
+      "policies": "select/insert/update/delete to authenticated using/with check (auth.uid() = user_id)",
+      "issues": ["HIGH-10 (orphaned by deleteCloudState)", "MED-18 (phrase always empty string due to dhikrId/type vs phrase/name; ts_<ms> PK collision causes Postgres 21000)", "HIGH-09 (no row cap)"]
+    }
+  ],
+  "viewsInRepo": [],
+  "functionsInRepo": [],
+  "edgeFunctionsInRepo": [],
+  "storageBucketsInRepo": [],
+  "realtimeCallsInRepo": [],
+  "pkceConfigured": false,
+  "deleteAllUserDataOrphansConfirmed": "audit-evidence/pass2-browser-walk.json (DELETE_ALL_DATA_ORPHANS)",
+  "deleteCloudStateReturnValueIgnored": "core/data-transfer.js:272",
+  "exportOmits": ["iq_content_error_reports (core/dialogs.js:282)", "auth.users account metadata"],
+  "newFindings": ["HIGH-10", "MED-17", "MED-18", "LOW-10"]
+}
