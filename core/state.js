@@ -222,6 +222,30 @@
       saveState(target);
     }
 
+    var _storageSyncBound = false;
+
+    function bindStorageSync() {
+      if (_storageSyncBound || !win || typeof win.addEventListener !== 'function') return;
+      _storageSyncBound = true;
+      win.addEventListener('storage', function(e) {
+        if (!e || e.key !== (prefix + getUser()) || !e.newValue) return;
+        try {
+          var incoming = JSON.parse(e.newValue);
+          if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) return;
+          var cur = getState() || {};
+          var incRev = Number(incoming._cloudRevision) || 0;
+          var curRev = Number(cur._cloudRevision) || 0;
+          var sameCloud = (!cur._cloudUserId || !incoming._cloudUserId || cur._cloudUserId === incoming._cloudUserId);
+          if (sameCloud && incRev > 0 && curRev > 0 && incRev < curRev) return;
+          var incDirty = Number(incoming._localDirtyAt) || 0;
+          var curDirty = Number(cur._localDirtyAt) || 0;
+          if (sameCloud && incDirty > 0 && curDirty > 0 && incDirty < curDirty) return;
+          setState(_normalize(incoming));
+          if (win && typeof win.renderAll === 'function') win.renderAll();
+        } catch (err) {}
+      });
+    }
+
     return {
       getCurrentUser: getUser,
       setCurrentUser: setUser,
@@ -233,7 +257,8 @@
       loadState: loadState,
       loadStateAsync: loadStateAsync,
       saveState: saveState,
-      compactLogs: compactLogs
+      compactLogs: compactLogs,
+      bindStorageSync: bindStorageSync
     };
   }
 
@@ -245,6 +270,7 @@
     getState: function() { return S; },
     setState: function(next) { S = next; }
   });
+  _defaultStore.bindStorageSync();
 
   function resolveCurrentUser() { return _defaultStore.resolveCurrentUser(); }
   function loadLocalState() { return _defaultStore.loadLocalState(); }

@@ -25,6 +25,7 @@
     var _retryDelayMs = retryBaseMs;
     var _retryPending = false;
     var _pushInFlight = false;
+    var _dirtyDuringPush = false;
     var _listenersBound = false;
 
     var _getUser = typeof d.getUser === 'function' ? d.getUser : function() { return null; };
@@ -55,6 +56,17 @@
     function isRetryPending() { return _retryPending; }
     function isPushInFlight() { return _pushInFlight; }
     function setPushInFlight(v) { _pushInFlight = !!v; }
+    function markDirtyDuringPush() {
+      _dirtyDuringPush = true;
+      _syncState = 'pending';
+      emitStatus();
+    }
+    function hasDirtyDuringPush() { return _dirtyDuringPush; }
+    function consumeDirtyDuringPush() {
+      var had = _dirtyDuringPush;
+      _dirtyDuringPush = false;
+      return had;
+    }
 
     function emitStatus() {
       try {
@@ -104,6 +116,7 @@
 
     function markSuccess() {
       _retryPending = false;
+      _dirtyDuringPush = false;
       _retryDelayMs = retryBaseMs;
       clearRetryTimer();
       _syncState = 'synced';
@@ -126,12 +139,17 @@
         markOfflineQueued();
         return;
       }
+      if (_pushInFlight) {
+        markDirtyDuringPush();
+        return;
+      }
       _syncState = 'pending';
       emitStatus();
       clearPushTimer();
       _pushTimer = setTimer(function() {
         _pushTimer = null;
-        _onPush(state);
+        var latest = (typeof _getState === 'function' ? _getState() : null) || state;
+        _onPush(latest);
       }, pushDebounceMs);
     }
 
@@ -151,6 +169,7 @@
       clearPushTimer();
       clearRetryTimer();
       _retryPending = false;
+      _dirtyDuringPush = false;
       _retryDelayMs = retryBaseMs;
       _syncState = 'signed_out';
       _lastError = null;
@@ -208,6 +227,9 @@
       isRetryPending: isRetryPending,
       isPushInFlight: isPushInFlight,
       setPushInFlight: setPushInFlight,
+      markDirtyDuringPush: markDirtyDuringPush,
+      hasDirtyDuringPush: hasDirtyDuringPush,
+      consumeDirtyDuringPush: consumeDirtyDuringPush,
       emitStatus: emitStatus,
       clearPushTimer: clearPushTimer,
       clearRetryTimer: clearRetryTimer,

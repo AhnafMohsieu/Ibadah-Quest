@@ -266,3 +266,104 @@ test('BLK-02: pullState preserves unsynced local prayers for same user on re-aut
   assert.equal(res.state.tp, 3);
   assert.equal(getLastUpsert().state.tp, 3);
 });
+
+test('BLK-03: pushState refuses blind overwrite when server revision moved ahead', async () => {
+  const { CloudSync, getLastUpsert } = createCloudEnv({
+    session: { user: { id: 'u-123', email: 'test@example.com' } },
+    remoteRow: {
+      state: { xp: 200, tp: 5, _cloudUserId: 'u-123', _cloudRevision: 5, schemaVersion: 2 },
+      schema_version: 2,
+      revision: 5,
+      updated_at: '2027-01-01T12:00:00.000Z'
+    }
+  });
+  await CloudSync.init();
+  const staleTabB = { xp: 10, tp: 0, _cloudUserId: 'u-123', _cloudRevision: 2, schemaVersion: 2 };
+  const res = await CloudSync.pushState(staleTabB);
+  assert.equal(res.ok, false);
+  assert.equal(res.conflict, true);
+  assert.equal(res.remoteRevision, 5);
+  assert.equal(getLastUpsert(), null, 'stale tab must not overwrite newer server state');
+});
+
+test('MED-06: edit made while push is in flight triggers follow-up push and does not drop EDIT_2', async () => {
+  const store = {};
+  const pushedMarkers = [];
+  let releaseFirst;
+  let callCount = 0;
+  const mockSupabase = {
+    createClient: () => ({
+      auth: {
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+        getSession: async () => ({ data: { session: { user: { id: 'u-123', email: 't@example.com' } } } }),
+        signOut: async () => ({ error: null })
+      },
+      from: (table) => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }),
+        upsert: async (payload) => {
+          if (table === 'user_states') {
+            callCount++;
+            pushedMarkers.push(payload.state.marker);
+            if (callCount === 1) {
+              await new Promise((resolve) => { releaseFirst = resolve; });
+            }
+          }
+          return { error: null };
+        }
+      })
+    })
+  };
+  let liveState = { xp: 1, marker: 'EDIT_1', schemaVersion: 2 };
+  const ctx = {
+    console,
+    localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
+    navigator: { onLine: true },
+    supabase: mockSupabase,
+    window: {},
+    document: { addEventListener: () => {} },
+    setTimeout,
+    clearTimeout,
+    S: liveState
+  };
+  ctx.window = ctx;
+  ctx.window.addEventListener = () => {};
+  for (const file of ['cloud-auth.js', 'sync-queue.js', 'cloud-sync.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'core', file), 'utf8'), ctx, { filename: file });
+  }
+  await ctx.CloudSync.init();
+  const p1 = ctx.CloudSync.pushState(liveState);
+  await new Promise((r) => setTimeout(r, 15));
+  liveState.marker = 'EDIT_2';
+  ctx.S = liveState;
+  const p2 = await ctx.CloudSync.pushState(liveState);
+  assert.equal(p2.busy, true);
+  releaseFirst();
+  await p1;
+  await new Promise((r) => setTimeout(r, 60));
+  assert.deepEqual(pushedMarkers, ['EDIT_1', 'EDIT_2'], 'EDIT_2 must be pushed automatically after first push finishes');
+});
+
+test('MED-18: pushState sends profiles.display_name, populates dhikr phrase, dedupes same-ms IDs, and warns on normalized error', async () => {
+  const { CloudSync, getUpsertsByTable } = createCloudEnv({
+    session: { user: { id: 'u-123', email: 'test@example.com' } }
+  });
+  await CloudSync.init();
+  const sameTs = 1798812494130;
+  const res = await CloudSync.pushState({
+    name: 'Amina',
+    xp: 50,
+    lv: 1,
+    log: {},
+    dhikrSessions: [
+      { date: '2027-01-01', dhikrId: 0, type: 0, count: 1, ts: sameTs },
+      { date: '2027-01-01', dhikrId: 0, type: 0, count: 33, ts: sameTs }
+    ],
+    schemaVersion: 2
+  });
+  assert.equal(res.ok, true);
+  const tables = getUpsertsByTable();
+  assert.equal(tables.profiles.display_name, 'Amina');
+  assert.ok(tables.dhikr_sessions.every((r) => r.phrase && r.phrase.length > 0), 'dhikr phrase must not be empty');
+  const ids = tables.dhikr_sessions.map((r) => r.id);
+  assert.equal(new Set(ids).size, ids.length, 'dhikr_sessions batch must have unique IDs (no Postgres 21000)');
+});

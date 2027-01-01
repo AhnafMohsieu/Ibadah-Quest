@@ -87,7 +87,17 @@
 
     if (!S.dhikrSessions) S.dhikrSessions = [];
     if (completedCycle || cycleCount === 1) {
-      S.dhikrSessions.push({ date: t, dhikrId: idx, type: idx, count: cycleCount, timestamp: Date.now(), ts: Date.now() });
+      const nowMs = Date.now();
+      S.dhikrSessions.push({
+        id: 'd_' + nowMs + '_' + Math.random().toString(36).slice(2, 8),
+        phrase: (d && (d.transliteration || d.arabic || d.english)) || '',
+        date: t,
+        dhikrId: idx,
+        type: idx,
+        count: cycleCount,
+        timestamp: nowMs,
+        ts: nowMs
+      });
     }
     if (!S.dhikrStats) S.dhikrStats = { total: {}, daily: {}, streak: 0, bestStreak: 0, lastSessionDate: null, badges: [], achievements: [] };
     S.dhikrStats.total[idx] = (S.dhikrStats.total[idx] || 0) + 1;

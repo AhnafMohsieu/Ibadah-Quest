@@ -186,6 +186,7 @@
       try {
         var pRes = await client.from('profiles').upsert({
           user_id: user.id,
+          display_name: String(state.name || ''),
           avatar: String(state.avatar || ''),
           xp: Math.max(0, Number(state.xp) || 0),
           level: Math.max(1, Number(state.lv) || 1),
@@ -196,9 +197,14 @@
           theme: String(state.theme || 'light'),
           updated_at: nowIso
         }, { onConflict: 'user_id' });
-        if (pRes && pRes.error && _isMissingRelationError(pRes.error)) {
-          _normalizedEnabled = false;
-          return;
+        if (pRes && pRes.error) {
+          if (_isMissingRelationError(pRes.error)) {
+            _normalizedEnabled = false;
+            return;
+          }
+          if (typeof console !== 'undefined' && console.warn) {
+            console.warn('[CloudSync] Normalized profiles sync error:', pRes.error.message || pRes.error);
+          }
         }
 
         var tasks = [];
@@ -221,21 +227,43 @@
         }
 
         if (Array.isArray(state.dhikrSessions) && state.dhikrSessions.length) {
-          var latestSessions = state.dhikrSessions.slice(-10).map(function(s, idx) {
-            return {
+          var catalog = (win && Array.isArray(win.DHIKR_COUNTER_DATA)) ? win.DHIKR_COUNTER_DATA : null;
+          var byId = Object.create(null);
+          state.dhikrSessions.slice(-10).forEach(function(s, idx) {
+            var preset = (catalog && s && s.dhikrId != null && catalog[Number(s.dhikrId) % catalog.length]) || null;
+            var rowId = String((s && s.id) || ((s && s.ts) ? ('ts_' + s.ts + '_' + idx) : ('sess_' + idx)));
+            var phraseVal = String(
+              (s && (s.phrase || s.name || s.transliteration)) ||
+              (preset && (preset.transliteration || preset.arabic || preset.english)) ||
+              (s && s.dhikrId != null ? ('dhikr_' + s.dhikrId) : '') ||
+              rowId
+            );
+            byId[rowId] = {
               user_id: user.id,
-              id: String((s && s.id) || ((s && s.ts) ? ('ts_' + s.ts) : ('sess_' + idx))),
-              phrase: String((s && (s.phrase || s.name || s.id)) || ''),
+              id: rowId,
+              phrase: phraseVal,
               count: Math.max(0, Number(s && s.count) || 0),
               target: Math.max(1, Number(s && s.target) || 33),
               completed_at: (s && s.ts) ? new Date(s.ts).toISOString() : nowIso
             };
           });
-          tasks.push(client.from('dhikr_sessions').upsert(latestSessions, { onConflict: 'user_id,id' }));
+          var latestSessions = Object.keys(byId).map(function(k) { return byId[k]; });
+          if (latestSessions.length) {
+            tasks.push(client.from('dhikr_sessions').upsert(latestSessions, { onConflict: 'user_id,id' }));
+          }
         }
-        if (tasks.length) await Promise.all(tasks);
+        if (tasks.length) {
+          var taskRes = await Promise.all(tasks);
+          taskRes.forEach(function(tr) {
+            if (tr && tr.error && typeof console !== 'undefined' && console.warn) {
+              console.warn('[CloudSync] Normalized mirror sync error:', tr.error.message || tr.error);
+            }
+          });
+        }
       } catch (e) {
-        // Normalized mirror is best-effort and never blocks primary state save
+        if (typeof console !== 'undefined' && console.warn) {
+          console.warn('[CloudSync] Normalized sync warning:', (e && e.message) || e);
+        }
       }
     }
 
@@ -334,15 +362,45 @@
       if (!queue.isOnline()) {
         return queue.markOfflineQueued();
       }
-      if (queue.isPushInFlight()) return { ok: false, busy: true };
+      if (queue.isPushInFlight()) {
+        if (typeof queue.markDirtyDuringPush === 'function') queue.markDirtyDuringPush();
+        return { ok: false, busy: true, queued: true };
+      }
 
       queue.setPushInFlight(true);
       queue.setSyncState('syncing');
       queue.emitStatus();
+      var shouldFollowUp = false;
       try {
+        var prevRev = Number(state._cloudRevision) || 0;
+        if (_revisionSupported && prevRev > 0 && typeof client.from === 'function') {
+          var checkTbl = client.from(tableName);
+          if (checkTbl && typeof checkTbl.select === 'function') {
+            var revRes = await checkTbl.select('revision').eq('user_id', user.id).maybeSingle();
+            if (revRes && revRes.error && _isMissingRelationError(revRes.error)) {
+              _revisionSupported = false;
+            } else if (revRes && revRes.data && Number(revRes.data.revision) > prevRev) {
+              var remoteRev = Number(revRes.data.revision);
+              if (typeof console !== 'undefined' && console.warn) {
+                console.warn('[CloudSync] Revision conflict detected (local ' + prevRev + ' < remote ' + remoteRev + ')');
+              }
+              var conflictMsg = 'Newer cloud state exists from another tab/device.';
+              queue.clearRetryTimer();
+              queue.setSyncState('error');
+              queue.setLastError(conflictMsg);
+              queue.emitStatus();
+              try {
+                if (win && typeof win.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+                  win.dispatchEvent(new CustomEvent('iq:cloud-conflict', { detail: { localRevision: prevRev, remoteRevision: remoteRev } }));
+                }
+              } catch (ce) {}
+              return { ok: false, conflict: true, remoteRevision: remoteRev, error: conflictMsg };
+            }
+          }
+        }
         var pushStartedAt = now();
         var nowIso = new Date(pushStartedAt).toISOString();
-        var nextRev = Math.max(1, (Number(state._cloudRevision) || 0) + 1);
+        var nextRev = Math.max(1, prevRev + 1);
         var payload = _clone(state);
         payload._cloudUpdatedAt = nowIso;
         payload._cloudRevision = nextRev;
@@ -375,7 +433,12 @@
           state._localDirtyAt = 0;
         }
         _lsSet(lastSyncPrefix + user.id, nowIso);
-        queue.markSuccess();
+        if (typeof queue.hasDirtyDuringPush === 'function' && queue.hasDirtyDuringPush()) {
+          queue.setSyncState('pending');
+          queue.emitStatus();
+        } else {
+          queue.markSuccess();
+        }
         await _syncNormalizedTables(client, user, payload, nowIso);
         return { ok: true, updatedAt: nowIso, revision: nextRev };
       } catch (e) {
@@ -384,6 +447,16 @@
         return { ok: false, error: errMsg };
       } finally {
         queue.setPushInFlight(false);
+        shouldFollowUp = typeof queue.consumeDirtyDuringPush === 'function' && queue.consumeDirtyDuringPush();
+        if (shouldFollowUp && queue.isOnline() && auth.getCachedUser()) {
+          var followUpState = (typeof d.getState === 'function' ? d.getState() : (win && win.S)) || state;
+          var sched = d.setTimeout || (typeof setTimeout === 'function' ? setTimeout : null);
+          if (sched) {
+            sched(function() { pushState(followUpState); }, 0);
+          } else {
+            pushState(followUpState);
+          }
+        }
       }
     }
 
