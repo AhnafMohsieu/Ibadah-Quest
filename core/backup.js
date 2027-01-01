@@ -1,6 +1,27 @@
 // core/backup.js — pure export/import utilities (v2.1 format).
 (function() {
   var USER_PREFIX = 'iq9_user_';
+  var MAX_BACKUP_BYTES = 10 * 1024 * 1024;
+  var SAFE_USER_RE = /^[a-zA-Z0-9_-]{1,32}$/;
+  var EXACT_ALLOWED_KEYS = { 'iq9_active_user': true, 'iqTheme': true, 'iq_zakat_inputs': true };
+
+  function isAllowedBackupKey(k) {
+    if (typeof k !== 'string' || !k) return false;
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') return false;
+    if (EXACT_ALLOWED_KEYS[k]) return true;
+    if (k.indexOf(USER_PREFIX) === 0) {
+      return SAFE_USER_RE.test(k.slice(USER_PREFIX.length));
+    }
+    return false;
+  }
+
+  function isAllowedIdbKey(k) {
+    if (isAllowedBackupKey(k)) return true;
+    if (typeof k !== 'string' || !SAFE_USER_RE.test(k)) return false;
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') return false;
+    if (k.indexOf('iq_') === 0 || k.indexOf('__') === 0) return false;
+    return true;
+  }
 
   function stableStringify(v) {
     if (v === null || typeof v !== 'object') return JSON.stringify(v);
@@ -39,6 +60,9 @@
     var version = String(data._version || '');
     if (['1.0', '2.0', '2.1'].indexOf(version) === -1) {
       return { ok: false, error: 'Unknown backup version: ' + (version || 'missing') + '.' };
+    }
+    if (data.iq9_active_user !== undefined && (typeof data.iq9_active_user !== 'string' || !SAFE_USER_RE.test(data.iq9_active_user))) {
+      return { ok: false, error: 'Backup contains an invalid active user name.' };
     }
     if (version === '2.1') {
       var clone = {};
@@ -94,6 +118,9 @@
   }
 
   window.Backup = {
+    MAX_BACKUP_BYTES: MAX_BACKUP_BYTES,
+    isAllowedBackupKey: isAllowedBackupKey,
+    isAllowedIdbKey: isAllowedIdbKey,
     checksum: checksum, stableStringify: stableStringify, buildExport: buildExport,
     validateBackup: validateBackup, snapshotBeforeImport: snapshotBeforeImport,
     rollbackSnapshot: rollbackSnapshot, readSnapshot: readSnapshot

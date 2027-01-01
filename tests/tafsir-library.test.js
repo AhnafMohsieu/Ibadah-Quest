@@ -15,12 +15,28 @@ test('sanitizeRichText strips scripts, styles, handlers, javascript: urls', () =
   const T = loadModule([]);
   assert.equal(T.sanitizeRichText('<p onclick="evil()">ok</p><script>alert(1)<\/script>'), '<p>ok</p>');
   assert.equal(T.sanitizeRichText('<style>.x{}</style><b>keep</b>'), '<b>keep</b>');
-  assert.equal(T.sanitizeRichText('<a href="javascript:alert(1)">x</a>'), '<a href="alert(1)">x</a>');
+  assert.equal(T.sanitizeRichText('<a href="javascript:alert(1)">x</a>'), '<a>x</a>');
   assert.equal(T.sanitizeRichText("<p onmouseover='bad()'>y</p>"), '<p>y</p>');
   assert.equal(T.sanitizeRichText('<iframe src="https://evil.example"></iframe><p style="color:rgb(59,62,102)">hi</p>'), '<p>hi</p>');
-  assert.equal(T.sanitizeRichText('<img src=x onerror=alert(1)>'), '<img src=x>');
-  assert.equal(T.sanitizeRichText('<a href="vbscript:msgbox(1)">z</a>'), '<a href="msgbox(1)">z</a>');
+  assert.equal(T.sanitizeRichText('<img src=x onerror=alert(1)>'), '');
+  assert.equal(T.sanitizeRichText('<a href="vbscript:msgbox(1)">z</a>'), '<a>z</a>');
   assert.equal(T.sanitizeRichText(null), '');
+});
+
+test('HIGH-05: sanitizeRichText blocks no-space handlers, nested script, whitespace script, and entity-encoded schemes', () => {
+  const T = loadModule([]);
+  const cases = [
+    '<img src="x"onerror="window.__hit=1">',
+    '<scr<script></script>ipt>window.__hit=2<\/script>',
+    '<script >window.__hit=3<\/script >',
+    '<a href="java&#x09;script:window.__hit=4">click</a>',
+    '<img src=x oonnerror="a"onerror="window.__hit=5">'
+  ];
+  for (const payload of cases) {
+    const clean = T.sanitizeRichText(payload);
+    assert.ok(!/onerror|<script|javascript:/i.test(clean), 'unsafe markup survived: ' + clean);
+    assert.ok(!/<img\b/i.test(clean), 'img tag must be stripped: ' + clean);
+  }
 });
 
 test('editions list exposes only Ibn Kathir', () => {

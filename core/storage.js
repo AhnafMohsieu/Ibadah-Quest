@@ -129,11 +129,25 @@
 
     function importAll(data) {
       return new Promise(function(resolve, reject) {
+        var backup = win && win.Backup;
+        var allowKey = (backup && typeof backup.isAllowedIdbKey === 'function')
+          ? backup.isAllowedIdbKey
+          : function(k) {
+              if (k === 'iq9_active_user' || k === 'iqTheme' || k === 'iq_zakat_inputs') return true;
+              if (typeof k !== 'string' || !k || k === '__proto__' || k === 'constructor' || k === 'prototype') return false;
+              if (k.indexOf(userPrefix) === 0) return /^[a-zA-Z0-9_-]{1,32}$/.test(k.slice(userPrefix.length));
+              return /^[a-zA-Z0-9_-]{1,32}$/.test(k) && k.indexOf('iq_') !== 0 && k.indexOf('__') !== 0;
+            };
         var tx = db.transaction(storeName, 'readwrite');
         var store = tx.objectStore(storeName);
         var keys = Object.keys(data);
         for (var i = 0; i < keys.length; i++) {
-          store.put(data[keys[i]], keys[i]);
+          var k = keys[i];
+          if (!allowKey(k)) {
+            if (typeof console !== 'undefined' && console.warn) console.warn('[Storage] Blocked disallowed key during IndexedDB import:', k);
+            continue;
+          }
+          store.put(data[k], k);
         }
         tx.oncomplete = function() { resolve(); };
         tx.onerror = function() { reject(tx.error); };

@@ -439,8 +439,19 @@
         }
         keys.forEach(function(k) { ls.removeItem(k); });
         try { ls.removeItem('iq_intro_seen'); } catch (e) {}
+        var backupMod = _getBackup();
+        var allowKey = (backupMod && typeof backupMod.isAllowedBackupKey === 'function')
+          ? backupMod.isAllowedBackupKey
+          : function(k) {
+              return k === userKey || k === 'iqTheme' || k === 'iq_zakat_inputs' ||
+                (typeof k === 'string' && k.indexOf(prefix) === 0 && /^[a-zA-Z0-9_-]{1,32}$/.test(k.slice(prefix.length)));
+            };
         Object.keys(data).forEach(function(k) {
           if (k === '_exported' || k === '_version' || k === '_appVersion' || k === '_checksum') return;
+          if (!allowKey(k)) {
+            if (typeof console !== 'undefined' && console.warn) console.warn('[Backup] Blocked disallowed key during import:', k);
+            return;
+          }
           try { ls.setItem(k, typeof data[k] === 'string' ? data[k] : JSON.stringify(data[k])); } catch (e) {}
         });
       }
@@ -457,6 +468,12 @@
       inp.onchange = function(e) {
         var file = e.target.files[0];
         if (!file) return;
+        var backupRef = _getBackup();
+        var maxBytes = (backupRef && backupRef.MAX_BACKUP_BYTES) || (10 * 1024 * 1024);
+        if (typeof file.size === 'number' && file.size > maxBytes) {
+          _toast(_icon('alert-triangle'), 'Backup file is too large (max 10 MB).', false, 3200);
+          return;
+        }
         var ReaderCtor = d.FileReader || FileReader;
         var reader = new ReaderCtor();
         reader.onload = function(ev) {

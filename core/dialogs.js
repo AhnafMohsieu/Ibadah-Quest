@@ -166,9 +166,13 @@
         if (isAchToast) ov.classList.remove('iq-toast-passive');
         else ov.classList.add('iq-toast-passive');
       }
+      var safeMsg = _esc(msg == null ? '' : msg)
+        .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+        .replace(/&lt;bdi dir=(?:&quot;|&#39;)ltr(?:&quot;|&#39;)&gt;/gi, '<bdi dir="ltr">')
+        .replace(/&lt;\/bdi&gt;/gi, '</bdi>');
       ov.innerHTML = isAchToast
-        ? '<div class="toast-box toast-box--achievement" role="status" aria-live="polite"><div class="toast-badge-slot">' + icon + '</div><div class="toast-ach-body">' + msg + '</div></div>'
-        : '<div class="toast-box" role="status" aria-live="polite"><span class="toast-ico" aria-hidden="true">' + icon + '</span><h3><bdi>' + msg + '</bdi></h3></div>';
+        ? '<div class="toast-box toast-box--achievement" role="status" aria-live="polite"><div class="toast-badge-slot">' + icon + '</div><div class="toast-ach-body">' + safeMsg + '</div></div>'
+        : '<div class="toast-box" role="status" aria-live="polite"><span class="toast-ico" aria-hidden="true">' + icon + '</span><h3><bdi>' + safeMsg + '</bdi></h3></div>';
       ov.style.display = 'flex';
       if (ov.classList) ov.classList.add('show');
       _playSound(conf ? 'chime' : 'pop');
