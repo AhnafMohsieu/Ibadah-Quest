@@ -129,7 +129,7 @@ jobs:
   publish-release:
     name: Publish Public Mobile Release
     needs: [build-android, build-ios]
-    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.build-android.result == 'success' || needs.build-ios.result == 'success') }}
+    if: ${{ always() && github.ref == 'refs/heads/main' && ((needs.build-android.result == 'success' && needs.build-android.outputs.android_signed == 'true') || needs.build-ios.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -155,6 +155,7 @@ test('MED-21 & LOW-11: Android location perms, deep-link appUrlOpen, release sig
 
   const wf = read('.github/workflows/build-mobile.yml');
   assert.match(wf, /android_signed == 'true'/);
+  assert.match(wf, /publish-release:[\s\S]*?if:\s*\$\{\{[^}]*needs\.build-android\.outputs\.android_signed == 'true'/);
 
   const prayers = read('core/render-prayers.js');
   assert.match(prayers, /AbortController/);
