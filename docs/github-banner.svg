@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Ibadah Quest — Offline-First Islamic Worship Tracker">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#022C2A"/>
+      <stop offset="52%" stop-color="#054944"/>
+      <stop offset="100%" stop-color="#0A7A72"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="84%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="14%" cy="88%" r="48%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E7C96B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="lattice" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M32 0 L64 32 L32 64 L0 32 Z" fill="none" stroke="#92DCD4" stroke-opacity="0.065" stroke-width="1"/>
+      <circle cx="32" cy="32" r="10" fill="none" stroke="#D4AF37" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#lattice)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#glowGold)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#glowTeal)"/>
+  <rect x="1.5" y="1.5" width="1277" height="317" rx="19" fill="none" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.5"/>
+
+  <!-- Decorative Arch & Crescent Emblem (Right) -->
+  <g transform="translate(1030, 44)">
+    <path d="M90 8 C132 42 156 82 156 134 L156 226 L24 226 L24 134 C24 82 48 42 90 8 Z" fill="#033935" fill-opacity="0.72" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.8"/>
+    <path d="M90 26 C122 54 140 88 140 132 L140 210 L40 210 L40 132 C40 88 58 54 90 26 Z" fill="none" stroke="#92DCD4" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Crescent -->
+    <path d="M104 82 A34 34 0 1 0 104 150 A26 26 0 1 1 104 82 Z" fill="#E7C96B"/>
+    <!-- 8-point Star -->
+    <path d="M114 96 L117 104 L125 107 L117 110 L114 118 L111 110 L103 107 L111 104 Z" fill="#FFF8F2"/>
+    <rect x="58" y="174" width="64" height="2" rx="1" fill="#D4AF37" fill-opacity="0.75"/>
+    <text x="90" y="196" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#92DCD4">SANCTUARY</text>
+  </g>
+
+  <!-- Left Content -->
+  <g transform="translate(68, 54)">
+    <!-- Top Pill -->
+    <rect x="0" y="0" width="308" height="28" rx="14" fill="#033532" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#D4AF37"/>
+    <text x="29" y="18.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#FDE68A">OFFLINE-FIRST PWA · ANDROID · iOS</text>
+
+    <!-- Main Title -->
+    <text x="0" y="96" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="58" font-weight="800" letter-spacing="-1.2" fill="#FFFFFF">Ibadah Quest</text>
+
+    <!-- Subtitle -->
+    <text x="2" y="134" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500" fill="#B6ECE6">Your Daily Spiritual Sanctuary — Prayer, Quran, Dhikr, Knowledge &amp; Growth</text>
+
+    <!-- Gold Accent Rule -->
+    <rect x="0" y="156" width="520" height="2" rx="1" fill="url(#goldLine)"/>
+
+    <!-- Feature Pills -->
+    <g transform="translate(0, 178)" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="152" height="32" rx="8" fill="#043A36" stroke="#5EEAD4" stroke-opacity="0.3"/>
+      <text x="76" y="20.5" text-anchor="middle" fill="#E6FFFA">EN · বাংলা · العربية</text>
+
+      <rect x="164" y="0" width="170" height="32" rx="8" fill="#043A36" stroke="#5EEAD4" stroke-opacity="0.3"/>
+      <text x="249" y="20.5" text-anchor="middle" fill="#E6FFFA">114 Surahs + Hadith</text>
+
+      <rect x="346" y="0" width="194" height="32" rx="8" fill="#043A36" stroke="#5EEAD4" stroke-opacity="0.3"/>
+      <text x="443" y="20.5" text-anchor="middle" fill="#E6FFFA">Supabase PKCE + RLS</text>
+
+      <rect x="552" y="0" width="166" height="32" rx="8" fill="#043A36" stroke="#D4AF37" stroke-opacity="0.45"/>
+      <text x="635" y="20.5" text-anchor="middle" fill="#FDE68A">672 Tests Passing</text>
+    </g>
+  </g>
+</svg>

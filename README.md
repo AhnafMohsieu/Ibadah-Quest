@@ -1,47 +1,87 @@
-# Ibadah Quest
+<div align="center">
+  <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
+    <img src="docs/github-banner.svg" alt="Ibadah Quest — Offline-First Islamic Worship Tracker" width="100%" />
+  </a>
 
-[![Live App](https://img.shields.io/badge/live-demo-005F34?style=flat-square)](https://ahnafmohsieu.github.io/Ibadah-Quest/) [![Android APK](https://img.shields.io/badge/Android-APK-147A46?style=flat-square)](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) [![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey?style=flat-square)](LICENSE)
+  <br />
+  <br />
 
-> **Prayer, Deeds, Knowledge, and Growth.** An offline-first Islamic worship tracker for Android, iPhone, and the web in English, Bangla, and Arabic.
+  <p>
+    <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
+      <img src="https://img.shields.io/badge/LAUNCH_WEB_APP-054944?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Launch Web App" />
+    </a>
+    <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest">
+      <img src="https://img.shields.io/badge/ANDROID_&_iOS_BUILDS-0A7A72?style=for-the-badge&logo=android&logoColor=white" alt="Mobile Builds" />
+    </a>
+    <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/actions/workflows/ci.yml">
+      <img src="https://img.shields.io/github/actions/workflow/status/AhnafMohsieu/Ibadah-Quest/ci.yml?branch=main&style=for-the-badge&label=CI&color=147A46" alt="CI Status" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/LICENSE-ALL_RIGHTS_RESERVED-334155?style=for-the-badge" alt="License" />
+    </a>
+  </p>
+
+  <p>
+    <strong>Prayer · Deeds · Quran · Knowledge · Growth</strong><br />
+    An offline-first, zero-telemetry Islamic worship tracker for Web, Android, and iPhone — in <strong>English</strong>, <strong>বাংলা</strong>, and <strong>العربية (RTL)</strong>.
+  </p>
+</div>
+
+---
+
+## Live Preview
 
 <p align="center">
   <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/">
-    <img src="docs/screenshots/mobile.png" alt="Ibadah Quest mobile dashboard with prayer tracking and XP progress" height="360">
-    &nbsp;&nbsp;
-    <img src="docs/screenshots/desktop.png" alt="Ibadah Quest desktop view with five-pillar navigation and worship tracker" height="360">
+    <img src="docs/screenshots/mobile.png" alt="Ibadah Quest mobile dashboard with daily prayer tracking, next prayer countdown, and XP progress" height="390" />
+    &nbsp;&nbsp;&nbsp;
+    <img src="docs/screenshots/desktop.png" alt="Ibadah Quest desktop workspace with five-pillar navigation, prayer cards, and daily quests" height="390" />
   </a>
 </p>
 
-## What Is Inside
+---
 
-The app is organized around five main sections at the bottom of your screen:
+## Five Pillars Inside the App
 
-- **Today** lets you log Fajr, Dhuhr, Asr, Maghrib, and Isha as On Time, Qada, or Missed. Each prayer gives daily XP with a clear breakdown across Fard, Sunnah, Witr, and Nafl. Qada prayers include a recovery checklist (3 Qul, 100x Istighfar, and 10x Ayatul Kursi) with clickable Surah and verse previews so you know exactly what to recite. You also get offline prayer times, a Qibla compass, Masjid check-ins, voluntary prayers, extra good deeds, and daily challenges.
-- **Quests** tracks your daily goals, streaks, and your rank journey across 999 levels (with 33 curved milestone titles), showing exactly how much XP you need for the next level and the next five ranks ahead.
-- **Practice** brings together **Dhikr** (with a focused Tasbih counter, presets, and haptics), **Dua** (combining Morning Adhkar, Evening Adhkar, Daily Duas, and Situational supplications with easy back buttons and swipe gestures), **Quran** (all 114 Surahs and 30 Juz in Uthmani or Indo-Pak script with English and Bangla translations, bookmarks, audio playback, and a Khatam Planner that rewards XP per page), and **Hadith** (starter subsets of Sahih al-Bukhari, Sahih Muslim, and 40 Hadith Nawawi bundled for fast access, with Arabic text fetched on demand, Arabic audio playback, and additional collections loaded on demand).
-- **Knowledge** gives you a searchable library split into **Tafsir** (Ibn Kathir commentary), **Fiqh** (everyday rulings, Aqeedah, 99 Names of Allah, and Wudu), **Sunnah** (Prophetic character, family, community, wellness, and Jumu'ah), and **Seerah** (lives of the Prophets, Companions, and Scholars).
-- **Profile** holds your Achievement Showcase, Trophy Cabinet, Spiritual Garden, weekly analytics, Zakat calculator, optional Cloud Sync (via Supabase), JSON/CSV backup and restore, and theme or language settings.
-
-## Download and Install
-
-You do not need the Play Store or App Store to use Ibadah Quest on your phone:
-
-- **Android (`.apk`):** [Download Ibadah-Quest-Android.apk](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk) and tap to install directly.
-- **iPhone and iPad (Instant Install):** Open [Ibadah Quest](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari**, tap **Share**, and choose **Add to Home Screen**. It opens full-screen like a native app with your progress saved offline.
-- **iPhone and iPad (Sideload `.ipa`):** Download [Ibadah-Quest-iOS-unsigned.ipa](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-iOS-unsigned.ipa) and install it with a free Apple ID using AltStore, SideStore, or Sideloadly.
-- **Web Browser:** [https://ahnafmohsieu.github.io/Ibadah-Quest/](https://ahnafmohsieu.github.io/Ibadah-Quest/)
-
-## Tech Stack
-
-| Area | Built With |
+| Pillar | What You Can Do |
 | --- | --- |
-| Interface and Motion | Vanilla JavaScript, custom CSS, and zero-dependency WAAPI motion engine |
-| Prayer Times and Qibla | Offline `adhan@4.4.6` and Hijri calendar calculations |
-| Storage and Sync | Offline-first IndexedDB and `localStorage`, with optional Supabase Auth + PostgreSQL RLS cloud sync |
-| Mobile Packaging | Progressive Web App (Service Worker) and Capacitor (Android & iOS) |
-| Fonts and Languages | `Source Sans 3`, `Fredoka`, `Source Code Pro`, `Amiri Quran`, `Noto Sans Arabic`, `Hind Siliguri` (English, Bangla, Arabic RTL) |
-| Charts and Testing | Canvas 2D API, Node.js test runner, Playwright smoke test, and ESLint |
+| **Today** | Log Fajr, Dhuhr, Asr, Maghrib, and Isha (On Time, Qada, or Missed) with Fard/Sunnah/Witr/Nafl XP breakdowns, Qada recovery checklists (3 Qul, 100x Istighfar, 10x Ayatul Kursi), offline prayer times (`adhan@4.4.6`), Qibla compass, Masjid check-ins, voluntary prayers, and daily challenges. |
+| **Quests** | Track daily, weekly, monthly, yearly, and lifetime quests, habit journeys, consistency streaks, and a 999-level spiritual rank path across 33 curved milestone titles. |
+| **Practice** | **Tasbih Dhikr** counter with presets & haptics, **Morning/Evening/Situational Duas**, full **114-Surah / 30-Juz Quran** (Uthmani & Indo-Pak script, EN/BN translations, audio recitations, bookmarks, Khatam planner), **Hadith** (Bukhari, Muslim, 40 Nawawi bundled + 6 collections on demand), **Fasting**, **Charity & Zakat Calculator**, and **Hifz SRS**. |
+| **Knowledge** | Searchable offline-capable library covering **Tafsir Ibn Kathir**, **Fiqh & Aqeedah**, **99 Names of Allah**, **Sunnah & Character**, and **Seerah** (Prophets, Companions, Scholars). |
+| **Profile** | Achievement Showcase, 304-badge Trophy Cabinet, Spiritual Garden, 30-day Canvas analytics, Guest Mode or optional **Supabase Cloud Sync** (PKCE + RLS), JSON/CSV backup & restore, and Light / Dark / OLED Night themes. |
 
-## License
+---
 
-All rights reserved. See [LICENSE](LICENSE) and [Privacy Policy](https://ahnafmohsieu.github.io/Ibadah-Quest/privacy.html). The code and content are published for viewing and evaluation only.
+## Download & Install
+
+No Play Store or App Store required:
+
+| Platform | How to Install |
+| --- | --- |
+| **Web / Desktop PWA** | Open [**ahnafmohsieu.github.io/Ibadah-Quest**](https://ahnafmohsieu.github.io/Ibadah-Quest/) and click **Install App** in your browser bar. |
+| **Android (`.apk`)** | Download the latest build from [**GitHub Releases**](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest) and tap to install, or install directly via Chrome PWA. |
+| **iPhone / iPad (Instant)** | Open [**Ibadah Quest**](https://ahnafmohsieu.github.io/Ibadah-Quest/) in **Safari** → tap **Share** → **Add to Home Screen**. |
+| **iPhone / iPad (Sideload)** | Download `Ibadah-Quest-iOS-unsigned.ipa` from [**GitHub Releases**](https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest) and install with AltStore, SideStore, or Sideloadly. |
+
+---
+
+## Architecture, Privacy & Quality
+
+| Layer | Implementation |
+| --- | --- |
+| **Frontend & Motion** | Zero-bundler Vanilla JavaScript, modular CSS design tokens, WAAPI motion engine, WCAG 2.2 AA verified contrast & keyboard navigation |
+| **Offline-First Storage** | `IndexedDB` + `localStorage` + manifest-driven Service Worker (`sw.js`) — works locally in Guest Mode with zero tracking or ads |
+| **Optional Cloud Sync** | Supabase Auth (PKCE OAuth + Email/Password) & PostgreSQL Row-Level Security (`auth.uid() = user_id`), revision conflict guards, and self-service `delete_my_account` RPC |
+| **Prayer & Calendar Engine** | Offline `adhan@4.4.6` astronomical engine (with polar-latitude ordering guard), Qibla bearing, and adjustable Hijri calendar |
+| **Mobile Wrapper** | Capacitor 9 (Android & iOS) with haptics, local notifications, edge-to-edge system bars, and deep-link auth callback |
+| **Automated Verification** | **672 Node.js tests**, Playwright mobile & desktop layout smoke tests, JS syntax & precache manifest verification, ESLint, and CI security scans |
+
+---
+
+## Privacy, Terms & Security
+
+- **Privacy Policy:** [ahnafmohsieu.github.io/Ibadah-Quest/privacy.html](https://ahnafmohsieu.github.io/Ibadah-Quest/privacy.html)
+- **Terms of Service:** [ahnafmohsieu.github.io/Ibadah-Quest/terms.html](https://ahnafmohsieu.github.io/Ibadah-Quest/terms.html)
+- **Security Policy:** [SECURITY.md](SECURITY.md) (private vulnerability reporting enabled)
+- **License:** All rights reserved — see [LICENSE](LICENSE). Published for viewing and evaluation only.

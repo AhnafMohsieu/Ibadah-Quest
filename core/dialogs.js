@@ -170,6 +170,11 @@
         .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
         .replace(/&lt;bdi dir=(?:&quot;|&#39;)ltr(?:&quot;|&#39;)&gt;/gi, '<bdi dir="ltr">')
         .replace(/&lt;\/bdi&gt;/gi, '</bdi>');
+      if (isAchToast) {
+        safeMsg = safeMsg
+          .replace(/&lt;div class=&quot;(ach-unlock-(?:eyebrow|name|desc)|ach-unlock-rarity tier-[a-z]+)&quot;&gt;/g, '<div class="$1">')
+          .replace(/&lt;\/div&gt;/g, '</div>');
+      }
       ov.innerHTML = isAchToast
         ? '<div class="toast-box toast-box--achievement" role="status" aria-live="polite"><div class="toast-badge-slot">' + icon + '</div><div class="toast-ach-body">' + safeMsg + '</div></div>'
         : '<div class="toast-box" role="status" aria-live="polite"><span class="toast-ico" aria-hidden="true">' + icon + '</span><h3><bdi>' + safeMsg + '</bdi></h3></div>';

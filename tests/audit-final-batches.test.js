@@ -60,9 +60,12 @@ test('LOW-02: achievement toast keeps full-screen #toastOverlay pointer-events n
   };
   ctx.window = ctx;
   vm.runInNewContext(read('core/dialogs.js'), ctx, { filename: 'core/dialogs.js' });
-  const dialogs = ctx.Dialogs.create({ document: ctx.document, window: ctx.window, setTimeout: ctx.setTimeout, clearTimeout: ctx.clearTimeout });
-  dialogs.toast('<span class="iq-badge">badge</span>', 'Unlocked!', false, 2000);
+  const escapeHTML = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dialogs = ctx.Dialogs.create({ document: ctx.document, window: ctx.window, escapeHTML, setTimeout: ctx.setTimeout, clearTimeout: ctx.clearTimeout });
+  dialogs.toast('<span class="iq-badge">badge</span>', '<div class="ach-unlock-eyebrow">Achievement Unlocked</div><div class="ach-unlock-name">First Step</div><img src=x onerror=alert(1)>', false, 2000);
   assert.equal(ov.style.pointerEvents, 'none', '#toastOverlay must never swallow clicks across the viewport');
+  assert.ok(ov.innerHTML.includes('<div class="ach-unlock-name">First Step</div>'), 'achievement unlock card markup must render cleanly');
+  assert.ok(!ov.innerHTML.includes('<img src=x'), 'XSS payload inside achievement toast must remain escaped');
 });
 
 test('LOW-03 & LOW-12: prayer combo rolls back on same-day uncheck and streak scan cap exceeds 400 days', () => {
