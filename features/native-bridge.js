@@ -198,7 +198,22 @@
   var APP_BUILD = 56;
   var VERSION_URL = 'https://ahnafmohsieu.github.io/Ibadah-Quest/version.json';
   var DEFAULT_APK_URL = 'https://github.com/AhnafMohsieu/Ibadah-Quest/releases/latest/download/Ibadah-Quest-Android.apk';
+  var ALLOWED_APK_PATH_PREFIX = '/AhnafMohsieu/Ibadah-Quest/releases/';
   var _updateChecked = false;
+
+  function _validateApkUrl(candidate) {
+    if (typeof candidate !== 'string' || !candidate.trim()) return DEFAULT_APK_URL;
+    try {
+      var parsed = new URL(candidate.trim());
+      if (parsed.protocol === 'https:' && parsed.hostname === 'github.com' && parsed.pathname.indexOf(ALLOWED_APK_PATH_PREFIX) === 0) {
+        return parsed.href;
+      }
+    } catch (e) {}
+    if (typeof console !== 'undefined' && console.warn) {
+      console.warn('[NativeBridge] Blocked untrusted apkUrl in version.json:', candidate);
+    }
+    return DEFAULT_APK_URL;
+  }
 
   async function checkForAppUpdate(opts) {
     var manual = !!(opts && opts.manual);
@@ -213,7 +228,7 @@
       if (remoteBuild > APP_BUILD) {
         var ver = String((remote && remote.version) || '2.2.0');
         var notes = String((remote && remote.notes) || 'A new version of Ibadah Quest is available.');
-        var url = String((remote && remote.apkUrl) || DEFAULT_APK_URL);
+        var url = _validateApkUrl(remote && remote.apkUrl);
         var msg = notes + '\n\nVersion ' + ver + ' (Build ' + remoteBuild + ') is ready to download.';
         if (typeof window !== 'undefined' && typeof window.iqConfirmDialog === 'function') {
           window.iqConfirmDialog('Update Available', msg, 'Download Update', function() {

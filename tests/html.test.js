@@ -101,7 +101,7 @@ test('hadith/dhikr audio, offline fonts, and adhan modules wired cleanly', () =>
   assert.ok(html.includes('<script src="features/hadith-library.js?v=3" defer></script>'));
   assert.ok(html.includes('<script src="features/tafsir-library.js?v=4" defer></script>'));
   assert.ok(html.includes('styles/tokens.css?v=3'));
-  assert.ok(html.includes('styles/main.css?v=70'));
+  assert.ok(html.includes('styles/main.css?v=78'));
   assert.ok(html.includes('features/daily-content.js?v=5'));
   assert.ok(html.includes('features/notifications.js?v=3'));
   assert.ok(html.includes('assets/vendor/adhan.umd.min.js'));
@@ -608,8 +608,8 @@ test('intro subtitle is centered like the bismillah', () => {
   const wmIdx = css.indexOf('.iq-wordmark {');
   assert.ok(wmIdx > -1 && css.slice(wmIdx, wmIdx + 220).includes('text-align: center'),
     'intro IQ wordmark must be center-aligned');
-  assert.ok(css.includes('max-width: min(42rem, 94vw)'),
-    'intro-content must use generous desktop width while scaling cleanly on phones');
+  assert.ok(css.includes('.intro-card-frame') && css.includes('max-width: none') && css.includes('overflow: hidden'),
+    'intro-card-frame must fill full screen without scroll');
 });
 
 test('prayer card icons sit in fixed boxes so rows align', () => {
@@ -715,7 +715,7 @@ test('Sunlit Courtyard 5-tab shell removes legacy drawer/rail/subtabs and adds i
   assert.ok(html.includes('core/prayers.js?v=7'), 'core/prayers.js script v=7 missing');
   assert.ok(html.includes('core/render-prayers.js?v=11'), 'render-prayers.js script v=11 missing');
   assert.ok(html.includes('core/static.js?v=13'), 'core/static.js script v=13 missing');
-  assert.ok(html.includes('core/dynamic.js?v=27'), 'dynamic.js script v=27 missing');
+  assert.ok(html.includes('core/dynamic.js?v=37'), 'dynamic.js script v=37 missing');
   assert.ok(html.includes('core/render-quran.js?v=2'), 'render-quran.js script v=2 missing');
   assert.ok(html.includes('core/render-hadith.js?v=2'), 'render-hadith.js script v=2 missing');
   assert.ok(html.includes('core/tabs.js?v=20'), 'core/tabs.js script v=20 missing');

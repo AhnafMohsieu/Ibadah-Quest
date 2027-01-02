@@ -145,6 +145,7 @@ self.__PRECACHE = [
   "assets/icons/app-icon-512.png",
   "assets/icons/icon.svg",
   "assets/icons/icon-v2.svg",
+  "assets/icons/bkash-logo.png",
   "assets/icons/emoji_u1f310.png",
   "assets/icons/emoji_u1f50d.png",
   "assets/icons/emoji_u1f514.png",

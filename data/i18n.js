@@ -86,7 +86,7 @@
     'Knowledge': { ar: 'العلم', bn: 'জ্ঞান' },
     'Names': { ar: 'الأسماء', bn: 'নাম' },
     'Library': { ar: 'المكتبة', bn: 'লাইব্রেরি' },
-    'Profile': { ar: 'الملف الشخصي', bn: 'প্রোফাইল' },
+    'Profile': { ar: 'الملف', bn: 'প্রোফাইল' },
 
     // Prayer times & Worship
     'Daily Prayers': { ar: 'الصلوات اليومية', bn: 'দৈনিক নামাজ' },
@@ -430,6 +430,11 @@
     '5 prayers': { ar: '٥ صلوات', bn: '৫ ওয়াক্ত' },
     'Some prayers': { ar: 'بعض الصلوات', bn: 'কিছু ওয়াক্ত' },
     'Missed': { ar: 'فائتة', bn: 'বাদ পড়েছে' },
+    'MISSED': { ar: 'فائتة', bn: 'বাদ পড়েছে' },
+    'Earlier': { ar: 'سابقة', bn: 'পূর্ববর্তী' },
+    'EARLIER': { ar: 'سابقة', bn: 'পূর্ববর্তী' },
+    "Today's Quests": { ar: 'مهام اليوم', bn: 'আজকের লক্ষ্য' },
+    'Reminders': { ar: 'التذكيرات', bn: 'রিমাইন্ডার' },
     'Settings & Preferences': { ar: 'الإعدادات والتفضيلات', bn: 'সেটিংস ও পছন্দসমূহ' },
     'Language & Script': { ar: 'اللغة والخط', bn: 'ভাষা ও লিপি' },
     'Theme & Appearance': { ar: 'المظهر والألوان', bn: 'থিম ও চেহারা' },

@@ -492,7 +492,7 @@
                 </svg>
                 <span>${_at('Continue with Google')}</span>
               </button>
-              <button type="button" id="cloudAuthGuestBtn" class="auth-btn auth-btn-secondary" style="width:100%;margin-top:8px;" onclick="window.Auth.continueAsGuest()">
+              <button type="button" id="cloudAuthGuestBtn" class="auth-btn auth-btn-secondary" style="width:100%;" onclick="window.Auth.continueAsGuest()">
                 ${_at('Continue Offline as Guest')}
               </button>
             </div>

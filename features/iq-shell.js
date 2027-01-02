@@ -422,7 +422,7 @@
         '<div class="iq-feed-list">' +
         cards.map(function(c) {
           var right = c.pct !== null
-            ? '<div class="iq-ch-progress-col"><div class="iq-mini-bar"><span style="width:' + c.pct + '%"></span></div><span class="iq-pct-label iq-tabular">' + fmtNum(c.pct) + '%</span></div>'
+            ? '<div class="iq-ch-progress-col"><div class="iq-mini-bar"><span style="width:' + c.pct + '%"></span></div><span class="iq-pct-label iq-tabular"><bdi dir="ltr">' + fmtNum(c.pct) + '%</bdi></span></div>'
             : '<span class="iq-chevron iq-mirror-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>';
           return '<div class="iq-challenge-card" role="button" tabindex="0" onclick="' + c.onclick + '">' +
             '<div class="iq-ch-icon ' + c.tone + '">' + icon(c.icon) + '</div>' +

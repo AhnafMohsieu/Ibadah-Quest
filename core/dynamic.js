@@ -527,11 +527,16 @@ function renderAll() {
       ? window.isWorshipModuleEnabled
       : function(k) { return !S.enabledModules || S.enabledModules[k] !== false; };
     const modules = [
-      { key: 'fasting', icon: 'moon', title: 'Fasting', desc: 'Sunnah & Ramadan fasts' }
+      { key: 'fasting', icon: 'moon', title: 'Fasting', desc: 'Sunnah & Ramadan fasts tracker in Practice' }
     ];
+    const activeCount = modules.filter(m => !!isModOn(m.key)).length;
     return `<section class="iq-overview-modules-card" aria-label="${_escD(_tr('Customize Worship Modules', 'Customize Worship Modules'))}">
-      <div class="iq-worship-section-head">
-        <h2 class="iq-worship-section-title">${iqIcon('sliders')} ${_escD(_tr('Customize Worship Modules', 'Customize Worship Modules'))}</h2>
+      <div class="iq-worship-section-head iq-modules-head">
+        <div>
+          <h2 class="iq-worship-section-title">${iqIcon('sliders')} ${_escD(_tr('Customize Worship Modules', 'Customize Worship Modules'))}</h2>
+          <p class="iq-modules-sub">${_escD(_tr('Show or hide optional trackers in your Practice tab.', 'Show or hide optional trackers in your Practice tab.'))}</p>
+        </div>
+        <span class="iq-modules-count iq-tabular">${_fmtN(activeCount)}/${_fmtN(modules.length)} ${_escD(_tr('active', 'active'))}</span>
       </div>
       <div class="iq-overview-modules-grid">
         ${modules.map(m => {
@@ -542,7 +547,7 @@ function renderAll() {
               <span class="iq-module-toggle-title">${_escD(_tr(m.title, m.title))}</span>
               <span class="iq-module-toggle-sub">${_escD(_tr(m.desc, m.desc))}</span>
             </span>
-            <span class="iq-module-toggle-pill">${_escD(_tr(enabled ? 'On' : 'Off', enabled ? 'On' : 'Off'))}</span>
+            <span class="iq-module-switch" aria-hidden="true"><span class="iq-module-switch-thumb"></span></span>
           </button>`;
         }).join('')}
       </div>
@@ -593,9 +598,12 @@ function renderAll() {
 
     h += '<div class="profile-settings">';
 
-    // 1. Language, Glossary & Numerals
-    h += '<div class="iq-setting-row">';
-    h += `<div class="iq-setting-label"><span>${iqIcon('globe')} ${esc(_tr('Language & Script', 'Language & Script'))}</span></div>`;
+    // 1. Language, Glossary & Numerals (collapsible dropdown)
+    const langSummary = (curLang === 'bn' ? 'বাংলা' : curLang === 'ar' ? 'العربية' : 'English')
+      + ' · ' + (curNum === 'western' ? '0–9' : curNum === 'bangla' ? '০–৯' : curNum === 'arabic' ? '٠–٩' : _tr('Auto', 'Auto'));
+    h += '<details class="iq-setting-row iq-setting-dropdown">';
+    h += `<summary class="iq-setting-dropdown-head"><span class="iq-setting-dropdown-title">${iqIcon('globe')} ${esc(_tr('Language & Script', 'Language & Script'))}</span><span class="iq-setting-dropdown-meta">${esc(langSummary)} <span class="iq-setting-chevron" aria-hidden="true">▾</span></span></summary>`;
+    h += '<div class="iq-setting-dropdown-body">';
     h += '<div class="iq-seg-group" role="group" aria-label="Language">';
     h += `<button type="button" class="iq-seg-btn${curLang === 'en' ? ' active' : ''}" onclick="App.iqSetLanguage && App.iqSetLanguage('en')">English</button>`;
     h += `<button type="button" class="iq-seg-btn${curLang === 'bn' ? ' active' : ''}" onclick="App.iqSetLanguage && App.iqSetLanguage('bn')">বাংলা (Bangla)</button>`;
@@ -611,11 +619,14 @@ function renderAll() {
     [['auto', _tr('Auto', 'Auto')], ['western', '0–9'], ['bangla', '০–৯'], ['arabic', '٠–٩']].forEach(([m, lbl]) => {
       h += `<button type="button" class="iq-seg-btn${curNum === m ? ' active' : ''}" onclick="App.iqSetNumerals && App.iqSetNumerals('${m}')">${esc(lbl)}</button>`;
     });
-    h += '</div></div>';
+    h += '</div></div></details>';
 
-    // 2. Theme, Seasonal Accent, Typography Scale & Calm Audio
-    h += '<div class="iq-setting-row">';
-    h += `<div class="iq-setting-label"><span>${iqIcon('moon')} ${esc(_tr('Theme & Appearance', 'Theme & Appearance'))}</span></div>`;
+    // 2. Theme, Seasonal Accent, Typography Scale & Calm Audio (collapsible dropdown)
+    const themeSummary = _tr(curTheme === 'night' ? 'OLED Night' : curTheme.charAt(0).toUpperCase() + curTheme.slice(1), curTheme === 'night' ? 'OLED Night' : curTheme.charAt(0).toUpperCase() + curTheme.slice(1))
+      + ' · ' + _fmtN(Math.round(curScale * 100)) + '%';
+    h += '<details class="iq-setting-row iq-setting-dropdown">';
+    h += `<summary class="iq-setting-dropdown-head"><span class="iq-setting-dropdown-title">${iqIcon('moon')} ${esc(_tr('Theme & Appearance', 'Theme & Appearance'))}</span><span class="iq-setting-dropdown-meta">${esc(themeSummary)} <span class="iq-setting-chevron" aria-hidden="true">▾</span></span></summary>`;
+    h += '<div class="iq-setting-dropdown-body">';
     h += '<div class="iq-seg-group" role="group" aria-label="Theme mode">';
     [['light', _tr('Light', 'Light')], ['dark', _tr('Dark', 'Dark')], ['night', _tr('OLED Night', 'OLED Night')], ['system', _tr('System', 'System')]].forEach(([m, lbl]) => {
       h += `<button type="button" class="iq-seg-btn${curTheme === m ? ' active' : ''}" onclick="App.iqSetTheme && App.iqSetTheme('${m}')">${esc(lbl)}</button>`;
@@ -645,7 +656,7 @@ function renderAll() {
     if (typeof window._renderQuranSanctuaryBar === 'function' && typeof window._getQuranPrefs === 'function') {
       h += window._renderQuranSanctuaryBar(window._getQuranPrefs());
     }
-    h += '</div>';
+    h += '</div></details>';
 
     // 3. Prayer Calculation Settings & Grace Mode
     const isPaused = !!(prayerCfg && prayerCfg.paused);
@@ -724,17 +735,38 @@ function renderAll() {
     h += '<button type="button" class="iq-btn-secondary" style="width:100%;margin-bottom:12px;color:var(--accent-dark);" onclick="App.logout()">' + iqIcon('log-out') + ' ' + esc(_tr(cloudEmail ? 'Sign Out' : 'Sign In / Switch Account', cloudEmail ? 'Sign Out' : 'Sign In / Switch Account')) + '</button>';
     h += '</div>';
 
-    // 7. Design Gallery, Attributions & Support
+    // 7. Support & Donation (bKash — Stitch Courtyard Card)
+    const activeAmt = (typeof window._iqDonateAmount === 'number' && window._iqDonateAmount >= 10) ? window._iqDonateAmount : 10;
+    h += '<section class="iq-donate-card" aria-label="' + esc(_tr('Support Ibadah Quest', 'Support Ibadah Quest')) + '">';
+    h += '<div class="iq-donate-banner">';
+    h += '<div class="iq-donate-logo-wrap"><img class="iq-donate-logo" src="assets/icons/bkash-logo.png" alt="bKash" width="42" height="42" decoding="async"></div>';
+    h += '<div class="iq-donate-banner-copy">';
+    h += `<div class="iq-donate-kicker">${esc(_tr('Sadaqah Jariyah', 'Sadaqah Jariyah'))}</div>`;
+    h += `<div class="iq-donate-title">${esc(_tr('Support Ibadah Quest', 'Support Ibadah Quest'))}</div>`;
+    h += `<div class="iq-donate-sub">${esc(_tr('Keep this sanctuary free, private & ad-free', 'Keep this sanctuary free, private & ad-free'))}</div>`;
+    h += '</div></div>';
+    h += '<div class="iq-donate-body">';
+    h += '<div class="iq-donate-amounts" role="group" aria-label="' + esc(_tr('Choose donation amount', 'Choose donation amount')) + '">';
+    [10, 20, 50, 100, 200].forEach((amt) => {
+      h += `<button type="button" class="iq-donate-chip${activeAmt === amt ? ' active' : ''}" data-donate-amt="${amt}" onclick="window.iqSelectDonateAmount && window.iqSelectDonateAmount(${amt})"><bdi dir="ltr">৳${amt}</bdi></button>`;
+    });
+    h += '</div>';
+    h += `<div class="iq-donate-custom-row"><span class="iq-donate-currency" aria-hidden="true">৳</span><input type="number" id="iqDonateCustomInput" class="iq-donate-custom-input iq-tabular" min="10" step="1" inputmode="numeric" value="${activeAmt}" placeholder="${esc(_tr('Custom amount (min 10)', 'Custom amount (min 10)'))}" aria-label="${esc(_tr('Enter custom donation amount in taka', 'Enter custom donation amount in taka'))}" oninput="window.iqSelectDonateAmount && window.iqSelectDonateAmount(this.value, true)"><span class="iq-donate-custom-hint" aria-hidden="true">${esc(_tr('Min ৳10', 'Min ৳10'))}</span></div>`;
+    h += `<button type="button" class="iq-donate-cta" id="iqDonateOpenBtn" onclick="window.iqOpenDonateSheet && window.iqOpenDonateSheet()"><span id="iqDonateCtaLabel">${esc(_tr('Donate', 'Donate'))} ৳${activeAmt} ${esc(_tr('via bKash', 'via bKash'))}</span><span aria-hidden="true">&rarr;</span></button>`;
+    h += `<div class="iq-donate-foot">${esc(_tr('100% voluntary · Zero ads', '100% voluntary · Zero ads'))}</div>`;
+    h += '</div></section>';
+
+    // 8. Design Gallery, Attributions & Support
     h += '<div class="iq-attribution-card">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;">';
     h += `<span style="font-weight:700;color:var(--text);">${iqIcon('info')} ${esc(_tr('Sources, Design System & Support', 'Sources, Design System & Support'))}</span>`;
-    h += '<span class="iq-num-pill">v2.2 · Noor &amp; Rhythm</span>';
     h += '</div>';
     h += '<p style="font-size:0.8rem;margin-bottom:10px;">Quran Uthmani (Tanzil/KFGQPC), Indo-Pak &amp; Bangla <em>Taisirul Quran</em> (Quran.com API), English <em>Saheeh International</em>, Prayer math (<code dir="ltr">adhan</code> MIT), UI fonts (SIL OFL 1.1). <em>Scholarly accuracy review recommended prior to store binary submission.</em></p>';
-    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px;">';
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px;align-items:stretch;">';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openContentErrorModal && App.openContentErrorModal(\'General\')">' + iqIcon('alert-triangle') + ' ' + esc(_tr('Report Content Error', 'Report Content Error')) + '</button>';
     h += '<button type="button" class="iq-btn-secondary" style="border-radius:var(--radius-sm);" onclick="App.openChangelogModal && App.openChangelogModal()">' + iqIcon('book-open') + ' ' + esc(_tr("What's New", "What's New")) + '</button>';
     h += '<a href="privacy.html" target="_blank" rel="noopener noreferrer" class="iq-btn-secondary" style="border-radius:var(--radius-sm);text-decoration:none;">' + iqIcon('shield') + ' ' + esc(_tr('Privacy Policy', 'Privacy Policy')) + '</a>';
+    h += '<span class="iq-num-pill" style="display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);padding:8px 10px;font-weight:700;">v2.2 · Noor &amp; Rhythm</span>';
     h += '</div></div>';
 
     h += `<div class="danger-zone"><h3 style="color:var(--red)">${iqIcon('alert-triangle')} ${esc(_tr('Danger Zone', 'Danger Zone'))}</h3><p style="font-size:0.8rem;color:var(--text2);margin-bottom:10px;">${esc(_tr('Reset clears this profile; Delete All wipes every local key and offline database on this device.', 'Reset clears this profile; Delete All wipes every local key and offline database on this device.'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="danger-btn" style="flex:1 1 160px;" onclick="App.resetAll()">${iqIcon('trash')} ${esc(_tr('Reset Profile', 'Reset Profile'))}</button><button type="button" class="danger-btn" style="flex:1 1 160px;" onclick="App.deleteAllUserData && App.deleteAllUserData()">${iqIcon('trash')} ${esc(_tr('Delete All Data', 'Delete All Data'))}</button></div></div>`;
@@ -745,19 +777,6 @@ function renderAll() {
   function renderSettings() {
     const settingsPanelEl = document.getElementById('settingsArea');
     if (!settingsPanelEl) return;
-    const guideCard = `<section class="iq-settings-guide-card" aria-label="${_escD(_tr('App Guide & Tour', 'App Guide & Tour'))}">
-      <div class="iq-settings-guide-copy">
-        <span class="iq-settings-guide-badge" aria-hidden="true">?</span>
-        <div style="min-width:0;">
-          <strong>${_escD(_tr('Quick Guide & Interactive Tour', 'Quick Guide & Interactive Tour'))}</strong>
-          <p>${_escD(_tr('See where every section lives or replay the 1-minute walkthrough anytime.', 'See where every section lives or replay the 1-minute walkthrough anytime.'))}</p>
-        </div>
-      </div>
-      <div class="iq-settings-guide-actions">
-        <button type="button" class="iq-worship-mini-btn" onclick="window.openQuickGuide && window.openQuickGuide()">${_escD(_tr('Open Guide', 'Open Guide'))}</button>
-        <button type="button" class="iq-worship-mini-btn is-gold" onclick="window.startGuidedTour && window.startGuidedTour()">${_escD(_tr('Replay Tour', 'Replay Tour'))}</button>
-      </div>
-    </section>`;
     settingsPanelEl.innerHTML =
       getBadgesSwitcherHtml('settings') +
       `<div class="iq-badges-stitch-head">
@@ -766,7 +785,6 @@ function renderAll() {
           <p class="iq-today-meta">${_escD(_tr('Personalize themes, language, reminders, and cloud backup', 'Personalize themes, language, reminders, and cloud backup'))}</p>
         </div>
       </div>` +
-      guideCard +
       renderWorshipModulesHtml() +
       renderSettingsHubHtml();
   }
@@ -1039,7 +1057,7 @@ function renderAll() {
         }
         window.IQMotion.rollNumber(existingStreakSpan, streakText);
       } else {
-        streak.innerHTML = flameSvg + '<span class="iq-streak-val">' + streakText + '</span>';
+        streak.innerHTML = flameSvg + '<span class="iq-streak-val"><bdi dir="ltr">' + streakText + '</bdi></span>';
       }
     }
     const railLv = document.getElementById('iqRailLevel');
@@ -1149,6 +1167,169 @@ function renderAll() {
     renderAch();
     renderOverview();
   };
+  window._iqDonateAmount = 10;
+  window.iqSelectDonateAmount = function(amt, fromInput) {
+    var raw = String(amt == null ? '' : amt).replace(/[^\d]/g, '');
+    var n = raw ? Math.max(10, Math.round(Number(raw))) : 10;
+    window._iqDonateAmount = n;
+    document.querySelectorAll('.iq-donate-chip').forEach(function(btn) {
+      btn.classList.toggle('active', raw !== '' && Number(btn.getAttribute('data-donate-amt')) === n);
+    });
+    var cardInput = document.getElementById('iqDonateCustomInput');
+    if (cardInput && !fromInput) cardInput.value = String(n);
+    var shInput = document.getElementById('iqDonateSheetInput');
+    if (shInput && !fromInput) shInput.value = String(n);
+    var lbl = document.getElementById('iqDonateCtaLabel');
+    if (lbl) lbl.textContent = _tr('Donate', 'Donate') + ' ৳' + n + ' ' + _tr('via bKash', 'via bKash');
+    var shAmt = document.getElementById('iqDonateSheetAmt');
+    if (shAmt) shAmt.textContent = '৳' + n;
+  };
+  window.iqCopyBkash = function(silent) {
+    var num = '01724486662';
+    var okMsg = _tr('bKash number copied: 01724486662 (Send Money)', 'bKash number copied: 01724486662 (Send Money)');
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = num;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (!silent && typeof toast === 'function') toast(iqIcon(ok ? 'check' : 'info'), ok ? okMsg : num);
+      } catch (e) {
+        if (!silent && typeof toast === 'function') toast(iqIcon('info'), num);
+      }
+    }
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(num).then(function() {
+        if (!silent && typeof toast === 'function') toast(iqIcon('check'), okMsg);
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  };
+  window.iqLaunchBkashApp = function() {
+    window.iqCopyBkash(true);
+    var amt = window._iqDonateAmount || 100;
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    if (typeof toast === 'function') {
+      toast(iqIcon('check'), _tr('Number copied! Paste 01724486662 in bKash & send', 'Number copied! Paste 01724486662 in bKash & send') + ' ৳' + amt, false, 3200);
+    }
+    try {
+      if (isAndroid) {
+        window.location.href = 'intent://#Intent;package=com.bKash.customerapp;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.bKash.customerapp') + ';end';
+      } else if (isIOS) {
+        window.location.href = 'bkash://';
+      } else {
+        window.open('https://www.bkash.com/', '_blank', 'noopener,noreferrer');
+      }
+    } catch (e) {}
+  };
+  window.iqDialBkashUssd = function() {
+    window.iqCopyBkash(true);
+    if (typeof toast === 'function') {
+      toast(iqIcon('check'), _tr('Number copied! Select Send Money → 01724486662', 'Number copied! Select Send Money → 01724486662'), false, 3200);
+    }
+    try { window.location.href = 'tel:*247%23'; } catch (e) {}
+  };
+  window.iqCloseDonateSheet = function() {
+    var ov = document.getElementById('iqDonateSheet');
+    if (ov) ov.remove();
+  };
+  window.iqOpenDonateSheet = function() {
+    var esc = _escD;
+    window.iqCloseDonateSheet();
+    var amt = window._iqDonateAmount || 100;
+    var ov = document.createElement('div');
+    ov.id = 'iqDonateSheet';
+    ov.className = 'iq-donate-sheet-backdrop';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', _tr('Donate via bKash', 'Donate via bKash'));
+    ov.innerHTML =
+      '<div class="iq-donate-sheet">' +
+        '<div class="iq-donate-sheet-head">' +
+          '<div class="iq-donate-sheet-brand">' +
+            '<img src="assets/icons/bkash-logo.png" alt="bKash" width="38" height="38" class="iq-donate-logo">' +
+            '<div><strong>' + esc(_tr('Donate via bKash', 'Donate via bKash')) + '</strong><span>' + esc(_tr('Personal · Send Money', 'Personal · Send Money')) + '</span></div>' +
+          '</div>' +
+          '<button type="button" class="iq-donate-sheet-close" aria-label="' + esc(_tr('Close', 'Close')) + '" onclick="window.iqCloseDonateSheet()">&times;</button>' +
+        '</div>' +
+        '<div class="iq-donate-sheet-amt-box">' +
+          '<span class="iq-donate-sheet-amt-lbl">' + esc(_tr('Amount', 'Amount')) + '</span>' +
+          '<strong class="iq-donate-sheet-amt-val iq-tabular" id="iqDonateSheetAmt" dir="ltr">৳' + amt + '</strong>' +
+        '</div>' +
+        '<div class="iq-donate-amounts" role="group">' +
+          [10, 20, 50, 100, 200].map(function(a) {
+            return '<button type="button" class="iq-donate-chip' + (amt === a ? ' active' : '') + '" data-donate-amt="' + a + '" onclick="window.iqSelectDonateAmount(' + a + ')"><bdi dir="ltr">৳' + a + '</bdi></button>';
+          }).join('') +
+        '</div>' +
+        '<div class="iq-donate-custom-row"><span class="iq-donate-currency" aria-hidden="true">৳</span><input type="number" id="iqDonateSheetInput" class="iq-donate-custom-input iq-tabular" min="10" step="1" inputmode="numeric" value="' + amt + '" placeholder="' + esc(_tr('Custom amount (min 10)', 'Custom amount (min 10)')) + '" aria-label="' + esc(_tr('Enter custom donation amount in taka', 'Enter custom donation amount in taka')) + '" oninput="window.iqSelectDonateAmount(this.value, true)"></div>' +
+        '<div class="iq-donate-recipient">' +
+          '<div><small>' + esc(_tr('Recipient (auto-copied on launch)', 'Recipient (auto-copied on launch)')) + '</small><strong dir="ltr" class="iq-tabular">01724486662</strong></div>' +
+          '<button type="button" class="iq-donate-copy-pill" onclick="window.iqCopyBkash(false)">' + esc(_tr('Copy', 'Copy')) + '</button>' +
+        '</div>' +
+        '<div class="iq-donate-sheet-actions">' +
+          '<button type="button" class="iq-donate-launch-btn" onclick="window.iqLaunchBkashApp()">' + esc(_tr('Open bKash App', 'Open bKash App')) + ' &rarr;</button>' +
+          '<button type="button" class="iq-donate-ussd-btn" onclick="window.iqDialBkashUssd()">' + esc(_tr('Dial *247# (No App Needed)', 'Dial *247# (No App Needed)')) + '</button>' +
+        '</div>' +
+        '<div class="iq-donate-sheet-note">' + esc(_tr('JazakAllah Khair — 1. Tap above  2. Choose Send Money  3. Paste number & send.', 'JazakAllah Khair — 1. Tap above  2. Choose Send Money  3. Paste number & send.')) + '</div>' +
+      '</div>';
+    ov.addEventListener('click', function(e) { if (e.target === ov) window.iqCloseDonateSheet(); });
+    document.body.appendChild(ov);
+  };
+  window.iqMaybeShowWeeklySadaqahPrompt = function() {
+    var KEY = 'iq_sadaqah_prompt_at';
+    var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+    try {
+      var last = Number(localStorage.getItem(KEY) || 0);
+      if (last && (Date.now() - last) < WEEK_MS) return false;
+      var intro = document.getElementById('introOverlay');
+      if (intro && intro.classList.contains('visible')) return false;
+      var auth = document.getElementById('authOverlay');
+      if (auth && (auth.classList.contains('show') || (auth.style.display && auth.style.display !== 'none'))) return false;
+      var tour = document.getElementById('iqTourOverlay');
+      if (tour && tour.style.display && tour.style.display !== 'none') return false;
+      if (document.getElementById('iqDonateSheet') || document.getElementById('iqSadaqahPrompt')) return false;
+      localStorage.setItem(KEY, String(Date.now()));
+    } catch (e) { return false; }
+    var esc = _escD;
+    var ov = document.createElement('div');
+    ov.id = 'iqSadaqahPrompt';
+    ov.className = 'iq-donate-sheet-backdrop';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', _tr('Weekly Sadaqah Jariyah Reminder', 'Weekly Sadaqah Jariyah Reminder'));
+    ov.innerHTML =
+      '<div class="iq-donate-sheet iq-sadaqah-prompt">' +
+        '<div class="iq-donate-sheet-head">' +
+          '<div class="iq-donate-sheet-brand">' +
+            '<img src="assets/icons/bkash-logo.png" alt="bKash" width="38" height="38" class="iq-donate-logo">' +
+            '<div><strong>' + esc(_tr('Sadaqah Jariyah', 'Sadaqah Jariyah')) + '</strong><span>' + esc(_tr('Weekly gentle reminder', 'Weekly gentle reminder')) + '</span></div>' +
+          '</div>' +
+          '<button type="button" class="iq-donate-sheet-close" aria-label="' + esc(_tr('Close', 'Close')) + '" onclick="var el=document.getElementById(\'iqSadaqahPrompt\');if(el)el.remove();">&times;</button>' +
+        '</div>' +
+        '<p class="iq-sadaqah-hadith">' + esc(_tr('“Charity does not decrease wealth.” — Prophet Muhammad ﷺ (Sahih Muslim)', '“Charity does not decrease wealth.” — Prophet Muhammad ﷺ (Sahih Muslim)')) + '</p>' +
+        '<p class="iq-sadaqah-msg">' + esc(_tr('Have you shared any Sadaqah this week? Even ৳10 helps keep Ibadah Quest free & ad-free for everyone.', 'Have you shared any Sadaqah this week? Even ৳10 helps keep Ibadah Quest free & ad-free for everyone.')) + '</p>' +
+        '<div class="iq-donate-sheet-actions">' +
+          '<button type="button" class="iq-donate-cta" onclick="var el=document.getElementById(\'iqSadaqahPrompt\');if(el)el.remove();window.iqOpenDonateSheet && window.iqOpenDonateSheet();">' + esc(_tr('Give Sadaqah via bKash', 'Give Sadaqah via bKash')) + ' &rarr;</button>' +
+          '<button type="button" class="iq-donate-ussd-btn" onclick="var el=document.getElementById(\'iqSadaqahPrompt\');if(el)el.remove();">' + esc(_tr('Maybe Next Week', 'Maybe Next Week')) + '</button>' +
+        '</div>' +
+      '</div>';
+    ov.addEventListener('click', function(e) { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+    return true;
+  };
+  if (typeof window !== 'undefined' && typeof setTimeout === 'function') {
+    setTimeout(function() {
+      try { if (window.iqMaybeShowWeeklySadaqahPrompt) window.iqMaybeShowWeeklySadaqahPrompt(); } catch (e) {}
+    }, 6000);
+  }
   window.getBadgesSwitcherHtml = getBadgesSwitcherHtml;
   window.renderOverview = renderOverview;
   window.renderSettings = renderSettings;
