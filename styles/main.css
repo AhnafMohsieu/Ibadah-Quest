@@ -4246,10 +4246,14 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   overscroll-behavior: none;
 }
 
-.intro-overlay.visible { display: flex; }
-.intro-overlay.visible .intro-bismillah { animation: introFadeUp 0.9s ease-out forwards; }
-.intro-overlay.visible .intro-subtitle { animation: introFadeUp 0.7s ease-out 0.2s forwards; }
-.intro-overlay.visible .intro-btn { animation: introFadeUp 0.7s ease-out 0.35s forwards; }
+.intro-overlay.visible,
+html.iq-boot-welcome .intro-overlay { display: flex; }
+.intro-overlay.visible .intro-bismillah,
+html.iq-boot-welcome .intro-overlay .intro-bismillah { animation: introFadeUp 0.9s ease-out forwards; }
+.intro-overlay.visible .intro-subtitle,
+html.iq-boot-welcome .intro-overlay .intro-subtitle { animation: introFadeUp 0.7s ease-out 0.2s forwards; }
+.intro-overlay.visible .intro-btn,
+html.iq-boot-welcome .intro-overlay .intro-btn { animation: introFadeUp 0.7s ease-out 0.35s forwards; }
 
 .intro-card-frame {
   width: 100%;
@@ -4428,16 +4432,18 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   flex-direction: column;
   justify-content: space-between;
   gap: clamp(8px, 1.5dvh, 14px);
-  padding: 0 clamp(16px, 4vw, 28px) calc(clamp(10px, 1.8dvh, 20px) + env(safe-area-inset-bottom, 0px));
+  padding: 2px clamp(16px, 4vw, 28px) calc(clamp(12px, 2dvh, 20px) + env(safe-area-inset-bottom, 0px));
   position: relative;
   z-index: 2;
   text-align: center;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .intro-section-stack {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   gap: clamp(8px, 1.4dvh, 12px);
@@ -4486,8 +4492,7 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 }
 
 .intro-welcome-card {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -4500,8 +4505,8 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 
 .intro-welcome-banner {
   position: relative;
-  flex: 1 1 88px;
-  min-height: 58px;
+  flex: 1 0 84px;
+  min-height: 84px;
   max-height: 150px;
   overflow: hidden;
 }
@@ -4587,11 +4592,14 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(8px, 1.2dvh, 12px);
-  padding: clamp(10px, 1.6dvh, 16px) clamp(16px, 4vw, 24px) calc(clamp(10px, 1.8dvh, 18px) + env(safe-area-inset-bottom, 0px));
+  gap: clamp(10px, 1.4dvh, 14px);
+  padding: clamp(10px, 1.6dvh, 16px) clamp(16px, 4vw, 24px) calc(clamp(12px, 2dvh, 20px) + env(safe-area-inset-bottom, 0px));
   background: #FFF8F2;
   text-align: left;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 .intro-body[hidden],
@@ -4600,12 +4608,11 @@ html[data-theme="oled"] .ach-card.unlocked .ach-rarity-tag { color: var(--text);
 }
 
 .intro-setup-stack {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  gap: clamp(6px, 1.1dvh, 10px);
+  justify-content: flex-start;
+  gap: clamp(8px, 1.2dvh, 12px);
 }
 
 .intro-setup-topbar {

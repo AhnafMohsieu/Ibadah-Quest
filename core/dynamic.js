@@ -1289,8 +1289,11 @@ function renderAll() {
     try {
       var last = Number(localStorage.getItem(KEY) || 0);
       if (last && (Date.now() - last) < WEEK_MS) return false;
+      if (typeof window === 'undefined' || !window.App) return false;
+      var rootEl = document.documentElement;
+      if (rootEl && rootEl.classList && (rootEl.classList.contains('iq-boot-welcome') || rootEl.classList.contains('iq-overlay-open'))) return false;
       var intro = document.getElementById('introOverlay');
-      if (intro && intro.classList.contains('visible')) return false;
+      if (intro && (intro.classList.contains('visible') || (intro.style.display && intro.style.display !== 'none'))) return false;
       var auth = document.getElementById('authOverlay');
       if (auth && (auth.classList.contains('show') || (auth.style.display && auth.style.display !== 'none'))) return false;
       var tour = document.getElementById('iqTourOverlay');

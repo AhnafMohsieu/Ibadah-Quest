@@ -186,6 +186,12 @@
         overlay.style.pointerEvents = 'auto';
         overlay.classList.add('visible');
       }
+      try {
+        if (doc.documentElement && doc.documentElement.classList) {
+          doc.documentElement.classList.add('iq-overlay-open');
+          doc.documentElement.classList.remove('iq-boot-welcome');
+        }
+      } catch (e) {}
     }
 
     function switchUser() {
@@ -263,6 +269,7 @@
         }
         keys.forEach(function(k) { ls.removeItem(k); });
         try { ls.removeItem('iq_intro_seen'); } catch (e) {}
+        try { ls.removeItem('iq_guest_mode'); } catch (e) {}
       }
       var storage = _getStorage();
       if (storage && storage.destroy) {

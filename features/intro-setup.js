@@ -22,6 +22,12 @@
       overlay.style.pointerEvents = 'auto';
       overlay.classList.add('visible');
     }
+    try {
+      if (document.documentElement && document.documentElement.classList) {
+        document.documentElement.classList.add('iq-overlay-open');
+        document.documentElement.classList.remove('iq-boot-welcome');
+      }
+    } catch (e) {}
     var mainView = document.getElementById('introMainView');
     var setupView = document.getElementById('introSetupView');
     if (mainView && setupView) {
@@ -95,14 +101,14 @@
       try { history.pushState({ authModal: 'login' }, ''); } catch (e) {}
     }
     var overlay = document.getElementById('introOverlay');
-    if (overlay) {
-      overlay.classList.remove('visible');
-      overlay.style.display = 'none';
-      overlay.style.opacity = '0';
-      overlay.style.pointerEvents = 'none';
-    }
     if (window.Auth && typeof window.Auth.show === 'function') {
       window.Auth.show('login');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+      }
     } else if (typeof window.startJourney === 'function') {
       window.startJourney();
     }

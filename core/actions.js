@@ -96,17 +96,44 @@
     });
   }
 
+  function _setFrontOverlayLock(locked) {
+    try {
+      var root = typeof document !== 'undefined' && document.documentElement;
+      if (!root || !root.classList) return;
+      root.classList.remove('iq-boot-welcome');
+      root.classList.toggle('iq-overlay-open', !!locked);
+    } catch (e) {}
+  }
+
   function initApp() {
     const overlay = document.getElementById('introOverlay');
     var mirrorSeen = false;
     try { mirrorSeen = localStorage.getItem('iq_intro_seen') === '1'; } catch (e) {}
-    const introSeen = (S ? !!S.introSeen : true) || mirrorSeen;
+    const introSeen = (S ? !!S.introSeen : false) || mirrorSeen;
     var isGuest = false;
     try { isGuest = localStorage.getItem('iq_guest_mode') === '1'; } catch (e) {}
     const needsAuthLogin = !isGuest && !!(window.CloudSync && typeof window.CloudSync.getCachedUser === 'function' && !window.CloudSync.getCachedUser());
+    const pendingAuthOpen = !!window.__iqPendingAuthOpen;
+    if (pendingAuthOpen) window.__iqPendingAuthOpen = false;
+    let _bootOverlayActive = false;
     if (overlay) {
-      if (!introSeen || needsAuthLogin) {
-        if (typeof _transfer().showWelcomeOverlay === 'function') _transfer().showWelcomeOverlay();
+      if (pendingAuthOpen && window.Auth && typeof window.Auth.show === 'function') {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        window.Auth.show('login');
+        _bootOverlayActive = true;
+      } else if (!introSeen || needsAuthLogin) {
+        if (typeof _transfer().showWelcomeOverlay === 'function') {
+          _transfer().showWelcomeOverlay();
+        } else {
+          overlay.style.display = 'flex';
+          overlay.style.opacity = '1';
+          overlay.style.pointerEvents = 'auto';
+          overlay.classList.add('visible');
+        }
+        _bootOverlayActive = true;
       } else {
         overlay.classList.remove('visible');
         overlay.style.display = 'none';
@@ -115,10 +142,12 @@
       }
     }
     if (window.Auth && typeof window.Auth.checkStartupAuth === 'function') {
-      window.Auth.checkStartupAuth();
+      if (window.Auth.checkStartupAuth() === false) _bootOverlayActive = true;
     } else if (window.Auth && typeof window.Auth.isLocked === 'function' && window.Auth.isLocked()) {
       window.Auth.show('unlock');
+      _bootOverlayActive = true;
     }
+    _setFrontOverlayLock(_bootOverlayActive);
     if (typeof _settings().iqApplyTheme === 'function') _settings().iqApplyTheme();
     try { if (typeof window.iqSyncLangDir === 'function') window.iqSyncLangDir(); } catch (e) {}
 
@@ -155,16 +184,22 @@
     }
 
     try {
-      if (!_parseHashAndNavigate()) {
-        const LEGACY_CAT_MAP = { library: 'knowledge', names_main: 'knowledge', creed: 'knowledge', rewards: 'profile_main', growth: 'profile_main' };
-        const LEGACY_TAB_MAP = { finance: 'charity', zakatcalc: 'charity', gratitude: 'healthlog', rewards: 'profile', growth: 'progress' };
-        const savedCat = S ? (LEGACY_CAT_MAP[S.lastCat] || S.lastCat) : null;
-        const savedSub = S ? (LEGACY_TAB_MAP[S.lastSub] || S.lastSub) : null;
-        const activeCat = (savedCat && window.TAB_GROUPS && window.TAB_GROUPS[savedCat]) ? savedCat : 'ibadah';
-        window.switchCategory(activeCat, _findBnavByCat(activeCat));
-        if (savedSub) {
-          window.activateTab(savedSub, null);
+      const prevHashNav = window._hashNavigating;
+      if (_bootOverlayActive) window._hashNavigating = true;
+      try {
+        if (!_parseHashAndNavigate()) {
+          const LEGACY_CAT_MAP = { library: 'knowledge', names_main: 'knowledge', creed: 'knowledge', rewards: 'profile_main', growth: 'profile_main' };
+          const LEGACY_TAB_MAP = { finance: 'charity', zakatcalc: 'charity', gratitude: 'healthlog', rewards: 'profile', growth: 'progress' };
+          const savedCat = S ? (LEGACY_CAT_MAP[S.lastCat] || S.lastCat) : null;
+          const savedSub = S ? (LEGACY_TAB_MAP[S.lastSub] || S.lastSub) : null;
+          const activeCat = (savedCat && window.TAB_GROUPS && window.TAB_GROUPS[savedCat]) ? savedCat : 'ibadah';
+          window.switchCategory(activeCat, _findBnavByCat(activeCat));
+          if (savedSub) {
+            window.activateTab(savedSub, null);
+          }
         }
+      } finally {
+        if (_bootOverlayActive) window._hashNavigating = prevHashNav;
       }
     } catch (e) { console.warn('Initial nav render failed:', e); }
   }
@@ -404,8 +439,13 @@
       return;
     }
     if (window.CloudSync && typeof window.CloudSync.init === 'function') {
+      var cloudTimer = null;
       try {
-        const cloudInit = await window.CloudSync.init();
+        const cloudInit = await Promise.race([
+          window.CloudSync.init(),
+          new Promise(function(resolve) { cloudTimer = setTimeout(function() { resolve(null); }, 6000); })
+        ]);
+        if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
         if (cloudInit && cloudInit.user && _getS()) {
           const pullFn = window.CloudSync.pullState || window.CloudSync.pullAndMerge;
           const pullRes = await pullFn(_getS());
@@ -416,7 +456,10 @@
             }
           }
         }
-      } catch (e) { console.warn('CloudSync boot init failed:', e); }
+      } catch (e) {
+        if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+        console.warn('CloudSync boot init failed:', e);
+      }
     }
     finishInit();
   }
@@ -426,6 +469,21 @@
     try { localStorage.setItem('iq_intro_seen', '1'); } catch (e) {}
     try { saveState(); } catch (e) {}
     var overlay = document.getElementById('introOverlay');
+    var isGuest = false;
+    try { isGuest = localStorage.getItem('iq_guest_mode') === '1'; } catch (e) {}
+    var needsAuth = !isGuest && window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function';
+    if (needsAuth) {
+      window.Auth.show('login');
+      if (overlay) {
+        overlay.classList.remove('visible');
+        overlay.style.display = 'none';
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+        overlay.style.transition = '';
+      }
+      _setFrontOverlayLock(true);
+      return;
+    }
     if (overlay) {
       overlay.style.transition = 'opacity 0.4s ease-out';
       overlay.style.opacity = '0';
@@ -433,17 +491,14 @@
         overlay.classList.remove('visible');
         overlay.style.display = 'none';
         overlay.style.transition = '';
+        _setFrontOverlayLock(false);
         S.introSeen = true; saveState();
-        var isGuest = false;
-        try { isGuest = localStorage.getItem('iq_guest_mode') === '1'; } catch (e) {}
-        if (!isGuest && window.CloudSync && !window.CloudSync.getCachedUser() && window.Auth && typeof window.Auth.show === 'function') {
-          window.Auth.show('login');
-          return;
-        }
         if (typeof window.isOnboardingComplete === 'function' && !window.isOnboardingComplete()) {
           setTimeout(function() { if (typeof window.startOnboarding === 'function') window.startOnboarding(); }, 80);
         }
       }, 420);
+    } else {
+      _setFrontOverlayLock(false);
     }
   }
   window.startJourney = startJourney;

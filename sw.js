@@ -6,7 +6,7 @@
   // any byte change to this file forces browsers to install the new worker.
   // (Replaces the old CACHE_NAME v51/v52 bump discipline.)
   // eslint-disable-next-line no-unused-vars
-  const MANIFEST_REV = 121;
+  const MANIFEST_REV = 122;
   const LEGACY_CDN_CACHE = 'iq-cdn-v1';
   const CDN_CACHE = 'iq-cdn-v2';
   const ALLOWED_CDN_HOSTS = new Set(['cdn.jsdelivr.net', 'api.quran.com']);

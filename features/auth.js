@@ -216,6 +216,21 @@
 
   let _lockoutTimer = null;
 
+  function _syncOverlayScrollLock(isAuthOpen) {
+    try {
+      var root = typeof document !== 'undefined' && document.documentElement;
+      if (!root || !root.classList) return;
+      root.classList.remove('iq-boot-welcome');
+      if (isAuthOpen) {
+        root.classList.add('iq-overlay-open');
+        return;
+      }
+      var introOv = document.getElementById('introOverlay');
+      var introOpen = !!(introOv && introOv.classList && introOv.classList.contains('visible'));
+      root.classList.toggle('iq-overlay-open', introOpen);
+    } catch (e) {}
+  }
+
   function closeAuthOverlay() {
     const el = document.getElementById('authOverlay');
     if (!el) return;
@@ -223,6 +238,7 @@
     el.classList.remove('show');
     el.style.display = 'none';
     el.innerHTML = '';
+    _syncOverlayScrollLock(false);
   }
 
   function showAuthOverlay(mode, opts) {
@@ -237,6 +253,7 @@
 
     el.style.display = 'flex';
     el.classList.add('show');
+    _syncOverlayScrollLock(true);
 
     if (mode === 'login' || mode === 'initial') {
       renderLoginGatewayView(el, targetUser, cred, lockoutSec);
@@ -913,6 +930,7 @@
         introOv.classList.remove('visible');
         introOv.style.display = 'none';
       }
+      _syncOverlayScrollLock(false);
       if (typeof window.toast === 'function') {
         const ico = typeof window.iqIcon === 'function' ? window.iqIcon('sparkles') : '';
         window.toast(ico || '✨', 'Welcome to Ibadah Quest!');
