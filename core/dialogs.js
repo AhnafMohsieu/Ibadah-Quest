@@ -176,7 +176,9 @@
       ov.style.display = 'flex';
       if (ov.classList) ov.classList.add('show');
       _playSound(conf ? 'chime' : 'pop');
-      ov.style.pointerEvents = isAchToast ? 'auto' : 'none';
+      // LOW-02: never place a full-viewport pointer shield over navigation on non-modal toasts;
+      // .toast-box itself keeps pointer-events: auto for click-to-dismiss.
+      ov.style.pointerEvents = 'none';
       if (ov._t) clearTimer(ov._t);
       var hidePassive = function() {
         if (ov.classList && typeof ov.classList.contains === 'function' && ov.classList.contains('iq-modal-open')) return;

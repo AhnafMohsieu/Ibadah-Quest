@@ -5,7 +5,13 @@
   var DEFAULT_PUSH_DEBOUNCE_MS = 400;
   var DEFAULT_RETRY_BASE_MS = 5000;
   var DEFAULT_RETRY_MAX_MS = 30000;
+  var DEFAULT_MAX_RETRIES = 5;
   var OFFLINE_ERROR_MSG = 'Signal lost — changes will auto-save when back online.';
+
+  function _isPermanentClientError(msg) {
+    if (!msg) return false;
+    return /\b(400|401|403|404|422)\b|permission denied|check constraint|violates|invalid input/i.test(String(msg));
+  }
 
   function createSyncQueue(deps) {
     var d = deps || {};
@@ -17,12 +23,14 @@
     var pushDebounceMs = typeof d.pushDebounceMs === 'number' ? d.pushDebounceMs : DEFAULT_PUSH_DEBOUNCE_MS;
     var retryBaseMs = typeof d.retryBaseMs === 'number' ? d.retryBaseMs : DEFAULT_RETRY_BASE_MS;
     var retryMaxMs = typeof d.retryMaxMs === 'number' ? d.retryMaxMs : DEFAULT_RETRY_MAX_MS;
+    var maxRetries = typeof d.maxRetries === 'number' ? d.maxRetries : DEFAULT_MAX_RETRIES;
 
     var _syncState = 'signed_out'; // 'signed_out' | 'synced' | 'syncing' | 'pending' | 'reconnecting' | 'offline' | 'error'
     var _lastError = null;
     var _pushTimer = null;
     var _retryTimer = null;
     var _retryDelayMs = retryBaseMs;
+    var _retryCount = 0;
     var _retryPending = false;
     var _pushInFlight = false;
     var _dirtyDuringPush = false;
@@ -92,6 +100,12 @@
 
     function scheduleRetry() {
       if (!_retryPending || !_getUser() || _retryTimer) return;
+      if (_retryCount >= maxRetries) {
+        _retryPending = false;
+        emitStatus();
+        return;
+      }
+      _retryCount += 1;
       var delay = _retryDelayMs;
       _retryDelayMs = Math.min(retryMaxMs, _retryDelayMs * 2);
       _retryTimer = setTimer(function() {
@@ -118,6 +132,7 @@
       _retryPending = false;
       _dirtyDuringPush = false;
       _retryDelayMs = retryBaseMs;
+      _retryCount = 0;
       clearRetryTimer();
       _syncState = 'synced';
       _lastError = null;
@@ -125,9 +140,15 @@
     }
 
     function markFailure(errorMsg) {
-      _retryPending = true;
       _lastError = errorMsg || 'Save failed';
       _syncState = isOnline() ? 'error' : 'offline';
+      if (isOnline() && _isPermanentClientError(_lastError)) {
+        _retryPending = false;
+        clearRetryTimer();
+        emitStatus();
+        return;
+      }
+      _retryPending = true;
       emitStatus();
       scheduleRetry();
     }
@@ -143,6 +164,8 @@
         markDirtyDuringPush();
         return;
       }
+      _retryCount = 0;
+      _retryDelayMs = retryBaseMs;
       _syncState = 'pending';
       emitStatus();
       clearPushTimer();
@@ -171,6 +194,7 @@
       _retryPending = false;
       _dirtyDuringPush = false;
       _retryDelayMs = retryBaseMs;
+      _retryCount = 0;
       _syncState = 'signed_out';
       _lastError = null;
       emitStatus();
@@ -181,6 +205,7 @@
       _listenersBound = true;
       win.addEventListener('online', function() {
         _retryDelayMs = retryBaseMs;
+        _retryCount = 0;
         if (_getUser()) {
           if (_retryPending || _pushTimer) {
             _syncState = 'reconnecting';

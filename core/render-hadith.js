@@ -86,13 +86,15 @@
       let html = switcher + `<button type="button" class="quran-back-btn" onclick="App.hadithBack()"><span class="iq-mirror-icon">◀</span> ${window.escapeHTML(_tr('Back to', 'Back to'))} ${window.escapeHTML(col.name)}</button>`;
       html += `<div class="quran-header"><h2>${iqIcon(col.icon || colIconFor(col.id))} ${window.escapeHTML(book.name)}</h2><div class="quran-sub iq-tabular">${_fmtN(book.hadiths.length)} ${window.escapeHTML(_tr('hadiths', 'hadiths'))}</div></div>`;
       const escH = window.escapeHTML || ((v) => String(v == null ? '' : v));
+      const SUNNAH_SLUG_MAP = { nawawi: 'nawawi40', qudsi: 'qudsi40' };
+      const verifySlug = SUNNAH_SLUG_MAP[col.id] || col.id;
       book.hadiths.forEach(h => {
         const hasA = !!h.a;
         html += `<div class="verse-card" style="position:relative;padding-inline-end:52px;">
           <div class="verse-num iq-tabular">${_fmtN(h.n)}</div>
           ${hasA ? `<div dir="rtl" style="font-family:var(--iq-font-ar);font-size:1.25rem;line-height:1.9;color:var(--accent-dark);margin-bottom:10px;">${escH(h.a)}</div>` : ''}
           <div class="verse-english">${escH(h.t)}</div>
-          <div class="content-source">${iqIcon('book-open')} ${escH(col.name)} <bdi dir="ltr">${escH(h.b)}:${escH(h.h)}</bdi> <a class="verify-btn" href="https://sunnah.com/${escH(col.id)}/${escH(h.b)}#${escH(h.n)}" target="_blank" rel="noopener noreferrer" title="Verify on sunnah.com">${escH(_tr('Verify', 'Verify'))}</a> <button type="button" class="iq-text-btn" style="padding:4px 8px;min-height:36px;font-size:0.74rem;" onclick="App.openContentErrorModal && App.openContentErrorModal('${escH(col.name)} ${escH(h.b)}:${escH(h.h)}')">${escH(_tr('Report', 'Report'))}</button></div>
+          <div class="content-source">${iqIcon('book-open')} ${escH(col.name)} <bdi dir="ltr">${escH(h.b)}:${escH(h.h)}</bdi> <a class="verify-btn" href="https://sunnah.com/${escH(verifySlug)}/${escH(h.b)}#${escH(h.n)}" target="_blank" rel="noopener noreferrer" title="Verify on sunnah.com">${escH(_tr('Verify', 'Verify'))}</a> <button type="button" class="iq-text-btn" style="padding:4px 8px;min-height:36px;font-size:0.74rem;" onclick="App.openContentErrorModal && App.openContentErrorModal('${escH(col.name)} ${escH(h.b)}:${escH(h.h)}')">${escH(_tr('Report', 'Report'))}</button></div>
           <button type="button" class="sit-fav-btn" aria-label="Listen" title="Listen (Arabic)" style="position:absolute;top:6px;inset-inline-end:6px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:6px;font-size:1rem;line-height:1;color:var(--accent-dark);" onclick="event.stopPropagation();hadithSpeak('${escH(col.id)}',${Number(h.b)},${Number(h.h)})">${iqIcon('music')}</button>
         </div>`;
       });
@@ -147,20 +149,12 @@
           <div class="surah-num">${iconHtml}</div>
         </div>
         <div class="surah-name-en">${window.escapeHTML(c.name)}</div>
-        <div class="surah-meta iq-tabular">${pending ? window.escapeHTML(_tr('Preparing offline…', 'Preparing offline…')) : (_fmtN(c.books.length) + ' ' + window.escapeHTML(_tr(c.books.length === 1 ? 'book' : 'books', c.books.length === 1 ? 'book' : 'books')) + ' · ' + _fmtN(total) + ' ' + window.escapeHTML(_tr('hadiths', 'hadiths')))}</div>
+        <div class="surah-meta iq-tabular">${pending ? window.escapeHTML(_tr('Tap to download', 'Tap to download')) : (_fmtN(c.books.length) + ' ' + window.escapeHTML(_tr(c.books.length === 1 ? 'book' : 'books', c.books.length === 1 ? 'book' : 'books')) + ' · ' + _fmtN(total) + ' ' + window.escapeHTML(_tr('hadiths', 'hadiths')))}</div>
         <div style="font-size:0.74rem;color:var(--text2);margin-top:4px;line-height:1.45;">${window.escapeHTML(c.desc)}</div>
       </div>`;
     });
     html += '</div>';
     el.innerHTML = html;
-    if (typeof HadithLibrary !== 'undefined' && typeof HadithLibrary.preloadRemoteCollections === 'function') {
-      HadithLibrary.preloadRemoteCollections(col => {
-        if (col && col.id && !_remoteCols[col.id]) {
-          _remoteCols[col.id] = col;
-          if (hadithView.level === 'collections' && document.getElementById('hadithArea')) renderHadith();
-        }
-      });
-    }
   }
 
   function openHadithBook(colId, bookId) {
@@ -176,7 +170,16 @@
       try { history.pushState({ subview: 'hadith', colId: id }, ''); } catch (e) {}
     }
     const col = _allCollections().find(c => c.id === id);
-    if (col && !col.remotePending) { hadithView = { level: 'books', collectionId: id, bookId: null }; renderHadith(); return; }
+    if (col && !col.remotePending) {
+      hadithView = { level: 'books', collectionId: id, bookId: null };
+      renderHadith();
+      if (!col.remote && typeof HadithLibrary !== 'undefined' && typeof HadithLibrary.ensureBundledArabic === 'function') {
+        HadithLibrary.ensureBundledArabic(id).then(() => {
+          if (hadithView.collectionId === id && hadithView.level === 'hadiths') renderHadith();
+        }).catch(() => {});
+      }
+      return;
+    }
     const el = document.getElementById('hadithArea');
     if (el) el.innerHTML = '<div class="quran-header"><h2>' + iqIcon('book') + ' Downloading…</h2><div class="quran-sub">Fetching collection from the online library</div></div>';
     HadithLibrary.ensureHadithCollection(id).then(loaded => {

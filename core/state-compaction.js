@@ -35,7 +35,7 @@
       for (var i = 0; i < old.length; i++) {
         var s = old[i];
         var ts = getTs(s);
-        var dateKey = s.date || (ts > 0 ? new Date(ts).toISOString().slice(0, 10) : 'archived');
+        var dateKey = s.date || (ts > 0 ? formatDateKey(new Date(ts)) : 'archived');
         var typeKey = s.type !== undefined ? s.type : (s.dhikrId !== undefined ? s.dhikrId : 'unknown');
         var key = dateKey + ':' + typeKey;
         if (!aggregates[key]) aggregates[key] = { date: dateKey, type: typeKey, dhikrId: typeKey, ts: ts, count: 0 };

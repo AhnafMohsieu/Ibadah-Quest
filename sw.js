@@ -19,9 +19,15 @@
       } catch (e) {
         // addAll is atomic: one 404 fails the whole install. Fall back to
         // per-URL adds so a single missing asset cannot break offline install.
-        for (const u of self.__PRECACHE) { try { await c.add(u); } catch (err) {} }
+        var failed = [];
+        for (const u of self.__PRECACHE) {
+          try { await c.add(u); } catch (err) { failed.push(u); }
+        }
+        if (failed.length && typeof console !== 'undefined' && console.warn) {
+          console.warn('[SW] Precache fallback skipped ' + failed.length + ' URL(s):', failed.slice(0, 5));
+        }
       }
-    }).then(() => self.skipWaiting()));
+    }));
   });
 
   function cacheKey(urlString) {

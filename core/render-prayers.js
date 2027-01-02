@@ -247,8 +247,14 @@
     const dateStr = String(d.getDate()).padStart(2,'0') + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + d.getFullYear();
     const school = settings.asrSchool === 'shafi' ? 0 : 1;
     const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${settings.lat}&longitude=${settings.lng}&method=${settings.method}&school=${school}`;
+    let ctl = null, timer = null;
     try {
-      const res = await fetch(url);
+      if (typeof AbortController !== 'undefined') {
+        ctl = new AbortController();
+        timer = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, 12000);
+      }
+      const res = await (ctl ? fetch(url, { signal: ctl.signal }) : fetch(url));
+      if (timer) { clearTimeout(timer); timer = null; }
       if (res && res.ok === false) throw new Error('Prayer times request failed');
       const json = await res.json();
       if (json.code === 200 && json.data && json.data.timings) {
@@ -265,7 +271,10 @@
         setPrayerTimesCache(times);
         return times;
       }
-    } catch(e) { console.error('Prayer times fetch failed:', e); }
+    } catch(e) {
+      if (timer) { clearTimeout(timer); timer = null; }
+      console.error('Prayer times fetch failed:', e);
+    }
     return null;
   }
 

@@ -624,7 +624,8 @@
         <div class="auth-header">
           <div class="auth-icon-crescent" style="margin:0 auto 8px;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent-dark);">${ico ? ico('shield') : '🛡️'}</div>
           <h2 id="secTitle" class="auth-title">${_at('Security & PIN')}</h2>
-          <div class="auth-badge">${window.escapeHTML(userLabel)} &middot; ${cred.hasPin ? _at('PIN Enabled') : _at('No PIN Set')}</div>
+          <div class="auth-badge">${window.escapeHTML(userLabel)} &middot; ${cred.hasPin ? _at('Screen Lock PIN Enabled') : _at('No PIN Set')}</div>
+          <p class="auth-sub" style="margin:6px 0 0;font-size:0.78rem;line-height:1.4;color:var(--text2);">${_at('Casual on-device privacy lock only (not cryptographic encryption).')}</p>
         </div>
 
         <div id="secErrorMsg" class="auth-error-msg" style="display:none;"></div>
@@ -650,7 +651,7 @@
 
           <div class="auth-actions" style="margin-top:16px;">
             <button type="submit" class="auth-btn auth-btn-primary">
-              ${_at(cred.hasPin ? 'Update PIN' : 'Enable PIN Protection')}
+              ${_at(cred.hasPin ? 'Update PIN' : 'Enable Screen Lock PIN')}
             </button>
             ${cred.hasPin ? `
               <button type="button" class="auth-btn auth-btn-danger" onclick="window.Auth.promptRemovePin('${window.escapeHTML(user)}')">

@@ -137,9 +137,24 @@
     if (fn) fn();
   }
 
-function renderAll() {
+  const LAZY_HIDDEN_PANELS = {
+    achievements: 'panel-trophies',
+    achievementshowcase: 'panel-trophies'
+  };
+
+  function _shouldDeferHiddenPanel(panel) {
+    var panelId = LAZY_HIDDEN_PANELS[panel];
+    if (!panelId || typeof document === 'undefined') return false;
+    var el = document.getElementById(panelId);
+    return !!(el && el.classList && !el.classList.contains('active'));
+  }
+
+  function renderAll() {
     document.body.classList.remove('loading');
-    for (const panel of Object.keys(PANEL_RENDERERS)) dirtyPanels.add(panel);
+    for (const panel of Object.keys(PANEL_RENDERERS)) {
+      if (_shouldDeferHiddenPanel(panel)) continue;
+      dirtyPanels.add(panel);
+    }
     renderDynamic();
     renderStatic();
   }
@@ -154,7 +169,10 @@ function renderAll() {
     'garden', 'muhasabah', 'journeys', 'achievementshowcase', 'autotrack'
   ];
   function renderDeferred() {
-    for (const panel of DEFERRED_PANELS) dirtyPanels.add(panel);
+    for (const panel of DEFERRED_PANELS) {
+      if (_shouldDeferHiddenPanel(panel)) continue;
+      dirtyPanels.add(panel);
+    }
     return renderDynamic();
   }
   function renderToday() { const s=(fn,n)=>{try{fn();}catch(e){console.warn('Today render '+n+' failed:',e.message);}}; s(renderPrayers,'prayers'); s(renderHomeQuests,'homeQuests'); s(function(){ if (typeof window.renderHomeQadaPill === 'function') window.renderHomeQadaPill(); },'homeQada'); s(renderVol,'vol'); s(renderDeeds,'deeds'); s(function(){ if (typeof window.renderIqFeed === 'function') window.renderIqFeed(); },'iqFeed'); }

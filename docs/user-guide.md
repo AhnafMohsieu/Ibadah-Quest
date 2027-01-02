@@ -360,7 +360,7 @@ A:
 - XP Boosts from shop: 2x for 24 hours
 
 **Q: Is my data private?**
-A: Yes. All data stays on your device in localStorage. Nothing is sent to any server.
+A: Yes. In Guest Mode, all data stays locally on your device (`IndexedDB` / `localStorage`). If you sign in for optional Cloud Sync, your worship state is synced over HTTPS to your private Row-Level-Secured Supabase account, and on-demand Quran/Hadith/Tafsir/Aladhan lookups connect only to the public APIs listed in `privacy.html`. There are zero ads and zero analytics trackers.
 
 **Q: How do I install the app?**
 A: Use your browser's "Add to Home Screen" or "Install App" option. The app works as a PWA with offline support.

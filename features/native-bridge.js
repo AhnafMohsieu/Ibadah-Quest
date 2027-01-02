@@ -220,8 +220,15 @@
     if (!manual && _updateChecked) return { checked: false, skipped: true };
     _updateChecked = true;
     if (typeof fetch !== 'function') return { ok: false };
+    var ctl = null, timer = null;
     try {
-      var res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
+      if (typeof AbortController !== 'undefined') {
+        ctl = new AbortController();
+        timer = setTimeout(function() { try { ctl.abort(); } catch (e) {} }, 12000);
+      }
+      var fetchOpts = ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' };
+      var res = await fetch(VERSION_URL + '?t=' + Date.now(), fetchOpts);
+      if (timer) { clearTimeout(timer); timer = null; }
       if (!res || !res.ok) return { ok: false };
       var remote = await res.json();
       var remoteBuild = Number(remote && remote.build) || 0;
@@ -245,6 +252,7 @@
       }
       return { ok: true, updateAvailable: false, build: APP_BUILD };
     } catch (e) {
+      if (timer) { clearTimeout(timer); timer = null; }
       if (manual && typeof window !== 'undefined' && typeof window.toast === 'function') {
         window.toast('ℹ️', 'Could not check for updates right now.', false, 2200);
       }
@@ -285,6 +293,30 @@
         try {
           appPlugin.addListener('backButton', function() {
             _handleBackPress(appPlugin);
+          });
+        } catch (e) {}
+        try {
+          appPlugin.addListener('appUrlOpen', function(event) {
+            var incoming = event && event.url;
+            if (!incoming || typeof URL === 'undefined') return;
+            try {
+              var parsed = new URL(incoming);
+              var code = parsed.searchParams.get('code');
+              if (code && typeof window !== 'undefined' && window.CloudAuth && typeof window.CloudAuth.ensureClient === 'function') {
+                var client = window.CloudAuth.ensureClient();
+                if (client && client.auth && typeof client.auth.exchangeCodeForSession === 'function') {
+                  client.auth.exchangeCodeForSession(code).then(function() {
+                    if (window.CloudSync && typeof window.CloudSync.pullState === 'function' && window.S) {
+                      return window.CloudSync.pullState(window.S);
+                    }
+                  }).catch(function(err) {
+                    if (typeof console !== 'undefined' && console.warn) {
+                      console.warn('[NativeBridge] Deep-link code exchange failed:', err && err.message ? err.message : err);
+                    }
+                  });
+                }
+              }
+            } catch (err) {}
           });
         } catch (e) {}
       }

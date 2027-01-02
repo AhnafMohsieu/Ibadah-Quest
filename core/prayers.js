@@ -72,6 +72,7 @@
       const bump = function(type) {
         const c = S.combos[type] || (S.combos[type] = { count: 0, lastDate: null, best: 0 });
         if (c.lastDate === dt) return;
+        c._prev = { count: c.count || 0, lastDate: c.lastDate || null, best: c.best || 0 };
         const diff = c.lastDate ? Math.round((new Date(dt + 'T00:00:00') - new Date(c.lastDate + 'T00:00:00')) / 86400000) : 0;
         c.count = diff === 1 ? c.count + 1 : 1;
         c.lastDate = dt;
@@ -79,6 +80,25 @@
       };
       if (l.p.fajr) bump('fajr');
       if (_countPrayers(l) >= 5) bump('prayers');
+    } else if (S.combos) {
+      const dt = today();
+      const rollback = function(type) {
+        const c = S.combos[type];
+        if (!c || c.lastDate !== dt) return;
+        if (c._prev) {
+          c.count = c._prev.count;
+          c.lastDate = c._prev.lastDate;
+          c.best = c._prev.best;
+          delete c._prev;
+        } else {
+          const prevCount = Math.max(0, (c.count || 0) - 1);
+          if ((c.best || 0) === c.count) c.best = prevCount;
+          c.count = prevCount;
+          c.lastDate = null;
+        }
+      };
+      if (!l.p.fajr) rollback('fajr');
+      if (_countPrayers(l) < 5) rollback('prayers');
     }
     if (typeof window.autoTrackJourneyProgress === 'function') window.autoTrackJourneyProgress();
   }
@@ -188,7 +208,7 @@
   function _countConsecutiveEndingOn(startDateObj) {
     let s = 0;
     const ck = new Date(startDateObj.getTime());
-    for (let guard = 0; guard < 400; guard++) {
+    for (let guard = 0; guard < 3650; guard++) {
       const dk = today(ck);
       if (S.log[dk] && _countPrayers(S.log[dk]) >= 5) {
         s++;

@@ -4,7 +4,7 @@
 
   var TABLE_NAME = 'user_states';
   var LAST_SYNC_PREFIX = 'iq_cloud_last_sync_';
-  var ONLINE_ONLY = true;
+  var ONLINE_ONLY = false;
   var ALLOWED_THEMES = { light: true, dark: true, night: true, system: true };
 
   function _isMissingFunctionError(err) {

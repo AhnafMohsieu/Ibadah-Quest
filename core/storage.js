@@ -46,7 +46,16 @@
               database.createObjectStore(storeName);
             }
           };
-          req.onsuccess = function() { db = req.result; resolve(db); };
+          req.onsuccess = function() {
+            db = req.result;
+            try {
+              var nav = win && win.navigator;
+              if (nav && nav.storage && typeof nav.storage.persist === 'function') {
+                nav.storage.persist().catch(function() {});
+              }
+            } catch (e) {}
+            resolve(db);
+          };
           req.onerror = function(e) { reject(e && e.target ? e.target.error : e); };
         } catch (err) {
           reject(err);

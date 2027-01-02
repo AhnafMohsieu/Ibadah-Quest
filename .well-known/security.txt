@@ -1,0 +1,6 @@
+Contact: mailto:mahinahmed923@gmail.com
+Contact: https://github.com/AhnafMohsieu/Ibadah-Quest/security/advisories/new
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: en, bn
+Policy: https://github.com/AhnafMohsieu/Ibadah-Quest/blob/main/SECURITY.md
+Canonical: https://ahnafmohsieu.github.io/Ibadah-Quest/.well-known/security.txt

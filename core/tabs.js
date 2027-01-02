@@ -324,6 +324,9 @@
       if (tabId === 'healthlog' && typeof window.renderGratitude === 'function') {
         try { window.renderGratitude(); } catch(e) {}
       }
+      if (tabId === 'trophies' && typeof window.renderAchievementShowcase === 'function') {
+        try { window.renderAchievementShowcase(); } catch(e) {}
+      }
       if (tabId === 'progress' && typeof window.renderGarden === 'function') {
         try { window.renderGarden(); } catch(e) {}
       }

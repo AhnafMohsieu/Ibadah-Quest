@@ -98,9 +98,12 @@ test('sw: install precaches a non-empty manifest via cache.addAll', async () => 
   vm.runInNewContext(src, { self: fakeSelf, URL, caches: fakeCaches, importScripts }, { filename: 'sw.js' });
   assert.ok(listeners.install && listeners.install.length === 1, 'install handler missing');
   let waited = null;
+  let skippedInInstall = false;
+  fakeSelf.skipWaiting = () => { skippedInInstall = true; };
   await listeners.install[0]({ waitUntil: (p) => { waited = p; } });
   await waited;
   assert.deepEqual(added['iq-cache-manifest'], ['index.html', 'offline.html']);
+  assert.strictEqual(skippedInInstall, false, 'MED-22: install must not call skipWaiting() unconditionally (let SKIP_WAITING update banner activate it)');
 });
 
 test('sw: manifest revision present for cache invalidation', () => {

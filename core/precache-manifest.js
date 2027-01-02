@@ -268,5 +268,6 @@ self.__PRECACHE = [
   "assets/stitch/icons/iq_icon_witr.jpg",
   "assets/stitch/icons/iq_icon_xp.jpg",
   "404.html",
-  "privacy.html"
+  "privacy.html",
+  "terms.html"
 ];

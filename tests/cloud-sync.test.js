@@ -149,7 +149,7 @@ test('CloudSync: pullState treats remote Supabase state as authoritative when pr
   assert.equal(res.remote, true);
   assert.equal(res.state.xp, 420);
   assert.equal(res.state.tp, 12);
-  assert.equal(CloudSync.getStatus().onlineOnly, true);
+  assert.equal(CloudSync.getStatus().onlineOnly, false);
 });
 
 test('CloudSync: pushState queues retry when offline without local dirty key', async () => {

@@ -30,7 +30,9 @@ test('renderer: hadith UI wires library + audio', () => {
   assert.match(dyn, /HadithLibrary\.ensureBundledArabic\(/);
   assert.match(dyn, /AppAudio\.toggleTTS\(/);
   assert.match(dyn, /window\.hadithSpeak = hadithSpeak;/);
-  assert.match(dyn, /preloadRemoteCollections|Preparing offline/, 'remote cards pre-download for offline use');
+  assert.match(dyn, /Tap to download/, 'remote cards download strictly on demand (MED-23)');
+  assert.doesNotMatch(dyn, /HadithLibrary\.preloadRemoteCollections\(/, 'opening Hadith tab must not burst-preload 15 remote requests (MED-23)');
+  assert.match(dyn, /nawawi:\s*'nawawi40'/, 'sunnah.com verify link maps nawawi to nawawi40 (LOW-05)');
 });
 
 test('quran reader carries no tafsir UI (lives in interpretation browser)', () => {

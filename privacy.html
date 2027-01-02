@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Privacy Policy — Ibadah Quest</title>
-  <meta name="description" content="Privacy Policy for Ibadah Quest. An online, zero-telemetry Islamic worship tracker powered by private Row-Level-Secured Supabase storage.">
+  <meta name="description" content="Privacy Policy for Ibadah Quest. An offline-first, zero-telemetry Islamic worship tracker with optional private Row-Level-Secured Supabase cloud sync.">
   <link rel="canonical" href="https://ahnafmohsieu.github.io/Ibadah-Quest/privacy.html">
   <link rel="icon" href="assets/icons/favicon.png" type="image/png">
   <style>
@@ -88,38 +88,41 @@
 </head>
 <body>
   <main class="container">
-    <a href="https://ahnafmohsieu.github.io/Ibadah-Quest/" class="back-link">&larr; Back to Ibadah Quest</a>
+    <a href="./" class="back-link">&larr; Back to Ibadah Quest</a>
     <h1>Privacy Policy</h1>
-    <div class="meta">Last updated: December 26, 2026 · Effective immediately</div>
+    <div class="meta">Last updated: January 2, 2027 · Effective immediately · <a href="terms.html" style="color:var(--accent);">Terms of Service</a></div>
 
     <div class="highlight-card">
-      <strong>Core Principle:</strong> Ibadah Quest is built as an <strong>online, zero-telemetry</strong> application. Your worship records are stored securely in your private Supabase PostgreSQL account protected by Row-Level Security (RLS), with no ads and no analytics trackers.
+      <strong>Core Principle:</strong> Ibadah Quest is an <strong>offline-first, zero-telemetry</strong> application. You can use the app locally as a Guest with all worship records staying on your device, or optionally sign in to sync with your private Supabase PostgreSQL account protected by Row-Level Security (RLS). There are no ads and no analytics trackers.
     </div>
 
     <h2>1. Data Storage &amp; Ownership</h2>
-    <p>All data generated while using Ibadah Quest—including prayer completion logs, dhikr counts, Quran reading positions, personal goals, streaks, and achievements—is saved to your private Supabase PostgreSQL row when signed in.</p>
+    <p>All worship data generated while using Ibadah Quest—including prayer completion logs, dhikr counts, Quran reading positions, personal goals, streaks, and achievements—is saved locally on your device (<code>IndexedDB</code> / <code>localStorage</code>) and, if you choose to sign in, synced to your private Supabase PostgreSQL account.</p>
     <ul>
       <li>You have 100% ownership over your data and can export or permanently delete it anytime.</li>
-      <li>Account authentication uses Email &amp; Password or optional Google OAuth via Supabase Auth; your data is isolated by Row-Level Security (<code>auth.uid() = user_id</code>) so only your authenticated session can read or modify your records.</li>
-      <li>Optional 4-digit PIN lock is hashed locally using client-side SHA-256.</li>
+      <li>Optional account authentication uses Email &amp; Password or Google OAuth (PKCE) via Supabase Auth; cloud records are isolated by Row-Level Security (<code>auth.uid() = user_id</code>) so only your authenticated session can read or modify your records.</li>
+      <li>Optional 4-digit PIN lock is hashed locally as a casual on-device screen lock (not cryptographic encryption).</li>
     </ul>
 
     <h2>2. Third-Party APIs &amp; Network Requests</h2>
-    <p>Ibadah Quest requires an internet connection to sign in and save your progress. Network requests are strictly limited to:</p>
+    <p>Core tracking works offline in Guest Mode. When online, network requests are strictly limited to:</p>
     <ul>
-      <li><strong>Backend, Auth &amp; Database:</strong> Supabase (<code>https://qiglgufwxevdzoenbvqu.supabase.co</code> and <code>wss://qiglgufwxevdzoenbvqu.supabase.co</code>) for user authentication, encrypted-in-transit (HTTPS/TLS) cloud storage, and realtime sync.</li>
+      <li><strong>Optional Cloud Auth &amp; Sync:</strong> Supabase (<code>https://qiglgufwxevdzoenbvqu.supabase.co</code>) for user authentication and HTTPS/TLS-encrypted cloud storage when signed in.</li>
       <li><strong>App Update Checks:</strong> GitHub Pages (<code>https://ahnafmohsieu.github.io/Ibadah-Quest/version.json</code>) to check whether a newer mobile build is available.</li>
-      <li><strong>Islamic Content &amp; Prayer Times:</strong> On-demand Hadith collections (<code>cdn.jsdelivr.net</code>), Tafsir (<code>api.quran.com</code>), Audio Quran recitations (<code>verses.quran.com</code>), and prayer time lookups (<code>api.aladhan.com</code>).</li>
+      <li><strong>Islamic Content &amp; Prayer Times:</strong> On-demand Hadith collections (<code>cdn.jsdelivr.net</code>), Tafsir (<code>api.quran.com</code>), Audio Quran recitations (<code>verses.quran.com</code>), and optional prayer time fallback lookups (<code>api.aladhan.com</code>, using coordinates rounded to 2 decimal places).</li>
     </ul>
 
     <h2>3. Zero Telemetry &amp; Tracking</h2>
     <p>We do not sell user data or use tracking cookies, ad SDKs, or analytics SDKs (such as Google Analytics). The Content Security Policy (CSP) actively restricts network connections to the listed services only.</p>
 
-    <h2>4. Backup, Export &amp; Account/Data Deletion</h2>
-    <p>You can export your complete data as a JSON or CSV file at any time from the Profile tab. You can also use the <strong>"Delete All Data"</strong> button in the Profile tab's Danger Zone to remove your primary synced cloud record (<code>public.user_states</code> row) and clear local device/session data (<code>localStorage</code> and IndexedDB). Deleting the Supabase Auth account itself or normalized cloud tables (<code>profiles</code>, <code>daily_logs</code>, <code>dhikr_sessions</code>) currently requires contacting the maintainer via GitHub Issues.</p>
+    <h2>4. Minimum Age</h2>
+    <p>Cloud accounts are intended for users aged <strong>13 and older</strong> (or <strong>16 and older</strong> in the EEA/UK where required by local law for consent to processing religious practice data). Younger users should use offline Guest Mode with a parent or guardian's supervision.</p>
 
-    <h2>5. Contact & Questions</h2>
-    <p>If you have any questions or feedback regarding this Privacy Policy or the app, you can submit an issue on the project's public GitHub repository: <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/issues" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Ibadah Quest GitHub Issues</a>.</p>
+    <h2>5. Backup, Export &amp; Full Account/Data Deletion</h2>
+    <p>You can export your complete data as a JSON or CSV file at any time from the Profile tab. You can also use the <strong>"Delete Everything"</strong> button in Profile &rarr; Settings to permanently delete your synced cloud records (<code>user_states</code>, <code>profiles</code>, <code>daily_logs</code>, <code>dhikr_sessions</code>, and your <code>auth.users</code> account via the <code>delete_my_account</code> RPC) and clear all local device/session storage. If cloud deletion fails due to a network error, local data is preserved so you can retry safely.</p>
+
+    <h2>6. Private Contact &amp; Security</h2>
+    <p><strong>Do not post personal data, email addresses, or security vulnerabilities in public GitHub Issues.</strong> For security disclosures, use <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/security/advisories/new" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">GitHub Private Vulnerability Reporting</a>. For private privacy or account-erasure inquiries, contact the maintainer directly via email at <a href="mailto:mahinahmed923@gmail.com" style="color:var(--accent);">mahinahmed923@gmail.com</a>. For general non-personal app feedback, you may open a <a href="https://github.com/AhnafMohsieu/Ibadah-Quest/issues" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">GitHub Issue</a>.</p>
   </main>
 </body>
 </html>
